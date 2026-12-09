@@ -298,6 +298,16 @@ function buildMarkdown(d) {
   }
   lines.push("### 2-3. 폭발의 기본원리, 효과, 안전절차 및 화공품·성능시험");
   lines.push("");
+  if (d.part1Explosives.explosionPrinciples) {
+    const ep = d.part1Explosives.explosionPrinciples;
+    lines.push("#### 폭발의 기본원리 (구술 3단계 핵심)");
+    lines.push(`- **1단계 · 개념 및 종류:** ${ep.concept}`);
+    lines.push("- **2단계 · 화학적 폭발의 3대 성립 조건:**");
+    ep.threeConditions.forEach(c => lines.push(`  - ${c}`));
+    lines.push(`  - *${ep.oxygenNote}*`);
+    lines.push("- **3단계 · 반응 전파 원리 (연소 → 폭연 → 폭굉):**");
+    lines.push("");
+  }
   lines.push("| 구분 | 반응 전파 속도 | 전달 메커니즘 | 주요 특징 |");
   lines.push("| :--- | :--- | :--- | :--- |");
   d.part1Explosives.combustionCompare.forEach(r => {
@@ -643,6 +653,26 @@ function buildPrintHtml(d) {
 
     <div class="page-break"></div>
     <h3>2-3. 폭발의 기본원리, 효과, 안전절차 및 화공품·성능시험</h3>
+    ${
+      d.part1Explosives.explosionPrinciples
+        ? `
+    <div class="grid-2">
+      <div class="box blue">
+        <strong>1단계 · 폭발의 개념 및 종류</strong><br/>
+        ${esc(d.part1Explosives.explosionPrinciples.concept)}
+      </div>
+      <div class="box">
+        <strong>2단계 · 화학적 폭발의 3대 성립 조건</strong>
+        <ul>
+          ${d.part1Explosives.explosionPrinciples.threeConditions.map(c => `<li>${esc(c)}</li>`).join("")}
+          <li><strong>${esc(d.part1Explosives.explosionPrinciples.oxygenNote)}</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin:6px 0 4px; font-weight:800; font-size:8.8pt;">3단계 · 반응 전파 원리 (연소 → 폭연 → 폭굉)</div>
+    `
+        : ""
+    }
     <table>
       <thead>
         <tr><th style="width:18%;">구분</th><th style="width:22%;">반응 전파 속도</th><th style="width:22%;">전달 메커니즘</th><th>주요 특징</th></tr>
@@ -1193,6 +1223,8 @@ function buildWebHtml(d) {
       <!-- 2-3. 폭발의 기본원리, 효과, 안전절차 및 화공품·성능시험 -->
       <div class="card searchable">
         <h2><span>💥 2-3. 폭발의 기본원리, 효과, 안전절차 및 화공품·성능시험</span><span class="badge">10점 영역</span></h2>
+        <div class="grid-2" id="explosionPrinciplesGrid" style="margin-bottom:10px;"></div>
+        <h3 style="margin-top:6px;">3단계 · 반응 전파 원리 (연소 → 폭연 → 폭굉)</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>구분</th><th>반응 전파 속도</th><th>전달 메커니즘</th><th>주요 특징</th></tr></thead>
@@ -1666,6 +1698,15 @@ function buildWebHtml(d) {
 
       // Tab 2: Explosives & Law
       document.getElementById("chemDefBox").innerHTML = esc(appData.part1Explosives.chemicalDefinition || "");
+      const ep = appData.part1Explosives.explosionPrinciples;
+      if (ep) {
+        document.getElementById("explosionPrinciplesGrid").innerHTML =
+          '<div class="law-box" style="border-left-color:var(--blue);"><strong>1단계 · 폭발의 개념 및 종류</strong><br/><span style="font-size:13px;">' + esc(ep.concept) + '</span></div>' +
+          '<div class="law-box"><strong>2단계 · 화학적 폭발의 3대 성립 조건</strong><ul class="clean" style="font-size:13px;">' +
+            ep.threeConditions.map(c => '<li>' + esc(c) + '</li>').join("") +
+            '<li style="color:var(--accent); font-weight:700;">' + esc(ep.oxygenNote) + '</li>' +
+          '</ul></div>';
+      }
       document.getElementById("combustionTableBody").innerHTML = appData.part1Explosives.combustionCompare.map(r =>
         '<tr><td><strong>' + esc(r.type) + '</strong></td><td><span class="badge">' + esc(r.speed) + '</span></td><td>' + esc(r.mechanism) + '</td><td>' + esc(r.feature) + '</td></tr>'
       ).join("");
