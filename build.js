@@ -296,6 +296,17 @@ function buildMarkdown(d) {
     });
     lines.push("");
   }
+  if (d.part1Explosives.explosiveSpecs && d.part1Explosives.explosiveSpecs.length > 0) {
+    lines.push("#### 4) 주요 화약·폭약 물성 및 특성 비교표");
+    lines.push("");
+    lines.push("| 명칭 (분자식) | 형상 | 폭속 | 발화점 / 응고·융점 | 주요 특성 |");
+    lines.push("| :--- | :--- | :--- | :--- | :--- |");
+    d.part1Explosives.explosiveSpecs.forEach(sp => {
+      const traitsStr = (sp.traits || []).join(" / ");
+      lines.push(`| **${sp.name}**<br>\`${sp.formula}\` | ${sp.form} | ${sp.vod} | 발화: ${sp.ignition}<br>응고·융점: ${sp.freezing} | ${traitsStr} |`);
+    });
+    lines.push("");
+  }
   lines.push("### 2-3. 폭발의 기본원리, 효과, 안전절차 및 화공품·성능시험");
   lines.push("");
   if (d.part1Explosives.explosionPrinciples) {
@@ -656,6 +667,41 @@ function buildPrintHtml(d) {
 
     <div style="margin-top:10px; margin-bottom:4px; font-weight:800; font-size:9pt;">3) 용도에 의한 분류</div>
     ${renderUsageClassTableHtml()}
+
+    ${
+      d.part1Explosives.explosiveSpecs && d.part1Explosives.explosiveSpecs.length > 0
+        ? `
+    <div class="page-break"></div>
+    <h3>2-2(부록). 주요 화약·폭약 핵심 물성 및 특성 비교표 (분자식·형상·폭속·발화점·응고/융점)</h3>
+    <table style="font-size:7.6pt;">
+      <thead>
+        <tr>
+          <th style="width:17%;">명칭 / 분자식</th>
+          <th style="width:13%;">형상</th>
+          <th style="width:14%;">폭속</th>
+          <th style="width:18%;">발화점 / 응고·융점</th>
+          <th>주요 특성 (흡습성·내수성·감도·취급 특성)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${d.part1Explosives.explosiveSpecs
+          .map(
+            sp => `
+          <tr>
+            <td><strong>${esc(sp.name)}</strong><br/><span class="formula" style="font-size:7pt;">${esc(sp.formula)}</span></td>
+            <td>${esc(sp.form)}</td>
+            <td>${esc(sp.vod)}</td>
+            <td><strong>발화:</strong> ${esc(sp.ignition)}<br/><strong>응고/융점:</strong> ${esc(sp.freezing)}</td>
+            <td><ul style="margin:0; padding-left:13px;">${(sp.traits || []).map(tr => `<li>${esc(tr)}</li>`).join("")}</ul></td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+    `
+        : ""
+    }
 
     <div class="page-break"></div>
     <h3>2-3. 폭발의 기본원리, 효과, 안전절차 및 화공품·성능시험</h3>
@@ -1032,6 +1078,126 @@ function buildWebHtml(d) {
       vertical-align: middle;
     }
     .tb-note { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+    /* Interactive Explosive Term & Hover/Touch Popover */
+    .exp-term {
+      border-bottom: 1.5px dashed var(--accent);
+      color: inherit;
+      cursor: help;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: background 0.15s, color 0.15s;
+      font-weight: 600;
+    }
+    .exp-term:hover, .exp-term.active-term {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .exp-popover {
+      position: fixed;
+      z-index: 9999;
+      width: min(390px, calc(100vw - 24px));
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      display: none;
+      pointer-events: auto;
+      animation: popIn 0.14s ease;
+    }
+    .exp-popover.show { display: block; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .exp-pop-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .exp-pop-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+    .exp-pop-formula {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+    .exp-pop-close {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .exp-pop-close:hover { color: var(--accent); border-color: var(--accent); }
+    .exp-spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 9px 0;
+    }
+    .exp-spec-cell {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    .exp-spec-lbl {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .exp-spec-val {
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .exp-traits-box {
+      background: var(--bg-elev);
+      border-left: 3px solid var(--green);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+    .exp-traits-box strong {
+      display: block;
+      color: var(--green);
+      font-size: 11.5px;
+      margin-bottom: 4px;
+    }
+    .exp-traits-box ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .exp-traits-box li {
+      margin-bottom: 3px;
+      line-height: 1.45;
+    }
     ul.clean { padding-left: 18px; margin: 5px 0; }
     ul.clean li { margin-bottom: 5px; }
     .law-box { background: var(--bg-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 11px 13px; margin: 9px 0; }
@@ -1196,6 +1362,13 @@ function buildWebHtml(d) {
 
     <!-- TAB 2: PART 1 EXPLOSIVES & LAW -->
     <section id="part1-exp" class="tab-panel">
+      <div class="notice">
+        <span>✨</span>
+        <div>
+          <strong>화약·폭약 물성 툴팁:</strong> 아래 표에서 <span class="exp-term" style="pointer-events:none;">점선 밑줄</span>이 표시된 화약·폭약 이름에 <strong>마우스를 올리거나(모바일: 터치)</strong> 클릭하면 <strong>분자식 · 형상 · 폭속 · 발화점 · 응고/융점 · 주요 특성(흡습성·내수성·감도 등)</strong>이 바로 표시됩니다.
+        </div>
+      </div>
+
       <!-- 2-1. 화약의 정의 -->
       <div class="card searchable">
         <h2><span>📘 2-1. 화약의 정의 (화학적 정의 · 법률적 정의)</span><span class="badge">교재 p.3 기준</span></h2>
@@ -1559,6 +1732,9 @@ function buildWebHtml(d) {
       </div>
     </section>
   </main>
+
+  <!-- Floating Explosive Spec Popover -->
+  <div id="expPopover" class="exp-popover" role="tooltip" aria-hidden="true"></div>
 
   <script>
     const REPO_OWNER = "jwpol66";
@@ -2072,9 +2248,186 @@ function buildWebHtml(d) {
       ).join("");
     }
 
+    /* ==================== EXPLOSIVE TERM HOVER / TOUCH POPOVER ==================== */
+    let expAliasMap = [];
+    let expHideTimer = null;
+    let activeTermEl = null;
+
+    function buildExpAliasMap() {
+      const specs = (appData.part1Explosives && appData.part1Explosives.explosiveSpecs) || [];
+      const pairs = [];
+      specs.forEach((sp, idx) => {
+        (sp.aliases || [sp.name]).forEach(alias => {
+          if (alias && alias.trim()) pairs.push({ alias: alias.trim(), idx });
+        });
+      });
+      // Longest alias first so "니트로글리세린(NG)" matches before "니트로글리세린"
+      pairs.sort((a, b) => b.alias.length - a.alias.length);
+      expAliasMap = pairs;
+    }
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^$()|[\\]\\\\]/g, "\\\\$&");
+    }
+
+    function enhanceExplosiveTerms() {
+      buildExpAliasMap();
+      if (expAliasMap.length === 0) return;
+      const root = document.getElementById("part1-exp");
+      if (!root) return;
+
+      const pattern = new RegExp("(" + expAliasMap.map(p => escapeRegExp(p.alias)).join("|") + ")", "g");
+      const aliasToIdx = {};
+      expAliasMap.forEach(p => { aliasToIdx[p.alias] = p.idx; });
+
+      const targets = root.querySelectorAll("table.tb-table td");
+      targets.forEach(td => {
+        if (td.dataset.expEnhanced === "1") return;
+        const walker = document.createTreeWalker(td, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (!node.parentElement || node.parentElement.closest(".exp-term")) continue;
+          if (pattern.test(node.nodeValue)) {
+            textNodes.push(node);
+          }
+          pattern.lastIndex = 0;
+        }
+        textNodes.forEach(tn => {
+          const text = tn.nodeValue;
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          pattern.lastIndex = 0;
+          let m;
+          while ((m = pattern.exec(text)) !== null) {
+            if (m.index > lastIdx) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx, m.index)));
+            }
+            const span = document.createElement("span");
+            span.className = "exp-term";
+            span.textContent = m[0];
+            span.dataset.specIdx = String(aliasToIdx[m[0]]);
+            frag.appendChild(span);
+            lastIdx = pattern.lastIndex;
+          }
+          if (lastIdx < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+          }
+          tn.parentNode.replaceChild(frag, tn);
+        });
+        td.dataset.expEnhanced = "1";
+      });
+    }
+
+    function showExpPopover(termEl) {
+      const specs = (appData.part1Explosives && appData.part1Explosives.explosiveSpecs) || [];
+      const idx = parseInt(termEl.dataset.specIdx, 10);
+      const sp = specs[idx];
+      if (!sp) return;
+
+      if (expHideTimer) { clearTimeout(expHideTimer); expHideTimer = null; }
+      if (activeTermEl && activeTermEl !== termEl) activeTermEl.classList.remove("active-term");
+      activeTermEl = termEl;
+      termEl.classList.add("active-term");
+
+      const pop = document.getElementById("expPopover");
+      const traitsHtml = (sp.traits || []).map(t => "<li>" + esc(t) + "</li>").join("");
+      pop.innerHTML =
+        '<div class="exp-pop-head">' +
+          '<div>' +
+            '<div class="exp-pop-title">' + esc(sp.name) + ' <span class="badge" style="margin-left:4px; vertical-align:middle;">' + esc(sp.category) + '</span></div>' +
+            '<div class="exp-pop-formula">' + esc(sp.formula) + '</div>' +
+          '</div>' +
+          '<button class="exp-pop-close" onclick="hideExpPopover(true)" title="닫기">✕</button>' +
+        '</div>' +
+        '<div class="exp-spec-grid">' +
+          '<div class="exp-spec-cell"><span class="exp-spec-lbl">형상</span><div class="exp-spec-val">' + esc(sp.form) + '</div></div>' +
+          '<div class="exp-spec-cell"><span class="exp-spec-lbl">폭속</span><div class="exp-spec-val">' + esc(sp.vod) + '</div></div>' +
+          '<div class="exp-spec-cell"><span class="exp-spec-lbl">발화점</span><div class="exp-spec-val">' + esc(sp.ignition) + '</div></div>' +
+          '<div class="exp-spec-cell"><span class="exp-spec-lbl">응고점 / 융점</span><div class="exp-spec-val">' + esc(sp.freezing) + '</div></div>' +
+        '</div>' +
+        '<div class="exp-traits-box"><strong>주요 특성 (흡습성 · 내수성 · 감도 등)</strong><ul>' + traitsHtml + '</ul></div>';
+
+      pop.classList.add("show");
+      pop.setAttribute("aria-hidden", "false");
+
+      // Smart positioning inside viewport
+      const rect = termEl.getBoundingClientRect();
+      const popRect = pop.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const margin = 10;
+
+      let left = rect.left;
+      if (left + popRect.width > vw - margin) left = vw - popRect.width - margin;
+      if (left < margin) left = margin;
+
+      let top = rect.bottom + 8;
+      if (top + popRect.height > vh - margin) {
+        top = rect.top - popRect.height - 8;
+      }
+      if (top < margin) top = Math.max(margin, (vh - popRect.height) / 2);
+
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+
+    function hideExpPopover(immediate) {
+      const doHide = () => {
+        const pop = document.getElementById("expPopover");
+        pop.classList.remove("show");
+        pop.setAttribute("aria-hidden", "true");
+        if (activeTermEl) { activeTermEl.classList.remove("active-term"); activeTermEl = null; }
+      };
+      if (immediate) {
+        if (expHideTimer) { clearTimeout(expHideTimer); expHideTimer = null; }
+        doHide();
+      } else {
+        expHideTimer = setTimeout(doHide, 180);
+      }
+    }
+
+    document.addEventListener("mouseover", e => {
+      const term = e.target.closest && e.target.closest(".exp-term");
+      if (term && term.dataset.specIdx !== undefined) {
+        showExpPopover(term);
+        return;
+      }
+      if (e.target.closest && e.target.closest("#expPopover")) {
+        if (expHideTimer) { clearTimeout(expHideTimer); expHideTimer = null; }
+      }
+    });
+
+    document.addEventListener("mouseout", e => {
+      const fromTerm = e.target.closest && e.target.closest(".exp-term");
+      const fromPop = e.target.closest && e.target.closest("#expPopover");
+      if (fromTerm || fromPop) {
+        const rel = e.relatedTarget;
+        if (rel && rel.closest && (rel.closest(".exp-term") || rel.closest("#expPopover"))) return;
+        hideExpPopover(false);
+      }
+    });
+
+    document.addEventListener("click", e => {
+      const term = e.target.closest && e.target.closest(".exp-term");
+      if (term && term.dataset.specIdx !== undefined) {
+        e.stopPropagation();
+        showExpPopover(term);
+        return;
+      }
+      if (!e.target.closest || !e.target.closest("#expPopover")) {
+        hideExpPopover(true);
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      if (activeTermEl) hideExpPopover(true);
+    }, { passive: true });
+
     /* ==================== INIT ==================== */
     updateGhBadge();
     renderAll();
+    enhanceExplosiveTerms();
     calcResistors();
     pullFromGitHub();
   </script>
