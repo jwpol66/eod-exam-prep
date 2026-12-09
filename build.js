@@ -46,18 +46,18 @@ function buildMarkdown(d) {
   const abroadCases = d.part1Background.cases.filter(c => c.region !== "국내");
   lines.push(`#### 1-2-1. 국내 주요 폭발물 사건 사례 (${krCases.length}건)`);
   lines.push("");
-  lines.push("| No | 사건명 (연도/지역) | 표적 및 발생 개요 | 피해 양상 및 특징 | 대테러·EOD 시사점 |");
-  lines.push("| :---: | :--- | :--- | :--- | :--- |");
+  lines.push("| No | 사건명 (연도/지역) | 사용 폭약 / 기폭방식 | 주요 특성 및 개요 | 피해 | 대테러·EOD 시사점 |");
+  lines.push("| :---: | :--- | :--- | :--- | :--- | :--- |");
   krCases.forEach((c, i) => {
-    lines.push(`| ${i + 1} | **${c.title}** (${c.meta}) | ${c.overview} | ${c.damage} | ${c.lessons} |`);
+    lines.push(`| ${i + 1} | **${c.title}** (${c.meta}) | **폭약:** ${c.explosive || "-"}<br>**기폭:** ${c.initiation || "-"} | ${c.characteristic || ""} (${c.overview}) | ${c.damage} | ${c.lessons} |`);
   });
   lines.push("");
   lines.push(`#### 1-2-2. 국외 주요 폭발물 사건 사례 (${abroadCases.length}건)`);
   lines.push("");
-  lines.push("| No | 사건명 (연도/국가) | 표적 및 발생 개요 | 피해 양상 및 특징 | 대테러·EOD 시사점 |");
-  lines.push("| :---: | :--- | :--- | :--- | :--- |");
+  lines.push("| No | 사건명 (연도/국가) | 사용 폭약 / 기폭방식 | 주요 특성 및 개요 | 피해 | 대테러·EOD 시사점 |");
+  lines.push("| :---: | :--- | :--- | :--- | :--- | :--- |");
   abroadCases.forEach((c, i) => {
-    lines.push(`| ${i + 1} | **${c.title}** (${c.meta}) | ${c.overview} | ${c.damage} | ${c.lessons} |`);
+    lines.push(`| ${i + 1} | **${c.title}** (${c.meta}) | **폭약:** ${c.explosive || "-"}<br>**기폭:** ${c.initiation || "-"} | ${c.characteristic || ""} (${c.overview}) | ${c.damage} | ${c.lessons} |`);
   });
   lines.push("");
   lines.push("---");
@@ -325,15 +325,16 @@ function buildPrintHtml(d) {
         .map(c => `<div class="box"><strong>${esc(c.name)}</strong><br/>${esc(c.desc)}</div>`)
         .join("")}
     </div>
-    <h3>1-2. 국내 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region === "국내").length}건)</h3>
+    <h3>1-2. 국내 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region === "국내").length}건) — 폭약·특성·기폭방식·피해·시사점</h3>
     <table>
       <thead>
         <tr>
           <th style="width:4%;">No</th>
-          <th style="width:19%;">사건명 (연도/지역)</th>
-          <th style="width:27%;">표적 및 발생 개요</th>
-          <th style="width:24%;">피해 양상 및 특징</th>
-          <th>대테러·EOD 시사점</th>
+          <th style="width:16%;">사건명 (연도)</th>
+          <th style="width:20%;">사용 폭약 / 기폭방식</th>
+          <th style="width:23%;">주요 특성 및 개요</th>
+          <th style="width:16%;">피해</th>
+          <th>시사점</th>
         </tr>
       </thead>
       <tbody>
@@ -344,7 +345,8 @@ function buildPrintHtml(d) {
           <tr>
             <td class="center">${i + 1}</td>
             <td><strong>${esc(c.title)}</strong><br/><span class="muted">${esc(c.meta)}</span></td>
-            <td>${esc(c.overview)}</td>
+            <td><strong>[폭약]</strong> ${esc(c.explosive || "-")}<br/><strong>[기폭]</strong> ${esc(c.initiation || "-")}</td>
+            <td><strong>[특성]</strong> ${esc(c.characteristic || "-")}<br/><span class="muted">${esc(c.overview)}</span></td>
             <td>${esc(c.damage)}</td>
             <td>${esc(c.lessons)}</td>
           </tr>
@@ -356,15 +358,16 @@ function buildPrintHtml(d) {
 
     <div class="page-break"></div>
 
-    <h3>1-3. 국외 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region !== "국내").length}건)</h3>
+    <h3>1-3. 국외 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region !== "국내").length}건) — 폭약·특성·기폭방식·피해·시사점</h3>
     <table>
       <thead>
         <tr>
           <th style="width:4%;">No</th>
-          <th style="width:19%;">사건명 (연도/국가)</th>
-          <th style="width:27%;">표적 및 발생 개요</th>
-          <th style="width:24%;">피해 양상 및 특징</th>
-          <th>대테러·EOD 시사점</th>
+          <th style="width:16%;">사건명 (연도)</th>
+          <th style="width:20%;">사용 폭약 / 기폭방식</th>
+          <th style="width:23%;">주요 특성 및 개요</th>
+          <th style="width:16%;">피해</th>
+          <th>시사점</th>
         </tr>
       </thead>
       <tbody>
@@ -375,7 +378,8 @@ function buildPrintHtml(d) {
           <tr>
             <td class="center">${i + 1}</td>
             <td><strong>${esc(c.title)}</strong><br/><span class="muted">${esc(c.meta)}</span></td>
-            <td>${esc(c.overview)}</td>
+            <td><strong>[폭약]</strong> ${esc(c.explosive || "-")}<br/><strong>[기폭]</strong> ${esc(c.initiation || "-")}</td>
+            <td><strong>[특성]</strong> ${esc(c.characteristic || "-")}<br/><span class="muted">${esc(c.overview)}</span></td>
             <td>${esc(c.damage)}</td>
             <td>${esc(c.lessons)}</td>
           </tr>
@@ -793,7 +797,16 @@ function buildWebHtml(d) {
     .case-card.open .case-body { display: block; }
     .case-row { margin-top: 7px; }
     .case-row strong { color: var(--blue); font-size: 12.5px; }
+    .case-row.exp strong { color: var(--accent); }
+    .case-row.dmg strong { color: var(--red); }
     .case-row.lesson strong { color: var(--green); }
+    .case-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .case-chip {
+      font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 7px;
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--text);
+    }
+    .case-chip.amber { background: var(--accent-soft); border-color: rgba(245,158,11,0.35); color: var(--accent); }
+    .case-chip.blue { background: var(--blue-soft); border-color: rgba(56,189,248,0.35); color: var(--blue); }
     .qa-list-item {
       border: 1px solid var(--border);
       background: var(--bg-elev);
@@ -875,7 +888,7 @@ function buildWebHtml(d) {
           <button class="sub-tab" data-region="전체" onclick="setCaseFilter('전체')">📋 전체 보기 (<span id="cntAll">0</span>)</button>
         </div>
         <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-          💡 국내/국외 버튼을 눌러 분류별로 확인하고, 각 사건을 클릭하면 개요·피해·대테러 시사점이 펼쳐집니다.
+          💡 국내/국외 버튼을 눌러 분류별로 확인하고, 각 사건을 클릭하면 채점표 기준(<strong>사용 폭약 · 특성 · 기폭방식 · 피해 · 시사점</strong>)이 펼쳐집니다.
         </div>
         <div id="casesListContainer"></div>
       </div>
@@ -1119,12 +1132,17 @@ function buildWebHtml(d) {
               <div><label class="field-label">사건명</label><input type="text" id="caseTitle" placeholder="예: OO 사건" /></div>
               <div><label class="field-label">연도 / 지역·국가</label><input type="text" id="caseMeta" placeholder="예: 2024 / 국내 (서울)" /></div>
             </div>
-            <div style="margin-bottom:8px;">
-              <label class="field-label">구분</label>
-              <select id="caseRegion"><option value="국내">국내</option><option value="국외">국외</option></select>
+            <div class="grid-2" style="gap:8px; margin-bottom:8px;">
+              <div>
+                <label class="field-label">구분</label>
+                <select id="caseRegion"><option value="국내">국내</option><option value="국외">국외</option></select>
+              </div>
+              <div><label class="field-label">기폭방식</label><input type="text" id="caseInitiation" placeholder="예: 시한식(타이머) / 지령식(원격)" /></div>
             </div>
-            <div style="margin-bottom:8px;"><label class="field-label">표적 및 발생 개요</label><input type="text" id="caseOverview" placeholder="발생 개요" /></div>
-            <div style="margin-bottom:8px;"><label class="field-label">피해 양상 및 특징</label><input type="text" id="caseDamage" placeholder="피해 규모·특징" /></div>
+            <div style="margin-bottom:8px;"><label class="field-label">사용 폭약 (분류·명칭)</label><input type="text" id="caseExplosive" placeholder="예: 과산화물계(TATP), ANFO 계열 등" /></div>
+            <div style="margin-bottom:8px;"><label class="field-label">주요 특성</label><input type="text" id="caseChar" placeholder="예: 밀폐 용기 + 파편 결합, 위장 형태 등" /></div>
+            <div style="margin-bottom:8px;"><label class="field-label">발생 개요</label><input type="text" id="caseOverview" placeholder="표적 및 사건 경위" /></div>
+            <div style="margin-bottom:8px;"><label class="field-label">피해 양상</label><input type="text" id="caseDamage" placeholder="인명·시설 피해 규모" /></div>
             <div style="margin-bottom:10px;"><label class="field-label">대테러·EOD 시사점</label><textarea id="caseLessons" style="min-height:60px;" placeholder="현장 대응·예방 시사점"></textarea></div>
             <button class="btn btn-primary" onclick="addCaseAndSync()">☁️ 사건 추가 &amp; GitHub 저장</button>
           </div>
@@ -1275,9 +1293,14 @@ function buildWebHtml(d) {
             '<span class="case-arrow">▼</span>' +
           '</div>' +
           '<div class="case-body" onclick="event.stopPropagation()">' +
-            '<div class="case-row"><strong>▪ 표적 및 발생 개요:</strong> ' + esc(c.overview) + '</div>' +
-            '<div class="case-row"><strong>▪ 피해 양상 및 특징:</strong> ' + esc(c.damage) + '</div>' +
-            '<div class="case-row lesson"><strong>▪ 경찰·EOD 대테러 시사점:</strong> ' + esc(c.lessons) + '</div>' +
+            '<div class="case-chips">' +
+              '<span class="case-chip amber">💣 폭약: ' + esc(c.explosive || "-") + '</span>' +
+              '<span class="case-chip blue">⚡ 기폭방식: ' + esc(c.initiation || "-") + '</span>' +
+            '</div>' +
+            '<div class="case-row"><strong>▪ 사건 개요:</strong> ' + esc(c.overview) + '</div>' +
+            '<div class="case-row exp"><strong>▪ 주요 특성:</strong> ' + esc(c.characteristic || "-") + '</div>' +
+            '<div class="case-row dmg"><strong>▪ 피해 양상:</strong> ' + esc(c.damage) + '</div>' +
+            '<div class="case-row lesson"><strong>▪ 경찰·EOD 시사점:</strong> ' + esc(c.lessons) + '</div>' +
           '</div>' +
         '</div>';
       }).join("");
@@ -1654,18 +1677,17 @@ function buildWebHtml(d) {
       const title = document.getElementById("caseTitle").value.trim();
       const meta = document.getElementById("caseMeta").value.trim();
       const region = document.getElementById("caseRegion").value;
+      const explosive = document.getElementById("caseExplosive").value.trim();
+      const initiation = document.getElementById("caseInitiation").value.trim();
+      const characteristic = document.getElementById("caseChar").value.trim();
       const overview = document.getElementById("caseOverview").value.trim();
       const damage = document.getElementById("caseDamage").value.trim();
       const lessons = document.getElementById("caseLessons").value.trim();
       if (!title || !overview) { showSyncStatus("사건명과 발생 개요를 입력해 주세요.", "err"); return; }
-      appData.part1Background.cases.push({ title, meta: meta || region, region, overview, damage, lessons });
+      appData.part1Background.cases.push({ title, meta: meta || region, region, explosive, characteristic, initiation, overview, damage, lessons });
       const ok = await pushContentJsonToGitHub("Add incident case: " + title);
       if (ok) {
-        document.getElementById("caseTitle").value = "";
-        document.getElementById("caseMeta").value = "";
-        document.getElementById("caseOverview").value = "";
-        document.getElementById("caseDamage").value = "";
-        document.getElementById("caseLessons").value = "";
+        ["caseTitle", "caseMeta", "caseExplosive", "caseInitiation", "caseChar", "caseOverview", "caseDamage", "caseLessons"].forEach(id => document.getElementById(id).value = "");
       } else {
         appData.part1Background.cases.pop();
       }
