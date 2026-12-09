@@ -42,10 +42,22 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("### 1-2. 국내외 주요 폭발물 사건 사례 및 대테러 시사점");
   lines.push("");
-  lines.push("| 사건명 (연도/국가) | 표적 및 발생 개요 | 피해 양상 및 특징 | 대테러·EOD 시사점 |");
-  lines.push("| :--- | :--- | :--- | :--- |");
-  d.part1Background.cases.forEach(c => {
-    lines.push(`| **${c.title}** (${c.meta}) | ${c.overview} | ${c.damage} | ${c.lessons} |`);
+  const krCases = d.part1Background.cases.filter(c => c.region === "국내");
+  const abroadCases = d.part1Background.cases.filter(c => c.region !== "국내");
+  lines.push(`#### 1-2-1. 국내 주요 폭발물 사건 사례 (${krCases.length}건)`);
+  lines.push("");
+  lines.push("| No | 사건명 (연도/지역) | 표적 및 발생 개요 | 피해 양상 및 특징 | 대테러·EOD 시사점 |");
+  lines.push("| :---: | :--- | :--- | :--- | :--- |");
+  krCases.forEach((c, i) => {
+    lines.push(`| ${i + 1} | **${c.title}** (${c.meta}) | ${c.overview} | ${c.damage} | ${c.lessons} |`);
+  });
+  lines.push("");
+  lines.push(`#### 1-2-2. 국외 주요 폭발물 사건 사례 (${abroadCases.length}건)`);
+  lines.push("");
+  lines.push("| No | 사건명 (연도/국가) | 표적 및 발생 개요 | 피해 양상 및 특징 | 대테러·EOD 시사점 |");
+  lines.push("| :---: | :--- | :--- | :--- | :--- |");
+  abroadCases.forEach((c, i) => {
+    lines.push(`| ${i + 1} | **${c.title}** (${c.meta}) | ${c.overview} | ${c.damage} | ${c.lessons} |`);
   });
   lines.push("");
   lines.push("---");
@@ -313,21 +325,55 @@ function buildPrintHtml(d) {
         .map(c => `<div class="box"><strong>${esc(c.name)}</strong><br/>${esc(c.desc)}</div>`)
         .join("")}
     </div>
-    <h3>1-2. 국내외 주요 폭발물 사건 사례 및 대테러 시사점</h3>
+    <h3>1-2. 국내 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region === "국내").length}건)</h3>
     <table>
       <thead>
         <tr>
-          <th style="width:19%;">사건명 (연도/국가)</th>
+          <th style="width:4%;">No</th>
+          <th style="width:19%;">사건명 (연도/지역)</th>
           <th style="width:27%;">표적 및 발생 개요</th>
-          <th style="width:25%;">피해 양상 및 특징</th>
+          <th style="width:24%;">피해 양상 및 특징</th>
           <th>대테러·EOD 시사점</th>
         </tr>
       </thead>
       <tbody>
         ${d.part1Background.cases
+          .filter(c => c.region === "국내")
           .map(
-            c => `
+            (c, i) => `
           <tr>
+            <td class="center">${i + 1}</td>
+            <td><strong>${esc(c.title)}</strong><br/><span class="muted">${esc(c.meta)}</span></td>
+            <td>${esc(c.overview)}</td>
+            <td>${esc(c.damage)}</td>
+            <td>${esc(c.lessons)}</td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h3>1-3. 국외 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region !== "국내").length}건)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:4%;">No</th>
+          <th style="width:19%;">사건명 (연도/국가)</th>
+          <th style="width:27%;">표적 및 발생 개요</th>
+          <th style="width:24%;">피해 양상 및 특징</th>
+          <th>대테러·EOD 시사점</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${d.part1Background.cases
+          .filter(c => c.region !== "국내")
+          .map(
+            (c, i) => `
+          <tr>
+            <td class="center">${i + 1}</td>
             <td><strong>${esc(c.title)}</strong><br/><span class="muted">${esc(c.meta)}</span></td>
             <td>${esc(c.overview)}</td>
             <td>${esc(c.damage)}</td>
@@ -708,8 +754,55 @@ function buildWebHtml(d) {
     .progress-track { height: 9px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); width: 0%; transition: width 0.25s; }
     .sub-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .sub-tab { border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-muted); padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .sub-tab { border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-muted); padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .sub-tab:hover { color: var(--text); border-color: var(--text-muted); }
     .sub-tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .case-card {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      border-radius: 11px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .case-card.open { border-color: var(--accent); }
+    .case-summary {
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .case-summary:hover { background: var(--bg-soft); }
+    .case-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .case-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 24px; border-radius: 6px;
+      background: var(--bg-soft); color: var(--accent); font-size: 11.5px; font-weight: 800;
+    }
+    .case-arrow { font-size: 12px; color: var(--text-muted); transition: transform 0.15s; flex-shrink: 0; }
+    .case-card.open .case-arrow { transform: rotate(180deg); color: var(--accent); }
+    .case-body {
+      display: none;
+      padding: 0 14px 13px 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .case-card.open .case-body { display: block; }
+    .case-row { margin-top: 7px; }
+    .case-row strong { color: var(--blue); font-size: 12.5px; }
+    .case-row.lesson strong { color: var(--green); }
+    .qa-list-item {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+    }
+    .qa-list-q { font-weight: 800; font-size: 13.5px; margin-bottom: 4px; }
+    .qa-list-a { font-size: 13px; color: var(--text-muted); }
     .sync-status { font-size: 12.5px; font-weight: 700; padding: 8px 12px; border-radius: 9px; margin-top: 10px; display: none; }
     .sync-status.show { display: block; }
     .sync-status.ok { background: var(--green-soft); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); }
@@ -737,7 +830,7 @@ function buildWebHtml(d) {
         <div class="search-box">
           <input type="text" id="globalSearch" placeholder="키워드 검색 (폭굉, 200km...)" />
         </div>
-        <button class="btn btn-primary" onclick="openTab('study-hub', 'editorAnchor')">✏️ 자료 추가</button>
+        <button class="btn btn-primary" onclick="openTab('sync-tab')">✏️ 자료 추가</button>
         <a class="btn" href="./EOD_실기시험_대비정리.pdf" target="_blank" title="PDF 교안 열기">📄 PDF</a>
         <button class="btn" id="themeToggle" title="라이트/다크 전환">🌓</button>
       </div>
@@ -747,7 +840,8 @@ function buildWebHtml(d) {
       <button class="tab-btn" data-tab="part1-exp">⚖️ 1과정 ② 화약학·법령</button>
       <button class="tab-btn" data-tab="part1-cir">⚡ 1과정 ③ 회로이론</button>
       <button class="tab-btn" data-tab="part2-prac">🛡️ 2과정 실습·구술</button>
-      <button class="tab-btn" data-tab="study-hub">✏️ Q&amp;A · 자료 추가/동기화</button>
+      <button class="tab-btn" data-tab="qa-tab">🧠 구술 Q&amp;A</button>
+      <button class="tab-btn" data-tab="sync-tab">☁️ 자료 추가 · 동기화</button>
       <button class="tab-btn" data-tab="score-ref">📋 채점표 (참고용)</button>
     </nav>
   </header>
@@ -768,25 +862,22 @@ function buildWebHtml(d) {
 
       <div class="card searchable">
         <h2>
-          <span>📰 1-2. 국내외 주요 폭발물 사건 사례 및 대테러 시사점</span>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <span class="badge blue" id="casesCountBadge">0건 수록</span>
-            <button class="btn btn-sm" onclick="openEditorForm('case')">+ 사례 추가</button>
+          <span>📰 1-2. 국내외 주요 폭발물 사건 사례</span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="toggleAllCases(true)">모두 펼치기</button>
+            <button class="btn btn-sm" onclick="toggleAllCases(false)">모두 접기</button>
+            <button class="btn btn-sm btn-primary" onclick="openEditorForm('case')">+ 사례 추가</button>
           </div>
         </h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width: 170px;">사건명 (연도/국가)</th>
-                <th>표적 및 발생 개요</th>
-                <th>피해 양상 및 특징</th>
-                <th>경찰·EOD 대테러 시사점</th>
-              </tr>
-            </thead>
-            <tbody id="casesTableBody"></tbody>
-          </table>
+        <div class="sub-tabs" id="caseFilterTabs">
+          <button class="sub-tab active" data-region="국내" onclick="setCaseFilter('국내')">🇰🇷 국내 사례 (<span id="cntKr">0</span>)</button>
+          <button class="sub-tab" data-region="국외" onclick="setCaseFilter('국외')">🌍 국외 사례 (<span id="cntAbroad">0</span>)</button>
+          <button class="sub-tab" data-region="전체" onclick="setCaseFilter('전체')">📋 전체 보기 (<span id="cntAll">0</span>)</button>
         </div>
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+          💡 국내/국외 버튼을 눌러 분류별로 확인하고, 각 사건을 클릭하면 개요·피해·대테러 시사점이 펼쳐집니다.
+        </div>
+        <div id="casesListContainer"></div>
       </div>
     </section>
 
@@ -882,55 +973,67 @@ function buildWebHtml(d) {
       </div>
     </section>
 
-    <!-- TAB 5: FLASHCARDS + DIRECT GITHUB EDITOR -->
-    <section id="study-hub" class="tab-panel">
-      <div class="grid-2">
-        <!-- Left: Flashcards -->
-        <div class="card">
-          <h2>
-            <span>🧠 구술 예상문제 플래시카드</span>
+    <!-- TAB 5: Q&A ONLY -->
+    <section id="qa-tab" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>🧠 구술 예상문제 플래시카드</span>
+          <div style="display:flex; gap:6px; align-items:center;">
             <span class="badge green" id="fcProgressBadge">암기 0 / 0</span>
-          </h2>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-            <select id="fcCategory" style="width:auto; min-width:155px;" onchange="renderFlashcard()">
-              <option value="all">전체 영역</option>
-              <option value="배경지식">① 배경지식</option>
-              <option value="화약학·법령">② 화약학·법령</option>
-              <option value="회로이론">③ 회로 이론</option>
-              <option value="처리절차">④ 처리절차</option>
-            </select>
-            <button class="btn btn-sm" onclick="shuffleFlashcards()">🔀 섞기</button>
-            <button class="btn btn-sm" onclick="resetMastered()">기록 초기화</button>
+            <button class="btn btn-sm btn-primary" onclick="openEditorForm('flashcard')">+ Q&amp;A 추가</button>
           </div>
-          <div class="progress-track" style="margin-bottom:12px;"><div class="progress-fill" id="fcProgressBar"></div></div>
-          <div class="fc-container" id="fcCard" onclick="toggleFlashcardAnswer()">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="badge" id="fcTag">영역</span>
-                <span style="font-size:12px; color:var(--text-muted);" id="fcCounter">1 / 1</span>
-              </div>
-              <div class="fc-q" id="fcQuestion"></div>
-              <div class="fc-a" id="fcAnswer"></div>
-            </div>
-            <div style="font-size:11.5px; color:var(--text-muted); margin-top:12px;">💡 카드를 누르면 답변이 열립니다.</div>
-          </div>
-          <div style="display:flex; justify-content:space-between; gap:8px; margin-top:12px; flex-wrap:wrap;">
-            <div style="display:flex; gap:6px;">
-              <button class="btn" onclick="prevFlashcard()">◀ 이전</button>
-              <button class="btn" onclick="nextFlashcard()">다음 ▶</button>
-            </div>
-            <button class="btn btn-primary" id="fcMasterBtn" onclick="toggleMastered()">✅ 암기 완료</button>
-          </div>
+        </h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          <select id="fcCategory" style="width:auto; min-width:155px;" onchange="renderFlashcard(); renderQaList();">
+            <option value="all">전체 영역</option>
+            <option value="배경지식">① 배경지식</option>
+            <option value="화약학·법령">② 화약학·법령</option>
+            <option value="회로이론">③ 회로 이론</option>
+            <option value="처리절차">④ 처리절차</option>
+          </select>
+          <button class="btn btn-sm" onclick="shuffleFlashcards()">🔀 섞기</button>
+          <button class="btn btn-sm" onclick="resetMastered()">암기 기록 초기화</button>
         </div>
+        <div class="progress-track" style="margin-bottom:12px;"><div class="progress-fill" id="fcProgressBar"></div></div>
+        <div class="fc-container" id="fcCard" onclick="toggleFlashcardAnswer()">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge" id="fcTag">영역</span>
+              <span style="font-size:12px; color:var(--text-muted);" id="fcCounter">1 / 1</span>
+            </div>
+            <div class="fc-q" id="fcQuestion"></div>
+            <div class="fc-a" id="fcAnswer"></div>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:12px;">💡 카드를 누르면 모범 답변이 열립니다.</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:8px; margin-top:12px; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px;">
+            <button class="btn" onclick="prevFlashcard()">◀ 이전</button>
+            <button class="btn" onclick="nextFlashcard()">다음 ▶</button>
+          </div>
+          <button class="btn btn-primary" id="fcMasterBtn" onclick="toggleMastered()">✅ 암기 완료</button>
+        </div>
+      </div>
 
-        <!-- Right: Direct Add & GitHub Cloud Sync -->
+      <div class="card searchable">
+        <h2>
+          <span>📖 전체 구술 Q&amp;A 한눈에 보기</span>
+          <span class="badge blue" id="qaListCountBadge">0문항</span>
+        </h2>
+        <div id="qaListContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: DIRECT ADD & GITHUB SYNC ONLY -->
+    <section id="sync-tab" class="tab-panel">
+      <div class="grid-2">
         <div class="card" id="editorAnchor">
           <h2>
-            <span>☁️ 웹에서 바로 자료 추가 · GitHub 자동 동기화</span>
+            <span>☁️ 웹에서 바로 자료 추가 · GitHub 동기화</span>
             <span class="badge" id="ghConnBadge">미연결</span>
           </h2>
           <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">
-            명령어 없이 여기서 바로 추가하고 <strong>[☁️ GitHub 저장]</strong>을 누르면, <strong>웹페이지 · Markdown · A4 PDF</strong>까지 자동 업데이트되어 휴대폰과 PC에 동기화됩니다.
+            명령어 없이 여기서 바로 추가하고 <strong>[☁️ GitHub 저장]</strong>을 누르면 휴대폰과 PC에 자동 동기화됩니다.
           </p>
 
           <!-- GitHub Token Config Accordion -->
@@ -953,7 +1056,7 @@ function buildWebHtml(d) {
           </details>
 
           <!-- Add Form Type Tabs -->
-          <div class="sub-tabs">
+          <div class="sub-tabs" id="editorFormTabs">
             <button class="sub-tab active" data-form="material" onclick="switchEditorForm('material')">📝 학습 노트</button>
             <button class="sub-tab" data-form="flashcard" onclick="switchEditorForm('flashcard')">🧠 구술 Q&amp;A</button>
             <button class="sub-tab" data-form="case" onclick="switchEditorForm('case')">📰 사건 사례</button>
@@ -1014,11 +1117,11 @@ function buildWebHtml(d) {
           <div id="form-case" class="editor-form" style="display:none;">
             <div class="grid-2" style="gap:8px; margin-bottom:8px;">
               <div><label class="field-label">사건명</label><input type="text" id="caseTitle" placeholder="예: OO 사건" /></div>
-              <div><label class="field-label">연도 / 국가</label><input type="text" id="caseMeta" placeholder="예: 2020 / 국내" /></div>
+              <div><label class="field-label">연도 / 지역·국가</label><input type="text" id="caseMeta" placeholder="예: 2024 / 국내 (서울)" /></div>
             </div>
             <div style="margin-bottom:8px;">
               <label class="field-label">구분</label>
-              <select id="caseRegion"><option value="국내">국내</option><option value="해외">해외</option></select>
+              <select id="caseRegion"><option value="국내">국내</option><option value="국외">국외</option></select>
             </div>
             <div style="margin-bottom:8px;"><label class="field-label">표적 및 발생 개요</label><input type="text" id="caseOverview" placeholder="발생 개요" /></div>
             <div style="margin-bottom:8px;"><label class="field-label">피해 양상 및 특징</label><input type="text" id="caseDamage" placeholder="피해 규모·특징" /></div>
@@ -1027,8 +1130,13 @@ function buildWebHtml(d) {
           </div>
 
           <div id="syncStatusBox" class="sync-status"></div>
+        </div>
 
-          <h3 style="margin-top:16px;">📎 추가된 학습 노트 목록</h3>
+        <div class="card">
+          <h2><span>📎 추가된 학습 노트 관리</span><span class="badge blue" id="customCountBadge">0건</span></h2>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">
+            여기서 추가한 학습 노트는 첫 화면 상단과 PDF·Markdown 문서에도 함께 표시됩니다.
+          </p>
           <div id="customMaterialsManageList"></div>
         </div>
       </div>
@@ -1124,14 +1232,58 @@ function buildWebHtml(d) {
     });
 
     function openEditorForm(formName) {
-      openTab("study-hub", "editorAnchor");
+      openTab("sync-tab", "editorAnchor");
       switchEditorForm(formName);
     }
     function switchEditorForm(formName) {
-      document.querySelectorAll(".sub-tab").forEach(b => b.classList.toggle("active", b.dataset.form === formName));
+      document.querySelectorAll("#editorFormTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.form === formName));
       document.querySelectorAll(".editor-form").forEach(f => f.style.display = "none");
       const target = document.getElementById("form-" + formName);
       if (target) target.style.display = "block";
+    }
+
+    /* ==================== CASES FILTER & ACCORDION ==================== */
+    let currentCaseFilter = "국내";
+    function setCaseFilter(region) {
+      currentCaseFilter = region;
+      document.querySelectorAll("#caseFilterTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.region === region));
+      renderCases();
+    }
+    function renderCases() {
+      const all = appData.part1Background.cases || [];
+      const krList = all.filter(c => c.region === "국내");
+      const abroadList = all.filter(c => c.region !== "국내");
+      document.getElementById("cntKr").textContent = krList.length;
+      document.getElementById("cntAbroad").textContent = abroadList.length;
+      document.getElementById("cntAll").textContent = all.length;
+
+      const list = currentCaseFilter === "국내" ? krList : currentCaseFilter === "국외" ? abroadList : all;
+      const container = document.getElementById("casesListContainer");
+      if (list.length === 0) {
+        container.innerHTML = '<div style="font-size:13px; color:var(--text-muted); padding:12px 0;">등록된 사건 사례가 없습니다.</div>';
+        return;
+      }
+      container.innerHTML = list.map((c, idx) => {
+        const isKr = c.region === "국내";
+        return '<div class="case-card searchable" onclick="this.classList.toggle(\\'open\\')">' +
+          '<div class="case-summary">' +
+            '<div class="case-title-wrap">' +
+              '<span class="case-num">' + (idx + 1) + '</span>' +
+              '<strong>' + esc(c.title) + '</strong>' +
+              '<span class="badge ' + (isKr ? "green" : "blue") + '">' + esc(c.meta) + '</span>' +
+            '</div>' +
+            '<span class="case-arrow">▼</span>' +
+          '</div>' +
+          '<div class="case-body" onclick="event.stopPropagation()">' +
+            '<div class="case-row"><strong>▪ 표적 및 발생 개요:</strong> ' + esc(c.overview) + '</div>' +
+            '<div class="case-row"><strong>▪ 피해 양상 및 특징:</strong> ' + esc(c.damage) + '</div>' +
+            '<div class="case-row lesson"><strong>▪ 경찰·EOD 대테러 시사점:</strong> ' + esc(c.lessons) + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+    function toggleAllCases(open) {
+      document.querySelectorAll("#casesListContainer .case-card").forEach(el => el.classList.toggle("open", !!open));
     }
 
     function applyTheme() {
@@ -1182,10 +1334,7 @@ function buildWebHtml(d) {
       document.getElementById("iedCompGrid").innerHTML = appData.part1Background.iedComponents.map(c =>
         '<div class="law-box"><strong>' + esc(c.name) + '</strong><br/><span style="font-size:13px; color:var(--text-muted);">' + esc(c.desc) + '</span></div>'
       ).join("");
-      document.getElementById("casesCountBadge").textContent = appData.part1Background.cases.length + "건 수록";
-      document.getElementById("casesTableBody").innerHTML = appData.part1Background.cases.map(c =>
-        '<tr><td><strong>' + esc(c.title) + '</strong><br/><span class="badge ' + (c.region === "국내" ? "green" : "") + '">' + esc(c.meta) + '</span></td><td>' + esc(c.overview) + '</td><td>' + esc(c.damage) + '</td><td>' + esc(c.lessons) + '</td></tr>'
-      ).join("");
+      renderCases();
 
       // Tab 2: Explosives & Law
       document.getElementById("explosiveClassBox").innerHTML = appData.part1Explosives.classification.map(cls =>
@@ -1220,9 +1369,10 @@ function buildWebHtml(d) {
         '<div class="law-box"><strong>' + esc(t.slot) + '</strong><br/><span class="badge">' + esc(t.badge) + '</span><p style="font-size:12.5px; margin:6px 0 0;">' + esc(t.desc) + '</p></div>'
       ).join("");
 
-      // Tab 5: Flashcards & Manage List
+      // Tab 5: Q&A & Tab 6: Manage List
       fcOrder = [...appData.flashcards];
       renderFlashcard();
+      renderQaList();
       renderCustomMaterialsManageList();
 
       // Tab 6: Score Sheet Reference
@@ -1307,6 +1457,18 @@ function buildWebHtml(d) {
     function shuffleFlashcards() { fcOrder = [...appData.flashcards].sort(() => Math.random() - 0.5); fcIndex = 0; renderFlashcard(); }
     function toggleMastered() { const card = getFilteredFlashcards()[fcIndex]; if (!card) return; uiState.mastered[card.id] = !uiState.mastered[card.id]; saveUiState(); renderFlashcard(); }
     function resetMastered() { uiState.mastered = {}; saveUiState(); renderFlashcard(); }
+
+    function renderQaList() {
+      const cat = document.getElementById("fcCategory").value;
+      const list = cat === "all" ? appData.flashcards : appData.flashcards.filter(c => c.cat === cat);
+      document.getElementById("qaListCountBadge").textContent = list.length + "문항";
+      document.getElementById("qaListContainer").innerHTML = list.map((fc, i) =>
+        '<div class="qa-list-item searchable">' +
+          '<div class="qa-list-q"><span class="badge" style="margin-right:6px;">' + esc(fc.cat) + '</span>Q' + (i + 1) + '. ' + esc(fc.q) + '</div>' +
+          '<div class="qa-list-a">A. ' + esc(fc.a) + '</div>' +
+        '</div>'
+      ).join("");
+    }
 
     /* ==================== GITHUB CLOUD SYNC ==================== */
     function getGhToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
@@ -1512,6 +1674,8 @@ function buildWebHtml(d) {
     function renderCustomMaterialsManageList() {
       const el = document.getElementById("customMaterialsManageList");
       const list = appData.customMaterials || [];
+      const badge = document.getElementById("customCountBadge");
+      if (badge) badge.textContent = list.length + "건";
       if (list.length === 0) {
         el.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted); padding:10px 0;">아직 추가된 학습 노트가 없습니다. 위에서 바로 추가해 보세요!</div>';
         return;
