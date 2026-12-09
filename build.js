@@ -454,8 +454,11 @@ function buildPrintHtml(d) {
     body {
       font-family: "Noto Sans CJK KR", "NanumGothic", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
       color: #0f172a;
-      font-size: 9.2pt;
+      font-size: 9.1pt;
       line-height: 1.48;
+      letter-spacing: -0.025em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       margin: 0;
     }
     .cover-header {
@@ -509,9 +512,12 @@ function buildPrintHtml(d) {
     }
     th, td {
       border: 1px solid #94a3b8;
-      padding: 4.5px 6px;
+      padding: 4.5px 5.5px;
       vertical-align: top;
       text-align: left;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      letter-spacing: -0.03em;
     }
     tr { break-inside: avoid; }
     th { background: #e2e8f0; font-weight: 800; text-align: center; }
@@ -906,7 +912,10 @@ function buildWebHtml(d) {
       font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       transition: background 0.2s, color 0.2s;
     }
     header {
@@ -1001,7 +1010,15 @@ function buildWebHtml(d) {
     .badge.red { background: var(--red-soft); color: var(--red); }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      letter-spacing: -0.025em;
+    }
     th { background: var(--bg-soft); font-weight: 700; white-space: nowrap; }
     td.center, th.center { text-align: center; }
     .tb-table td.tb-group {

@@ -48,7 +48,10 @@
       font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       transition: background 0.2s, color 0.2s;
     }
     header {
@@ -143,7 +146,15 @@
     .badge.red { background: var(--red-soft); color: var(--red); }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      letter-spacing: -0.025em;
+    }
     th { background: var(--bg-soft); font-weight: 700; white-space: nowrap; }
     td.center, th.center { text-align: center; }
     .tb-table td.tb-group {
