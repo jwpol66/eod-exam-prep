@@ -46,18 +46,18 @@ function buildMarkdown(d) {
   const abroadCases = d.part1Background.cases.filter(c => c.region !== "국내");
   lines.push(`#### 1-2-1. 국내 주요 폭발물 사건 사례 (${krCases.length}건)`);
   lines.push("");
-  lines.push("| No | 사건명 (연도/지역) | 사용 폭약 / 기폭방식 | 주요 특성 및 개요 | 피해 | 대테러·EOD 시사점 |");
+  lines.push("| No | 사건명 (연도/지역) | 개요 및 주요 특성 | 사용 폭약 / 기폭방식 | 피해 | 대테러·EOD 시사점 |");
   lines.push("| :---: | :--- | :--- | :--- | :--- | :--- |");
   krCases.forEach((c, i) => {
-    lines.push(`| ${i + 1} | **${c.title}** (${c.meta}) | **폭약:** ${c.explosive || "-"}<br>**기폭:** ${c.initiation || "-"} | ${c.characteristic || ""} (${c.overview}) | ${c.damage} | ${c.lessons} |`);
+    lines.push(`| ${i + 1} | **${c.title}** (${c.meta}) | ${c.overview}<br>**특성:** ${c.characteristic || "-"} | **폭약:** ${c.explosive || "-"}<br>**기폭:** ${c.initiation || "-"} | ${c.damage} | ${c.lessons} |`);
   });
   lines.push("");
   lines.push(`#### 1-2-2. 국외 주요 폭발물 사건 사례 (${abroadCases.length}건)`);
   lines.push("");
-  lines.push("| No | 사건명 (연도/국가) | 사용 폭약 / 기폭방식 | 주요 특성 및 개요 | 피해 | 대테러·EOD 시사점 |");
+  lines.push("| No | 사건명 (연도/국가) | 개요 및 주요 특성 | 사용 폭약 / 기폭방식 | 피해 | 대테러·EOD 시사점 |");
   lines.push("| :---: | :--- | :--- | :--- | :--- | :--- |");
   abroadCases.forEach((c, i) => {
-    lines.push(`| ${i + 1} | **${c.title}** (${c.meta}) | **폭약:** ${c.explosive || "-"}<br>**기폭:** ${c.initiation || "-"} | ${c.characteristic || ""} (${c.overview}) | ${c.damage} | ${c.lessons} |`);
+    lines.push(`| ${i + 1} | **${c.title}** (${c.meta}) | ${c.overview}<br>**특성:** ${c.characteristic || "-"} | **폭약:** ${c.explosive || "-"}<br>**기폭:** ${c.initiation || "-"} | ${c.damage} | ${c.lessons} |`);
   });
   lines.push("");
   lines.push("---");
@@ -352,14 +352,14 @@ function buildPrintHtml(d) {
         .map(c => `<div class="box"><strong>${esc(c.name)}</strong><br/>${esc(c.desc)}</div>`)
         .join("")}
     </div>
-    <h3>1-2. 국내 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region === "국내").length}건) — 폭약·특성·기폭방식·피해·시사점</h3>
+    <h3>1-2. 국내 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region === "국내").length}건) — 개요·특성·폭약·기폭방식·피해·시사점</h3>
     <table>
       <thead>
         <tr>
           <th style="width:4%;">No</th>
           <th style="width:16%;">사건명 (연도)</th>
+          <th style="width:23%;">개요 및 주요 특성</th>
           <th style="width:20%;">사용 폭약 / 기폭방식</th>
-          <th style="width:23%;">주요 특성 및 개요</th>
           <th style="width:16%;">피해</th>
           <th>시사점</th>
         </tr>
@@ -372,8 +372,8 @@ function buildPrintHtml(d) {
           <tr>
             <td class="center">${i + 1}</td>
             <td><strong>${esc(c.title)}</strong><br/><span class="muted">${esc(c.meta)}</span></td>
+            <td>${esc(c.overview)}<br/><strong>[특성]</strong> ${esc(c.characteristic || "-")}</td>
             <td><strong>[폭약]</strong> ${esc(c.explosive || "-")}<br/><strong>[기폭]</strong> ${esc(c.initiation || "-")}</td>
-            <td><strong>[특성]</strong> ${esc(c.characteristic || "-")}<br/><span class="muted">${esc(c.overview)}</span></td>
             <td>${esc(c.damage)}</td>
             <td>${esc(c.lessons)}</td>
           </tr>
@@ -385,14 +385,14 @@ function buildPrintHtml(d) {
 
     <div class="page-break"></div>
 
-    <h3>1-3. 국외 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region !== "국내").length}건) — 폭약·특성·기폭방식·피해·시사점</h3>
+    <h3>1-3. 국외 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region !== "국내").length}건) — 개요·특성·폭약·기폭방식·피해·시사점</h3>
     <table>
       <thead>
         <tr>
           <th style="width:4%;">No</th>
           <th style="width:16%;">사건명 (연도)</th>
+          <th style="width:23%;">개요 및 주요 특성</th>
           <th style="width:20%;">사용 폭약 / 기폭방식</th>
-          <th style="width:23%;">주요 특성 및 개요</th>
           <th style="width:16%;">피해</th>
           <th>시사점</th>
         </tr>
@@ -405,8 +405,8 @@ function buildPrintHtml(d) {
           <tr>
             <td class="center">${i + 1}</td>
             <td><strong>${esc(c.title)}</strong><br/><span class="muted">${esc(c.meta)}</span></td>
+            <td>${esc(c.overview)}<br/><strong>[특성]</strong> ${esc(c.characteristic || "-")}</td>
             <td><strong>[폭약]</strong> ${esc(c.explosive || "-")}<br/><strong>[기폭]</strong> ${esc(c.initiation || "-")}</td>
-            <td><strong>[특성]</strong> ${esc(c.characteristic || "-")}<br/><span class="muted">${esc(c.overview)}</span></td>
             <td>${esc(c.damage)}</td>
             <td>${esc(c.lessons)}</td>
           </tr>
@@ -1392,12 +1392,10 @@ function buildWebHtml(d) {
             '<span class="case-arrow">▼</span>' +
           '</div>' +
           '<div class="case-body" onclick="event.stopPropagation()">' +
-            '<div class="case-chips">' +
-              '<span class="case-chip amber">💣 폭약: ' + esc(c.explosive || "-") + '</span>' +
-              '<span class="case-chip blue">⚡ 기폭방식: ' + esc(c.initiation || "-") + '</span>' +
-            '</div>' +
             '<div class="case-row"><strong>▪ 사건 개요:</strong> ' + esc(c.overview) + '</div>' +
-            '<div class="case-row exp"><strong>▪ 주요 특성:</strong> ' + esc(c.characteristic || "-") + '</div>' +
+            '<div class="case-row"><strong>▪ 주요 특성:</strong> ' + esc(c.characteristic || "-") + '</div>' +
+            '<div class="case-row exp"><strong>▪ 사용 폭약:</strong> ' + esc(c.explosive || "-") + '</div>' +
+            '<div class="case-row"><strong>▪ 기폭방식:</strong> ' + esc(c.initiation || "-") + '</div>' +
             '<div class="case-row dmg"><strong>▪ 피해 양상:</strong> ' + esc(c.damage) + '</div>' +
             '<div class="case-row lesson"><strong>▪ 경찰·EOD 시사점:</strong> ' + esc(c.lessons) + '</div>' +
           '</div>' +

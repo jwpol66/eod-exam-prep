@@ -740,12 +740,10 @@
             '<span class="case-arrow">▼</span>' +
           '</div>' +
           '<div class="case-body" onclick="event.stopPropagation()">' +
-            '<div class="case-chips">' +
-              '<span class="case-chip amber">💣 폭약: ' + esc(c.explosive || "-") + '</span>' +
-              '<span class="case-chip blue">⚡ 기폭방식: ' + esc(c.initiation || "-") + '</span>' +
-            '</div>' +
             '<div class="case-row"><strong>▪ 사건 개요:</strong> ' + esc(c.overview) + '</div>' +
-            '<div class="case-row exp"><strong>▪ 주요 특성:</strong> ' + esc(c.characteristic || "-") + '</div>' +
+            '<div class="case-row"><strong>▪ 주요 특성:</strong> ' + esc(c.characteristic || "-") + '</div>' +
+            '<div class="case-row exp"><strong>▪ 사용 폭약:</strong> ' + esc(c.explosive || "-") + '</div>' +
+            '<div class="case-row"><strong>▪ 기폭방식:</strong> ' + esc(c.initiation || "-") + '</div>' +
             '<div class="case-row dmg"><strong>▪ 피해 양상:</strong> ' + esc(c.damage) + '</div>' +
             '<div class="case-row lesson"><strong>▪ 경찰·EOD 시사점:</strong> ' + esc(c.lessons) + '</div>' +
           '</div>' +
