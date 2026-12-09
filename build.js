@@ -64,13 +64,40 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("## 2. 제1과정 ② 일반 화약학 및 법령 (10점 + 10점 = 20점)");
   lines.push("");
-  lines.push("### 2-1. 화약류 3대 분류 (총포화약법 제2조)");
+  if (d.part1Explosives.chemicalDefinition) {
+    lines.push("### 2-1. 화약의 화학적 정의");
+    lines.push(`- ${d.part1Explosives.chemicalDefinition}`);
+    lines.push("");
+  }
+  lines.push("### 2-2. 법률적 정의 및 성능에 의한 분류 (화약 · 폭약 · 화공품)");
   d.part1Explosives.classification.forEach(cls => {
     lines.push(`- **${cls.title}:** ${cls.summary}`);
     cls.details.forEach(dt => lines.push(`  - ${dt}`));
   });
   lines.push("");
-  lines.push("### 2-2. 연소 · 폭연 · 폭굉 비교");
+  if (d.part1Explosives.compositionClass) {
+    lines.push("### 2-3. 조성에 의한 분류 (혼합화약류 vs 화합화약류)");
+    lines.push(`- **${d.part1Explosives.compositionClass.mixtureNote}**`);
+    lines.push(`- **${d.part1Explosives.compositionClass.compoundNote}**`);
+    lines.push("");
+    lines.push("| 대분류 | 세부 조성 | 대표 화약류 |");
+    lines.push("| :--- | :--- | :--- |");
+    d.part1Explosives.compositionClass.rows.forEach(r => {
+      lines.push(`| **${r.major}** | ${r.sub} | ${r.examples} |`);
+    });
+    lines.push("");
+  }
+  if (d.part1Explosives.usageClass) {
+    lines.push("### 2-4. 용도에 의한 분류");
+    lines.push("");
+    lines.push("| 구분 | 세부 분류 | 정의 및 대표 종류 |");
+    lines.push("| :--- | :--- | :--- |");
+    d.part1Explosives.usageClass.forEach(u => {
+      lines.push(`| **${u.group}** | **${u.sub}** | ${u.desc} |`);
+    });
+    lines.push("");
+  }
+  lines.push("### 2-5. 연소 · 폭연 · 폭굉 반응속도 비교");
   lines.push("");
   lines.push("| 구분 | 전파 속도 | 전달 메커니즘 | 주요 특징 |");
   lines.push("| :--- | :--- | :--- | :--- |");
@@ -394,7 +421,8 @@ function buildPrintHtml(d) {
 
   <section>
     <h2>2. 제1과정 ② 일반 화약학 및 법령 (10점 + 10점 = 20점)</h2>
-    <h3>2-1. 화약류 3대 분류 (총포화약법 제2조)</h3>
+    ${d.part1Explosives.chemicalDefinition ? `<h3>2-1. 화약의 화학적 정의</h3><div class="box blue">${esc(d.part1Explosives.chemicalDefinition)}</div>` : ""}
+    <h3>2-2. 법률적 정의 및 성능에 의한 분류 (화약 · 폭약 · 화공품)</h3>
     ${d.part1Explosives.classification
       .map(
         cls => `
@@ -406,7 +434,7 @@ function buildPrintHtml(d) {
       )
       .join("")}
 
-    <h3>2-2. 연소 · 폭연 · 폭굉 비교 및 폭발 효과 · 성능시험</h3>
+    <h3>2-3. 연소 · 폭연 · 폭굉 반응속도 비교 및 폭발 효과 · 성능시험</h3>
     <table>
       <thead>
         <tr><th style="width:18%;">구분</th><th style="width:22%;">반응 전파 속도</th><th style="width:22%;">전달 메커니즘</th><th>주요 특징</th></tr>
@@ -434,7 +462,45 @@ function buildPrintHtml(d) {
       </ul>
     </div>
 
-    <h3>2-3. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준 (10점)</h3>
+    ${
+      d.part1Explosives.compositionClass
+        ? `
+    <div class="page-break"></div>
+    <h3>2-4. 조성에 의한 분류 (혼합화약류 vs 화합화약류)</h3>
+    <div class="grid-2">
+      <div class="box"><strong>${esc(d.part1Explosives.compositionClass.mixtureNote)}</strong></div>
+      <div class="box blue"><strong>${esc(d.part1Explosives.compositionClass.compoundNote)}</strong></div>
+    </div>
+    <table>
+      <thead><tr><th style="width:22%;">대분류</th><th style="width:28%;">세부 조성</th><th>대표 화약류</th></tr></thead>
+      <tbody>
+        ${d.part1Explosives.compositionClass.rows
+          .map(r => `<tr><td class="center"><strong>${esc(r.major)}</strong></td><td>${esc(r.sub)}</td><td>${esc(r.examples)}</td></tr>`)
+          .join("")}
+      </tbody>
+    </table>
+    `
+        : ""
+    }
+
+    ${
+      d.part1Explosives.usageClass
+        ? `
+    <h3>2-5. 용도에 의한 분류 (화약·폭약 / 화공품)</h3>
+    <table>
+      <thead><tr><th style="width:20%;">구분</th><th style="width:22%;">세부 분류</th><th>정의 및 대표 종류</th></tr></thead>
+      <tbody>
+        ${d.part1Explosives.usageClass
+          .map(u => `<tr><td class="center"><strong>${esc(u.group)}</strong></td><td class="center"><strong>${esc(u.sub)}</strong></td><td>${esc(u.desc)}</td></tr>`)
+          .join("")}
+      </tbody>
+    </table>
+    `
+        : ""
+    }
+
+    <div class="page-break"></div>
+    <h3>2-6. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준 (10점)</h3>
     <div class="grid-2">
       ${d.part1Explosives.lawStandards
         .map(
@@ -896,25 +962,58 @@ function buildWebHtml(d) {
 
     <!-- TAB 2: PART 1 EXPLOSIVES & LAW -->
     <section id="part1-exp" class="tab-panel">
+      <div class="card searchable">
+        <h2><span>📘 2-1. 화약의 화학적 정의 &amp; 반응속도 구분</span><span class="badge">일반화약학 기초</span></h2>
+        <div class="law-box" id="chemDefBox"></div>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>구분</th><th>반응속도 (m/sec)</th><th>전달 기구</th><th>주요 특징</th></tr></thead>
+            <tbody id="combustionTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="card searchable">
-          <h2><span>🧪 2-1. 화약류 3대 분류 (총포화약법 제2조)</span><span class="badge">10점</span></h2>
+          <h2><span>🧪 2-2. 법률적 정의 및 성능에 의한 분류</span><span class="badge">10점</span></h2>
           <div id="explosiveClassBox"></div>
         </div>
         <div class="card searchable">
-          <h2><span>💥 2-2. 폭발의 원리, 효과 및 화공품·성능시험</span><span class="badge">10점</span></h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>구분</th><th>전파 속도</th><th>전달 기구</th><th>특징</th></tr></thead>
-              <tbody id="combustionTableBody"></tbody>
-            </table>
-          </div>
-          <h3>폭발 효과 &amp; 성능시험 핵심</h3>
+          <h2><span>💥 2-3. 폭발 효과 및 화공품·성능시험 핵심</span><span class="badge">10점</span></h2>
           <ul class="clean" style="font-size:13px;" id="effectsTestsList"></ul>
         </div>
       </div>
+
       <div class="card searchable">
-        <h2><span>⚖️ 2-3. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준</span><span class="badge green">독립 10점</span></h2>
+        <h2>
+          <span>🔬 2-4. 화약의 세부 분류 (조성별 · 용도별)</span>
+          <span class="badge blue">클릭 전환</span>
+        </h2>
+        <div class="sub-tabs" id="expClassTabs">
+          <button class="sub-tab active" data-expview="comp" onclick="setExpClassView('comp')">⚗️ 조성에 의한 분류 (혼합 vs 화합)</button>
+          <button class="sub-tab" data-expview="usage" onclick="setExpClassView('usage')">🎯 용도에 의한 분류 (화약·폭약 / 화공품)</button>
+        </div>
+        <div id="expView-comp">
+          <div class="grid-2" style="margin-bottom:10px;" id="compNotesBox"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:180px;">대분류</th><th style="width:220px;">세부 조성</th><th>대표 화약류</th></tr></thead>
+              <tbody id="compClassBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="expView-usage" style="display:none;">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:160px;">구분</th><th style="width:190px;">세부 분류</th><th>정의 및 대표 종류</th></tr></thead>
+              <tbody id="usageClassBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <h2><span>⚖️ 2-5. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준</span><span class="badge green">독립 10점</span></h2>
         <div class="grid-2" id="lawStandardsGrid"></div>
       </div>
     </section>
@@ -1309,6 +1408,12 @@ function buildWebHtml(d) {
       document.querySelectorAll("#casesListContainer .case-card").forEach(el => el.classList.toggle("open", !!open));
     }
 
+    function setExpClassView(view) {
+      document.querySelectorAll("#expClassTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.expview === view));
+      document.getElementById("expView-comp").style.display = view === "comp" ? "block" : "none";
+      document.getElementById("expView-usage").style.display = view === "usage" ? "block" : "none";
+    }
+
     function applyTheme() {
       if (uiState.theme === "light") document.body.classList.add("light-mode");
       else document.body.classList.remove("light-mode");
@@ -1360,15 +1465,30 @@ function buildWebHtml(d) {
       renderCases();
 
       // Tab 2: Explosives & Law
+      document.getElementById("chemDefBox").innerHTML = "<strong>화학적 정의:</strong> " + esc(appData.part1Explosives.chemicalDefinition || "");
       document.getElementById("explosiveClassBox").innerHTML = appData.part1Explosives.classification.map(cls =>
         '<div class="law-box"><strong>' + esc(cls.title) + '</strong><br/><span style="font-size:13px;">' + esc(cls.summary) + '</span><ul class="clean" style="font-size:13px;">' + cls.details.map(dt => '<li>' + esc(dt) + '</li>').join("") + '</ul></div>'
       ).join("");
       document.getElementById("combustionTableBody").innerHTML = appData.part1Explosives.combustionCompare.map(r =>
-        '<tr><td><strong>' + esc(r.type) + '</strong></td><td>' + esc(r.speed) + '</td><td>' + esc(r.mechanism) + '</td><td>' + esc(r.feature) + '</td></tr>'
+        '<tr><td><strong>' + esc(r.type) + '</strong></td><td><span class="badge">' + esc(r.speed) + '</span></td><td>' + esc(r.mechanism) + '</td><td>' + esc(r.feature) + '</td></tr>'
       ).join("");
       document.getElementById("effectsTestsList").innerHTML =
         appData.part1Explosives.effects.map(e => '<li>' + esc(e) + '</li>').join("") +
         appData.part1Explosives.initiatorsAndTests.map(t => '<li>' + esc(t) + '</li>').join("");
+      if (appData.part1Explosives.compositionClass) {
+        const cc = appData.part1Explosives.compositionClass;
+        document.getElementById("compNotesBox").innerHTML =
+          '<div class="law-box"><strong>' + esc(cc.mixtureNote) + '</strong></div>' +
+          '<div class="law-box" style="border-left-color:var(--blue);"><strong>' + esc(cc.compoundNote) + '</strong></div>';
+        document.getElementById("compClassBody").innerHTML = cc.rows.map(r =>
+          '<tr><td><strong>' + esc(r.major) + '</strong></td><td>' + esc(r.sub) + '</td><td>' + esc(r.examples) + '</td></tr>'
+        ).join("");
+      }
+      if (appData.part1Explosives.usageClass) {
+        document.getElementById("usageClassBody").innerHTML = appData.part1Explosives.usageClass.map(u =>
+          '<tr><td><strong>' + esc(u.group) + '</strong></td><td><span class="badge blue">' + esc(u.sub) + '</span></td><td>' + esc(u.desc) + '</td></tr>'
+        ).join("");
+      }
       document.getElementById("lawStandardsGrid").innerHTML = appData.part1Explosives.lawStandards.map(sec =>
         '<div class="law-box"><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
       ).join("");
