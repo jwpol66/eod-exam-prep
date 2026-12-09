@@ -34,7 +34,7 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("## 1. 제1과정 ① 배경지식 (20점)");
   lines.push("");
-  lines.push("### 1-1. 급조폭발물(IED) 정의 및 개념적 구성요소");
+  lines.push("### 1-1. 급조폭발물(IED) 정의 및 구성요소 (EDPS+C)");
   lines.push(`- **정의:** ${d.part1Background.iedDefinition}`);
   d.part1Background.iedComponents.forEach(c => {
     lines.push(`- **${c.name}:** ${c.desc}`);
@@ -318,7 +318,7 @@ function buildPrintHtml(d) {
 
   <section>
     <h2>1. 제1과정 ① 배경지식 (20점)</h2>
-    <h3>1-1. 급조폭발물(IED) 정의 및 5대 개념적 구성요소</h3>
+    <h3>1-1. 급조폭발물(IED) 정의 및 구성요소 (EDPS+C)</h3>
     <div class="box blue"><strong>표준 정의:</strong> ${esc(d.part1Background.iedDefinition)}</div>
     <div class="grid-2">
       ${d.part1Background.iedComponents
@@ -866,7 +866,7 @@ function buildWebHtml(d) {
 
       <div class="card searchable">
         <h2>
-          <span>🌐 1-1. 급조폭발물(IED) 정의 및 5대 개념적 구성요소</span>
+          <span>🌐 1-1. 급조폭발물(IED) 정의 및 구성요소 (EDPS+C)</span>
           <span class="badge">배점 20점</span>
         </h2>
         <div class="law-box" id="iedDefBox"></div>
