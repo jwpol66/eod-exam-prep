@@ -10,7 +10,7 @@
     }
     * { box-sizing: border-box; }
     body {
-      font-family: "Malgun Gothic", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      font-family: "Noto Sans CJK KR", "NanumGothic", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
       color: #0f172a;
       font-size: 9.2pt;
       line-height: 1.48;
@@ -31,45 +31,32 @@
       border-radius: 4px;
       margin-bottom: 6px;
     }
-    h1 {
-      margin: 0 0 4px;
-      font-size: 18pt;
-      font-weight: 900;
-      letter-spacing: -0.4px;
-    }
-    .subtitle {
-      font-size: 9.5pt;
-      color: #475569;
-      margin: 0;
-    }
-    .meta-row {
-      margin-top: 6px;
-      font-size: 8.5pt;
-      color: #64748b;
-    }
+    h1 { margin: 0 0 4px; font-size: 17pt; font-weight: 900; letter-spacing: -0.4px; }
+    .subtitle { font-size: 9.2pt; color: #475569; margin: 0; }
+    .meta-row { margin-top: 5px; font-size: 8.3pt; color: #64748b; }
     .notice {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-left: 4px solid #0284c7;
-      padding: 8px 10px;
-      font-size: 8.8pt;
-      margin-bottom: 14px;
+      padding: 7px 10px;
+      font-size: 8.5pt;
+      margin-bottom: 12px;
     }
     h2 {
-      font-size: 12.5pt;
+      font-size: 12pt;
       font-weight: 800;
       background: #0f172a;
       color: #ffffff;
       padding: 6px 10px;
       border-radius: 5px;
-      margin: 16px 0 10px;
+      margin: 14px 0 9px;
       page-break-after: avoid;
     }
     h3 {
-      font-size: 10.5pt;
+      font-size: 10.2pt;
       font-weight: 800;
       color: #b45309;
-      margin: 10px 0 6px;
+      margin: 9px 0 5px;
       page-break-after: avoid;
     }
     table {
@@ -84,31 +71,20 @@
       vertical-align: top;
       text-align: left;
     }
-    th {
-      background: #e2e8f0;
-      font-weight: 800;
-      text-align: center;
-    }
+    th { background: #e2e8f0; font-weight: 800; text-align: center; }
     td.center { text-align: center; }
     .box {
       border: 1px solid #cbd5e1;
       border-left: 3.5px solid #d97706;
       background: #fffbeb;
-      padding: 8px 10px;
-      margin-bottom: 8px;
+      padding: 7px 9px;
+      margin-bottom: 7px;
       break-inside: avoid;
     }
-    .box.blue {
-      border-left-color: #0284c7;
-      background: #f0f9ff;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    ul { margin: 4px 0 6px; padding-left: 16px; }
-    li { margin-bottom: 3px; }
+    .box.blue { border-left-color: #0284c7; background: #f0f9ff; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    ul { margin: 4px 0 5px; padding-left: 16px; }
+    li { margin-bottom: 2.5px; }
     .formula {
       font-family: Consolas, monospace;
       font-weight: 700;
@@ -117,14 +93,10 @@
       padding: 1px 5px;
       border-radius: 3px;
     }
-    .qa-item {
-      border-bottom: 1px dashed #cbd5e1;
-      padding: 6px 0;
-      break-inside: avoid;
-    }
+    .qa-item { border-bottom: 1px dashed #cbd5e1; padding: 5.5px 0; break-inside: avoid; }
     .qa-q { font-weight: 800; color: #0f172a; margin-bottom: 2px; }
-    .qa-a { font-size: 9pt; color: #334155; }
-    .muted { color: #64748b; font-size: 8.5pt; }
+    .qa-a { font-size: 8.8pt; color: #334155; }
+    .muted { color: #64748b; font-size: 8.3pt; }
     .page-break { page-break-before: always; }
   </style>
 </head>
@@ -133,106 +105,10 @@
     <div class="cover-badge">KNP-SOU · EOD 실기시험 통합 대비 교안</div>
     <h1>경찰특공대 폭발물처리요원(EOD) 실기시험 대비 통합 교안</h1>
     <p class="subtitle">폭발물처리요원 실기시험 채점표 100점 기준 · 제1과정 구술(5분/50점) + 제2과정 실습·구술(10분/50점)</p>
-    <div class="meta-row">버전: v1.0 · 최종 업데이트: 2026-12-09 · 자동 동기화 산출물 (Web / MD / PDF 연동)</div>
+    <div class="meta-row">버전: v1.0 · 최종 업데이트: 2026-12-09 · 자동 동기화 산출물 (Web / MD / PDF)</div>
   </div>
 
   <div class="notice"><strong>안내:</strong> 본 자료는 공개된 대한민국 법령(총포화약법 등), 국가기술자격(화약류관리·전기전자) 기초 이론, 역사적 공개 사건 시사점 및 안전 수칙을 정리한 합법적 학습 자료입니다. 폭발물·기폭약포·기폭 회로의 직접적 제작·조립·결선 지침은 포함하지 않습니다.</div>
-
-  <section>
-    <h2>0. 폭발물처리요원 실기시험 채점표 (총 100점)</h2>
-    <table>
-      <thead>
-        <tr>
-          <th style="width:14%;">과정</th>
-          <th style="width:15%;">종목</th>
-          <th style="width:10%;">시간</th>
-          <th style="width:8%;">배점</th>
-          <th>측정내용</th>
-        </tr>
-      </thead>
-      <tbody>
-        
-          <tr>
-            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
-            <td class="center"><strong>배경지식</strong></td>
-            <td class="center">통합 5분</td>
-            <td class="center"><strong>20점</strong></td>
-            <td>급조폭발물 정의·구성요소 / 국내외 주요 폭발물 사건 사례 관련 배경지식(사용 폭약, 특성, 피해, 기폭방식, 기타 시사점)</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
-            <td class="center"><strong>일반 화약학 등 ①</strong></td>
-            <td class="center">통합 5분</td>
-            <td class="center"><strong>10점</strong></td>
-            <td>화약류의 정의·분류·특성 / 폭발의 기본원리·효과·안전절차 / 화공품류(뇌관 등) 구조·특성·각종 성능시험</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
-            <td class="center"><strong>일반 화약학 등 ②</strong></td>
-            <td class="center">통합 5분</td>
-            <td class="center"><strong>10점</strong></td>
-            <td>화약류 사용·저장·운반 방법 / 화약류 발파·폐기 시 기술상의 기준</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
-            <td class="center"><strong>회로 이론</strong></td>
-            <td class="center">통합 5분</td>
-            <td class="center"><strong>10점</strong></td>
-            <td>전기전자 기본 이론(옴의법칙, 플레밍 법칙 등) / 급조폭발물 회로에 사용될 수 있는 구성요소(각종 전자 스위치, 정류소자, 트랜지스터 등)</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
-            <td class="center"><strong>실습준비</strong></td>
-            <td class="center">실습 1분</td>
-            <td class="center"><strong>5점</strong></td>
-            <td>회로·약포 등 제작에 필요한 구성요소 선택(작동원리, 기폭방법 등에 맞는 구성요소 선정)</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
-            <td class="center"><strong>회로 구성</strong></td>
-            <td class="center">실습 4분</td>
-            <td class="center"><strong>20점</strong></td>
-            <td>회로 구성의 정확성 및 이상 유무 확인(테스터기 등 교보재 활용, 회로구성 여부 확인)</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
-            <td class="center"><strong>기폭약포 제작 등</strong></td>
-            <td class="center">실습 4분</td>
-            <td class="center"><strong>20점</strong></td>
-            <td>전기뇌관 사용법(도통, 저항) 및 안전 수칙(접지 등)에 맞는 기폭약포 제작 / 구성된 회로와 기폭약포 활용 완성도 평가</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
-            <td class="center"><strong>처리 절차</strong></td>
-            <td class="center">구술 1분</td>
-            <td class="center"><strong>5점</strong></td>
-            <td>급조폭발물 처리 방법(무력화 방법) — 폭발물 처리방법 최소 2가지 이상 제시</td>
-          </tr>
-        
-      </tbody>
-    </table>
-    <table>
-      <thead>
-        <tr><th>배점 만점</th><th>우수(100%)</th><th>양호(80%)</th><th>보통(60%)</th><th>미흡(40%)</th><th>취약(20%)</th><th>미응답(0%)</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="center"><strong>20점 만점</strong></td><td class="center">20</td><td class="center">16</td><td class="center">12</td><td class="center">8</td><td class="center">4</td><td class="center">0</td></tr>
-        <tr><td class="center"><strong>15점 만점</strong></td><td class="center">15</td><td class="center">12</td><td class="center">9</td><td class="center">6</td><td class="center">3</td><td class="center">0</td></tr>
-        <tr><td class="center"><strong>10점 만점</strong></td><td class="center">10</td><td class="center">8</td><td class="center">6</td><td class="center">4</td><td class="center">2</td><td class="center">0</td></tr>
-        <tr><td class="center"><strong>5점 만점(참고)</strong></td><td class="center">5</td><td class="center">4</td><td class="center">3</td><td class="center">2</td><td class="center">1</td><td class="center">0</td></tr>
-      </tbody>
-    </table>
-    <div class="box"><strong>※ 불합격 기준:</strong> 폭발물처리요원 실기시험 총점의 4할(40점) 미만 득점자는 불합격 처리 (외부 전문 심사위원이 등급별 차등 부여)</div>
-  </section>
-
-  <div class="page-break"></div>
 
   <section>
     <h2>1. 제1과정 ① 배경지식 (20점)</h2>
@@ -606,5 +482,101 @@
   </section>
 
   
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>부록. 폭발물처리요원 실기시험 채점표 (참고용 · 총 100점)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%;">과정</th>
+          <th style="width:15%;">종목</th>
+          <th style="width:10%;">시간</th>
+          <th style="width:8%;">배점</th>
+          <th>측정내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
+            <td class="center"><strong>배경지식</strong></td>
+            <td class="center">통합 5분</td>
+            <td class="center"><strong>20점</strong></td>
+            <td>급조폭발물 정의·구성요소 / 국내외 주요 폭발물 사건 사례 관련 배경지식(사용 폭약, 특성, 피해, 기폭방식, 기타 시사점)</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
+            <td class="center"><strong>일반 화약학 등 ①</strong></td>
+            <td class="center">통합 5분</td>
+            <td class="center"><strong>10점</strong></td>
+            <td>화약류의 정의·분류·특성 / 폭발의 기본원리·효과·안전절차 / 화공품류(뇌관 등) 구조·특성·각종 성능시험</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
+            <td class="center"><strong>일반 화약학 등 ②</strong></td>
+            <td class="center">통합 5분</td>
+            <td class="center"><strong>10점</strong></td>
+            <td>화약류 사용·저장·운반 방법 / 화약류 발파·폐기 시 기술상의 기준</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
+            <td class="center"><strong>회로 이론</strong></td>
+            <td class="center">통합 5분</td>
+            <td class="center"><strong>10점</strong></td>
+            <td>전기전자 기본 이론(옴의법칙, 플레밍 법칙 등) / 급조폭발물 회로에 사용될 수 있는 구성요소(각종 전자 스위치, 정류소자, 트랜지스터 등)</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
+            <td class="center"><strong>실습준비</strong></td>
+            <td class="center">실습 1분</td>
+            <td class="center"><strong>5점</strong></td>
+            <td>회로·약포 등 제작에 필요한 구성요소 선택(작동원리, 기폭방법 등에 맞는 구성요소 선정)</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
+            <td class="center"><strong>회로 구성</strong></td>
+            <td class="center">실습 4분</td>
+            <td class="center"><strong>20점</strong></td>
+            <td>회로 구성의 정확성 및 이상 유무 확인(테스터기 등 교보재 활용, 회로구성 여부 확인)</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
+            <td class="center"><strong>기폭약포 제작 등</strong></td>
+            <td class="center">실습 4분</td>
+            <td class="center"><strong>20점</strong></td>
+            <td>전기뇌관 사용법(도통, 저항) 및 안전 수칙(접지 등)에 맞는 기폭약포 제작 / 구성된 회로와 기폭약포 활용 완성도 평가</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
+            <td class="center"><strong>처리 절차</strong></td>
+            <td class="center">구술 1분</td>
+            <td class="center"><strong>5점</strong></td>
+            <td>급조폭발물 처리 방법(무력화 방법) — 폭발물 처리방법 최소 2가지 이상 제시</td>
+          </tr>
+        
+      </tbody>
+    </table>
+    <table>
+      <thead>
+        <tr><th>배점 만점</th><th>우수(100%)</th><th>양호(80%)</th><th>보통(60%)</th><th>미흡(40%)</th><th>취약(20%)</th><th>미응답(0%)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="center"><strong>20점 만점</strong></td><td class="center">20</td><td class="center">16</td><td class="center">12</td><td class="center">8</td><td class="center">4</td><td class="center">0</td></tr>
+        <tr><td class="center"><strong>15점 만점</strong></td><td class="center">15</td><td class="center">12</td><td class="center">9</td><td class="center">6</td><td class="center">3</td><td class="center">0</td></tr>
+        <tr><td class="center"><strong>10점 만점</strong></td><td class="center">10</td><td class="center">8</td><td class="center">6</td><td class="center">4</td><td class="center">2</td><td class="center">0</td></tr>
+        <tr><td class="center"><strong>5점 만점(참고)</strong></td><td class="center">5</td><td class="center">4</td><td class="center">3</td><td class="center">2</td><td class="center">1</td><td class="center">0</td></tr>
+      </tbody>
+    </table>
+    <div class="box"><strong>※ 불합격 기준:</strong> 폭발물처리요원 실기시험 총점의 4할(40점) 미만 득점자는 불합격 처리 (외부 전문 심사위원이 등급별 차등 부여)</div>
+  </section>
 </body>
 </html>
