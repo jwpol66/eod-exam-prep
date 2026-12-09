@@ -1,0 +1,1456 @@
+const fs = require("fs");
+const path = require("path");
+const { execFileSync } = require("child_process");
+
+const ROOT = __dirname;
+const DATA_PATH = path.join(ROOT, "content.json");
+const MD_PATH = path.join(ROOT, "EOD_실기시험_대비정리.md");
+const PRINT_HTML_PATH = path.join(ROOT, "print_doc.html");
+const WEB_HTML_PATH = path.join(ROOT, "index.html");
+const PDF_PATH = path.join(ROOT, "EOD_실기시험_대비정리.pdf");
+
+const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/* ==================== 1. GENERATE MARKDOWN ==================== */
+function buildMarkdown(d) {
+  const lines = [];
+  lines.push(`# ${d.meta.title}`);
+  lines.push("");
+  lines.push(`> **기준:** ${d.meta.subtitle}  `);
+  lines.push(`> **버전:** ${d.meta.version} · **최종 업데이트:** ${d.meta.updatedAt}`);
+  lines.push(`>`);
+  lines.push(`> **안내:** ${d.meta.safetyNote}`);
+  lines.push("");
+  lines.push("---");
+  lines.push("");
+  lines.push("## 0. 시험 구조 및 채점 기준");
+  lines.push("");
+  lines.push("| 과정 | 종목 | 시간 | 배점 | 측정내용 |");
+  lines.push("| :--- | :--- | :---: | :---: | :--- |");
+  d.scoreItems.forEach(item => {
+    const partLabel = item.part === 1 ? "제1과정(구술)" : "제2과정(실습·구술)";
+    lines.push(`| ${partLabel} | **${item.name}** | ${item.time} | **${item.max}점** | ${item.desc} |`);
+  });
+  lines.push("");
+  lines.push("### 항목별 등급 배점 기준");
+  lines.push("| 구분 | 우수(100%) | 양호(80%) | 보통(60%) | 미흡(40%) | 취약(20%) | 미응답(0%) |");
+  lines.push("| :---: | :---: | :---: | :---: | :---: | :---: | :---: |");
+  lines.push("| 20점 만점 | 20 | 16 | 12 | 8 | 4 | 0 |");
+  lines.push("| 15점 만점 | 15 | 12 | 9 | 6 | 3 | 0 |");
+  lines.push("| 10점 만점 | 10 | 8 | 6 | 4 | 2 | 0 |");
+  lines.push("| 5점 만점(참고) | 5 | 4 | 3 | 2 | 1 | 0 |");
+  lines.push("");
+  lines.push(`- **과락 기준:** ${d.meta.passRule}`);
+  lines.push("");
+  lines.push("---");
+  lines.push("");
+  lines.push("## 1. 제1과정 ① 배경지식 (20점)");
+  lines.push("");
+  lines.push("### 1-1. 급조폭발물(IED) 정의 및 개념적 구성요소");
+  lines.push(`- **정의:** ${d.part1Background.iedDefinition}`);
+  d.part1Background.iedComponents.forEach(c => {
+    lines.push(`- **${c.name}:** ${c.desc}`);
+  });
+  lines.push("");
+  lines.push("### 1-2. 국내외 주요 폭발물 사건 사례 및 대테러 시사점");
+  lines.push("");
+  lines.push("| 사건명 (연도/국가) | 표적 및 발생 개요 | 피해 양상 및 특징 | 대테러·EOD 시사점 |");
+  lines.push("| :--- | :--- | :--- | :--- |");
+  d.part1Background.cases.forEach(c => {
+    lines.push(`| **${c.title}** (${c.meta}) | ${c.overview} | ${c.damage} | ${c.lessons} |`);
+  });
+  lines.push("");
+  lines.push("---");
+  lines.push("");
+  lines.push("## 2. 제1과정 ② 일반 화약학 및 법령 (10점 + 10점 = 20점)");
+  lines.push("");
+  lines.push("### 2-1. 화약류 3대 분류 (총포화약법 제2조)");
+  d.part1Explosives.classification.forEach(cls => {
+    lines.push(`- **${cls.title}:** ${cls.summary}`);
+    cls.details.forEach(dt => lines.push(`  - ${dt}`));
+  });
+  lines.push("");
+  lines.push("### 2-2. 연소 · 폭연 · 폭굉 비교");
+  lines.push("");
+  lines.push("| 구분 | 전파 속도 | 전달 메커니즘 | 주요 특징 |");
+  lines.push("| :--- | :--- | :--- | :--- |");
+  d.part1Explosives.combustionCompare.forEach(r => {
+    lines.push(`| **${r.type}** | ${r.speed} | ${r.mechanism} | ${r.feature} |`);
+  });
+  lines.push("");
+  lines.push("### 2-3. 폭발 효과 및 화공품·성능시험 개요");
+  d.part1Explosives.effects.forEach(e => lines.push(`- ${e}`));
+  d.part1Explosives.initiatorsAndTests.forEach(t => lines.push(`- ${t}`));
+  lines.push("");
+  lines.push("### 2-4. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준");
+  d.part1Explosives.lawStandards.forEach(sec => {
+    lines.push(`#### ${sec.title}`);
+    sec.items.forEach(it => lines.push(`- ${it}`));
+    lines.push("");
+  });
+  lines.push("---");
+  lines.push("");
+  lines.push("## 3. 제1과정 ③ 회로 이론 (10점)");
+  lines.push("");
+  lines.push("### 3-1. 전기전자 기본 법칙");
+  lines.push("");
+  lines.push("| 법칙 | 공식 | 핵심 설명 |");
+  lines.push("| :--- | :---: | :--- |");
+  d.part1Circuit.laws.forEach(l => {
+    lines.push(`| **${l.name}** | \`${l.formula}\` | ${l.desc} |`);
+  });
+  lines.push("");
+  lines.push("### 3-2. 일반 전자 회로 구성요소");
+  d.part1Circuit.components.forEach(comp => {
+    lines.push(`#### ${comp.title}`);
+    comp.items.forEach(it => lines.push(`- ${it}`));
+    lines.push("");
+  });
+  lines.push("---");
+  lines.push("");
+  lines.push("## 4. 제2과정 실습·구술 안전 수칙 및 평가 전략 (50점 / 10분)");
+  lines.push("");
+  lines.push("### 4-1. 10분 타임라인 전략");
+  d.part2Practical.timeline.forEach(t => {
+    lines.push(`- **${t.slot} [${t.badge}]:** ${t.desc}`);
+  });
+  lines.push("");
+  lines.push("### 4-2. 공통 안전·감점 방지 체크리스트");
+  d.part2Practical.checklist.forEach(c => lines.push(`- [ ] ${c}`));
+  lines.push("");
+  lines.push("### 4-3. 처리 절차 구술 모범 답변 (1분 / 5점)");
+  lines.push(`1. **기본 원칙·사전 조치:** ${d.part2Practical.disposalSpeech.step1}`);
+  lines.push("2. **처리(무력화) 방법 제시 (최소 2가지 이상):**");
+  d.part2Practical.disposalSpeech.methods.forEach(m => lines.push(`   - ${m}`));
+  lines.push(`3. **사후 조치·보고:** ${d.part2Practical.disposalSpeech.step3}`);
+  lines.push("");
+  lines.push("---");
+  lines.push("");
+  lines.push("## 5. 구술 예상문제 핵심 Q&A");
+  lines.push("");
+  d.flashcards.forEach((fc, i) => {
+    lines.push(`**Q${i + 1}. [${fc.cat}] ${fc.q}**  `);
+    lines.push(`A. ${fc.a}`);
+    lines.push("");
+  });
+
+  if (d.customMaterials && d.customMaterials.length > 0) {
+    lines.push("---");
+    lines.push("");
+    lines.push("## 6. 추가 정리 자료 (사진·교안 반영)");
+    lines.push("");
+    d.customMaterials.forEach((m, idx) => {
+      lines.push(`### ${idx + 1}. [${m.category}] ${m.title}`);
+      if (m.source) lines.push(`> 출처/메모: ${m.source}`);
+      lines.push("");
+      if (m.summary) lines.push(m.summary);
+      if (m.points && m.points.length) {
+        lines.push("");
+        m.points.forEach(pt => lines.push(`- ${pt}`));
+      }
+      lines.push("");
+    });
+  }
+
+  return lines.join("\n");
+}
+
+/* ==================== 2. GENERATE PRINT / PDF HTML ==================== */
+function buildPrintHtml(d) {
+  const customSection =
+    d.customMaterials && d.customMaterials.length > 0
+      ? `
+    <div class="page-break"></div>
+    <section>
+      <h2>6. 추가 정리 자료 (사용자 제공 교안·사진 반영)</h2>
+      ${d.customMaterials
+        .map(
+          (m, i) => `
+        <div class="box">
+          <h3>${i + 1}. [${esc(m.category)}] ${esc(m.title)}</h3>
+          ${m.source ? `<div class="muted" style="margin-bottom:6px;">출처/메모: ${esc(m.source)}</div>` : ""}
+          ${m.summary ? `<p>${esc(m.summary)}</p>` : ""}
+          ${
+            m.points && m.points.length
+              ? `<ul>${m.points.map(pt => `<li>${esc(pt)}</li>`).join("")}</ul>`
+              : ""
+          }
+        </div>
+      `
+        )
+        .join("")}
+    </section>
+  `
+      : "";
+
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>${esc(d.meta.title)}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Malgun Gothic", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      color: #0f172a;
+      font-size: 9.2pt;
+      line-height: 1.48;
+      margin: 0;
+    }
+    .cover-header {
+      border-bottom: 3px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: #0f172a;
+      color: #f59e0b;
+      font-weight: 800;
+      font-size: 8.5pt;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 18pt;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+    }
+    .subtitle {
+      font-size: 9.5pt;
+      color: #475569;
+      margin: 0;
+    }
+    .meta-row {
+      margin-top: 6px;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    .notice {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      padding: 8px 10px;
+      font-size: 8.8pt;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 12.5pt;
+      font-weight: 800;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 5px;
+      margin: 16px 0 10px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #b45309;
+      margin: 10px 0 6px;
+      page-break-after: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+      font-size: 8.4pt;
+    }
+    th, td {
+      border: 1px solid #94a3b8;
+      padding: 4.5px 6px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #e2e8f0;
+      font-weight: 800;
+      text-align: center;
+    }
+    td.center { text-align: center; }
+    .box {
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid #d97706;
+      background: #fffbeb;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+    .box.blue {
+      border-left-color: #0284c7;
+      background: #f0f9ff;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    ul { margin: 4px 0 6px; padding-left: 16px; }
+    li { margin-bottom: 3px; }
+    .formula {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .qa-item {
+      border-bottom: 1px dashed #cbd5e1;
+      padding: 6px 0;
+      break-inside: avoid;
+    }
+    .qa-q { font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+    .qa-a { font-size: 9pt; color: #334155; }
+    .muted { color: #64748b; font-size: 8.5pt; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+  <div class="cover-header">
+    <div class="cover-badge">KNP-SOU · EOD 실기시험 통합 대비 교안</div>
+    <h1>${esc(d.meta.title)}</h1>
+    <p class="subtitle">${esc(d.meta.subtitle)}</p>
+    <div class="meta-row">버전: ${esc(d.meta.version)} · 최종 업데이트: ${esc(d.meta.updatedAt)} · 자동 동기화 산출물 (Web / MD / PDF 연동)</div>
+  </div>
+
+  <div class="notice"><strong>안내:</strong> ${esc(d.meta.safetyNote)}</div>
+
+  <section>
+    <h2>0. 폭발물처리요원 실기시험 채점표 (총 100점)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%;">과정</th>
+          <th style="width:15%;">종목</th>
+          <th style="width:10%;">시간</th>
+          <th style="width:8%;">배점</th>
+          <th>측정내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${d.scoreItems
+          .map(
+            it => `
+          <tr>
+            <td class="center"><strong>${it.part === 1 ? "제1과정<br/>(구술 5분)" : "제2과정<br/>(실습·구술 10분)"}</strong></td>
+            <td class="center"><strong>${esc(it.name)}</strong></td>
+            <td class="center">${esc(it.time)}</td>
+            <td class="center"><strong>${it.max}점</strong></td>
+            <td>${esc(it.desc)}</td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+    <table>
+      <thead>
+        <tr><th>배점 만점</th><th>우수(100%)</th><th>양호(80%)</th><th>보통(60%)</th><th>미흡(40%)</th><th>취약(20%)</th><th>미응답(0%)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="center"><strong>20점 만점</strong></td><td class="center">20</td><td class="center">16</td><td class="center">12</td><td class="center">8</td><td class="center">4</td><td class="center">0</td></tr>
+        <tr><td class="center"><strong>15점 만점</strong></td><td class="center">15</td><td class="center">12</td><td class="center">9</td><td class="center">6</td><td class="center">3</td><td class="center">0</td></tr>
+        <tr><td class="center"><strong>10점 만점</strong></td><td class="center">10</td><td class="center">8</td><td class="center">6</td><td class="center">4</td><td class="center">2</td><td class="center">0</td></tr>
+        <tr><td class="center"><strong>5점 만점(참고)</strong></td><td class="center">5</td><td class="center">4</td><td class="center">3</td><td class="center">2</td><td class="center">1</td><td class="center">0</td></tr>
+      </tbody>
+    </table>
+    <div class="box"><strong>※ 불합격 기준:</strong> ${esc(d.meta.passRule)} (외부 전문 심사위원이 등급별 차등 부여)</div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>1. 제1과정 ① 배경지식 (20점)</h2>
+    <h3>1-1. 급조폭발물(IED) 정의 및 5대 개념적 구성요소</h3>
+    <div class="box blue"><strong>표준 정의:</strong> ${esc(d.part1Background.iedDefinition)}</div>
+    <div class="grid-2">
+      ${d.part1Background.iedComponents
+        .map(c => `<div class="box"><strong>${esc(c.name)}</strong><br/>${esc(c.desc)}</div>`)
+        .join("")}
+    </div>
+    <h3>1-2. 국내외 주요 폭발물 사건 사례 및 대테러 시사점</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%;">사건명 (연도/국가)</th>
+          <th style="width:27%;">표적 및 발생 개요</th>
+          <th style="width:25%;">피해 양상 및 특징</th>
+          <th>대테러·EOD 시사점</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${d.part1Background.cases
+          .map(
+            c => `
+          <tr>
+            <td><strong>${esc(c.title)}</strong><br/><span class="muted">${esc(c.meta)}</span></td>
+            <td>${esc(c.overview)}</td>
+            <td>${esc(c.damage)}</td>
+            <td>${esc(c.lessons)}</td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>2. 제1과정 ② 일반 화약학 및 법령 (10점 + 10점 = 20점)</h2>
+    <h3>2-1. 화약류 3대 분류 (총포화약법 제2조)</h3>
+    ${d.part1Explosives.classification
+      .map(
+        cls => `
+      <div class="box">
+        <strong>${esc(cls.title)}</strong> — ${esc(cls.summary)}
+        <ul>${cls.details.map(dt => `<li>${esc(dt)}</li>`).join("")}</ul>
+      </div>
+    `
+      )
+      .join("")}
+
+    <h3>2-2. 연소 · 폭연 · 폭굉 비교 및 폭발 효과 · 성능시험</h3>
+    <table>
+      <thead>
+        <tr><th style="width:18%;">구분</th><th style="width:22%;">반응 전파 속도</th><th style="width:22%;">전달 메커니즘</th><th>주요 특징</th></tr>
+      </thead>
+      <tbody>
+        ${d.part1Explosives.combustionCompare
+          .map(
+            r => `
+          <tr>
+            <td class="center"><strong>${esc(r.type)}</strong></td>
+            <td class="center">${esc(r.speed)}</td>
+            <td class="center">${esc(r.mechanism)}</td>
+            <td>${esc(r.feature)}</td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+    <div class="box blue">
+      <strong>폭발의 물리적 효과 및 화공품·성능시험 핵심</strong>
+      <ul>
+        ${d.part1Explosives.effects.map(e => `<li>${esc(e)}</li>`).join("")}
+        ${d.part1Explosives.initiatorsAndTests.map(t => `<li>${esc(t)}</li>`).join("")}
+      </ul>
+    </div>
+
+    <h3>2-3. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준 (10점)</h3>
+    <div class="grid-2">
+      ${d.part1Explosives.lawStandards
+        .map(
+          sec => `
+        <div class="box">
+          <strong>${esc(sec.title)}</strong>
+          <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+        </div>
+      `
+        )
+        .join("")}
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>3. 제1과정 ③ 회로 이론 (10점)</h2>
+    <h3>3-1. 전기전자 기본 법칙</h3>
+    <table>
+      <thead>
+        <tr><th style="width:18%;">법칙</th><th style="width:22%;">공식</th><th>핵심 구술 설명</th></tr>
+      </thead>
+      <tbody>
+        ${d.part1Circuit.laws
+          .map(
+            l => `
+          <tr>
+            <td class="center"><strong>${esc(l.name)}</strong></td>
+            <td class="center"><span class="formula">${esc(l.formula)}</span></td>
+            <td>${esc(l.desc)}</td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+
+    <h3>3-2. 일반 전자 회로 구성요소</h3>
+    <div class="grid-2">
+      ${d.part1Circuit.components
+        .map(
+          comp => `
+        <div class="box blue">
+          <strong>${esc(comp.title)}</strong>
+          <ul>${comp.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+        </div>
+      `
+        )
+        .join("")}
+    </div>
+  </section>
+
+  <section>
+    <h2>4. 제2과정 실습·구술 안전 수칙 및 평가 전략 (50점 / 10분)</h2>
+    <div class="grid-2">
+      <div class="box">
+        <strong>10분 타임라인 전략</strong>
+        <ul>
+          ${d.part2Practical.timeline
+            .map(t => `<li><strong>${esc(t.slot)} [${esc(t.badge)}]:</strong> ${esc(t.desc)}</li>`)
+            .join("")}
+        </ul>
+      </div>
+      <div class="box blue">
+        <strong>공통 안전·감점 방지 체크리스트</strong>
+        <ul>
+          ${d.part2Practical.checklist.map(c => `<li>☐ ${esc(c)}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+    <h3>4-2. 제2과정 ④ 처리 절차 구술 모범 스크립트 (1분 / 5점)</h3>
+    <div class="box">
+      <p style="margin:0 0 6px;"><strong>[1단계 · 원칙 및 사전조치]</strong> ${esc(d.part2Practical.disposalSpeech.step1)}</p>
+      <p style="margin:0 0 4px;"><strong>[2단계 · 처리(무력화) 방법 제시 — 최소 2가지 이상]</strong></p>
+      <ul>${d.part2Practical.disposalSpeech.methods.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
+      <p style="margin:4px 0 0;"><strong>[3단계 · 사후 조치 및 보고]</strong> ${esc(d.part2Practical.disposalSpeech.step3)}</p>
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>5. 구술 예상문제 핵심 Q&amp;A (시험 직전 회독용)</h2>
+    ${d.flashcards
+      .map(
+        (fc, i) => `
+      <div class="qa-item">
+        <div class="qa-q">Q${i + 1}. [${esc(fc.cat)}] ${esc(fc.q)}</div>
+        <div class="qa-a">A. ${esc(fc.a)}</div>
+      </div>
+    `
+      )
+      .join("")}
+  </section>
+
+  ${customSection}
+</body>
+</html>`;
+}
+
+/* ==================== 3. GENERATE INTERACTIVE WEB HTML ==================== */
+function buildWebHtml(d) {
+  const customCardsHtml =
+    d.customMaterials && d.customMaterials.length > 0
+      ? `
+      <div class="card searchable" style="border-color: var(--green);">
+        <h2>
+          <span>📎 추가 통합 자료 (사용자 제공 사진·교안 반영)</span>
+          <span class="badge green">${d.customMaterials.length}건 반영됨</span>
+        </h2>
+        ${d.customMaterials
+          .map(
+            (m, i) => `
+          <div class="law-box" style="border-left-color: var(--green);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <strong>${i + 1}. [${esc(m.category)}] ${esc(m.title)}</strong>
+              ${m.source ? `<span class="badge blue">${esc(m.source)}</span>` : ""}
+            </div>
+            ${m.summary ? `<p style="font-size:13.5px; margin:6px 0;">${esc(m.summary)}</p>` : ""}
+            ${
+              m.points && m.points.length
+                ? `<ul class="clean" style="font-size:13px;">${m.points.map(pt => `<li>${esc(pt)}</li>`).join("")}</ul>`
+                : ""
+            }
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `
+      : "";
+
+  const scoreItemsJson = JSON.stringify(d.scoreItems);
+  const checklistJson = JSON.stringify(d.part2Practical.checklist);
+  const flashcardsJson = JSON.stringify(d.flashcards);
+
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(d.meta.title)}</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elev: #111827;
+      --bg-card: #162033;
+      --bg-soft: #1e293b;
+      --border: #2a3952;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+    }
+    body.light-mode {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.12);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.12);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    body.light-mode header { background: rgba(255, 255, 255, 0.94); }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      color: #0b1120; font-weight: 900; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand p { margin: 0; font-size: 12px; color: var(--text-muted); }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-box { position: relative; }
+    .search-box input {
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px 8px 34px; border-radius: 10px; font-size: 13px; width: 220px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-box::before { content: "🔍"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; opacity: 0.7; }
+    .btn {
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .btn-primary:hover { filter: brightness(1.08); color: #0b1120; }
+    .btn-danger { background: var(--red-soft); color: var(--red); border-color: rgba(239, 68, 68, 0.35); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .nav-wrap {
+      max-width: 1240px; margin: 0 auto; padding: 0 20px 10px;
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-wrap::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--text-muted); }
+    .tab-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    main { max-width: 1240px; margin: 22px auto 60px; padding: 0 20px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .notice {
+      background: var(--blue-soft); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius); padding: 13px 16px; margin-bottom: 18px; font-size: 13.5px;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .notice.warn { background: var(--accent-soft); border-color: rgba(245, 158, 11, 0.35); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } .search-box input { width: 160px; } }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .card h3 { margin: 14px 0 8px; font-size: 15px; font-weight: 700; color: var(--accent); }
+    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--accent-soft); color: var(--accent); }
+    .badge.blue { background: var(--blue-soft); color: var(--blue); }
+    .badge.green { background: var(--green-soft); color: var(--green); }
+    .badge.red { background: var(--red-soft); color: var(--red); }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; }
+    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .stat-val { font-size: 28px; font-weight: 900; margin: 4px 0; }
+    .stat-sub { font-size: 12px; color: var(--text-muted); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--bg-soft); font-weight: 700; white-space: nowrap; }
+    td.center, th.center { text-align: center; }
+    .grade-group { display: flex; flex-wrap: wrap; gap: 4px; }
+    .grade-btn { border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-muted); padding: 4px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .grade-btn.selected { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .timer-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+    .timer-display { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 38px; font-weight: 900; color: var(--accent); letter-spacing: 1px; }
+    .phase-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .phase-pill { padding: 4px 10px; border-radius: 8px; font-size: 12px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
+    .phase-pill.current { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 700; }
+    ul.clean { padding-left: 18px; margin: 6px 0; }
+    ul.clean li { margin-bottom: 6px; }
+    .hl { color: var(--accent); font-weight: 700; }
+    .law-box { background: var(--bg-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 10px 0; }
+    .formula-pill { display: inline-block; font-family: ui-monospace, Consolas, monospace; background: var(--bg-soft); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; color: var(--blue); font-weight: 700; }
+    .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--bg-elev); cursor: pointer; }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+    .check-item.done { opacity: 0.68; border-color: rgba(34, 197, 94, 0.4); }
+    .check-item.done .check-text { text-decoration: line-through; }
+    .fc-container { background: var(--bg-soft); border: 2px solid var(--border); border-radius: 16px; padding: 28px 24px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: border-color 0.2s; }
+    .fc-container:hover { border-color: var(--accent); }
+    .fc-q { font-size: 19px; font-weight: 800; margin: 12px 0; }
+    .fc-a { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); font-size: 14.5px; color: var(--text); display: none; }
+    .fc-container.revealed .fc-a { display: block; }
+    input[type="number"], input[type="text"], select, textarea { background: var(--bg-elev); border: 1px solid var(--border); color: var(--text); padding: 9px 11px; border-radius: 9px; font-size: 13.5px; font-family: inherit; width: 100%; }
+    textarea { resize: vertical; min-height: 90px; }
+    label.field-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+    .note-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+    .note-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .note-body { white-space: pre-wrap; font-size: 13.5px; }
+    .search-match { outline: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .progress-track { height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); width: 0%; transition: width 0.25s; }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      .card { box-shadow: none !important; border: 1px solid #999 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">EOD</div>
+        <div>
+          <h1>${esc(d.meta.title)}</h1>
+          <p>${esc(d.meta.subtitle)} · ${esc(d.meta.version)} (${esc(d.meta.updatedAt)})</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="search-box">
+          <input type="text" id="globalSearch" placeholder="키워드 검색 (예: 폭굉, 200km, 플레밍)" />
+        </div>
+        <a class="btn" href="./EOD_실기시험_대비정리.pdf" target="_blank" title="연동 PDF 교안 열기">📄 PDF 교안</a>
+        <a class="btn" href="./print_doc.html" target="_blank" title="A4 인쇄용 문서 열기">📑 A4 문서</a>
+        <button class="btn" id="themeToggle" title="라이트/다크 전환">🌓 테마</button>
+      </div>
+    </div>
+    <nav class="nav-wrap" id="tabNav">
+      <button class="tab-btn active" data-tab="overview">📋 채점표 &amp; 모의채점·타이머</button>
+      <button class="tab-btn" data-tab="part1-bg">🌐 1과정 ① 배경지식 (20점)</button>
+      <button class="tab-btn" data-tab="part1-exp">⚖️ 1과정 ② 화약학·법령 (20점)</button>
+      <button class="tab-btn" data-tab="part1-cir">⚡ 1과정 ③ 회로이론 (10점)</button>
+      <button class="tab-btn" data-tab="part2-prac">🛡️ 2과정 실습·구술 (50점)</button>
+      <button class="tab-btn" data-tab="study-hub">🧠 구술 플래시카드 &amp; 내 자료함</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: OVERVIEW -->
+    <section id="overview" class="tab-panel active">
+      <div class="notice">
+        <span>🔗</span>
+        <div>
+          <strong>웹 · Markdown · PDF 자동 연동:</strong> 이 웹페이지는 마스터 데이터(<code>content.json</code>)에서 <strong>웹페이지(index.html) + 문서(EOD_실기시험_대비정리.md) + A4 PDF(EOD_실기시험_대비정리.pdf)</strong>가 동시에 자동 생성됩니다. 사진 자료를 추가 공유해 주시면 모든 파일이 한 번에 최신 상태로 업데이트됩니다.
+        </div>
+      </div>
+
+      ${customCardsHtml}
+
+      <div class="grid-4" style="margin-bottom: 18px;">
+        <div class="stat-card">
+          <div class="stat-label">모의 채점 총점</div>
+          <div class="stat-val" id="totalScoreDisplay" style="color: var(--accent);">0점</div>
+          <div class="stat-sub">만점 100점 기준</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">제1과정 구술 (5분)</div>
+          <div class="stat-val" id="part1ScoreDisplay">0 / 50</div>
+          <div class="stat-sub">배경20 · 화약20 · 회로10</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">제2과정 실습·구술 (10분)</div>
+          <div class="stat-val" id="part2ScoreDisplay">0 / 50</div>
+          <div class="stat-sub">준비5 · 회로20 · 약포20 · 처리5</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">합격 / 과락 판정</div>
+          <div class="stat-val" id="passStatusDisplay" style="font-size: 22px;">미채점</div>
+          <div class="stat-sub">총점 4할(40점) 미만 불합격</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>⏱️ 실전 시험 구간 타이머</span>
+          <span class="badge blue">제1과정 5분 / 제2과정 10분 (1-4-4-1분)</span>
+        </h2>
+        <div class="timer-box">
+          <div>
+            <div class="timer-display" id="timerDisplay">05:00</div>
+            <div id="timerStatusText" style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">모드를 선택하고 시작을 누르세요.</div>
+            <div class="phase-pills" id="phasePills"></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="btn" onclick="selectTimerMode('part1')">제1과정 (5분)</button>
+            <button class="btn" onclick="selectTimerMode('part2')">제2과정 (10분 구간)</button>
+            <button class="btn" onclick="selectTimerMode('speech1')">처리절차 구술 (1분)</button>
+            <button class="btn btn-primary" id="timerToggleBtn" onclick="toggleTimer()">▶ 시작</button>
+            <button class="btn" onclick="resetTimer()">↺ 초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>📋 폭발물처리요원 실기시험 채점표 (자가 모의채점)</span>
+          <button class="btn btn-sm" onclick="resetScores()">점수 초기화</button>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 110px;">과정</th>
+                <th style="width: 120px;">종목</th>
+                <th>측정내용</th>
+                <th class="center" style="width: 65px;">배점</th>
+                <th style="width: 290px;">등급 선택 (자가 평가)</th>
+                <th class="center" style="width: 65px;">득점</th>
+              </tr>
+            </thead>
+            <tbody id="scoreTableBody"></tbody>
+          </table>
+        </div>
+        <div class="law-box" style="margin-top: 14px; font-size: 13px;">
+          <strong>※ 불합격 기준:</strong> ${esc(d.meta.passRule)}
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PART 1 BACKGROUND -->
+    <section id="part1-bg" class="tab-panel">
+      <div class="card searchable">
+        <h2>
+          <span>🌐 1-1. 급조폭발물(IED) 정의 및 5대 개념적 구성요소</span>
+          <span class="badge">배점 20점</span>
+        </h2>
+        <div class="law-box"><strong>구술용 표준 정의:</strong> ${esc(d.part1Background.iedDefinition)}</div>
+        <div class="grid-3">
+          ${d.part1Background.iedComponents
+            .map(c => `<div class="law-box"><strong>${esc(c.name)}</strong><br/><span style="font-size:13px; color:var(--text-muted);">${esc(c.desc)}</span></div>`)
+            .join("")}
+        </div>
+      </div>
+      <div class="card searchable">
+        <h2>
+          <span>📰 1-2. 국내외 주요 폭발물 사건 사례 및 대테러 시사점</span>
+          <span class="badge blue">${d.part1Background.cases.length}건 수록</span>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 170px;">사건명 (연도/국가)</th>
+                <th>표적 및 발생 개요</th>
+                <th>피해 양상 및 특징</th>
+                <th>경찰·EOD 대테러 시사점</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${d.part1Background.cases
+                .map(
+                  c => `
+                <tr>
+                  <td><strong>${esc(c.title)}</strong><br/><span class="badge ${c.region === "국내" ? "green" : ""}">${esc(c.meta)}</span></td>
+                  <td>${esc(c.overview)}</td>
+                  <td>${esc(c.damage)}</td>
+                  <td>${esc(c.lessons)}</td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PART 1 EXPLOSIVES -->
+    <section id="part1-exp" class="tab-panel">
+      <div class="grid-2">
+        <div class="card searchable">
+          <h2><span>🧪 2-1. 화약류 3대 분류 (총포화약법 제2조)</span><span class="badge">10점</span></h2>
+          ${d.part1Explosives.classification
+            .map(
+              cls => `
+            <div class="law-box">
+              <strong>${esc(cls.title)}</strong><br/>
+              <span style="font-size:13px;">${esc(cls.summary)}</span>
+              <ul class="clean" style="font-size:13px;">${cls.details.map(dt => `<li>${esc(dt)}</li>`).join("")}</ul>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        <div class="card searchable">
+          <h2><span>💥 2-2. 폭발의 원리, 효과 및 화공품·성능시험</span><span class="badge">10점</span></h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>구분</th><th>전파 속도</th><th>전달 기구</th><th>특징</th></tr></thead>
+              <tbody>
+                ${d.part1Explosives.combustionCompare
+                  .map(r => `<tr><td><strong>${esc(r.type)}</strong></td><td>${esc(r.speed)}</td><td>${esc(r.mechanism)}</td><td>${esc(r.feature)}</td></tr>`)
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+          <h3>폭발 효과 &amp; 성능시험 핵심</h3>
+          <ul class="clean" style="font-size:13px;">
+            ${d.part1Explosives.effects.map(e => `<li>${esc(e)}</li>`).join("")}
+            ${d.part1Explosives.initiatorsAndTests.map(t => `<li>${esc(t)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+      <div class="card searchable">
+        <h2><span>⚖️ 2-3. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준</span><span class="badge green">독립 10점</span></h2>
+        <div class="grid-2">
+          ${d.part1Explosives.lawStandards
+            .map(
+              sec => `
+            <div class="law-box">
+              <strong>${esc(sec.title)}</strong>
+              <ul class="clean" style="font-size:13px;">${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PART 1 CIRCUIT -->
+    <section id="part1-cir" class="tab-panel">
+      <div class="grid-2">
+        <div class="card searchable">
+          <h2><span>⚡ 3-1. 전기전자 기본 법칙</span><span class="badge">10점</span></h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>법칙</th><th>공식</th><th>구술 핵심 설명</th></tr></thead>
+              <tbody>
+                ${d.part1Circuit.laws
+                  .map(l => `<tr><td><strong>${esc(l.name)}</strong></td><td><span class="formula-pill">${esc(l.formula)}</span></td><td>${esc(l.desc)}</td></tr>`)
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card searchable">
+          <h2><span>🧮 인터랙티브 옴의 법칙 &amp; 합성저항 계산기</span><span class="badge blue">계산 연습</span></h2>
+          <div class="law-box">
+            <strong>① 옴의 법칙 &amp; 소비전력 계산 (2개 입력)</strong>
+            <div class="grid-3" style="margin-top: 8px;">
+              <div><label class="field-label">전압 V (V)</label><input type="number" id="calcV" placeholder="예: 9" step="any" /></div>
+              <div><label class="field-label">전류 I (A)</label><input type="number" id="calcI" placeholder="자동 계산" step="any" /></div>
+              <div><label class="field-label">저항 R (Ω)</label><input type="number" id="calcR" placeholder="예: 100" step="any" /></div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="calcOhm()">계산하기</button>
+              <button class="btn btn-sm" onclick="clearOhm()">지우기</button>
+              <span id="ohmResult" style="font-size:13px; font-weight:700; color:var(--green);"></span>
+            </div>
+          </div>
+          <div class="law-box" style="border-left-color: var(--blue);">
+            <strong>② 직렬 · 병렬 합성저항 계산기</strong>
+            <label class="field-label" style="margin-top:8px;">저항값 목록 (Ω, 쉼표 구분)</label>
+            <input type="text" id="resList" value="10, 20, 30" />
+            <div style="display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="calcResistors()">합성저항 계산</button>
+              <span id="resResult" style="font-size:13px; font-weight:700; color:var(--blue);"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card searchable">
+        <h2><span>🔌 3-2. 일반 전자 회로 구성요소</span><span class="badge">스위치 · 정류소자 · 트랜지스터 등</span></h2>
+        <div class="grid-2">
+          ${d.part1Circuit.components
+            .map(
+              comp => `
+            <div class="law-box">
+              <strong>${esc(comp.title)}</strong>
+              <ul class="clean" style="font-size:13px;">${comp.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PART 2 PRACTICAL -->
+    <section id="part2-prac" class="tab-panel">
+      <div class="notice warn">
+        <span>🛡️</span>
+        <div><strong>안전 안내:</strong> ${esc(d.meta.safetyNote)}</div>
+      </div>
+      <div class="grid-2">
+        <div class="card searchable">
+          <h2><span>✅ 제2과정 안전수칙 &amp; 감점 방지 체크리스트</span><span class="badge green" id="checkProgressBadge">0 / 0 완료</span></h2>
+          <div id="checklistContainer"></div>
+          <button class="btn btn-sm" style="margin-top:8px;" onclick="resetChecklist()">체크리스트 초기화</button>
+        </div>
+        <div class="card searchable">
+          <h2><span>🗣️ 제2과정 ④ 처리 절차 구술 대비 (1분 / 5점)</span><span class="badge">최소 2가지 이상 제시</span></h2>
+          <div class="law-box" style="border-left-color: var(--green);">
+            <strong>1단계 · 기본 원칙 및 사전 조치 (10초)</strong><br/>
+            <span style="font-size:13.5px;">${esc(d.part2Practical.disposalSpeech.step1)}</span>
+          </div>
+          <div class="law-box">
+            <strong>2단계 · 처리(무력화) 방법 제시 (30초)</strong>
+            <ul class="clean" style="font-size:13.5px;">
+              ${d.part2Practical.disposalSpeech.methods.map(m => `<li>${esc(m)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="law-box" style="border-left-color: var(--blue);">
+            <strong>3단계 · 사후 조치 및 보고 (10초)</strong><br/>
+            <span style="font-size:13.5px;">${esc(d.part2Practical.disposalSpeech.step3)}</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span>⏰ 제2과정 10분 타임라인 전략</span><span class="badge blue">시간 초과 방지</span></h2>
+        <div class="grid-4">
+          ${d.part2Practical.timeline
+            .map(t => `<div class="law-box"><strong>${esc(t.slot)}</strong><br/><span class="badge">${esc(t.badge)}</span><p style="font-size:12.5px; margin:6px 0 0;">${esc(t.desc)}</p></div>`)
+            .join("")}
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: FLASHCARDS & NOTES -->
+    <section id="study-hub" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2><span>🧠 구술 예상문제 플래시카드</span><span class="badge green" id="fcProgressBadge">암기 0 / 0</span></h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <select id="fcCategory" style="width:auto; min-width:170px;" onchange="renderFlashcard()">
+              <option value="all">전체 영역</option>
+              <option value="배경지식">① 배경지식 (20점)</option>
+              <option value="화약학·법령">② 일반 화약학·법령 (20점)</option>
+              <option value="회로이론">③ 회로 이론 (10점)</option>
+              <option value="처리절차">④ 제2과정 처리절차 (5점)</option>
+            </select>
+            <button class="btn btn-sm" onclick="shuffleFlashcards()">🔀 섞기</button>
+            <button class="btn btn-sm" onclick="resetMastered()">암기 기록 초기화</button>
+          </div>
+          <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" id="fcProgressBar"></div></div>
+          <div class="fc-container" id="fcCard" onclick="toggleFlashcardAnswer()">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="badge" id="fcTag">영역</span>
+                <span style="font-size:12px; color:var(--text-muted);" id="fcCounter">1 / 1</span>
+              </div>
+              <div class="fc-q" id="fcQuestion"></div>
+              <div class="fc-a" id="fcAnswer"></div>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:14px;">💡 카드를 클릭하면 모범 답변이 열립니다.</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; gap:8px; margin-top:12px; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px;">
+              <button class="btn" onclick="prevFlashcard()">◀ 이전</button>
+              <button class="btn" onclick="nextFlashcard()">다음 ▶</button>
+            </div>
+            <button class="btn btn-primary" id="fcMasterBtn" onclick="toggleMastered()">✅ 암기 완료 표시</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2><span>📁 내 개인 메모함 (브라우저 저장)</span><span class="badge blue">JSON 백업 지원</span></h2>
+          <div style="display:grid; gap:10px; margin-bottom:14px;">
+            <div class="grid-2" style="gap:10px;">
+              <div>
+                <label class="field-label">분류</label>
+                <select id="noteCategory">
+                  <option value="배경지식">1과정 ① 배경지식</option>
+                  <option value="화약학·법령">1과정 ② 화약학·법령</option>
+                  <option value="회로이론">1과정 ③ 회로이론</option>
+                  <option value="제2과정 실습">2과정 실습·안전수칙</option>
+                  <option value="처리절차 구술">2과정 처리절차 구술</option>
+                </select>
+              </div>
+              <div><label class="field-label">제목</label><input type="text" id="noteTitle" placeholder="예: 추가 기출 포인트" /></div>
+            </div>
+            <div><label class="field-label">내용</label><textarea id="noteContent" placeholder="개인 암기 포인트를 입력하세요."></textarea></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="addNote()">➕ 자료 추가</button>
+              <button class="btn" onclick="exportNotes()">💾 JSON 백업</button>
+              <label class="btn" style="cursor:pointer;">📂 JSON 불러오기<input type="file" id="importNotesInput" accept=".json" style="display:none;" onchange="importNotes(event)" /></label>
+            </div>
+          </div>
+          <div id="notesList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SCORE_ITEMS = ${scoreItemsJson};
+    const GRADES = [
+      { label: "우수", ratio: 1.0 },
+      { label: "양호", ratio: 0.8 },
+      { label: "보통", ratio: 0.6 },
+      { label: "미흡", ratio: 0.4 },
+      { label: "취약", ratio: 0.2 },
+      { label: "미응답", ratio: 0.0 }
+    ];
+    const CHECKLIST_ITEMS = ${checklistJson};
+    const FLASHCARDS = ${flashcardsJson};
+
+    const STORAGE_KEY = "knp_eod_exam_prep_v1";
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { scores: {}, checklist: {}, mastered: {}, notes: [], theme: "dark" };
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    function applyTheme() {
+      if (state.theme === "light") document.body.classList.add("light-mode");
+      else document.body.classList.remove("light-mode");
+    }
+    applyTheme();
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      applyTheme(); saveState();
+    });
+
+    document.getElementById("globalSearch").addEventListener("input", e => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".searchable").forEach(el => {
+        el.classList.remove("search-match");
+        if (q.length >= 2 && el.innerText.toLowerCase().includes(q)) el.classList.add("search-match");
+      });
+      if (q.length >= 2) {
+        const firstMatch = document.querySelector(".search-match");
+        if (firstMatch) {
+          const panel = firstMatch.closest(".tab-panel");
+          if (panel && !panel.classList.contains("active")) {
+            const tabBtn = document.querySelector('.tab-btn[data-tab="' + panel.id + '"]');
+            if (tabBtn) tabBtn.click();
+          }
+        }
+      }
+    });
+
+    function renderScoreTable() {
+      const tbody = document.getElementById("scoreTableBody");
+      tbody.innerHTML = "";
+      SCORE_ITEMS.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        let partCell = "";
+        if (idx === 0) partCell = '<td rowspan="4" class="center" style="font-weight:800; background: var(--bg-soft);">제1과정<br/>구술<br/><span style="font-size:12px; color:var(--text-muted);">(5분 / 50점)</span></td>';
+        if (idx === 4) partCell = '<td rowspan="4" class="center" style="font-weight:800; background: var(--bg-soft);">제2과정<br/>실습·구술<br/><span style="font-size:12px; color:var(--text-muted);">(10분 / 50점)</span></td>';
+        const currentScore = state.scores[item.id];
+        const gradeBtns = GRADES.map(g => {
+          const pts = Math.round(item.max * g.ratio * 10) / 10;
+          const selected = currentScore === pts ? "selected" : "";
+          return '<button class="grade-btn ' + selected + '" onclick="setScore(\\'' + item.id + '\\', ' + pts + ')">' + g.label + '(' + pts + ')</button>';
+        }).join("");
+        tr.innerHTML = partCell + '<td><strong>' + item.name + '</strong></td><td style="font-size:13px;">' + item.desc + '</td><td class="center"><strong>' + item.max + '점</strong></td><td><div class="grade-group">' + gradeBtns + '</div></td><td class="center" style="font-weight:800; color:var(--accent);">' + (currentScore !== undefined ? currentScore + '점' : '-') + '</td>';
+        tbody.appendChild(tr);
+      });
+      updateScoreSummary();
+    }
+    function setScore(id, pts) { state.scores[id] = pts; saveState(); renderScoreTable(); }
+    function resetScores() { state.scores = {}; saveState(); renderScoreTable(); }
+    function updateScoreSummary() {
+      let p1 = 0, p2 = 0, answered = 0;
+      SCORE_ITEMS.forEach(item => {
+        if (state.scores[item.id] !== undefined) {
+          answered++;
+          if (item.part === 1) p1 += state.scores[item.id];
+          else p2 += state.scores[item.id];
+        }
+      });
+      const total = Math.round((p1 + p2) * 10) / 10;
+      document.getElementById("totalScoreDisplay").textContent = total + "점";
+      document.getElementById("part1ScoreDisplay").textContent = p1 + " / 50";
+      document.getElementById("part2ScoreDisplay").textContent = p2 + " / 50";
+      const statusEl = document.getElementById("passStatusDisplay");
+      if (answered === 0) { statusEl.textContent = "미채점"; statusEl.style.color = "var(--text-muted)"; }
+      else if (total < 40) { statusEl.textContent = "과락 (4할 미만)"; statusEl.style.color = "var(--red)"; }
+      else if (total >= 80) { statusEl.textContent = "우수권 (합격)"; statusEl.style.color = "var(--green)"; }
+      else { statusEl.textContent = "기준 충족 (40↑)"; statusEl.style.color = "var(--blue)"; }
+    }
+
+    const TIMER_MODES = {
+      part1: { total: 300, label: "제1과정 구술 (총 5분)", phases: [{ name: "배경지식 (1분30초)", start: 300, end: 210 }, { name: "일반 화약학 ①② (2분)", start: 210, end: 90 }, { name: "회로 이론 (1분30초)", start: 90, end: 0 }] },
+      part2: { total: 600, label: "제2과정 실습·구술 (총 10분)", phases: [{ name: "1. 실습준비 (1분)", start: 600, end: 540 }, { name: "2. 회로 구성 (4분)", start: 540, end: 300 }, { name: "3. 기폭약포 등 (4분)", start: 300, end: 60 }, { name: "4. 처리절차 구술 (1분)", start: 60, end: 0 }] },
+      speech1: { total: 60, label: "처리절차 1분 구술 연습", phases: [{ name: "원칙·사전조치 (10초)", start: 60, end: 50 }, { name: "처리방법 2~3종 (35초)", start: 50, end: 15 }, { name: "사후조치·보고 (15초)", start: 15, end: 0 }] }
+    };
+    let timerModeKey = "part1", timerRemaining = 300, timerInterval = null;
+    function selectTimerMode(key) { stopTimer(); timerModeKey = key; timerRemaining = TIMER_MODES[key].total; renderTimer(); }
+    function renderTimer() {
+      const m = String(Math.floor(timerRemaining / 60)).padStart(2, "0");
+      const s = String(timerRemaining % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = m + ":" + s;
+      const mode = TIMER_MODES[timerModeKey];
+      document.getElementById("timerStatusText").textContent = timerRemaining === 0 ? "⏰ " + mode.label + " 종료!" : mode.label;
+      document.getElementById("phasePills").innerHTML = mode.phases.map(ph => {
+        const isCurrent = timerRemaining <= ph.start && timerRemaining > ph.end;
+        return '<span class="phase-pill ' + (isCurrent ? 'current' : '') + '">' + ph.name + '</span>';
+      }).join("");
+    }
+    function toggleTimer() {
+      if (timerInterval) stopTimer();
+      else {
+        if (timerRemaining <= 0) timerRemaining = TIMER_MODES[timerModeKey].total;
+        timerInterval = setInterval(() => { timerRemaining--; renderTimer(); if (timerRemaining <= 0) stopTimer(); }, 1000);
+        document.getElementById("timerToggleBtn").textContent = "⏸ 일시정지";
+      }
+    }
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } document.getElementById("timerToggleBtn").textContent = "▶ 시작"; }
+    function resetTimer() { stopTimer(); timerRemaining = TIMER_MODES[timerModeKey].total; renderTimer(); }
+
+    function calcOhm() {
+      const v = parseFloat(document.getElementById("calcV").value);
+      const i = parseFloat(document.getElementById("calcI").value);
+      const r = parseFloat(document.getElementById("calcR").value);
+      const resEl = document.getElementById("ohmResult");
+      let V = v, I = i, R = r;
+      if (!isNaN(v) && !isNaN(r) && isNaN(i) && r !== 0) { I = V / R; document.getElementById("calcI").value = Number(I.toFixed(4)); }
+      else if (!isNaN(v) && !isNaN(i) && isNaN(r) && i !== 0) { R = V / I; document.getElementById("calcR").value = Number(R.toFixed(4)); }
+      else if (!isNaN(i) && !isNaN(r) && isNaN(v)) { V = I * R; document.getElementById("calcV").value = Number(V.toFixed(4)); }
+      else if (!isNaN(v) && !isNaN(i) && !isNaN(r) && r !== 0) { I = V / R; document.getElementById("calcI").value = Number(I.toFixed(4)); }
+      else { resEl.textContent = "정확히 2개의 값을 입력하세요 (0 제외)."; return; }
+      resEl.textContent = "V=" + V.toFixed(3) + "V · I=" + I.toFixed(4) + "A · R=" + R.toFixed(2) + "Ω · 전력 P=" + (V * I).toFixed(3) + "W";
+    }
+    function clearOhm() { document.getElementById("calcV").value = ""; document.getElementById("calcI").value = ""; document.getElementById("calcR").value = ""; document.getElementById("ohmResult").textContent = ""; }
+    function calcResistors() {
+      const vals = document.getElementById("resList").value.split(",").map(x => parseFloat(x.trim())).filter(x => !isNaN(x) && x > 0);
+      const out = document.getElementById("resResult");
+      if (vals.length === 0) { out.textContent = "양수 저항값을 쉼표로 구분해 입력하세요."; return; }
+      const series = vals.reduce((a, b) => a + b, 0);
+      const parallel = 1 / vals.reduce((a, b) => a + 1 / b, 0);
+      out.textContent = "직렬 합성: " + series.toFixed(2) + " Ω | 병렬 합성: " + parallel.toFixed(3) + " Ω";
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+      let doneCount = 0;
+      CHECKLIST_ITEMS.forEach((text, idx) => {
+        const checked = !!state.checklist[idx];
+        if (checked) doneCount++;
+        const label = document.createElement("label");
+        label.className = "check-item " + (checked ? "done" : "");
+        label.innerHTML = '<input type="checkbox" ' + (checked ? "checked" : "") + ' onchange="toggleCheck(' + idx + ')" /><span class="check-text" style="font-size:13.5px;">' + text + '</span>';
+        container.appendChild(label);
+      });
+      document.getElementById("checkProgressBadge").textContent = doneCount + " / " + CHECKLIST_ITEMS.length + " 완료";
+    }
+    function toggleCheck(idx) { state.checklist[idx] = !state.checklist[idx]; saveState(); renderChecklist(); }
+    function resetChecklist() { state.checklist = {}; saveState(); renderChecklist(); }
+
+    let fcOrder = [...FLASHCARDS], fcIndex = 0;
+    function getFilteredFlashcards() {
+      const cat = document.getElementById("fcCategory").value;
+      return cat === "all" ? fcOrder : fcOrder.filter(c => c.cat === cat);
+    }
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      if (fcIndex >= list.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = list.length - 1;
+      const card = list[fcIndex];
+      document.getElementById("fcCard").classList.remove("revealed");
+      document.getElementById("fcTag").textContent = card.cat;
+      document.getElementById("fcCounter").textContent = (fcIndex + 1) + " / " + list.length;
+      document.getElementById("fcQuestion").textContent = card.q;
+      document.getElementById("fcAnswer").textContent = card.a;
+      const isMastered = !!state.mastered[card.id];
+      document.getElementById("fcMasterBtn").textContent = isMastered ? "✅ 암기 완료됨 (해제)" : "⬜ 암기 완료 표시";
+      const totalMastered = FLASHCARDS.filter(c => state.mastered[c.id]).length;
+      document.getElementById("fcProgressBadge").textContent = "암기 " + totalMastered + " / " + FLASHCARDS.length;
+      document.getElementById("fcProgressBar").style.width = ((totalMastered / FLASHCARDS.length) * 100) + "%";
+    }
+    function toggleFlashcardAnswer() { document.getElementById("fcCard").classList.toggle("revealed"); }
+    function nextFlashcard() { fcIndex++; renderFlashcard(); }
+    function prevFlashcard() { fcIndex--; renderFlashcard(); }
+    function shuffleFlashcards() { fcOrder = [...FLASHCARDS].sort(() => Math.random() - 0.5); fcIndex = 0; renderFlashcard(); }
+    function toggleMastered() { const card = getFilteredFlashcards()[fcIndex]; if (!card) return; state.mastered[card.id] = !state.mastered[card.id]; saveState(); renderFlashcard(); }
+    function resetMastered() { state.mastered = {}; saveState(); renderFlashcard(); }
+
+    function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function renderNotes() {
+      const listEl = document.getElementById("notesList");
+      if (!state.notes || state.notes.length === 0) {
+        listEl.innerHTML = '<div style="font-size:13px; color:var(--text-muted); text-align:center; padding:18px;">저장된 개인 메모가 없습니다.</div>';
+        return;
+      }
+      listEl.innerHTML = state.notes.map(n => '<div class="note-item searchable"><div class="note-header"><div><span class="badge">' + escapeHtml(n.cat) + '</span><strong style="margin-left:6px;">' + escapeHtml(n.title) + '</strong></div><div style="display:flex; align-items:center; gap:8px;"><span style="font-size:11.5px; color:var(--text-muted);">' + escapeHtml(n.date || "") + '</span><button class="btn btn-sm btn-danger" onclick="deleteNote(\\'' + n.id + '\\')">삭제</button></div></div><div class="note-body">' + escapeHtml(n.content) + '</div></div>').join("");
+    }
+    function addNote() {
+      const cat = document.getElementById("noteCategory").value;
+      const title = document.getElementById("noteTitle").value.trim();
+      const content = document.getElementById("noteContent").value.trim();
+      if (!title || !content) { alert("제목과 내용을 모두 입력해 주세요."); return; }
+      state.notes.unshift({ id: "n_" + Date.now(), cat, title, content, date: new Date().toLocaleDateString("ko-KR") });
+      document.getElementById("noteTitle").value = ""; document.getElementById("noteContent").value = "";
+      saveState(); renderNotes();
+    }
+    function deleteNote(id) { state.notes = state.notes.filter(n => n.id !== id); saveState(); renderNotes(); }
+    function exportNotes() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "EOD_실기대비_백업_" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); URL.revokeObjectURL(url);
+    }
+    function importNotes(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && typeof imported === "object") { state = { ...state, ...imported }; saveState(); renderScoreTable(); renderChecklist(); renderFlashcard(); renderNotes(); alert("백업 데이터를 불러왔습니다."); }
+        } catch (err) { alert("올바른 JSON 백업 파일이 아닙니다."); }
+      };
+      reader.readAsText(file);
+    }
+
+    renderScoreTable(); renderTimer(); renderChecklist(); renderFlashcard(); renderNotes(); calcResistors();
+  </script>
+</body>
+</html>`;
+}
+
+/* ==================== 4. RENDER PDF VIA CHROME / EDGE ==================== */
+const os = require("os");
+
+function findBrowser() {
+  const candidates = [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"
+  ];
+  return candidates.find(p => fs.existsSync(p));
+}
+
+function buildPdf() {
+  const browser = findBrowser();
+  if (!browser) {
+    console.warn("WARN: Chrome/Edge not found; skipped PDF export.");
+    return false;
+  }
+  const fileUrl = "file:///" + PRINT_HTML_PATH.replace(/\\/g, "/");
+  const profileDir = path.join(os.tmpdir(), "eod_pdf_profile");
+  const args = [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-sandbox",
+    "--no-pdf-header-footer",
+    `--user-data-dir=${profileDir}`,
+    `--print-to-pdf=${PDF_PATH}`,
+    fileUrl
+  ];
+  try {
+    execFileSync(browser, args, { stdio: "pipe", timeout: 30000 });
+    return fs.existsSync(PDF_PATH) && fs.statSync(PDF_PATH).size > 0;
+  } catch (err) {
+    const fallbackArgs = args.map(a => (a === "--headless=new" ? "--headless" : a));
+    execFileSync(browser, fallbackArgs, { stdio: "pipe", timeout: 30000 });
+    return fs.existsSync(PDF_PATH) && fs.statSync(PDF_PATH).size > 0;
+  }
+}
+
+/* ==================== RUN ALL ==================== */
+fs.writeFileSync(MD_PATH, buildMarkdown(data), "utf8");
+fs.writeFileSync(PRINT_HTML_PATH, buildPrintHtml(data), "utf8");
+fs.writeFileSync(WEB_HTML_PATH, buildWebHtml(data), "utf8");
+console.log("OK: Markdown, Print HTML, Interactive Web HTML generated.");
+
+try {
+  const ok = buildPdf();
+  if (ok) {
+    const sizeKb = (fs.statSync(PDF_PATH).size / 1024).toFixed(1);
+    console.log(`OK: PDF generated (${sizeKb} KB) -> ${PDF_PATH}`);
+  } else {
+    console.log("WARN: PDF not generated.");
+  }
+} catch (err) {
+  console.error("PDF_ERROR:", err.message);
+  process.exitCode = 1;
+}

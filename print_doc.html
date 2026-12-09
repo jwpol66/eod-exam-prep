@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>경찰특공대 폭발물처리요원(EOD) 실기시험 대비 통합 교안</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Malgun Gothic", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      color: #0f172a;
+      font-size: 9.2pt;
+      line-height: 1.48;
+      margin: 0;
+    }
+    .cover-header {
+      border-bottom: 3px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: #0f172a;
+      color: #f59e0b;
+      font-weight: 800;
+      font-size: 8.5pt;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 18pt;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+    }
+    .subtitle {
+      font-size: 9.5pt;
+      color: #475569;
+      margin: 0;
+    }
+    .meta-row {
+      margin-top: 6px;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    .notice {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      padding: 8px 10px;
+      font-size: 8.8pt;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 12.5pt;
+      font-weight: 800;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 5px;
+      margin: 16px 0 10px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #b45309;
+      margin: 10px 0 6px;
+      page-break-after: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+      font-size: 8.4pt;
+    }
+    th, td {
+      border: 1px solid #94a3b8;
+      padding: 4.5px 6px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #e2e8f0;
+      font-weight: 800;
+      text-align: center;
+    }
+    td.center { text-align: center; }
+    .box {
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid #d97706;
+      background: #fffbeb;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+    .box.blue {
+      border-left-color: #0284c7;
+      background: #f0f9ff;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    ul { margin: 4px 0 6px; padding-left: 16px; }
+    li { margin-bottom: 3px; }
+    .formula {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .qa-item {
+      border-bottom: 1px dashed #cbd5e1;
+      padding: 6px 0;
+      break-inside: avoid;
+    }
+    .qa-q { font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+    .qa-a { font-size: 9pt; color: #334155; }
+    .muted { color: #64748b; font-size: 8.5pt; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+  <div class="cover-header">
+    <div class="cover-badge">KNP-SOU · EOD 실기시험 통합 대비 교안</div>
+    <h1>경찰특공대 폭발물처리요원(EOD) 실기시험 대비 통합 교안</h1>
+    <p class="subtitle">폭발물처리요원 실기시험 채점표 100점 기준 · 제1과정 구술(5분/50점) + 제2과정 실습·구술(10분/50점)</p>
+    <div class="meta-row">버전: v1.0 · 최종 업데이트: 2026-12-09 · 자동 동기화 산출물 (Web / MD / PDF 연동)</div>
+  </div>
+
+  <div class="notice"><strong>안내:</strong> 본 자료는 공개된 대한민국 법령(총포화약법 등), 국가기술자격(화약류관리·전기전자) 기초 이론, 역사적 공개 사건 시사점 및 안전 수칙을 정리한 합법적 학습 자료입니다. 폭발물·기폭약포·기폭 회로의 직접적 제작·조립·결선 지침은 포함하지 않습니다.</div>
+
+  <section>
+    <h2>0. 폭발물처리요원 실기시험 채점표 (총 100점)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%;">과정</th>
+          <th style="width:15%;">종목</th>
+          <th style="width:10%;">시간</th>
+          <th style="width:8%;">배점</th>
+          <th>측정내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
+            <td class="center"><strong>배경지식</strong></td>
+            <td class="center">통합 5분</td>
+            <td class="center"><strong>20점</strong></td>
+            <td>급조폭발물 정의·구성요소 / 국내외 주요 폭발물 사건 사례 관련 배경지식(사용 폭약, 특성, 피해, 기폭방식, 기타 시사점)</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
+            <td class="center"><strong>일반 화약학 등 ①</strong></td>
+            <td class="center">통합 5분</td>
+            <td class="center"><strong>10점</strong></td>
+            <td>화약류의 정의·분류·특성 / 폭발의 기본원리·효과·안전절차 / 화공품류(뇌관 등) 구조·특성·각종 성능시험</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
+            <td class="center"><strong>일반 화약학 등 ②</strong></td>
+            <td class="center">통합 5분</td>
+            <td class="center"><strong>10점</strong></td>
+            <td>화약류 사용·저장·운반 방법 / 화약류 발파·폐기 시 기술상의 기준</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제1과정<br/>(구술 5분)</strong></td>
+            <td class="center"><strong>회로 이론</strong></td>
+            <td class="center">통합 5분</td>
+            <td class="center"><strong>10점</strong></td>
+            <td>전기전자 기본 이론(옴의법칙, 플레밍 법칙 등) / 급조폭발물 회로에 사용될 수 있는 구성요소(각종 전자 스위치, 정류소자, 트랜지스터 등)</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
+            <td class="center"><strong>실습준비</strong></td>
+            <td class="center">실습 1분</td>
+            <td class="center"><strong>5점</strong></td>
+            <td>회로·약포 등 제작에 필요한 구성요소 선택(작동원리, 기폭방법 등에 맞는 구성요소 선정)</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
+            <td class="center"><strong>회로 구성</strong></td>
+            <td class="center">실습 4분</td>
+            <td class="center"><strong>20점</strong></td>
+            <td>회로 구성의 정확성 및 이상 유무 확인(테스터기 등 교보재 활용, 회로구성 여부 확인)</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
+            <td class="center"><strong>기폭약포 제작 등</strong></td>
+            <td class="center">실습 4분</td>
+            <td class="center"><strong>20점</strong></td>
+            <td>전기뇌관 사용법(도통, 저항) 및 안전 수칙(접지 등)에 맞는 기폭약포 제작 / 구성된 회로와 기폭약포 활용 완성도 평가</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>제2과정<br/>(실습·구술 10분)</strong></td>
+            <td class="center"><strong>처리 절차</strong></td>
+            <td class="center">구술 1분</td>
+            <td class="center"><strong>5점</strong></td>
+            <td>급조폭발물 처리 방법(무력화 방법) — 폭발물 처리방법 최소 2가지 이상 제시</td>
+          </tr>
+        
+      </tbody>
+    </table>
+    <table>
+      <thead>
+        <tr><th>배점 만점</th><th>우수(100%)</th><th>양호(80%)</th><th>보통(60%)</th><th>미흡(40%)</th><th>취약(20%)</th><th>미응답(0%)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="center"><strong>20점 만점</strong></td><td class="center">20</td><td class="center">16</td><td class="center">12</td><td class="center">8</td><td class="center">4</td><td class="center">0</td></tr>
+        <tr><td class="center"><strong>15점 만점</strong></td><td class="center">15</td><td class="center">12</td><td class="center">9</td><td class="center">6</td><td class="center">3</td><td class="center">0</td></tr>
+        <tr><td class="center"><strong>10점 만점</strong></td><td class="center">10</td><td class="center">8</td><td class="center">6</td><td class="center">4</td><td class="center">2</td><td class="center">0</td></tr>
+        <tr><td class="center"><strong>5점 만점(참고)</strong></td><td class="center">5</td><td class="center">4</td><td class="center">3</td><td class="center">2</td><td class="center">1</td><td class="center">0</td></tr>
+      </tbody>
+    </table>
+    <div class="box"><strong>※ 불합격 기준:</strong> 폭발물처리요원 실기시험 총점의 4할(40점) 미만 득점자는 불합격 처리 (외부 전문 심사위원이 등급별 차등 부여)</div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>1. 제1과정 ① 배경지식 (20점)</h2>
+    <h3>1-1. 급조폭발물(IED) 정의 및 5대 개념적 구성요소</h3>
+    <div class="box blue"><strong>표준 정의:</strong> 급조폭발물(IED, Improvised Explosive Device)이란 정규 군용 탄약이나 상용 발파 제품이 아니라, 구하기 쉬운 재료·전자부품·군용 또는 상용 화약류·화학물질 등을 비정형 방식으로 조합하여 인명 살상, 시설 파괴, 사회적 공포 조성을 목적으로 제작·배치한 불법 폭발 장치를 말합니다.</div>
+    <div class="grid-2">
+      <div class="box"><strong>1. 전원 (Power Source)</strong><br/>회로·스위치 및 기폭장치 작동에 필요한 전기적 또는 기계적 에너지를 공급하는 요소</div><div class="box"><strong>2. 스위치 / 작동장치 (Switch)</strong><br/>작동을 개시시키는 제어 요소. 대테러 분류상 ① 지령식(Command) ② 피해자 작동식(Victim-Operated) ③ 시한식(Time)으로 구분</div><div class="box"><strong>3. 기폭장치 (Initiator)</strong><br/>외부 자극(전기·열·충격 등)을 받아 주장약의 폭발 반응을 유도하는 민감 요소</div><div class="box"><strong>4. 주장약 (Main Charge)</strong><br/>실제 파괴력(폭풍압·열·충격파)을 발생시키는 핵심 에너지원</div><div class="box"><strong>5. 용기 (Container)</strong><br/>내부 구성품을 수납·은닉·위장하거나 폭발 시 밀폐 효과·파편 비산을 유발하는 외피</div><div class="box"><strong>구술 가산 포인트</strong><br/>비정형성과 위장성 때문에 외관만으로 위험을 단정할 수 없으며, 2차 폭발물 및 추가 살상물(파편) 가능성을 항상 염두에 두어야 한다고 강조</div>
+    </div>
+    <h3>1-2. 국내외 주요 폭발물 사건 사례 및 대테러 시사점</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%;">사건명 (연도/국가)</th>
+          <th style="width:27%;">표적 및 발생 개요</th>
+          <th style="width:25%;">피해 양상 및 특징</th>
+          <th>대테러·EOD 시사점</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td><strong>오클라호마시티 연방청사 테러</strong><br/><span class="muted">1995 / 미국</span></td>
+            <td>대형 임대 트럭을 이용한 차량형 폭발물(VBIED)이 연방청사 정면에서 폭발</td>
+            <td>건물 전면 대파, 168명 사망·수백 명 부상. 막대한 폭풍압과 건물 붕괴 피해</td>
+            <td>국가중요시설 주변 차량 접근 통제(볼라드·이격거리 확보) 및 전구물질 대량 유통 관리 강화의 대표적 교훈</td>
+          </tr>
+        
+          <tr>
+            <td><strong>마드리드 열차 연쇄 테러</strong><br/><span class="muted">2004 / 스페인</span></td>
+            <td>출근 시간대 통근 열차 여러 대에 은닉된 가방형 장치가 동시·연쇄 폭발</td>
+            <td>190여 명 사망·약 2,000명 부상. 대중교통 마비 및 연쇄 폭발 공포 확산</td>
+            <td>다중이용 교통시설의 방치 수하물 조기 신고·식별, 다발성 폭발 시 현장 지휘·통제선 확대 필요</td>
+          </tr>
+        
+          <tr>
+            <td><strong>런던 7·7 지하철·버스 테러</strong><br/><span class="muted">2005 / 영국</span></td>
+            <td>출근 시간대 런던 지하철 3개 노선과 2층 버스에서 배낭형 자폭 폭발 발생</td>
+            <td>52명(범인 제외) 사망·700여 명 부상. 밀폐 지하 공간의 폭풍압 증폭 및 연기·대피 혼란</td>
+            <td>지하 밀폐 공간의 폭풍압 반사·통신 두절 대비, 소방·의료·경찰 EOD 합동 대응 체계 정립</td>
+          </tr>
+        
+          <tr>
+            <td><strong>보스턴 마라톤 폭탄 테러</strong><br/><span class="muted">2013 / 미국</span></td>
+            <td>국제 마라톤 결승선 인근 관중 밀집 구역에 배낭으로 위장 배치된 2개의 장치가 시차를 두고 폭발</td>
+            <td>3명 사망·260여 명 부상(파편에 의한 하지 중상 다수)</td>
+            <td>대규모 야외 행사 사전 안전검측(Sweep)·CCTV 감시·유기물 통제, 2차 폭발 대비 응급·EOD 공조</td>
+          </tr>
+        
+          <tr>
+            <td><strong>연세대 연구실 텀블러 폭발 사건</strong><br/><span class="muted">2017 / 국내</span></td>
+            <td>대학 연구실 문 앞에 택배·선물 형태로 위장된 용기를 피해자가 개봉하는 과정에서 폭발</td>
+            <td>피해자 화상 등 부상(완전 폭굉에 이르지 않아 대형 피해는 면함)</td>
+            <td>일상용품·택배 위장 위험성 부각. 의심 우편물 임의 개봉 금지·즉시 112 신고·안전거리 확보 홍보 중요</td>
+          </tr>
+        
+          <tr>
+            <td><strong>인천공항 화장실 의심물체 사건</strong><br/><span class="muted">2016 / 국내</span></td>
+            <td>국제공항 출국장 화장실에서 가스용기류와 협박 메모가 결합된 의심 물체 발견</td>
+            <td>조기 발견 및 경찰특공대 EOD 신속 출동·조치로 인명 피해 없음</td>
+            <td>공항 등 국가중요시설 취약구역 순찰 강화 및 모의물체라도 실폭발물로 간주하는 원칙적 EOD 대응 확인</td>
+          </tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>2. 제1과정 ② 일반 화약학 및 법령 (10점 + 10점 = 20점)</h2>
+    <h3>2-1. 화약류 3대 분류 (총포화약법 제2조)</h3>
+    
+      <div class="box">
+        <strong>① 화약 (Propellants / 추진성)</strong> — 추진·발사 목적. 반응 속도가 아음속인 폭연(Deflagration) 특성.
+        <ul><li>대표 예시: 흑색화약, 무연화약 등</li><li>밀폐 공간에서 연소 시 급격한 압력 상승으로 폭발 효과 유발</li></ul>
+      </div>
+    
+      <div class="box">
+        <strong>② 폭약 (High Explosives / 파괴성)</strong> — 파괴·발파 목적. 충격파를 동반한 초음속 폭굉(Detonation) 특성.
+        <ul><li>기폭약(1차 폭약): 열·마찰·충격에 매우 민감, 소량으로 2차 폭약 기폭 유도 (극도의 취급 주의)</li><li>2차 폭약(고성능 폭약): 상대적으로 둔감해 취급 안전성이 높으나 기폭 시 강한 파괴력 발휘 (TNT, 다이너마이트, ANFO, 에멀션 폭약 등)</li></ul>
+      </div>
+    
+      <div class="box">
+        <strong>③ 화공품 (Pyrotechnics &amp; Initiators)</strong> — 화약·폭약을 가공하여 특정 용도로 만든 제품.
+        <ul><li>대표 예시: 공업·전기·비전기·전자뇌관, 도폭선, 도화선, 실탄·공포탄, 신호염관, 연화(꽃불류)</li></ul>
+      </div>
+    
+
+    <h3>2-2. 연소 · 폭연 · 폭굉 비교 및 폭발 효과 · 성능시험</h3>
+    <table>
+      <thead>
+        <tr><th style="width:18%;">구분</th><th style="width:22%;">반응 전파 속도</th><th style="width:22%;">전달 메커니즘</th><th>주요 특징</th></tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td class="center"><strong>연소 (Combustion)</strong></td>
+            <td class="center">mm/s ~ cm/s</td>
+            <td class="center">열전도·복사</td>
+            <td>일반 가연물의 산화 반응</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>폭연 (Deflagration)</strong></td>
+            <td class="center">아음속 (수~수백 m/s)</td>
+            <td class="center">열전도·대류</td>
+            <td>주로 화약(추진제), 밀폐 시 압력 급상승</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>폭굉 (Detonation)</strong></td>
+            <td class="center">초음속 (1,500~9,000 m/s)</td>
+            <td class="center">충격파 (Shock Wave)</td>
+            <td>주로 폭약, 극심한 국부 파괴력(맹도)</td>
+          </tr>
+        
+      </tbody>
+    </table>
+    <div class="box blue">
+      <strong>폭발의 물리적 효과 및 화공품·성능시험 핵심</strong>
+      <ul>
+        <li>폭풍압(Blast): 초고압 정압파 직후 부압(흡입파) 발생 → 구조물 붕괴 및 인체 장기 손상</li><li>파편(Fragmentation): 1차 파편(용기 자체) + 2차 파편(유리·콘크리트 등 주변물) 고속 비산</li><li>열·화염(Thermal): 순간 고온 화염에 의한 화상 및 2차 화재 유발</li><li>지반 진동·소음: 주변 구조물 균열 및 청각 손상</li>
+        <li>뇌관 4대 분류: 공업뇌관(도화선 열), 전기뇌관(전류 발열·순발/MS/DS), 비전기뇌관(충격튜브·정전기/RF 안전), 전자뇌관(IC칩 정밀 시차·양방향 진단)</li><li>성능시험 목적: 폭속시험(전파속도), 맹도시험(헤스 납주·파괴력), 위력시험(트라우츨 연주·팽창력), 감도시험(낙추·마찰·순폭), 안정도시험(아벨 내열), 전기적 안전점검(전용 초저전류 계측기 도통·저항 확인)</li>
+      </ul>
+    </div>
+
+    <h3>2-3. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준 (10점)</h3>
+    <div class="grid-2">
+      
+        <div class="box">
+          <strong>1. 화약류 저장 기준</strong>
+          <ul><li>저장소 구분: 1·2·3급 저장소, 수중·실탄·꽃불류·간이저장소 등 용도·저장량별 구분</li><li>보안거리: 저장량 및 제1~4종 보안물건(문화재·학교·병원·주택·도로 등)과의 법정 안전거리 확보</li><li>안전 설비: 피뢰설비(낙뢰 방지), 방폭벽/흙둑, 울타리, 경보·소화설비 설치 및 정기 점검</li><li>분리 저장 원칙: 화약·폭약과 뇌관류는 순폭 방지를 위해 원칙적 분리 보관, 화기 엄금, 정전기 방지 조치</li></ul>
+        </div>
+      
+        <div class="box">
+          <strong>2. 화약류 운반 기준 (시행령·시행규칙)</strong>
+          <ul><li>신고 및 차량: 기준 수량 초과 시 관할 경찰서장 신고. 적합 자동차 이용(이륜차·택시 불가), '화약' 표지·적색 기/등화 부착</li><li>인원 배치: 경계요원 탑승 의무, 운반거리 200km 이상 시 예비 운전자 1명 이상 동승 의무</li><li>차간 안전거리: 운반 차량 간 주행 시 100m 이상, 주차 시 50m 이상 유지</li><li>취급 수칙: 폭약·뇌관 혼적 금지, 상하차 시 원동기 정지·제동장치 작동, 철제 갈고리·철물 신발 및 화기 금지</li></ul>
+        </div>
+      
+        <div class="box">
+          <strong>3. 화약류 사용·발파 기술상의 기준</strong>
+          <ul><li>보안책임자 지휘: 화약류관리보안책임자 감독. 300kg 이상 대발파는 1급 책임자가 직접 계획·지휘</li><li>현장 운반: 전용 비전도성 용기 사용, 폭약과 뇌관 분리 운반</li><li>전기발파 안전: 누설전류·정전기·무선전파(RF) 영향 사전 차단, 경계원 배치·경고신호·대피 완료 후 점화</li><li>발파 후 확인: 유해가스 환기 및 불발·지연발파 대비 법정 대기시간 준수 후 점검, 불발탄 임의 굴착·재천공 엄금</li></ul>
+        </div>
+      
+        <div class="box">
+          <strong>4. 화약류 폐기 기술상의 기준 (시행규칙 제30조의2)</strong>
+          <ul><li>사전 신고: 관할 경찰서장에게 폐기 일시·장소·수량·방법 사전 신고(위험 시 중지·보완 명령 가능)</li><li>분할 처리 원칙: 소각(연소)·폭발 폐기 시 대량 일괄 처리 금지, 소량씩 분할하여 안전거리·풍향 확인 후 처리</li><li>수용성 처리: 니트로에스텔 등 비수용성 고성능 폭약이 없는 질산염·과염소산염계 수용성 화약류는 물에 충분히 녹여 안전하게 희석 폐기</li><li>사후 확인: 폐기 완료 후 잔류 미폭·불완전 연소물 철저 확인</li></ul>
+        </div>
+      
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>3. 제1과정 ③ 회로 이론 (10점)</h2>
+    <h3>3-1. 전기전자 기본 법칙</h3>
+    <table>
+      <thead>
+        <tr><th style="width:18%;">법칙</th><th style="width:22%;">공식</th><th>핵심 구술 설명</th></tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td class="center"><strong>옴의 법칙</strong></td>
+            <td class="center"><span class="formula">V = I × R</span></td>
+            <td>전류(I)는 전압(V)에 비례, 저항(R)에 반비례</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>전력 / 발열</strong></td>
+            <td class="center"><span class="formula">P = VI = I²R</span></td>
+            <td>소비전력(W). 줄의 법칙(Q = I²Rt)으로 전류 제곱에 비례해 발열</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>직렬 저항</strong></td>
+            <td class="center"><span class="formula">R = R₁ + R₂</span></td>
+            <td>전류 일정, 전압 분배. 1곳 단선 시 전체 차단</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>병렬 저항</strong></td>
+            <td class="center"><span class="formula">1/R = 1/R₁ + 1/R₂</span></td>
+            <td>전압 일정, 전류 분배. 합성저항은 최소 저항보다 작아짐</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>키르히호프</strong></td>
+            <td class="center"><span class="formula">KCL / KVL</span></td>
+            <td>제1(전류): 분기점 유입=유출 / 제2(전압): 폐회로 기전력=전압강하</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>플레밍 왼손</strong></td>
+            <td class="center"><span class="formula">F(엄)-B(검)-I(중)</span></td>
+            <td>자기장 내 통전 도선이 받는 힘(F) → 전동기(모터) 원리</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>플레밍 오른손</strong></td>
+            <td class="center"><span class="formula">v(엄)-B(검)-I(중)</span></td>
+            <td>자기장 내 도선 운동 시 유도전류(I) → 발전기 원리</td>
+          </tr>
+        
+          <tr>
+            <td class="center"><strong>패러데이 유도</strong></td>
+            <td class="center"><span class="formula">e = -N(dΦ/dt)</span></td>
+            <td>자속 변화율에 비례해 유도기전력 발생 (전자파 유도 주의 근거)</td>
+          </tr>
+        
+      </tbody>
+    </table>
+
+    <h3>3-2. 일반 전자 회로 구성요소</h3>
+    <div class="grid-2">
+      
+        <div class="box blue">
+          <strong>1. 전자 스위치 및 센서류</strong>
+          <ul><li>접점 구분: NO(Normally Open, 평상시 열림·동작 시 닫힘) / NC(Normally Closed, 평상시 닫힘·동작 시 열림)</li><li>기계식: 푸시버튼, 토글, 슬라이드, 마이크로 스위치(미세 힘·변위로 정밀 접점 전환)</li><li>물리량 감지: 리드 스위치(자석 접근 시 접점 동작), 틸트(기울기) 스위치, 진동 센서, 광센서(CdS·포토트랜지스터), 온도 센서(서미스터)</li></ul>
+        </div>
+      
+        <div class="box blue">
+          <strong>2. 정류소자 (다이오드, Diode)</strong>
+          <ul><li>PN 접합 원리: 순방향 바이어스(애노드+, 캐소드-)에서 도통, 역방향에서 차단</li><li>주요 기능: 교류(AC) → 직류(DC) 변환(정류 작용), 역전압·역전류로부터 회로 보호</li><li>응용 소자: 브리지 다이오드(전파 정류), 제너 다이오드(역방향 항복전압 이용 정전압 유지), LED(발광 다이오드)</li></ul>
+        </div>
+      
+        <div class="box blue">
+          <strong>3. 트랜지스터 (Transistor, BJT / FET)</strong>
+          <ul><li>구조 (BJT): NPN형 / PNP형, 3단자 — 베이스(B), 컬렉터(C), 이미터(E)</li><li>스위칭 작용: 차단(Cut-off, OFF)과 포화(Saturation, ON) 상태를 이용해 미세 입력 신호로 부하 전류를 ON/OFF 제어</li><li>증폭 작용: 작은 베이스 전류 변화로 큰 컬렉터 전류를 비례 제어</li></ul>
+        </div>
+      
+        <div class="box blue">
+          <strong>4. 릴레이(Relay) · 커패시터(Capacitor) · 저항</strong>
+          <ul><li>릴레이: 전자석 코일에 소전류를 인가해 기계적 접점을 개폐하는 전자기 스위치(제어 회로와 주 부하 회로 절연)</li><li>커패시터(축전기): 전하 충·방전 소자. DC 차단·AC 통과, RC 시정수(τ = R·C)를 통한 지연·필터·전압 평활 기능</li><li>저항(Resistor): 전류 제한 및 전압 분배 (4색띠: 흑0 갈1 적2 등3 황4 녹5 청6 자7 회8 백9)</li></ul>
+        </div>
+      
+    </div>
+  </section>
+
+  <section>
+    <h2>4. 제2과정 실습·구술 안전 수칙 및 평가 전략 (50점 / 10분)</h2>
+    <div class="grid-2">
+      <div class="box">
+        <strong>10분 타임라인 전략</strong>
+        <ul>
+          <li><strong>00:00 ~ 01:00 (1분) [실습준비 · 5점]:</strong> 지시 조건 정확히 파악 → 필요한 교보재·소자 신속 선별 → 접지·안전 복장/무선기기 차단 구술 확인</li><li><strong>01:00 ~ 05:00 (4분) [회로 구성 · 20점]:</strong> 요구 회로 정확히 구성 → 무전원 상태에서 테스터기 레인지 확인 후 단선·단락·이상 유무 검증</li><li><strong>05:00 ~ 09:00 (4분) [기폭약포 등 · 20점]:</strong> 정전기 접지·안전수칙 최우선 준수 → 교보재 규정 절차 확인 → 최종 완성도 점검</li><li><strong>09:00 ~ 10:00 (1분) [처리 절차 구술 · 5점]:</strong> 안전 최우선 원칙 → 처리 방법 2가지 이상(원격 무력화·현장 처리·이송 처리) → 2차 확인·증거보존</li>
+        </ul>
+      </div>
+      <div class="box blue">
+        <strong>공통 안전·감점 방지 체크리스트</strong>
+        <ul>
+          <li>☐ 작업 전 정전기 방지 조치(접지, 제전 복장/매트 확인) 및 구술 습관화</li><li>☐ 시험장 주변 무선기기(휴대전화·무전기) 전원 차단 및 RF 이격 원칙 확인</li><li>☐ 지시된 실습 조건(요구 기능·시간 제한)을 1분 내 정확히 파악</li><li>☐ 교보재·부품의 외관 손상·단선·단자 이상 유무 사전 점검</li><li>☐ 디지털 멀티미터(테스터기) 사용 전 레인지(Ω/도통/DC V) 및 프로브 영점 확인</li><li>☐ 저항·도통 측정은 반드시 무전원(전원 분리) 상태에서 수행</li><li>☐ 전원 연결·최종 확인은 모든 구성과 안전 점검 완료 후 마지막 단계에서 수행</li><li>☐ 실제 전기뇌관 도통 확인은 일반 테스터기가 아닌 전용 초저전류 안전 계측기만 사용한다는 안전 원칙 숙지</li><li>☐ 실습 종료 후 작업대 정돈 및 잔여 부품/전원 안전 분리 확인</li><li>☐ 제2과정 마지막 1분 구술: 폭발물 처리(무력화) 방법 최소 2가지 이상 45초 내 명확히 답변</li>
+        </ul>
+      </div>
+    </div>
+    <h3>4-2. 제2과정 ④ 처리 절차 구술 모범 스크립트 (1분 / 5점)</h3>
+    <div class="box">
+      <p style="margin:0 0 6px;"><strong>[1단계 · 원칙 및 사전조치]</strong> 폭발물 처리의 최우선 원칙은 인명 피해 최소화 및 현장 안전 확보입니다. 초동 통제선 설정과 주민 대피를 완료한 뒤, EOD 로봇 및 휴대용 X-ray 등 원격 장비를 활용해 대원 노출 없이 정찰·식별을 우선 실시합니다.</p>
+      <p style="margin:0 0 4px;"><strong>[2단계 · 처리(무력화) 방법 제시 — 최소 2가지 이상]</strong></p>
+      <ul><li>① 원격 무력화 (Remote Render Safe / Disruption): EOD 로봇 등 원격 수단을 이용해 대원이 직접 접근하지 않고 안전거리 밖에서 폭발물의 작동 연쇄 기능을 물리적으로 차단·무력화하는 방식 (인명 노출 최소화)</li><li>② 현장 통제 폭발 처리 (Disposal in Place): 장치 상태가 극도로 불안정하여 이동 시 작동 위험이 큰 경우, 주변 완전 대피 및 방호벽·차폐 조치를 완료한 뒤 현장에서 통제 하에 안전하게 폭발 소멸시키는 방식</li><li>③ 안전지대 이동 후 처리 (Removal to Safe Area): 도심 밀집 구역이나 국가중요시설 내부 등 현장 처리 시 2차 피해가 막대한 경우, 원격 수거 장비와 방폭 수송 용기(방폭통·처리차량)로 안전 처리장으로 이송해 최종 처리하는 방식</li></ul>
+      <p style="margin:4px 0 0;"><strong>[3단계 · 사후 조치 및 보고]</strong> 처리 완료 후에는 2차 폭발물 및 잔여 위험 요소가 없는지 재확인(All Clear)하고, 과학수사·감식을 위한 증거물을 보존한 뒤 지휘부에 최종 보고합니다.</p>
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>5. 구술 예상문제 핵심 Q&amp;A (시험 직전 회독용)</h2>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q1. [배경지식] 급조폭발물(IED)의 정의와 학술적 5대 구성요소는 무엇인가요?</div>
+        <div class="qa-a">A. 정규 군용·상용 제품이 아닌 구하기 쉬운 재료·부품·화약류 등을 비정형 조합해 살상·파괴·공포를 유발하는 불법 폭발 장치입니다. 5대 개념 요소는 ① 전원 ② 스위치(작동장치) ③ 기폭장치 ④ 주장약 ⑤ 용기입니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q2. [배경지식] IED 작동(스위치) 방식의 대테러 3대 분류는 무엇인가요?</div>
+        <div class="qa-a">A. ① 지령식(Command: 원격·유선 등 테러범이 직접 작동) ② 피해자 작동식(Victim-Operated: 접촉·개봉·이동 등 표적 행동으로 작동) ③ 시한식(Time: 타이머·지연 장치로 일정 시간 후 작동)으로 분류합니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q3. [배경지식] 1995년 오클라호마시티 테러의 특징과 대테러 시사점은?</div>
+        <div class="qa-a">A. 대형 차량(VBIED)을 이용해 연방청사 전면에서 폭발, 건물 붕괴로 168명이 사망한 사건입니다. 시사점은 국가중요시설의 차량 접근 통제(볼라드·안전거리) 강화와 비료 등 전구물질 대량 유통 관리의 중요성입니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q4. [배경지식] 2013년 보스턴 마라톤 폭탄 테러의 특징과 경찰 EOD 시사점은?</div>
+        <div class="qa-a">A. 대규모 야외 행사 결승선 관중 밀집 구역에 배낭으로 위장된 2개의 장치가 시차를 두고 폭발해 파편상 위주의 다수 부상자가 발생했습니다. 행사 전 안전검측(Sweep), 방치물 감시, 2차 폭발 대비 현장 통제와 응급 공조가 핵심 시사점입니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q5. [배경지식] 2005년 런던 7·7 지하철 테러가 주는 지하 공간 대응 시사점은?</div>
+        <div class="qa-a">A. 밀폐된 지하철에서 폭발이 발생하면 폭풍압 반사·증폭, 유독연기, 통신 두절, 대피 혼란이 극심합니다. 따라서 밀폐공간 다기관 합동 지휘체계, 비상 통신망, 신속한 환기·대피 유도 프로토콜이 필수입니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q6. [배경지식] 국내 연세대 텀블러 폭발(2017)·인천공항 의심물체(2016) 사건의 시사점은?</div>
+        <div class="qa-a">A. 일상용품·택배 위장 위험성 및 국가중요시설 취약구역 관리 필요성을 보여줍니다. 시민 대상 '의심물체 임의 개봉 금지·즉시 신고' 홍보와, 모의 폭발물이라도 실폭발물로 간주하는 원칙적 EOD 초동조치가 핵심입니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q7. [화약학·법령] 총포화약법상 화약류의 3대 분류와 각각의 대표 특징은?</div>
+        <div class="qa-a">A. ① 화약(추진성, 폭연 특성: 흑색·무연화약) ② 폭약(파괴성, 폭굉 특성: 기폭약 및 TNT·다이너마이트·ANFO 등 2차 폭약) ③ 화공품(화약·폭약 가공품: 각종 뇌관, 도폭선, 도화선, 실탄, 연화 등)으로 나뉩니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q8. [화약학·법령] 폭연(Deflagration)과 폭굉(Detonation)의 핵심 차이는?</div>
+        <div class="qa-a">A. 폭연은 아음속(수~수백 m/s)으로 열전도·대류에 의해 반응이 전파되며 주로 화약(추진제)의 특성입니다. 폭굉은 초음속(1,500~9,000 m/s)으로 충격파에 의해 전파되며 주로 폭약의 특성으로 국부 파괴력(맹도)이 극심합니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q9. [화약학·법령] 폭발 시 발생하는 주요 물리적 효과 4가지는?</div>
+        <div class="qa-a">A. ① 폭풍압(정압 충격파 + 직후 부압 흡입파) ② 파편(1차 용기 파편 + 2차 주변 구조물 파편) ③ 열·화염 효과(화상 및 2차 화재) ④ 지반 진동 및 소음입니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q10. [화약학·법령] 뇌관의 작동 에너지원별 4가지 종류와 비전기/전자뇌관의 장점은?</div>
+        <div class="qa-a">A. 공업뇌관(도화선 열), 전기뇌관(전류 발열), 비전기뇌관(충격튜브 충격파), 전자뇌관(IC 칩 제어)이 있습니다. 비전기뇌관은 정전기·무선전파(RF)에 의한 오폭 위험이 매우 낮고, 전자뇌관은 밀리초 단위 정밀 시차와 양방향 진단이 장점입니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q11. [화약학·법령] 화약류 주요 성능시험(폭속·맹도·위력·감도·안정도)의 목적은?</div>
+        <div class="qa-a">A. 폭속(폭굉 속도 측정), 맹도(헤스 납주 압축·순간 파괴력), 위력(트라우츨 연주·총 팽창 일량), 감도(낙추·마찰·순폭으로 취급 안전성 확인), 안정도(아벨 내열시험 등 저장 중 분해·자연발화 위험 평가)입니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q12. [화약학·법령] 총포화약법상 화약류 운반 시 주요 안전 기준(차량·예비운전자·차간거리)은?</div>
+        <div class="qa-a">A. 이륜차·택시 불가(적합 자동차 사용), 경계요원 탑승, 200km 이상 운반 시 예비 운전자 1명 이상 동승, 차량 간 안전거리는 주행 시 100m 이상·주차 시 50m 이상입니다. 폭약과 뇌관 혼적 금지 및 화기·철물 도구 사용이 금지됩니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q13. [화약학·법령] 총포화약법상 화약류 저장소 관리 및 대발파(300kg 이상) 기준은?</div>
+        <div class="qa-a">A. 저장소는 보안물건과의 법정 보안거리 확보, 피뢰·소화·경보설비 설치, 화약·폭약과 뇌관류 분리 저장이 원칙입니다. 300kg 이상 대발파는 1급 화약류관리보안책임자가 직접 계획·지휘해야 합니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q14. [화약학·법령] 총포화약법 시행규칙상 화약류 폐기 시 지켜야 할 기술상의 기준은?</div>
+        <div class="qa-a">A. 관할 경찰서장에게 일시·장소·수량·방법을 사전 신고해야 합니다. 소각·폭발 폐기 시에는 대량 일괄 처리를 금지하고 소량씩 분할 처리하며, 니트로에스텔이 없는 질산염계 수용성 화약류는 물에 충분히 녹여 희석 처리할 수 있습니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q15. [회로이론] 옴의 법칙과 직렬·병렬 저항 연결 시 전류·전압 특성을 설명하세요.</div>
+        <div class="qa-a">A. 옴의 법칙은 V = I·R입니다. 직렬 연결은 전류가 동일하고 전압이 분배되며 합성저항은 합(R1+R2)입니다. 병렬 연결은 전압이 동일하고 전류가 분배되며 합성저항의 역수가 각 저항 역수의 합(1/R = 1/R1 + 1/R2)으로 가장 작은 저항보다 작아집니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q16. [회로이론] 플레밍의 왼손 법칙과 오른손 법칙의 차이와 적용 원리는?</div>
+        <div class="qa-a">A. 왼손 법칙(엄지 힘 F, 검지 자기장 B, 중지 전류 I)은 자기장 속 통전 도선이 받는 힘의 방향으로 '전동기(모터)'의 원리입니다. 오른손 법칙(엄지 운동 v, 검지 자기장 B, 중지 유도전류 I)은 '발전기'의 전자기 유도 원리입니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q17. [회로이론] 다이오드(정류소자)의 동작 원리와 주요 역할은 무엇인가요?</div>
+        <div class="qa-a">A. P형과 N형 반도체 접합(PN 접합)으로, 순방향 바이어스(애노드+, 캐소드-)에서 전류를 통과시키고 역방향에서는 차단합니다. 교류(AC)를 직류(DC)로 바꾸는 정류 작용과 역전류 방지 회로 보호 역할을 합니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q18. [회로이론] 트랜지스터(BJT)의 3단자와 2대 핵심 작용(스위칭·증폭)을 설명하세요.</div>
+        <div class="qa-a">A. NPN/PNP형이 있으며 베이스(B), 컬렉터(C), 이미터(E) 3단자로 구성됩니다. 베이스의 미세한 입력 신호로 컬렉터-이미터 간 큰 전류를 비례 제어하는 '증폭 작용'과, 차단(OFF)·포화(ON) 영역을 이용한 '스위칭 작용'을 수행합니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q19. [회로이론] 스위치의 NO/NC 접점과 리드 스위치·릴레이의 원리는?</div>
+        <div class="qa-a">A. NO(Normally Open)는 평상시 열려 있다가 작동 시 닫히고, NC(Normally Closed)는 평상시 닫혀 있다가 작동 시 열립니다. 리드 스위치는 자석 접근 시 자기력으로 접점이 동작하며, 릴레이는 전자석 코일에 소전류를 흘려 별도 부하 회로의 접점을 개폐합니다.</div>
+      </div>
+    
+      <div class="qa-item">
+        <div class="qa-q">Q20. [처리절차] [제2과정 구술 1분] 급조폭발물 처리(무력화) 방법 최소 2가지 이상을 제시하세요.</div>
+        <div class="qa-a">A. 인명 안전 최우선 원칙 하에 통제선·대피·원격 정찰(로봇·X-ray) 후 현장 여건에 따라 선택합니다. ① 원격 무력화: EOD 로봇 등 원격 장비로 대원 접근 없이 작동 기능을 물리적으로 차단 ② 현장 통제 폭발 처리: 이동 불가·극도 불안정 시 대피·차폐 후 현장 소멸 ③ 안전지대 이동 후 처리: 도심·중요시설 내 2차 피해 우려 시 방폭 수송 용기로 안전 처리장 이송 후 처리. 완료 후 2차 위험 재확인 및 증거 보존·보고합니다.</div>
+      </div>
+    
+  </section>
+
+  
+</body>
+</html>
