@@ -384,7 +384,7 @@ function buildMarkdown(d) {
   if (d.customMaterials && d.customMaterials.length > 0) {
     lines.push("---");
     lines.push("");
-    lines.push("## 6. 추가 정리 자료");
+    lines.push("## 6. 나만의 노트");
     lines.push("");
     d.customMaterials.forEach((m, idx) => {
       lines.push(`### ${idx + 1}. [${m.category}] ${m.title}`);
@@ -430,7 +430,7 @@ function buildPrintHtml(d) {
       ? `
     <div class="page-break"></div>
     <section>
-      <h2>6. 추가 정리 자료</h2>
+      <h2>6. 나만의 노트</h2>
       ${d.customMaterials
         .map(
           (m, i) => `
@@ -1311,7 +1311,7 @@ function buildWebHtml(d) {
         <div class="search-box">
           <input type="text" id="globalSearch" placeholder="키워드 검색 (폭굉, 200km...)" />
         </div>
-        <button class="btn btn-primary" onclick="openTab('sync-tab')">✏️ 자료 추가</button>
+        <button class="btn btn-primary" onclick="openTab('sync-tab')">📓 나만의 노트</button>
         <a class="btn" href="./EOD_실기시험_대비정리.pdf" target="_blank" title="PDF 교안 열기">📄 PDF</a>
         <button class="btn" id="themeToggle" title="라이트/다크 전환">🌓</button>
       </div>
@@ -1321,8 +1321,8 @@ function buildWebHtml(d) {
       <button class="tab-btn" data-tab="part1-exp">⚖️ 1과정 ② 화약학·법령</button>
       <button class="tab-btn" data-tab="part1-cir">⚡ 1과정 ③ 회로이론</button>
       <button class="tab-btn" data-tab="part2-prac">🛡️ 2과정 실습·구술</button>
+      <button class="tab-btn" data-tab="sync-tab">📓 나만의 노트 · 동기화</button>
       <button class="tab-btn" data-tab="qa-tab">🧠 구술 Q&amp;A</button>
-      <button class="tab-btn" data-tab="sync-tab">☁️ 자료 추가 · 동기화</button>
       <button class="tab-btn" data-tab="score-ref">📋 채점표 (참고용)</button>
     </nav>
   </header>
@@ -1509,67 +1509,16 @@ function buildWebHtml(d) {
       </div>
     </section>
 
-    <!-- TAB 5: Q&A ONLY -->
-    <section id="qa-tab" class="tab-panel">
-      <div class="card">
-        <h2>
-          <span>🧠 구술 예상문제 플래시카드</span>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <span class="badge green" id="fcProgressBadge">암기 0 / 0</span>
-            <button class="btn btn-sm btn-primary" onclick="openEditorForm('flashcard')">+ Q&amp;A 추가</button>
-          </div>
-        </h2>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-          <select id="fcCategory" style="width:auto; min-width:155px;" onchange="renderFlashcard(); renderQaList();">
-            <option value="all">전체 영역</option>
-            <option value="배경지식">① 배경지식</option>
-            <option value="화약학·법령">② 화약학·법령</option>
-            <option value="회로이론">③ 회로 이론</option>
-            <option value="처리절차">④ 처리절차</option>
-          </select>
-          <button class="btn btn-sm" onclick="shuffleFlashcards()">🔀 섞기</button>
-          <button class="btn btn-sm" onclick="resetMastered()">암기 기록 초기화</button>
-        </div>
-        <div class="progress-track" style="margin-bottom:12px;"><div class="progress-fill" id="fcProgressBar"></div></div>
-        <div class="fc-container" id="fcCard" onclick="toggleFlashcardAnswer()">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="badge" id="fcTag">영역</span>
-              <span style="font-size:12px; color:var(--text-muted);" id="fcCounter">1 / 1</span>
-            </div>
-            <div class="fc-q" id="fcQuestion"></div>
-            <div class="fc-a" id="fcAnswer"></div>
-          </div>
-          <div style="font-size:11.5px; color:var(--text-muted); margin-top:12px;">💡 카드를 누르면 모범 답변이 열립니다.</div>
-        </div>
-        <div style="display:flex; justify-content:space-between; gap:8px; margin-top:12px; flex-wrap:wrap;">
-          <div style="display:flex; gap:6px;">
-            <button class="btn" onclick="prevFlashcard()">◀ 이전</button>
-            <button class="btn" onclick="nextFlashcard()">다음 ▶</button>
-          </div>
-          <button class="btn btn-primary" id="fcMasterBtn" onclick="toggleMastered()">✅ 암기 완료</button>
-        </div>
-      </div>
-
-      <div class="card searchable">
-        <h2>
-          <span>📖 전체 구술 Q&amp;A 한눈에 보기</span>
-          <span class="badge blue" id="qaListCountBadge">0문항</span>
-        </h2>
-        <div id="qaListContainer"></div>
-      </div>
-    </section>
-
-    <!-- TAB 6: DIRECT ADD & GITHUB SYNC ONLY -->
+    <!-- TAB 5: MY NOTES & GITHUB SYNC -->
     <section id="sync-tab" class="tab-panel">
       <div class="grid-2">
         <div class="card" id="editorAnchor">
           <h2>
-            <span>☁️ 웹에서 바로 자료 추가 · GitHub 동기화</span>
+            <span>📓 나만의 노트 · 동기화</span>
             <span class="badge" id="ghConnBadge">미연결</span>
           </h2>
           <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">
-            명령어 없이 여기서 바로 추가하고 <strong>[☁️ GitHub 저장]</strong>을 누르면 휴대폰과 PC에 자동 동기화됩니다.
+            직접 편하게 적고 <strong>[☁️ GitHub 저장]</strong>을 누르거나, AI에게 요청해 채워 넣은 내용을 휴대폰과 PC에서 함께 볼 수 있습니다.
           </p>
 
           <!-- GitHub Token Config Accordion -->
@@ -1593,17 +1542,18 @@ function buildWebHtml(d) {
 
           <!-- Add Form Type Tabs -->
           <div class="sub-tabs" id="editorFormTabs">
-            <button class="sub-tab active" data-form="material" onclick="switchEditorForm('material')">📝 학습 노트</button>
+            <button class="sub-tab active" data-form="material" onclick="switchEditorForm('material')">📓 나만의 노트</button>
             <button class="sub-tab" data-form="flashcard" onclick="switchEditorForm('flashcard')">🧠 구술 Q&amp;A</button>
             <button class="sub-tab" data-form="case" onclick="switchEditorForm('case')">📰 사건 사례</button>
           </div>
 
-          <!-- Form 1: Custom Material -->
+          <!-- Form 1: Custom Material (My Notes) -->
           <div id="form-material" class="editor-form">
             <div class="grid-2" style="gap:8px; margin-bottom:8px;">
               <div>
                 <label class="field-label">분류</label>
                 <select id="matCat">
+                  <option value="나만의 노트">📓 자유 노트</option>
                   <option value="배경지식">1과정 ① 배경지식</option>
                   <option value="화약학·법령">1과정 ② 화약학·법령</option>
                   <option value="회로이론">1과정 ③ 회로이론</option>
@@ -1613,18 +1563,21 @@ function buildWebHtml(d) {
               </div>
               <div>
                 <label class="field-label">제목</label>
-                <input type="text" id="matTitle" placeholder="예: 총포화약법 암기 수치 정리" />
+                <input type="text" id="matTitle" placeholder="예: 시험 직전 핵심 암기 정리" />
               </div>
             </div>
             <div style="margin-bottom:8px;">
-              <label class="field-label">핵심 요약 (선택)</label>
-              <input type="text" id="matSummary" placeholder="한 줄 요약" />
+              <label class="field-label">한 줄 요약 (선택)</label>
+              <input type="text" id="matSummary" placeholder="핵심 요약 또는 메모" />
             </div>
             <div style="margin-bottom:10px;">
-              <label class="field-label">세부 내용 (줄바꿈마다 항목으로 정리됨)</label>
-              <textarea id="matPoints" placeholder="예:&#10;운반거리 200km 이상 예비운전자 1명&#10;주행 100m, 주차 50m 차간거리"></textarea>
+              <label class="field-label">내용 (줄바꿈마다 항목으로 깔끔하게 정리됨)</label>
+              <textarea id="matPoints" placeholder="자유롭게 적어두세요.&#10;줄을 바꾸면 항목별로 깔끔하게 표시됩니다."></textarea>
             </div>
-            <button class="btn btn-primary" onclick="addMaterialAndSync()">☁️ 노트 추가 &amp; GitHub 저장</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button class="btn btn-primary" id="matSubmitBtn" onclick="addMaterialAndSync()">☁️ 노트 저장 &amp; GitHub 동기화</button>
+              <button class="btn btn-sm" id="matCancelEditBtn" style="display:none;" onclick="cancelEditMaterial()">수정 취소</button>
+            </div>
           </div>
 
           <!-- Form 2: Flashcard -->
@@ -1673,13 +1626,64 @@ function buildWebHtml(d) {
           <div id="syncStatusBox" class="sync-status"></div>
         </div>
 
-        <div class="card">
-          <h2><span>📎 추가된 학습 노트 관리</span><span class="badge blue" id="customCountBadge">0건</span></h2>
+        <div class="card searchable">
+          <h2><span>📚 나만의 노트 목록</span><span class="badge blue" id="customCountBadge">0건</span></h2>
           <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">
-            여기서 추가한 학습 노트는 첫 화면 상단과 PDF·Markdown 문서에도 함께 표시됩니다.
+            직접 적거나 AI에게 요청해 추가한 나만의 노트가 여기에 정리되며, PDF·Markdown 문서에도 함께 수록됩니다.
           </p>
           <div id="customMaterialsManageList"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Q&A ONLY -->
+    <section id="qa-tab" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>🧠 구술 예상문제 플래시카드</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="badge green" id="fcProgressBadge">암기 0 / 0</span>
+            <button class="btn btn-sm btn-primary" onclick="openEditorForm('flashcard')">+ Q&amp;A 추가</button>
+          </div>
+        </h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          <select id="fcCategory" style="width:auto; min-width:155px;" onchange="renderFlashcard(); renderQaList();">
+            <option value="all">전체 영역</option>
+            <option value="배경지식">① 배경지식</option>
+            <option value="화약학·법령">② 화약학·법령</option>
+            <option value="회로이론">③ 회로 이론</option>
+            <option value="처리절차">④ 처리절차</option>
+          </select>
+          <button class="btn btn-sm" onclick="shuffleFlashcards()">🔀 섞기</button>
+          <button class="btn btn-sm" onclick="resetMastered()">암기 기록 초기화</button>
+        </div>
+        <div class="progress-track" style="margin-bottom:12px;"><div class="progress-fill" id="fcProgressBar"></div></div>
+        <div class="fc-container" id="fcCard" onclick="toggleFlashcardAnswer()">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge" id="fcTag">영역</span>
+              <span style="font-size:12px; color:var(--text-muted);" id="fcCounter">1 / 1</span>
+            </div>
+            <div class="fc-q" id="fcQuestion"></div>
+            <div class="fc-a" id="fcAnswer"></div>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:12px;">💡 카드를 누르면 모범 답변이 열립니다.</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:8px; margin-top:12px; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px;">
+            <button class="btn" onclick="prevFlashcard()">◀ 이전</button>
+            <button class="btn" onclick="nextFlashcard()">다음 ▶</button>
+          </div>
+          <button class="btn btn-primary" id="fcMasterBtn" onclick="toggleMastered()">✅ 암기 완료</button>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <h2>
+          <span>📖 전체 구술 Q&amp;A 한눈에 보기</span>
+          <span class="badge blue" id="qaListCountBadge">0문항</span>
+        </h2>
+        <div id="qaListContainer"></div>
       </div>
     </section>
 
@@ -1877,7 +1881,7 @@ function buildWebHtml(d) {
       const customList = appData.customMaterials || [];
       const bannerEl = document.getElementById("customMaterialsBanner");
       if (customList.length > 0) {
-        bannerEl.innerHTML = '<div class="card searchable" style="border-color: var(--green);"><h2><span>📎 추가 정리 자료</span><span class="badge green">' + customList.length + '건</span></h2>' +
+        bannerEl.innerHTML = '<div class="card searchable" style="border-color: var(--green);"><h2><span>📓 나만의 노트</span><div style="display:flex; gap:6px; align-items:center;"><span class="badge green">' + customList.length + '건</span><button class="btn btn-sm" onclick="openTab(\\'sync-tab\\')">노트 관리</button></div></h2>' +
           customList.map((m, i) => '<div class="law-box" style="border-left-color:var(--green);"><div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;"><strong>' + (i + 1) + '. [' + esc(m.category) + '] ' + esc(m.title) + '</strong>' + (m.source ? '<span class="badge blue">' + esc(m.source) + '</span>' : '') + '</div>' + (m.summary ? '<p style="font-size:13px; margin:5px 0;">' + esc(m.summary) + '</p>' : '') + (m.points && m.points.length ? '<ul class="clean" style="font-size:13px;">' + m.points.map(pt => '<li>' + esc(pt) + '</li>').join("") + '</ul>' : '') + '</div>').join("") +
           '</div>';
       } else {
@@ -2161,6 +2165,33 @@ function buildWebHtml(d) {
       }
     }
 
+    let editingMaterialIdx = null;
+
+    function editCustomMaterial(idx) {
+      const m = (appData.customMaterials || [])[idx];
+      if (!m) return;
+      editingMaterialIdx = idx;
+      switchEditorForm("material");
+      const catEl = document.getElementById("matCat");
+      if ([...catEl.options].some(o => o.value === m.category)) catEl.value = m.category;
+      else catEl.value = "나만의 노트";
+      document.getElementById("matTitle").value = m.title || "";
+      document.getElementById("matSummary").value = m.summary || "";
+      document.getElementById("matPoints").value = (m.points || []).join("\\n");
+      document.getElementById("matSubmitBtn").textContent = "☁️ 수정 내용 저장 & GitHub 동기화";
+      document.getElementById("matCancelEditBtn").style.display = "inline-flex";
+      document.getElementById("editorAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function cancelEditMaterial() {
+      editingMaterialIdx = null;
+      document.getElementById("matTitle").value = "";
+      document.getElementById("matSummary").value = "";
+      document.getElementById("matPoints").value = "";
+      document.getElementById("matSubmitBtn").textContent = "☁️ 노트 저장 & GitHub 동기화";
+      document.getElementById("matCancelEditBtn").style.display = "none";
+    }
+
     async function addMaterialAndSync() {
       const category = document.getElementById("matCat").value;
       const title = document.getElementById("matTitle").value.trim();
@@ -2169,6 +2200,26 @@ function buildWebHtml(d) {
       if (!title) { showSyncStatus("제목을 입력해 주세요.", "err"); return; }
       const points = pointsRaw ? pointsRaw.split("\\n").map(s => s.trim()).filter(Boolean) : [];
       if (!appData.customMaterials) appData.customMaterials = [];
+
+      if (editingMaterialIdx !== null && appData.customMaterials[editingMaterialIdx]) {
+        const prev = { ...appData.customMaterials[editingMaterialIdx] };
+        appData.customMaterials[editingMaterialIdx] = {
+          ...prev,
+          category,
+          title,
+          summary,
+          points,
+          source: new Date().toISOString().slice(0, 10)
+        };
+        const ok = await pushContentJsonToGitHub("Edit note: " + title);
+        if (ok) {
+          cancelEditMaterial();
+        } else {
+          appData.customMaterials[editingMaterialIdx] = prev;
+        }
+        return;
+      }
+
       appData.customMaterials.unshift({
         id: "m_" + Date.now(),
         category,
@@ -2177,20 +2228,18 @@ function buildWebHtml(d) {
         points,
         source: new Date().toISOString().slice(0, 10)
       });
-      const ok = await pushContentJsonToGitHub("Add study note: " + title);
+      const ok = await pushContentJsonToGitHub("Add note: " + title);
       if (ok) {
-        document.getElementById("matTitle").value = "";
-        document.getElementById("matSummary").value = "";
-        document.getElementById("matPoints").value = "";
+        cancelEditMaterial();
       } else {
         appData.customMaterials.shift();
       }
     }
 
     async function deleteCustomMaterial(idx) {
-      if (!confirm("이 학습 노트를 삭제하고 GitHub에도 반영할까요?")) return;
+      if (!confirm("이 노트를 삭제하고 GitHub에도 반영할까요?")) return;
       const removed = appData.customMaterials.splice(idx, 1)[0];
-      const ok = await pushContentJsonToGitHub("Delete study note: " + (removed ? removed.title : ""));
+      const ok = await pushContentJsonToGitHub("Delete note: " + (removed ? removed.title : ""));
       if (!ok && removed) {
         appData.customMaterials.splice(idx, 0, removed);
         renderAll();
@@ -2239,11 +2288,11 @@ function buildWebHtml(d) {
       const badge = document.getElementById("customCountBadge");
       if (badge) badge.textContent = list.length + "건";
       if (list.length === 0) {
-        el.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted); padding:10px 0;">아직 추가된 학습 노트가 없습니다. 위에서 바로 추가해 보세요!</div>';
+        el.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted); padding:10px 0;">아직 작성된 나만의 노트가 없습니다. 왼쪽에서 직접 적거나 AI에게 요청해 채워 넣어보세요!</div>';
         return;
       }
       el.innerHTML = list.map((m, idx) =>
-        '<div class="note-item"><div class="note-header"><div><span class="badge">' + esc(m.category) + '</span> <strong style="margin-left:4px;">' + esc(m.title) + '</strong></div><button class="btn btn-sm btn-danger" onclick="deleteCustomMaterial(' + idx + ')">삭제</button></div>' +
+        '<div class="note-item"><div class="note-header"><div><span class="badge">' + esc(m.category) + '</span> <strong style="margin-left:4px;">' + esc(m.title) + '</strong></div><div style="display:flex; gap:5px;"><button class="btn btn-sm" onclick="editCustomMaterial(' + idx + ')">✏️ 수정</button><button class="btn btn-sm btn-danger" onclick="deleteCustomMaterial(' + idx + ')">삭제</button></div></div>' +
         (m.summary ? '<div class="note-body" style="color:var(--text-muted); margin-bottom:4px;">' + esc(m.summary) + '</div>' : '') +
         (m.points && m.points.length ? '<ul class="clean" style="font-size:12.5px;">' + m.points.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>' : '') +
         '</div>'
