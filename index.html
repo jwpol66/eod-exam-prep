@@ -769,15 +769,15 @@
         <div class="card" id="editorAnchor">
           <h2>
             <span>📓 나만의 노트 · 동기화</span>
-            <span class="badge" id="ghConnBadge">미연결</span>
+            <span class="badge green" id="ghConnBadge">💾 이 기기 바로 저장</span>
           </h2>
           <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">
-            직접 편하게 적고 <strong>[☁️ GitHub 저장]</strong>을 누르거나, AI에게 요청해 채워 넣은 내용을 휴대폰과 PC에서 함께 볼 수 있습니다.
+            별도 설정 없이 바로 적고 <strong>[💾 저장]</strong>을 누르면 즉시 저장됩니다. <em>(PC↔휴대폰 자동 동기화가 필요할 때만 아래 선택 설정을 사용하세요.)</em>
           </p>
 
-          <!-- GitHub Token Config Accordion -->
+          <!-- GitHub Token Config Accordion (Optional) -->
           <details id="ghConfigDetails" style="background:var(--bg-soft); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:12px;">
-            <summary style="cursor:pointer; font-size:13px; font-weight:700;">🔑 GitHub 자동 저장 설정 (기기당 1회만 입력)</summary>
+            <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--text-muted);">🔑 (선택) PC↔휴대폰 GitHub 클라우드 동기화 설정</summary>
             <div style="margin-top:10px; display:grid; gap:8px;">
               <div style="font-size:12px; color:var(--text-muted);">
                 1) <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" style="color:var(--blue);">GitHub 토큰 생성 페이지</a> 접속<br/>
@@ -829,7 +829,7 @@
               <textarea id="matPoints" placeholder="자유롭게 적어두세요.&#10;줄을 바꾸면 항목별로 깔끔하게 표시됩니다."></textarea>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button class="btn btn-primary" id="matSubmitBtn" onclick="addMaterialAndSync()">☁️ 노트 저장 &amp; GitHub 동기화</button>
+              <button class="btn btn-primary" id="matSubmitBtn" onclick="addMaterialAndSync()">💾 노트 저장</button>
               <button class="btn btn-sm" id="matCancelEditBtn" style="display:none;" onclick="cancelEditMaterial()">수정 취소</button>
             </div>
           </div>
@@ -853,7 +853,7 @@
               <label class="field-label">모범 답변</label>
               <textarea id="newFcA" placeholder="구술할 핵심 키워드와 답변을 입력하세요."></textarea>
             </div>
-            <button class="btn btn-primary" onclick="addFlashcardAndSync()">☁️ Q&amp;A 추가 &amp; GitHub 저장</button>
+            <button class="btn btn-primary" onclick="addFlashcardAndSync()">💾 Q&amp;A 추가</button>
           </div>
 
           <!-- Form 3: Case -->
@@ -874,7 +874,7 @@
             <div style="margin-bottom:8px;"><label class="field-label">발생 개요</label><input type="text" id="caseOverview" placeholder="표적 및 사건 경위" /></div>
             <div style="margin-bottom:8px;"><label class="field-label">피해 양상</label><input type="text" id="caseDamage" placeholder="인명·시설 피해 규모" /></div>
             <div style="margin-bottom:10px;"><label class="field-label">대테러·EOD 시사점</label><textarea id="caseLessons" style="min-height:60px;" placeholder="현장 대응·예방 시사점"></textarea></div>
-            <button class="btn btn-primary" onclick="addCaseAndSync()">☁️ 사건 추가 &amp; GitHub 저장</button>
+            <button class="btn btn-primary" onclick="addCaseAndSync()">💾 사건 추가</button>
           </div>
 
           <div id="syncStatusBox" class="sync-status"></div>
@@ -1011,9 +1011,30 @@
     function loadUiState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            checklist: parsed.checklist || {},
+            mastered: parsed.mastered || {},
+            theme: parsed.theme || "dark",
+            localMaterials: parsed.localMaterials || [],
+            localFlashcards: parsed.localFlashcards || [],
+            localCases: parsed.localCases || []
+          };
+        }
       } catch (e) {}
-      return { checklist: {}, mastered: {}, theme: "dark" };
+      return { checklist: {}, mastered: {}, theme: "dark", localMaterials: [], localFlashcards: [], localCases: [] };
+    }
+    function getAllMaterials() {
+      const local = (uiState.localMaterials || []).map((m, i) => ({ ...m, _origin: "local", _idx: i }));
+      const remote = (appData.customMaterials || []).map((m, i) => ({ ...m, _origin: "remote", _idx: i }));
+      return [...local, ...remote];
+    }
+    function getAllCases() {
+      return [...(appData.part1Background.cases || []), ...(uiState.localCases || [])];
+    }
+    function getAllFlashcards() {
+      return [...(appData.flashcards || []), ...(uiState.localFlashcards || [])];
     }
     function saveUiState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(uiState)); } catch (e) {} }
     function esc(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -1052,7 +1073,7 @@
       renderCases();
     }
     function renderCases() {
-      const all = appData.part1Background.cases || [];
+      const all = getAllCases();
       const krList = all.filter(c => c.region === "국내");
       const abroadList = all.filter(c => c.region !== "국내");
       document.getElementById("cntKr").textContent = krList.length;
@@ -1132,7 +1153,7 @@
       document.getElementById("passRuleBox").innerHTML = "<strong>※ 불합격 기준:</strong> " + esc(appData.meta.passRule);
 
       // Custom materials banner on Tab 1
-      const customList = appData.customMaterials || [];
+      const customList = getAllMaterials();
       const bannerEl = document.getElementById("customMaterialsBanner");
       if (customList.length > 0) {
         bannerEl.innerHTML = '<div class="card searchable" style="border-color: var(--green);"><h2><span>📓 나만의 노트</span><div style="display:flex; gap:6px; align-items:center;"><span class="badge green">' + customList.length + '건</span><button class="btn btn-sm" onclick="openTab(\'sync-tab\')">노트 관리</button></div></h2>' +
@@ -1190,8 +1211,8 @@
         '<div class="law-box"><strong>' + esc(t.slot) + '</strong><br/><span class="badge">' + esc(t.badge) + '</span><p style="font-size:12.5px; margin:6px 0 0;">' + esc(t.desc) + '</p></div>'
       ).join("");
 
-      // Tab 5: Q&A & Tab 6: Manage List
-      fcOrder = [...appData.flashcards];
+      // Tab 5: My Notes & Tab 6: Q&A
+      fcOrder = [...getAllFlashcards()];
       renderFlashcard();
       renderQaList();
       renderCustomMaterialsManageList();
@@ -1268,20 +1289,22 @@
       document.getElementById("fcAnswer").textContent = card.a;
       const isMastered = !!uiState.mastered[card.id];
       document.getElementById("fcMasterBtn").textContent = isMastered ? "✅ 암기 완료 (해제)" : "⬜ 암기 완료";
-      const totalMastered = appData.flashcards.filter(c => uiState.mastered[c.id]).length;
-      document.getElementById("fcProgressBadge").textContent = "암기 " + totalMastered + " / " + appData.flashcards.length;
-      document.getElementById("fcProgressBar").style.width = ((totalMastered / appData.flashcards.length) * 100) + "%";
+      const allFc = getAllFlashcards();
+      const totalMastered = allFc.filter(c => uiState.mastered[c.id]).length;
+      document.getElementById("fcProgressBadge").textContent = "암기 " + totalMastered + " / " + allFc.length;
+      document.getElementById("fcProgressBar").style.width = ((totalMastered / Math.max(1, allFc.length)) * 100) + "%";
     }
     function toggleFlashcardAnswer() { document.getElementById("fcCard").classList.toggle("revealed"); }
     function nextFlashcard() { fcIndex++; renderFlashcard(); }
     function prevFlashcard() { fcIndex--; renderFlashcard(); }
-    function shuffleFlashcards() { fcOrder = [...appData.flashcards].sort(() => Math.random() - 0.5); fcIndex = 0; renderFlashcard(); }
+    function shuffleFlashcards() { fcOrder = [...getAllFlashcards()].sort(() => Math.random() - 0.5); fcIndex = 0; renderFlashcard(); }
     function toggleMastered() { const card = getFilteredFlashcards()[fcIndex]; if (!card) return; uiState.mastered[card.id] = !uiState.mastered[card.id]; saveUiState(); renderFlashcard(); }
     function resetMastered() { uiState.mastered = {}; saveUiState(); renderFlashcard(); }
 
     function renderQaList() {
       const cat = document.getElementById("fcCategory").value;
-      const list = cat === "all" ? appData.flashcards : appData.flashcards.filter(c => c.cat === cat);
+      const allFc = getAllFlashcards();
+      const list = cat === "all" ? allFc : allFc.filter(c => c.cat === cat);
       document.getElementById("qaListCountBadge").textContent = list.length + "문항";
       document.getElementById("qaListContainer").innerHTML = list.map((fc, i) =>
         '<div class="qa-list-item searchable">' +
@@ -1297,12 +1320,12 @@
       const badge = document.getElementById("ghConnBadge");
       const token = getGhToken();
       if (token) {
-        badge.textContent = "☁️ GitHub 연결됨";
+        badge.textContent = "☁️ GitHub 동기화 연결됨";
         badge.className = "badge green";
         document.getElementById("ghTokenInput").value = token;
       } else {
-        badge.textContent = "토큰 미설정";
-        badge.className = "badge";
+        badge.textContent = "💾 이 기기 바로 저장";
+        badge.className = "badge green";
       }
     }
     function showSyncStatus(msg, type) {
@@ -1419,12 +1442,13 @@
       }
     }
 
-    let editingMaterialIdx = null;
+    let editingTarget = null;
 
-    function editCustomMaterial(idx) {
-      const m = (appData.customMaterials || [])[idx];
+    function editCustomMaterial(origin, idx) {
+      const list = origin === "local" ? (uiState.localMaterials || []) : (appData.customMaterials || []);
+      const m = list[idx];
       if (!m) return;
-      editingMaterialIdx = idx;
+      editingTarget = { origin, idx };
       switchEditorForm("material");
       const catEl = document.getElementById("matCat");
       if ([...catEl.options].some(o => o.value === m.category)) catEl.value = m.category;
@@ -1432,17 +1456,17 @@
       document.getElementById("matTitle").value = m.title || "";
       document.getElementById("matSummary").value = m.summary || "";
       document.getElementById("matPoints").value = (m.points || []).join("\n");
-      document.getElementById("matSubmitBtn").textContent = "☁️ 수정 내용 저장 & GitHub 동기화";
+      document.getElementById("matSubmitBtn").textContent = "💾 수정 내용 저장";
       document.getElementById("matCancelEditBtn").style.display = "inline-flex";
       document.getElementById("editorAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function cancelEditMaterial() {
-      editingMaterialIdx = null;
+      editingTarget = null;
       document.getElementById("matTitle").value = "";
       document.getElementById("matSummary").value = "";
       document.getElementById("matPoints").value = "";
-      document.getElementById("matSubmitBtn").textContent = "☁️ 노트 저장 & GitHub 동기화";
+      document.getElementById("matSubmitBtn").textContent = "💾 노트 저장";
       document.getElementById("matCancelEditBtn").style.display = "none";
     }
 
@@ -1453,45 +1477,69 @@
       const pointsRaw = document.getElementById("matPoints").value.trim();
       if (!title) { showSyncStatus("제목을 입력해 주세요.", "err"); return; }
       const points = pointsRaw ? pointsRaw.split("\n").map(s => s.trim()).filter(Boolean) : [];
-      if (!appData.customMaterials) appData.customMaterials = [];
+      const today = new Date().toISOString().slice(0, 10);
+      const token = getGhToken();
 
-      if (editingMaterialIdx !== null && appData.customMaterials[editingMaterialIdx]) {
-        const prev = { ...appData.customMaterials[editingMaterialIdx] };
-        appData.customMaterials[editingMaterialIdx] = {
-          ...prev,
-          category,
-          title,
-          summary,
-          points,
-          source: new Date().toISOString().slice(0, 10)
-        };
-        const ok = await pushContentJsonToGitHub("Edit note: " + title);
-        if (ok) {
+      // Edit existing note
+      if (editingTarget) {
+        if (editingTarget.origin === "local") {
+          const prev = uiState.localMaterials[editingTarget.idx];
+          uiState.localMaterials[editingTarget.idx] = { ...prev, category, title, summary, points, source: today };
+          saveUiState();
+          renderAll();
           cancelEditMaterial();
-        } else {
-          appData.customMaterials[editingMaterialIdx] = prev;
+          showSyncStatus("✅ 이 기기에 수정 저장되었습니다!", "ok");
+          return;
         }
+        // Remote note edit
+        if (!token) {
+          // Clone edited version locally if no token
+          uiState.localMaterials.unshift({ id: "lm_" + Date.now(), category, title, summary, points, source: today });
+          saveUiState();
+          renderAll();
+          cancelEditMaterial();
+          showSyncStatus("✅ 이 기기에 수정본이 저장되었습니다!", "ok");
+          return;
+        }
+        const prev = { ...appData.customMaterials[editingTarget.idx] };
+        appData.customMaterials[editingTarget.idx] = { ...prev, category, title, summary, points, source: today };
+        const ok = await pushContentJsonToGitHub("Edit note: " + title);
+        if (ok) cancelEditMaterial();
+        else appData.customMaterials[editingTarget.idx] = prev;
         return;
       }
 
-      appData.customMaterials.unshift({
-        id: "m_" + Date.now(),
-        category,
-        title,
-        summary,
-        points,
-        source: new Date().toISOString().slice(0, 10)
-      });
-      const ok = await pushContentJsonToGitHub("Add note: " + title);
-      if (ok) {
+      // Add new note: if no GitHub token, save immediately to local device without error!
+      const newNote = { id: "m_" + Date.now(), category, title, summary, points, source: today };
+      if (!token) {
+        uiState.localMaterials.unshift(newNote);
+        saveUiState();
+        renderAll();
         cancelEditMaterial();
-      } else {
-        appData.customMaterials.shift();
+        showSyncStatus("✅ 이 기기에 바로 저장되었습니다! (브라우저를 닫아도 유지됩니다)", "ok");
+        return;
       }
+
+      if (!appData.customMaterials) appData.customMaterials = [];
+      appData.customMaterials.unshift(newNote);
+      const ok = await pushContentJsonToGitHub("Add note: " + title);
+      if (ok) cancelEditMaterial();
+      else appData.customMaterials.shift();
     }
 
-    async function deleteCustomMaterial(idx) {
-      if (!confirm("이 노트를 삭제하고 GitHub에도 반영할까요?")) return;
+    async function deleteCustomMaterial(origin, idx) {
+      if (!confirm("이 노트를 삭제할까요?")) return;
+      if (origin === "local") {
+        uiState.localMaterials.splice(idx, 1);
+        saveUiState();
+        renderAll();
+        showSyncStatus("🗑️ 이 기기에서 삭제되었습니다.", "info");
+        return;
+      }
+      if (!getGhToken()) {
+        showSyncStatus("⚠️ GitHub에 저장된 공용 노트를 삭제하려면 토큰 설정 또는 AI에게 삭제 요청을 해주세요.", "err");
+        return;
+      }
       const removed = appData.customMaterials.splice(idx, 1)[0];
       const ok = await pushContentJsonToGitHub("Delete note: " + (removed ? removed.title : ""));
       if (!ok && removed) {
@@ -1506,6 +1554,15 @@
       const a = document.getElementById("newFcA").value.trim();
       if (!q || !a) { showSyncStatus("질문과 모범 답변을 모두 입력해 주세요.", "err"); return; }
       const item = { id: "fc_" + Date.now(), cat, q, a };
+      if (!getGhToken()) {
+        uiState.localFlashcards.push(item);
+        saveUiState();
+        renderAll();
+        document.getElementById("newFcQ").value = "";
+        document.getElementById("newFcA").value = "";
+        showSyncStatus("✅ 구술 Q&A가 이 기기에 바로 추가되었습니다!", "ok");
+        return;
+      }
       appData.flashcards.push(item);
       const ok = await pushContentJsonToGitHub("Add Q&A flashcard: " + q.slice(0, 30));
       if (ok) {
@@ -1527,7 +1584,16 @@
       const damage = document.getElementById("caseDamage").value.trim();
       const lessons = document.getElementById("caseLessons").value.trim();
       if (!title || !overview) { showSyncStatus("사건명과 발생 개요를 입력해 주세요.", "err"); return; }
-      appData.part1Background.cases.push({ title, meta: meta || region, region, explosive, characteristic, initiation, overview, damage, lessons });
+      const newCase = { title, meta: meta || region, region, explosive, characteristic, initiation, overview, damage, lessons };
+      if (!getGhToken()) {
+        uiState.localCases.push(newCase);
+        saveUiState();
+        renderAll();
+        ["caseTitle", "caseMeta", "caseExplosive", "caseInitiation", "caseChar", "caseOverview", "caseDamage", "caseLessons"].forEach(id => document.getElementById(id).value = "");
+        showSyncStatus("✅ 사건 사례가 이 기기에 바로 추가되었습니다!", "ok");
+        return;
+      }
+      appData.part1Background.cases.push(newCase);
       const ok = await pushContentJsonToGitHub("Add incident case: " + title);
       if (ok) {
         ["caseTitle", "caseMeta", "caseExplosive", "caseInitiation", "caseChar", "caseOverview", "caseDamage", "caseLessons"].forEach(id => document.getElementById(id).value = "");
@@ -1538,15 +1604,15 @@
 
     function renderCustomMaterialsManageList() {
       const el = document.getElementById("customMaterialsManageList");
-      const list = appData.customMaterials || [];
+      const list = getAllMaterials();
       const badge = document.getElementById("customCountBadge");
       if (badge) badge.textContent = list.length + "건";
       if (list.length === 0) {
-        el.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted); padding:10px 0;">아직 작성된 나만의 노트가 없습니다. 왼쪽에서 직접 적거나 AI에게 요청해 채워 넣어보세요!</div>';
+        el.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted); padding:10px 0;">아직 작성된 나만의 노트가 없습니다. 왼쪽에서 바로 적고 [💾 노트 저장]을 눌러보세요!</div>';
         return;
       }
-      el.innerHTML = list.map((m, idx) =>
-        '<div class="note-item"><div class="note-header"><div><span class="badge">' + esc(m.category) + '</span> <strong style="margin-left:4px;">' + esc(m.title) + '</strong></div><div style="display:flex; gap:5px;"><button class="btn btn-sm" onclick="editCustomMaterial(' + idx + ')">✏️ 수정</button><button class="btn btn-sm btn-danger" onclick="deleteCustomMaterial(' + idx + ')">삭제</button></div></div>' +
+      el.innerHTML = list.map(m =>
+        '<div class="note-item"><div class="note-header"><div><span class="badge">' + esc(m.category) + '</span> <span class="badge ' + (m._origin === "local" ? "blue" : "green") + '" style="margin-left:3px;">' + (m._origin === "local" ? "💾 이 기기" : "☁️ 동기화") + '</span> <strong style="margin-left:4px;">' + esc(m.title) + '</strong></div><div style="display:flex; gap:5px;"><button class="btn btn-sm" onclick="editCustomMaterial(\'' + m._origin + '\', ' + m._idx + ')">✏️ 수정</button><button class="btn btn-sm btn-danger" onclick="deleteCustomMaterial(\'' + m._origin + '\', ' + m._idx + ')">삭제</button></div></div>' +
         (m.summary ? '<div class="note-body" style="color:var(--text-muted); margin-bottom:4px;">' + esc(m.summary) + '</div>' : '') +
         (m.points && m.points.length ? '<ul class="clean" style="font-size:12.5px;">' + m.points.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>' : '') +
         '</div>'
