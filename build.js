@@ -333,8 +333,8 @@ function buildMarkdown(d) {
   lines.push("#### 화공품(뇌관) 및 성능시험 핵심");
   d.part1Explosives.initiatorsAndTests.forEach(t => lines.push(`- ${t}`));
   lines.push("");
-  lines.push("### 2-4. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준");
-  d.part1Explosives.lawStandards.forEach(sec => {
+  lines.push("### 2-4. 화약류 사용, 저장 및 운반 방법");
+  d.part1Explosives.lawStandards.slice(0, 2).forEach(sec => {
     lines.push(`#### ${sec.title}`);
     sec.items.forEach(it => lines.push(`- ${it}`));
     lines.push("");
@@ -343,7 +343,7 @@ function buildMarkdown(d) {
     const bg = d.part1Explosives.blastingGuide;
     lines.push("---");
     lines.push("");
-    lines.push("## 2-2. 발파 방법 상세 정리 (교재 제2장 p.114~120)");
+    lines.push("## 2-2. 화약류 발파 · 폐기 시 기술상의 기준 (교재 제2장 p.114~120)");
     lines.push(`- **표준 발파 순서 (10단계):** ${bg.sequence}`);
     lines.push("");
     lines.push("#### 1) 천공위치 선정 및 천공");
@@ -390,6 +390,12 @@ function buildMarkdown(d) {
     bg.checkAndMisfire.misfireHandling.forEach(x => lines.push(`- [불발 처리] ${x}`));
     lines.push("- **여기저기 불폭 원인:** " + bg.checkAndMisfire.scatteredMisfireCauses.join(" / "));
     lines.push("- **직렬 결선 불발 원인:** " + bg.checkAndMisfire.seriesMisfireCauses.join(" / "));
+    lines.push("");
+    lines.push("#### 6) 화약류 발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙)");
+    d.part1Explosives.lawStandards.slice(2).forEach(sec => {
+      lines.push(`- **${sec.title}**`);
+      sec.items.forEach(it => lines.push(`  - ${it}`));
+    });
     lines.push("");
   }
   lines.push("---");
@@ -820,9 +826,10 @@ function buildPrintHtml(d) {
       <ul>${d.part1Explosives.initiatorsAndTests.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
     </div>
 
-    <h3>2-4. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준 (10점)</h3>
+    <h3>2-4. 화약류 사용, 저장 및 운반 방법 (총포화약법 기준)</h3>
     <div class="grid-2">
       ${d.part1Explosives.lawStandards
+        .slice(0, 2)
         .map(
           sec => `
         <div class="box">
@@ -844,7 +851,7 @@ function buildPrintHtml(d) {
   <div class="page-break"></div>
 
   <section>
-    <h2>2-2. 제1과정 ② 발파 방법 상세 정리 (교재 제2장 p.114~120)</h2>
+    <h2>2-2. 제1과정 ② 화약류 발파 · 폐기 시 기술상의 기준 (교재 제2장 p.114~120)</h2>
     <div class="box blue"><strong>★ 표준 발파 순서 (10단계):</strong> ${esc(bg.sequence)}</div>
 
     <div class="grid-2">
@@ -956,6 +963,21 @@ function buildPrintHtml(d) {
           ${bg.checkAndMisfire.misfireHandling.map(x => `<li>${esc(x)}</li>`).join("")}
         </ul>
       </div>
+    </div>
+
+    <h3>화약류 발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙)</h3>
+    <div class="grid-2">
+      ${d.part1Explosives.lawStandards
+        .slice(2)
+        .map(
+          sec => `
+        <div class="box">
+          <strong>${esc(sec.title)}</strong>
+          <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+        </div>
+      `
+        )
+        .join("")}
     </div>
     `;
           })()
@@ -1507,7 +1529,7 @@ function buildWebHtml(d) {
     <nav class="nav-wrap" id="tabNav">
       <button class="tab-btn active" data-tab="part1-bg">🌐 1과정 ① 배경지식</button>
       <button class="tab-btn" data-tab="part1-exp">⚖️ 1과정 ② 화약학·저장/운반</button>
-      <button class="tab-btn" data-tab="part1-blast">🧨 1과정 ②-2 발파 방법</button>
+      <button class="tab-btn" data-tab="part1-blast">🧨 1과정 ②-2 발파·폐기 기준</button>
       <button class="tab-btn" data-tab="part1-cir">⚡ 1과정 ③ 회로이론</button>
       <button class="tab-btn" data-tab="part2-prac">🛡️ 2과정 실습·구술</button>
       <button class="tab-btn" data-tab="sync-tab">📓 나만의 노트 · 동기화</button>
@@ -1628,19 +1650,19 @@ function buildWebHtml(d) {
         </div>
       </div>
 
-      <!-- 2-4. 법령 기준 -->
+      <!-- 2-4. 사용·저장·운반 기준 -->
       <div class="card searchable">
-        <h2><span>⚖️ 2-4. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준</span><span class="badge green">독립 10점</span></h2>
-        <div class="grid-2" id="lawStandardsGrid"></div>
+        <h2><span>⚖️ 2-4. 화약류 사용, 저장 및 운반 방법</span><span class="badge green">총포화약법 기준</span></h2>
+        <div class="grid-2" id="lawStorageTransportGrid"></div>
       </div>
     </section>
 
-    <!-- TAB 2-2: BLASTING METHODS (DEDICATED CHAPTER) -->
+    <!-- TAB 2-2: BLASTING & DISPOSAL STANDARDS (DEDICATED CHAPTER) -->
     <section id="part1-blast" class="tab-panel">
       <div class="card searchable">
         <h2>
-          <span>🧨 발파 방법 상세 정리 (교재 제2장 p.114~120)</span>
-          <span class="badge blue">독립 챕터 · 클릭 분류</span>
+          <span>🧨 1. 화약류 발파 방법 상세 정리 (교재 제2장 p.114~120)</span>
+          <span class="badge blue">클릭 분류</span>
         </h2>
         <div class="law-box" style="border-left-color:var(--blue); margin-bottom:12px;" id="blastSeqBox"></div>
 
@@ -1658,6 +1680,11 @@ function buildWebHtml(d) {
         <div id="blastView-guard" style="display:none;"></div>
         <div id="blastView-wire" style="display:none;"></div>
         <div id="blastView-check" style="display:none;"></div>
+      </div>
+
+      <div class="card searchable">
+        <h2><span>⚖️ 2. 화약류 발파 · 폐기 시 기술상의 기준</span><span class="badge green">총포화약법 시행규칙</span></h2>
+        <div class="grid-2" id="lawBlastDisposalGrid"></div>
       </div>
     </section>
 
@@ -1775,7 +1802,7 @@ function buildWebHtml(d) {
                   <option value="나만의 노트">📓 자유 노트</option>
                   <option value="배경지식">1과정 ① 배경지식</option>
                   <option value="화약학·법령">1과정 ② 화약학·저장/운반</option>
-                  <option value="발파 방법">1과정 ②-2 발파 방법</option>
+                  <option value="발파·폐기 기준">1과정 ②-2 발파·폐기 기준</option>
                   <option value="회로이론">1과정 ③ 회로이론</option>
                   <option value="2과정 실습·안전">2과정 실습·안전</option>
                   <option value="처리절차 구술">2과정 처리절차 구술</option>
@@ -2162,7 +2189,11 @@ function buildWebHtml(d) {
       document.getElementById("effectsList").innerHTML = appData.part1Explosives.effects.map(e => '<li>' + esc(e) + '</li>').join("");
       document.getElementById("safetyProceduresList").innerHTML = (appData.part1Explosives.safetyProcedures || []).map(s => '<li>' + esc(s) + '</li>').join("");
       document.getElementById("safetyTestsList").innerHTML = appData.part1Explosives.initiatorsAndTests.map(t => '<li>' + esc(t) + '</li>').join("");
-      document.getElementById("lawStandardsGrid").innerHTML = appData.part1Explosives.lawStandards.map(sec =>
+      const allLaw = appData.part1Explosives.lawStandards || [];
+      document.getElementById("lawStorageTransportGrid").innerHTML = allLaw.slice(0, 2).map(sec =>
+        '<div class="law-box"><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
+      ).join("");
+      document.getElementById("lawBlastDisposalGrid").innerHTML = allLaw.slice(2).map(sec =>
         '<div class="law-box"><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
       ).join("");
 
