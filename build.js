@@ -249,7 +249,7 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("---");
   lines.push("");
-  lines.push("## 2-1. 제1과정 ②-1 일반 화약학 · 화공품 · 성능시험 (10점)");
+  lines.push("## 2-1. 제1과정 ②-1 일반화약학 (10점)");
   lines.push("");
   lines.push("### 2-1-1. 화약의 정의 (화학적 정의 · 법률적 정의)");
   if (d.part1Explosives.chemicalDefinition) {
@@ -376,7 +376,7 @@ function buildMarkdown(d) {
 
   lines.push("---");
   lines.push("");
-  lines.push("## 2-2. 제1과정 ②-2 화약류 사용·저장·운반 및 발파·폐기 기준 (10점)");
+  lines.push("## 2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)");
   lines.push("");
   lines.push("### 2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법)");
   d.part1Explosives.lawStandards.slice(0, 3).forEach(sec => {
@@ -756,7 +756,7 @@ function buildPrintHtml(d) {
   <div class="page-break"></div>
 
   <section>
-    <h2>2-1. 제1과정 ②-1 일반 화약학 · 화공품 · 성능시험 (10점)</h2>
+    <h2>2-1. 제1과정 ②-1 일반화약학 (10점)</h2>
     <h3>2-1-1. 화약의 정의 (화학적 정의 · 법률적 정의)</h3>
     <div class="box blue"><strong>[화학적 정의]</strong> ${esc(d.part1Explosives.chemicalDefinition || "")}</div>
     ${renderSpeedTableHtml()}
@@ -1004,7 +1004,7 @@ function buildPrintHtml(d) {
   <div class="page-break"></div>
 
   <section>
-    <h2>2-2. 제1과정 ②-2 화약류 사용·저장·운반 및 발파·폐기 기준 (10점)</h2>
+    <h2>2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)</h2>
     <h3>2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법 기준)</h3>
     <div class="grid-2">
       ${d.part1Explosives.lawStandards
@@ -1703,8 +1703,8 @@ function buildWebHtml(d) {
     </div>
     <nav class="nav-wrap" id="tabNav">
       <button class="tab-btn active" data-tab="part1-bg">🌐 1과정 ① 배경지식</button>
-      <button class="tab-btn" data-tab="part1-exp">🧪 1과정 ②-1 일반화약학·화공품</button>
-      <button class="tab-btn" data-tab="part1-blast">⚖️ 1과정 ②-2 저장·운반·발파·폐기</button>
+      <button class="tab-btn" data-tab="part1-exp">🧪 1과정 ②-1 일반화약학</button>
+      <button class="tab-btn" data-tab="part1-blast">⚖️ 1과정 ②-2 사용·저장·운반·발파·폐기</button>
       <button class="tab-btn" data-tab="part1-cir">⚡ 1과정 ③ 회로이론</button>
       <button class="tab-btn" data-tab="part2-prac">🛡️ 2과정 실습·구술</button>
       <button class="tab-btn" data-tab="sync-tab">📓 나만의 노트 · 동기화</button>
@@ -2001,8 +2001,8 @@ function buildWebHtml(d) {
                 <select id="matCat">
                   <option value="나만의 노트">📓 자유 노트</option>
                   <option value="배경지식">1과정 ① 배경지식</option>
-                  <option value="일반화약학·화공품">1과정 ②-1 일반화약학·화공품</option>
-                  <option value="저장·운반·발파·폐기">1과정 ②-2 저장·운반·발파·폐기</option>
+                  <option value="일반화약학">1과정 ②-1 일반화약학</option>
+                  <option value="사용·저장·운반·발파·폐기">1과정 ②-2 사용·저장·운반·발파·폐기</option>
                   <option value="회로이론">1과정 ③ 회로이론</option>
                   <option value="2과정 실습·안전">2과정 실습·안전</option>
                   <option value="처리절차 구술">2과정 처리절차 구술</option>
