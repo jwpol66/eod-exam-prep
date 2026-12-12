@@ -392,8 +392,6 @@ function buildMarkdown(d) {
     lines.push("#### 1) 천공위치 선정 및 천공");
     lines.push(`- **선정 기준:** ${bg.drilling.position}`);
     lines.push(`- **단위체적당 소비 에너지:** \`${bg.drilling.energyFormula}\``);
-    lines.push("- **경사천공 장점:** " + bg.drilling.inclinedPros.join(" / "));
-    lines.push("- **경사천공 단점:** " + bg.drilling.inclinedCons.join(" / "));
     bg.drilling.rules.forEach(r => lines.push(`- [천공 준수] ${r}`));
     lines.push("");
     lines.push("#### 2) 전폭약포·천공점검·장전 및 폭약 선정·기폭점");
@@ -418,6 +416,14 @@ function buildMarkdown(d) {
       lines.push(`| **${w.type}** | ${w.pros.join("<br>")} | ${w.cons.join("<br>")} |`);
     });
     lines.push("");
+    if (bg.wiringAndFiring.resistanceCalc) {
+      const rc = bg.wiringAndFiring.resistanceCalc;
+      lines.push(`- **${rc.seriesFormula}**`);
+      lines.push(`- **${rc.parallelFormula}**`);
+      rc.basicRules.forEach(x => lines.push(`- [회로 기초] ${x}`));
+      lines.push("- **각선 길이별 전기뇌관 저항:** " + rc.wireLengthRef.join(" / "));
+      rc.detCordUses.forEach(x => lines.push(`- [도폭선] ${x}`));
+    }
     lines.push(`- **미주전류 기준:** ${bg.wiringAndFiring.strayCurrent}`);
     lines.push("- **전기발파 위험 환경:** " + bg.wiringAndFiring.dangerEnv.join(" / "));
     bg.wiringAndFiring.postElectricBlast.forEach(x => lines.push(`- [전기발파 후] ${x}`));
@@ -1046,19 +1052,10 @@ function buildPrintHtml(d) {
     <h3>2-2-2. 화약류 발파 방법 상세 정리 (교재 제2장 p.114~120)</h3>
     <div class="box blue"><strong>★ 표준 발파 순서 (10단계):</strong> ${esc(bg.sequence)}</div>
 
-    <div class="grid-2">
-      <div class="box">
-        <strong>1) 경사천공의 장점 (vs 수직천공)</strong>
-        <ul>${bg.drilling.inclinedPros.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-      <div class="box">
-        <strong>2) 경사천공의 단점</strong>
-        <ul>${bg.drilling.inclinedCons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-    </div>
     <div class="box blue">
-      <strong>천공 시 준수사항 &amp; 단위체적당 에너지 공식</strong>
+      <strong>천공 위치 선정 · 준수사항 &amp; 단위체적당 에너지 공식</strong>
       <ul>
+        <li><strong>선정 기준:</strong> ${esc(bg.drilling.position)}</li>
         <li><span class="formula">${esc(bg.drilling.energyFormula)}</span></li>
         ${bg.drilling.rules.map(x => `<li>${esc(x)}</li>`).join("")}
       </ul>
@@ -1117,6 +1114,32 @@ function buildPrintHtml(d) {
           .join("")}
       </tbody>
     </table>
+
+    ${
+      bg.wiringAndFiring.resistanceCalc
+        ? (() => {
+            const rc = bg.wiringAndFiring.resistanceCalc;
+            return `
+    <div class="grid-2" style="margin-bottom:6px;">
+      <div class="box blue">
+        <strong>전기뇌관 직렬·병렬 저항 계산 &amp; 각선 길이별 저항</strong>
+        <ul>
+          <li><span class="formula">${esc(rc.seriesFormula)}</span></li>
+          <li><span class="formula">${esc(rc.parallelFormula)}</span></li>
+          ${rc.basicRules.map(x => `<li>${esc(x)}</li>`).join("")}
+          <li><strong>각선 길이별 저항:</strong> ${esc(rc.wireLengthRef.join(" / "))}</li>
+        </ul>
+      </div>
+      <div class="box">
+        <strong>도폭선 5대 용도 · PS/SB 공법 · 분기 안전 원리</strong>
+        <ul>
+          ${rc.detCordUses.map(x => `<li>${esc(x)}</li>`).join("")}
+        </ul>
+      </div>
+    </div>`;
+          })()
+        : ""
+    }
 
     <div class="grid-2">
       <div class="box">
@@ -2526,12 +2549,8 @@ function buildWebHtml(d) {
         document.getElementById("blastSeqBox").innerHTML = "<strong>★ 표준 발파 순서 (10단계):</strong> " + esc(bg.sequence);
 
         document.getElementById("blastView-drill").innerHTML =
-          '<h3 style="margin-top:4px;">1) 천공위치 선정 및 천공 (수직천공 vs 경사천공)</h3>' +
+          '<h3 style="margin-top:4px;">1) 천공위치 선정 및 천공 준수사항</h3>' +
           '<div class="law-box" style="font-size:13px;"><strong>선정 기준:</strong> ' + esc(bg.drilling.position) + '<br/><div style="margin-top:6px;"><span class="formula-pill">' + esc(bg.drilling.energyFormula) + '</span></div></div>' +
-          '<div class="grid-2">' +
-            '<div class="law-box" style="border-left-color:var(--green);"><strong>경사천공의 장점</strong><ul class="clean" style="font-size:13px;">' + bg.drilling.inclinedPros.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
-            '<div class="law-box" style="border-left-color:var(--red);"><strong>경사천공의 단점</strong><ul class="clean" style="font-size:13px;">' + bg.drilling.inclinedCons.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
-          '</div>' +
           '<div class="law-box" style="border-left-color:var(--blue);"><strong>⚠️ 천공 시 준수사항</strong><ul class="clean" style="font-size:13px;">' + bg.drilling.rules.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>';
 
         document.getElementById("blastView-charge").innerHTML =
@@ -2554,8 +2573,24 @@ function buildWebHtml(d) {
             '<div class="law-box"><strong>대발파 실시 시 사전 검토사항 4가지</strong><ul class="clean" style="font-size:13px;">' + bg.stemmingAndGuard.largeBlastReview.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
           '</div>';
 
+        const rc = bg.wiringAndFiring.resistanceCalc;
+        const rcHtml = rc ? (
+          '<div class="grid-2" style="margin-bottom:10px;">' +
+            '<div class="law-box" style="border-left-color:var(--blue);"><strong>🧮 전기뇌관 직렬·병렬 저항 계산법 &amp; 각선 저항</strong><ul class="clean" style="font-size:13px;">' +
+              '<li><span class="formula-pill">' + esc(rc.seriesFormula) + '</span></li>' +
+              '<li><span class="formula-pill">' + esc(rc.parallelFormula) + '</span></li>' +
+              rc.basicRules.map(x => '<li>' + esc(x) + '</li>').join("") +
+              '<li><strong>각선 길이별 저항:</strong> ' + esc(rc.wireLengthRef.join(" · ")) + '</li>' +
+            '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--green);"><strong>📌 도폭선 용도 (PS · SB 공법) 및 안전 원리</strong><ul class="clean" style="font-size:13px;">' +
+              rc.detCordUses.map(x => '<li>' + esc(x) + '</li>').join("") +
+            '</ul></div>' +
+          '</div>'
+        ) : '';
+
         document.getElementById("blastView-wire").innerHTML =
-          '<h3 style="margin-top:8px;">4) 결선 및 점화 · 미주전류 · 소요전압 · 비전기/전자뇌관</h3>' +
+          '<h3 style="margin-top:8px;">4) 결선 및 점화 · 저항 계산 · 미주전류 · 소요전압 · 비전기/전자뇌관</h3>' +
+          rcHtml +
           '<div class="table-wrap" style="margin-bottom:10px;"><table class="tb-table"><thead><tr><th class="center" style="width:110px;">구분</th><th class="center">장점</th><th class="center">단점</th></tr></thead><tbody>' +
             bg.wiringAndFiring.wiringCompare.map(w =>
               '<tr><td class="center tb-group"><strong>' + esc(w.type) + '</strong></td><td><ul class="clean" style="font-size:12.5px;">' + w.pros.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul></td><td><ul class="clean" style="font-size:12.5px;">' + w.cons.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul></td></tr>'
