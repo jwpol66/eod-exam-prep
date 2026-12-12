@@ -1716,8 +1716,6 @@ function buildWebHtml(d) {
   <main>
     <!-- TAB 1: PART 1 BACKGROUND (DEFAULT) -->
     <section id="part1-bg" class="tab-panel active">
-      <div id="customMaterialsBanner"></div>
-
       <div class="card searchable">
         <h2>
           <span>🌐 1-1. 급조폭발물(IED) 정의 및 구성요소 (EDPS+C)</span>
@@ -2373,17 +2371,6 @@ function buildWebHtml(d) {
       document.getElementById("metaSubtext").textContent = appData.meta.subtitle + " · 업데이트 " + appData.meta.updatedAt;
       document.getElementById("safetyNoteBox").innerHTML = "<strong>안전 안내:</strong> " + esc(appData.meta.safetyNote);
       document.getElementById("passRuleBox").innerHTML = "<strong>※ 불합격 기준:</strong> " + esc(appData.meta.passRule);
-
-      // Custom materials banner on Tab 1
-      const customList = getAllMaterials();
-      const bannerEl = document.getElementById("customMaterialsBanner");
-      if (customList.length > 0) {
-        bannerEl.innerHTML = '<div class="card searchable" style="border-color: var(--green);"><h2><span>📓 나만의 노트</span><div style="display:flex; gap:6px; align-items:center;"><span class="badge green">' + customList.length + '건</span><button class="btn btn-sm" onclick="openTab(\\'sync-tab\\')">노트 관리</button></div></h2>' +
-          customList.map((m, i) => '<div class="law-box" style="border-left-color:var(--green);"><div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;"><strong>' + (i + 1) + '. [' + esc(m.category) + '] ' + esc(m.title) + '</strong>' + (m.source ? '<span class="badge blue">' + esc(m.source) + '</span>' : '') + '</div>' + (m.summary ? '<p style="font-size:13px; margin:5px 0;">' + esc(m.summary) + '</p>' : '') + (m.points && m.points.length ? '<ul class="clean" style="font-size:13px;">' + m.points.map(pt => '<li>' + esc(pt) + '</li>').join("") + '</ul>' : '') + '</div>').join("") +
-          '</div>';
-      } else {
-        bannerEl.innerHTML = "";
-      }
 
       // Tab 1: IED & Cases
       document.getElementById("iedDefBox").innerHTML = "<strong>구술용 표준 정의:</strong> " + esc(appData.part1Background.iedDefinition);
