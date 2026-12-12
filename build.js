@@ -249,9 +249,9 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("---");
   lines.push("");
-  lines.push("## 2. 제1과정 ② 일반 화약학 및 법령 (10점 + 10점 = 20점)");
+  lines.push("## 2-1. 제1과정 ②-1 일반 화약학 · 화공품 · 성능시험 (10점)");
   lines.push("");
-  lines.push("### 2-1. 화약의 정의 (화학적 정의 · 법률적 정의)");
+  lines.push("### 2-1-1. 화약의 정의 (화학적 정의 · 법률적 정의)");
   if (d.part1Explosives.chemicalDefinition) {
     lines.push(`- **화학적 정의:** ${d.part1Explosives.chemicalDefinition}`);
     lines.push("");
@@ -267,7 +267,7 @@ function buildMarkdown(d) {
   lines.push("| **폭약** | 파괴적 폭발에 사용되는 화약류 | 니트로글리세린, 니트로글리콜, 면약, 다이너마이트, 초안폭약, 카알릿(카리트), 초유폭약, 함수폭약, DDNP, PETN, 뇌홍, 아지화연, TNT, RDX, 테트릴, 테트라센, 폭분, 점화약, 콤포지션 폭약 등 |");
   lines.push("| **화공품** | 화약 및 폭약을 써서 만든 공작물 | 뇌관류, 도화선, 도폭선, 꽃불류, 실탄, 공포탄, 포탄, 신호용 화공품, 미진동파쇄기, 신관, 화관 등 |");
   lines.push("");
-  lines.push("### 2-2. 화약의 분류 (성능 · 조성 · 용도)");
+  lines.push("### 2-1-2. 화약의 분류 (성능 · 조성 · 용도)");
   lines.push("#### 1) 성능에 의한 분류");
   lines.push("| 구분 | 특성 및 종류 |");
   lines.push("| :---: | :--- |");
@@ -307,7 +307,7 @@ function buildMarkdown(d) {
     });
     lines.push("");
   }
-  lines.push("### 2-3. 폭발의 기본원리, 효과, 안전절차 및 화공품·성능시험");
+  lines.push("### 2-1-3. 폭발의 기본원리, 효과 및 안전절차");
   lines.push("");
   if (d.part1Explosives.explosionPrinciples) {
     const ep = d.part1Explosives.explosionPrinciples;
@@ -330,20 +330,63 @@ function buildMarkdown(d) {
   lines.push("#### EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)");
   (d.part1Explosives.safetyProcedures || []).forEach(s => lines.push(`- ${s}`));
   lines.push("");
-  lines.push("#### 화공품(뇌관) 및 성능시험 핵심");
-  d.part1Explosives.initiatorsAndTests.forEach(t => lines.push(`- ${t}`));
+
+  if (d.part1Explosives.pyrotechnicsGuide) {
+    const pg = d.part1Explosives.pyrotechnicsGuide;
+    lines.push("### 2-1-4. 화공품류(뇌관 · 도화선 · 도폭선 등) 구조·특성 및 취급 주의사항");
+    lines.push("");
+    lines.push("#### 1) 뇌관류 구조 및 특성 비교");
+    lines.push("| 뇌관 종류 | 작동 에너지 | 내부 구조 | 주요 특성 | 주의·단점 |");
+    lines.push("| :--- | :--- | :--- | :--- | :--- |");
+    pg.detonators.forEach(dt => {
+      lines.push(`| **${dt.type}** | ${dt.energy} | ${dt.structure} | ${dt.features} | ${dt.notes} |`);
+    });
+    lines.push("");
+    lines.push("#### 2) 도화선 · 도폭선 · 기타 화공품 구조 및 특성");
+    lines.push("| 화공품 | 심약 · 주성분 | 전파 속도 | 구조 및 특성 | 취급 핵심 |");
+    lines.push("| :--- | :--- | :--- | :--- | :--- |");
+    pg.otherPyrotechnics.forEach(op => {
+      lines.push(`| **${op.name}** | ${op.core} | ${op.speed} | ${op.structureAndFeatures} | ${op.handlingKey} |`);
+    });
+    lines.push("");
+    lines.push("#### 3) 뇌관 취급 시 필수 안전 주의사항");
+    pg.detonatorSafety.forEach(s => lines.push(`- ${s}`));
+    lines.push("");
+  }
+
+  if (d.part1Explosives.performanceTestsGuide) {
+    const pt = d.part1Explosives.performanceTestsGuide;
+    lines.push("### 2-1-5. 화약류 및 화공품(뇌관) 각종 성능시험");
+    lines.push("");
+    lines.push("#### 1) 화약·폭약 주요 성능시험");
+    lines.push("| 구분 | 대표 시험법 | 시험 방법 및 측정 지표 | 핵심 평가 목적 |");
+    lines.push("| :--- | :--- | :--- | :--- |");
+    pt.explosiveTests.forEach(t => {
+      lines.push(`| **${t.category}** | ${t.testName} | ${t.methodAndMetric} | ${t.keyPoint} |`);
+    });
+    lines.push("");
+    lines.push("#### 2) 뇌관 · 도화선 · 도폭선 전용 성능시험");
+    lines.push("| 대상 | 시험명 | 시험 방법 및 판정 기준 | 시험 목적 |");
+    lines.push("| :--- | :--- | :--- | :--- |");
+    pt.pyroTests.forEach(t => {
+      lines.push(`| **${t.target}** | **${t.testName}** | ${t.methodAndCriteria} | ${t.purpose} |`);
+    });
+    lines.push("");
+  }
+
+  lines.push("---");
   lines.push("");
-  lines.push("### 2-4. 화약류 사용, 저장 및 운반 방법");
-  d.part1Explosives.lawStandards.slice(0, 2).forEach(sec => {
+  lines.push("## 2-2. 제1과정 ②-2 화약류 사용·저장·운반 및 발파·폐기 기준 (10점)");
+  lines.push("");
+  lines.push("### 2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법)");
+  d.part1Explosives.lawStandards.slice(0, 3).forEach(sec => {
     lines.push(`#### ${sec.title}`);
     sec.items.forEach(it => lines.push(`- ${it}`));
     lines.push("");
   });
   if (d.part1Explosives.blastingGuide) {
     const bg = d.part1Explosives.blastingGuide;
-    lines.push("---");
-    lines.push("");
-    lines.push("## 2-2. 화약류 발파 · 폐기 시 기술상의 기준 (교재 제2장 p.114~120)");
+    lines.push("### 2-2-2. 화약류 발파 방법 상세 정리 (교재 제2장 p.114~120)");
     lines.push(`- **표준 발파 순서 (10단계):** ${bg.sequence}`);
     lines.push("");
     lines.push("#### 1) 천공위치 선정 및 천공");
@@ -391,12 +434,12 @@ function buildMarkdown(d) {
     lines.push("- **여기저기 불폭 원인:** " + bg.checkAndMisfire.scatteredMisfireCauses.join(" / "));
     lines.push("- **직렬 결선 불발 원인:** " + bg.checkAndMisfire.seriesMisfireCauses.join(" / "));
     lines.push("");
-    lines.push("#### 6) 화약류 발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙)");
-    d.part1Explosives.lawStandards.slice(2).forEach(sec => {
-      lines.push(`- **${sec.title}**`);
-      sec.items.forEach(it => lines.push(`  - ${it}`));
+    lines.push("### 2-2-3. 화약류 발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙)");
+    d.part1Explosives.lawStandards.slice(3).forEach(sec => {
+      lines.push(`#### ${sec.title}`);
+      sec.items.forEach(it => lines.push(`- ${it}`));
+      lines.push("");
     });
-    lines.push("");
   }
   lines.push("---");
   lines.push("");
@@ -713,14 +756,14 @@ function buildPrintHtml(d) {
   <div class="page-break"></div>
 
   <section>
-    <h2>2. 제1과정 ② 일반 화약학 및 법령 (10점 + 10점 = 20점)</h2>
-    <h3>2-1. 화약의 정의 (화학적 정의 · 법률적 정의)</h3>
+    <h2>2-1. 제1과정 ②-1 일반 화약학 · 화공품 · 성능시험 (10점)</h2>
+    <h3>2-1-1. 화약의 정의 (화학적 정의 · 법률적 정의)</h3>
     <div class="box blue"><strong>[화학적 정의]</strong> ${esc(d.part1Explosives.chemicalDefinition || "")}</div>
     ${renderSpeedTableHtml()}
     <div style="margin-top:6px; margin-bottom:4px; font-weight:800; font-size:9pt;">■ 법률적 정의</div>
     ${renderLegalDefTableHtml()}
 
-    <h3>2-2. 화약의 분류 (성능 · 조성 · 용도)</h3>
+    <h3>2-1-2. 화약의 분류 (성능 · 조성 · 용도)</h3>
     <div style="margin-bottom:4px; font-weight:800; font-size:9pt;">1) 성능에 의한 분류</div>
     ${renderPerformanceClassTableHtml()}
 
@@ -769,7 +812,7 @@ function buildPrintHtml(d) {
     }
 
     <div class="page-break"></div>
-    <h3>2-3. 폭발의 기본원리, 효과, 안전절차 및 화공품·성능시험</h3>
+    <h3>2-1-3. 폭발의 기본원리, 효과 및 안전절차</h3>
     ${
       d.part1Explosives.explosionPrinciples
         ? `
@@ -821,18 +864,154 @@ function buildPrintHtml(d) {
         </ul>
       </div>
     </div>
-    <div class="box blue" style="margin-top:6px;">
-      <strong>화공품류(뇌관) 분류 및 주요 성능시험</strong>
-      <ul>${d.part1Explosives.initiatorsAndTests.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-    </div>
+    ${
+      d.part1Explosives.pyrotechnicsGuide
+        ? (() => {
+            const pg = d.part1Explosives.pyrotechnicsGuide;
+            return `
+    <div class="page-break"></div>
+    <h3>2-1-4. 화공품류(뇌관 · 도화선 · 도폭선 등) 구조·특성 및 취급 주의사항</h3>
+    <div style="margin-bottom:4px; font-weight:800; font-size:8.8pt;">1) 뇌관류 구조 및 특성 비교</div>
+    <table class="tb-table" style="font-size:7.6pt;">
+      <thead>
+        <tr>
+          <th style="width:15%;">뇌관 종류</th>
+          <th style="width:13%;">작동 에너지</th>
+          <th style="width:27%;">내부 구조</th>
+          <th style="width:25%;">주요 특성</th>
+          <th>주의 · 단점</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${pg.detonators
+          .map(
+            dt => `
+          <tr>
+            <td class="tb-head"><strong>${esc(dt.type)}</strong></td>
+            <td class="center">${esc(dt.energy)}</td>
+            <td>${esc(dt.structure)}</td>
+            <td>${esc(dt.features)}</td>
+            <td>${esc(dt.notes)}</td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
 
-    <h3>2-4. 화약류 사용, 저장 및 운반 방법 (총포화약법 기준)</h3>
+    <div style="margin:6px 0 4px; font-weight:800; font-size:8.8pt;">2) 도화선 · 도폭선 · 기타 화공품 구조 및 특성</div>
+    <table class="tb-table" style="font-size:7.6pt;">
+      <thead>
+        <tr>
+          <th style="width:16%;">화공품</th>
+          <th style="width:18%;">심약 · 주성분</th>
+          <th style="width:14%;">전파 속도</th>
+          <th style="width:26%;">구조 및 특성</th>
+          <th>취급 핵심</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${pg.otherPyrotechnics
+          .map(
+            op => `
+          <tr>
+            <td class="tb-head"><strong>${esc(op.name)}</strong></td>
+            <td>${esc(op.core)}</td>
+            <td class="center">${esc(op.speed)}</td>
+            <td>${esc(op.structureAndFeatures)}</td>
+            <td>${esc(op.handlingKey)}</td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+
+    <div class="box" style="margin-top:6px;">
+      <strong>3) 뇌관 취급 시 필수 안전 주의사항</strong>
+      <ul>${pg.detonatorSafety.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+    </div>
+    `;
+          })()
+        : ""
+    }
+
+    ${
+      d.part1Explosives.performanceTestsGuide
+        ? (() => {
+            const pt = d.part1Explosives.performanceTestsGuide;
+            return `
+    <div class="page-break"></div>
+    <h3>2-1-5. 화약류 및 화공품(뇌관) 각종 성능시험</h3>
+    <div style="margin-bottom:4px; font-weight:800; font-size:8.8pt;">1) 화약·폭약 주요 성능시험</div>
+    <table class="tb-table" style="font-size:7.6pt;">
+      <thead>
+        <tr>
+          <th style="width:16%;">구분</th>
+          <th style="width:22%;">대표 시험법</th>
+          <th style="width:36%;">시험 방법 및 측정 지표</th>
+          <th>핵심 평가 목적</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${pt.explosiveTests
+          .map(
+            t => `
+          <tr>
+            <td class="tb-head"><strong>${esc(t.category)}</strong></td>
+            <td><strong>${esc(t.testName)}</strong></td>
+            <td>${esc(t.methodAndMetric)}</td>
+            <td>${esc(t.keyPoint)}</td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+
+    <div style="margin:6px 0 4px; font-weight:800; font-size:8.8pt;">2) 뇌관 · 도화선 · 도폭선 전용 성능시험</div>
+    <table class="tb-table" style="font-size:7.6pt;">
+      <thead>
+        <tr>
+          <th style="width:16%;">대상</th>
+          <th style="width:20%;">시험명</th>
+          <th style="width:38%;">시험 방법 및 판정 기준</th>
+          <th>시험 목적</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${pt.pyroTests
+          .map(
+            t => `
+          <tr>
+            <td class="tb-head"><strong>${esc(t.target)}</strong></td>
+            <td><strong>${esc(t.testName)}</strong></td>
+            <td>${esc(t.methodAndCriteria)}</td>
+            <td>${esc(t.purpose)}</td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+    `;
+          })()
+        : ""
+    }
+
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>2-2. 제1과정 ②-2 화약류 사용·저장·운반 및 발파·폐기 기준 (10점)</h2>
+    <h3>2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법 기준)</h3>
     <div class="grid-2">
       ${d.part1Explosives.lawStandards
-        .slice(0, 2)
+        .slice(0, 3)
         .map(
-          sec => `
-        <div class="box">
+          (sec, idx) => `
+        <div class="box"${idx === 2 ? ' style="grid-column: 1 / -1;"' : ""}>
           <strong>${esc(sec.title)}</strong>
           <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
         </div>
@@ -846,12 +1025,8 @@ function buildPrintHtml(d) {
         ? (() => {
             const bg = d.part1Explosives.blastingGuide;
             return `
-  </section>
-
-  <div class="page-break"></div>
-
-  <section>
-    <h2>2-2. 제1과정 ② 화약류 발파 · 폐기 시 기술상의 기준 (교재 제2장 p.114~120)</h2>
+    <div class="page-break"></div>
+    <h3>2-2-2. 화약류 발파 방법 상세 정리 (교재 제2장 p.114~120)</h3>
     <div class="box blue"><strong>★ 표준 발파 순서 (10단계):</strong> ${esc(bg.sequence)}</div>
 
     <div class="grid-2">
@@ -908,7 +1083,7 @@ function buildPrintHtml(d) {
     </div>
 
     <div class="page-break"></div>
-    <h3>2-5(계속). 결선·점화 · 미주전류 · 소요전압 · 발파 확인 및 불발 처리</h3>
+    <h3>2-2-2(계속). 결선·점화 · 미주전류 · 소요전압 · 발파 확인 및 불발 처리</h3>
     <table class="tb-table" style="font-size:8pt;">
       <thead><tr><th style="width:14%;">구분</th><th style="width:43%;">장점</th><th style="width:43%;">단점</th></tr></thead>
       <tbody>
@@ -965,10 +1140,10 @@ function buildPrintHtml(d) {
       </div>
     </div>
 
-    <h3>화약류 발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙)</h3>
+    <h3>2-2-3. 화약류 발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙)</h3>
     <div class="grid-2">
       ${d.part1Explosives.lawStandards
-        .slice(2)
+        .slice(3)
         .map(
           sec => `
         <div class="box">
@@ -1528,8 +1703,8 @@ function buildWebHtml(d) {
     </div>
     <nav class="nav-wrap" id="tabNav">
       <button class="tab-btn active" data-tab="part1-bg">🌐 1과정 ① 배경지식</button>
-      <button class="tab-btn" data-tab="part1-exp">⚖️ 1과정 ② 화약학·저장/운반</button>
-      <button class="tab-btn" data-tab="part1-blast">🧨 1과정 ②-2 발파·폐기 기준</button>
+      <button class="tab-btn" data-tab="part1-exp">🧪 1과정 ②-1 일반화약학·화공품</button>
+      <button class="tab-btn" data-tab="part1-blast">⚖️ 1과정 ②-2 저장·운반·발파·폐기</button>
       <button class="tab-btn" data-tab="part1-cir">⚡ 1과정 ③ 회로이론</button>
       <button class="tab-btn" data-tab="part2-prac">🛡️ 2과정 실습·구술</button>
       <button class="tab-btn" data-tab="sync-tab">📓 나만의 노트 · 동기화</button>
@@ -1623,9 +1798,9 @@ function buildWebHtml(d) {
         </div>
       </div>
 
-      <!-- 2-3. 폭발의 기본원리, 효과, 안전절차 및 화공품·성능시험 -->
+      <!-- 2-3. 폭발의 기본원리, 효과 및 안전절차 -->
       <div class="card searchable">
-        <h2><span>💥 2-3. 폭발의 기본원리, 효과, 안전절차 및 화공품·성능시험</span><span class="badge">10점 영역</span></h2>
+        <h2><span>💥 2-3. 폭발의 기본원리, 효과 및 안전절차</span><span class="badge">10점 영역</span></h2>
         <div class="grid-2" id="explosionPrinciplesGrid" style="margin-bottom:10px;"></div>
         <h3 style="margin-top:6px;">3단계 · 반응 전파 원리 (연소 → 폭연 → 폭굉)</h3>
         <div class="table-wrap">
@@ -1644,24 +1819,51 @@ function buildWebHtml(d) {
             <ul class="clean" style="font-size:13px;" id="safetyProceduresList"></ul>
           </div>
         </div>
-        <div class="law-box" style="border-left-color:var(--blue); margin-top:10px;">
-          <strong>🔬 화공품류(뇌관) 분류 및 주요 성능시험</strong>
-          <ul class="clean" style="font-size:13px;" id="safetyTestsList"></ul>
-        </div>
       </div>
 
-      <!-- 2-4. 사용·저장·운반 기준 -->
+      <!-- 2-4. 화공품류(뇌관·도화선·도폭선 등) 구조·특성 및 취급 주의사항 -->
       <div class="card searchable">
-        <h2><span>⚖️ 2-4. 화약류 사용, 저장 및 운반 방법</span><span class="badge green">총포화약법 기준</span></h2>
-        <div class="grid-2" id="lawStorageTransportGrid"></div>
+        <h2>
+          <span>🧨 2-4. 화공품류(뇌관·도화선·도폭선 등) 구조·특성 및 취급 주의사항</span>
+          <span class="badge blue">클릭 분류</span>
+        </h2>
+        <div class="sub-tabs" id="pyroTabs">
+          <button class="sub-tab active" data-pview="det" onclick="setPyroView('det')">1) 뇌관류 구조·비교</button>
+          <button class="sub-tab" data-pview="other" onclick="setPyroView('other')">2) 도화선·도폭선·기타 화공품</button>
+          <button class="sub-tab" data-pview="safety" onclick="setPyroView('safety')">3) ⚠️ 뇌관 취급 주의사항</button>
+          <button class="sub-tab" data-pview="all" onclick="setPyroView('all')">📋 모두 보기</button>
+        </div>
+        <div id="pyroView-det"></div>
+        <div id="pyroView-other" style="display:none;"></div>
+        <div id="pyroView-safety" style="display:none;"></div>
+      </div>
+
+      <!-- 2-5. 화약류 및 화공품(뇌관) 각종 성능시험 -->
+      <div class="card searchable">
+        <h2>
+          <span>🔬 2-5. 화약류 및 화공품(뇌관) 각종 성능시험</span>
+          <span class="badge green">화약시험 · 뇌관시험</span>
+        </h2>
+        <div class="sub-tabs" id="testTabs">
+          <button class="sub-tab active" data-tview="exp" onclick="setTestView('exp')">1) 화약·폭약 주요 성능시험</button>
+          <button class="sub-tab" data-tview="pyro" onclick="setTestView('pyro')">2) 뇌관·화공품 전용 시험</button>
+          <button class="sub-tab" data-tview="all" onclick="setTestView('all')">📋 모두 보기</button>
+        </div>
+        <div id="testView-exp"></div>
+        <div id="testView-pyro" style="display:none;"></div>
       </div>
     </section>
 
-    <!-- TAB 2-2: BLASTING & DISPOSAL STANDARDS (DEDICATED CHAPTER) -->
+    <!-- TAB 2-2: STORAGE, TRANSPORT, BLASTING & DISPOSAL (10 PTS ROW 2) -->
     <section id="part1-blast" class="tab-panel">
       <div class="card searchable">
+        <h2><span>⚖️ 1. 화약류 사용, 저장 및 운반 방법</span><span class="badge green">총포화약법 · 10점 영역</span></h2>
+        <div class="grid-2" id="lawStorageTransportGrid"></div>
+      </div>
+
+      <div class="card searchable">
         <h2>
-          <span>🧨 1. 화약류 발파 방법 상세 정리 (교재 제2장 p.114~120)</span>
+          <span>🧨 2. 화약류 발파 방법 상세 정리 (교재 제2장 p.114~120)</span>
           <span class="badge blue">클릭 분류</span>
         </h2>
         <div class="law-box" style="border-left-color:var(--blue); margin-bottom:12px;" id="blastSeqBox"></div>
@@ -1683,7 +1885,7 @@ function buildWebHtml(d) {
       </div>
 
       <div class="card searchable">
-        <h2><span>⚖️ 2. 화약류 발파 · 폐기 시 기술상의 기준</span><span class="badge green">총포화약법 시행규칙</span></h2>
+        <h2><span>⚖️ 3. 화약류 발파 · 폐기 시 기술상의 기준</span><span class="badge green">총포화약법 시행규칙</span></h2>
         <div class="grid-2" id="lawBlastDisposalGrid"></div>
       </div>
     </section>
@@ -1801,8 +2003,8 @@ function buildWebHtml(d) {
                 <select id="matCat">
                   <option value="나만의 노트">📓 자유 노트</option>
                   <option value="배경지식">1과정 ① 배경지식</option>
-                  <option value="화약학·법령">1과정 ② 화약학·저장/운반</option>
-                  <option value="발파·폐기 기준">1과정 ②-2 발파·폐기 기준</option>
+                  <option value="일반화약학·화공품">1과정 ②-1 일반화약학·화공품</option>
+                  <option value="저장·운반·발파·폐기">1과정 ②-2 저장·운반·발파·폐기</option>
                   <option value="회로이론">1과정 ③ 회로이론</option>
                   <option value="2과정 실습·안전">2과정 실습·안전</option>
                   <option value="처리절차 구술">2과정 처리절차 구술</option>
@@ -2113,6 +2315,24 @@ function buildWebHtml(d) {
       document.getElementById("expView-usage").style.display = (showAll || view === "usage") ? "block" : "none";
     }
 
+    function setPyroView(view) {
+      document.querySelectorAll("#pyroTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.pview === view));
+      const showAll = view === "all";
+      ["det", "other", "safety"].forEach(k => {
+        const el = document.getElementById("pyroView-" + k);
+        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
+      });
+    }
+
+    function setTestView(view) {
+      document.querySelectorAll("#testTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.tview === view));
+      const showAll = view === "all";
+      ["exp", "pyro"].forEach(k => {
+        const el = document.getElementById("testView-" + k);
+        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
+      });
+    }
+
     function setBlastView(view) {
       document.querySelectorAll("#blastGuideTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.bview === view));
       const showAll = view === "all";
@@ -2188,12 +2408,56 @@ function buildWebHtml(d) {
       ).join("");
       document.getElementById("effectsList").innerHTML = appData.part1Explosives.effects.map(e => '<li>' + esc(e) + '</li>').join("");
       document.getElementById("safetyProceduresList").innerHTML = (appData.part1Explosives.safetyProcedures || []).map(s => '<li>' + esc(s) + '</li>').join("");
-      document.getElementById("safetyTestsList").innerHTML = appData.part1Explosives.initiatorsAndTests.map(t => '<li>' + esc(t) + '</li>').join("");
+
+      const pg = appData.part1Explosives.pyrotechnicsGuide;
+      if (pg) {
+        document.getElementById("pyroView-det").innerHTML =
+          '<h3 style="margin-top:4px;">1) 뇌관류 구조 및 특성 비교</h3>' +
+          '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:15%;">뇌관 종류</th><th class="center" style="width:13%;">작동 에너지</th><th class="center" style="width:27%;">내부 구조</th><th class="center" style="width:25%;">주요 특성</th><th class="center">주의 · 단점</th></tr></thead><tbody>' +
+            pg.detonators.map(dt =>
+              '<tr><td class="tb-head"><strong>' + esc(dt.type) + '</strong></td><td class="center">' + esc(dt.energy) + '</td><td>' + esc(dt.structure) + '</td><td>' + esc(dt.features) + '</td><td>' + esc(dt.notes) + '</td></tr>'
+            ).join("") +
+          '</tbody></table></div>';
+
+        document.getElementById("pyroView-other").innerHTML =
+          '<h3 style="margin-top:8px;">2) 도화선 · 도폭선 · 기타 화공품 구조 및 특성</h3>' +
+          '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:16%;">화공품</th><th class="center" style="width:19%;">심약 · 주성분</th><th class="center" style="width:14%;">전파 속도</th><th class="center" style="width:26%;">구조 및 특성</th><th class="center">취급 핵심</th></tr></thead><tbody>' +
+            pg.otherPyrotechnics.map(op =>
+              '<tr><td class="tb-head"><strong>' + esc(op.name) + '</strong></td><td>' + esc(op.core) + '</td><td class="center">' + esc(op.speed) + '</td><td>' + esc(op.structureAndFeatures) + '</td><td>' + esc(op.handlingKey) + '</td></tr>'
+            ).join("") +
+          '</tbody></table></div>';
+
+        document.getElementById("pyroView-safety").innerHTML =
+          '<h3 style="margin-top:8px;">3) ⚠️ 뇌관 취급 시 필수 안전 주의사항</h3>' +
+          '<div class="law-box" style="border-left-color:var(--red);"><ul class="clean" style="font-size:13px;">' +
+            pg.detonatorSafety.map(s => '<li>' + esc(s) + '</li>').join("") +
+          '</ul></div>';
+      }
+
+      const pt = appData.part1Explosives.performanceTestsGuide;
+      if (pt) {
+        document.getElementById("testView-exp").innerHTML =
+          '<h3 style="margin-top:4px;">1) 화약·폭약 주요 성능시험</h3>' +
+          '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:16%;">구분</th><th class="center" style="width:22%;">대표 시험법</th><th class="center" style="width:36%;">시험 방법 및 측정 지표</th><th class="center">핵심 평가 목적</th></tr></thead><tbody>' +
+            pt.explosiveTests.map(t =>
+              '<tr><td class="tb-head"><strong>' + esc(t.category) + '</strong></td><td><strong>' + esc(t.testName) + '</strong></td><td>' + esc(t.methodAndMetric) + '</td><td>' + esc(t.keyPoint) + '</td></tr>'
+            ).join("") +
+          '</tbody></table></div>';
+
+        document.getElementById("testView-pyro").innerHTML =
+          '<h3 style="margin-top:8px;">2) 뇌관 · 도화선 · 도폭선 전용 성능시험</h3>' +
+          '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:16%;">대상</th><th class="center" style="width:20%;">시험명</th><th class="center" style="width:38%;">시험 방법 및 판정 기준</th><th class="center">시험 목적</th></tr></thead><tbody>' +
+            pt.pyroTests.map(t =>
+              '<tr><td class="tb-head"><strong>' + esc(t.target) + '</strong></td><td><strong>' + esc(t.testName) + '</strong></td><td>' + esc(t.methodAndCriteria) + '</td><td>' + esc(t.purpose) + '</td></tr>'
+            ).join("") +
+          '</tbody></table></div>';
+      }
+
       const allLaw = appData.part1Explosives.lawStandards || [];
-      document.getElementById("lawStorageTransportGrid").innerHTML = allLaw.slice(0, 2).map(sec =>
-        '<div class="law-box"><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
+      document.getElementById("lawStorageTransportGrid").innerHTML = allLaw.slice(0, 3).map((sec, idx) =>
+        '<div class="law-box"' + (idx === 2 ? ' style="grid-column: 1 / -1;"' : '') + '><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
       ).join("");
-      document.getElementById("lawBlastDisposalGrid").innerHTML = allLaw.slice(2).map(sec =>
+      document.getElementById("lawBlastDisposalGrid").innerHTML = allLaw.slice(3).map(sec =>
         '<div class="law-box"><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
       ).join("");
 
@@ -2286,6 +2550,7 @@ function buildWebHtml(d) {
         if (idx === 4) partCell = '<td rowspan="4" class="center" style="font-weight:800; background:var(--bg-soft);">제2과정<br/>실습·구술<br/><span style="font-size:11.5px; color:var(--text-muted);">(10분 / 50점)</span></td>';
         return '<tr>' + partCell + '<td><strong>' + esc(it.name) + '</strong></td><td class="center">' + esc(it.time) + '</td><td class="center"><strong>' + it.max + '점</strong></td><td style="font-size:12.5px;">' + esc(it.desc) + '</td></tr>';
       }).join("");
+      enhanceExplosiveTerms();
     }
 
     /* ==================== CHECKLIST ==================== */
