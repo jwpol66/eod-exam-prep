@@ -326,7 +326,11 @@ function buildMarkdown(d) {
   });
   lines.push("");
   d.part1Explosives.effects.forEach(e => lines.push(`- ${e}`));
-  lines.push("- 화약류 취급 안전절차: 충격·마찰·열·화기·정전기·무선전파(RF) 차단, 화약·폭약과 뇌관류 분리 보관·운반, 접지·제전 조치 및 최소 노출 원칙 준수");
+  lines.push("");
+  lines.push("#### EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)");
+  (d.part1Explosives.safetyProcedures || []).forEach(s => lines.push(`- ${s}`));
+  lines.push("");
+  lines.push("#### 화공품(뇌관) 및 성능시험 핵심");
   d.part1Explosives.initiatorsAndTests.forEach(t => lines.push(`- ${t}`));
   lines.push("");
   lines.push("### 2-4. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준");
@@ -752,12 +756,15 @@ function buildPrintHtml(d) {
         <ul>${d.part1Explosives.effects.map(e => `<li>${esc(e)}</li>`).join("")}</ul>
       </div>
       <div class="box blue">
-        <strong>화약류 취급 안전절차 및 화공품·성능시험</strong>
+        <strong>EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)</strong>
         <ul>
-          <li><strong>기본 안전절차:</strong> 충격·마찰·열·화기·정전기·무선전파(RF) 차단, 화약·폭약과 뇌관류 분리 보관·운반, 접지·제전 조치 및 최소 노출 원칙 준수</li>
-          ${d.part1Explosives.initiatorsAndTests.map(t => `<li>${esc(t)}</li>`).join("")}
+          ${(d.part1Explosives.safetyProcedures || []).map(s => `<li>${esc(s)}</li>`).join("")}
         </ul>
       </div>
+    </div>
+    <div class="box blue" style="margin-top:6px;">
+      <strong>화공품류(뇌관) 분류 및 주요 성능시험</strong>
+      <ul>${d.part1Explosives.initiatorsAndTests.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
     </div>
 
     <h3>2-4. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준 (10점)</h3>
@@ -1425,13 +1432,17 @@ function buildWebHtml(d) {
         </div>
         <div class="grid-2" style="margin-top:12px;">
           <div class="law-box">
-            <strong>폭발의 물리적 효과</strong>
+            <strong>💥 폭발의 물리적 효과</strong>
             <ul class="clean" style="font-size:13px;" id="effectsList"></ul>
           </div>
-          <div class="law-box" style="border-left-color:var(--blue);">
-            <strong>화약류 취급 안전절차 및 화공품·성능시험</strong>
-            <ul class="clean" style="font-size:13px;" id="safetyTestsList"></ul>
+          <div class="law-box" style="border-left-color:var(--green);">
+            <strong>🛡️ EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)</strong>
+            <ul class="clean" style="font-size:13px;" id="safetyProceduresList"></ul>
           </div>
+        </div>
+        <div class="law-box" style="border-left-color:var(--blue); margin-top:10px;">
+          <strong>🔬 화공품류(뇌관) 분류 및 주요 성능시험</strong>
+          <ul class="clean" style="font-size:13px;" id="safetyTestsList"></ul>
         </div>
       </div>
 
@@ -1931,9 +1942,8 @@ function buildWebHtml(d) {
         '<tr><td><strong>' + esc(r.type) + '</strong></td><td><span class="badge">' + esc(r.speed) + '</span></td><td>' + esc(r.mechanism) + '</td><td>' + esc(r.feature) + '</td></tr>'
       ).join("");
       document.getElementById("effectsList").innerHTML = appData.part1Explosives.effects.map(e => '<li>' + esc(e) + '</li>').join("");
-      document.getElementById("safetyTestsList").innerHTML =
-        '<li><strong>기본 안전절차:</strong> 충격·마찰·열·화기·정전기·무선전파(RF) 차단, 화약·폭약과 뇌관류 분리 보관·운반, 접지·제전 조치 및 최소 노출 원칙 준수</li>' +
-        appData.part1Explosives.initiatorsAndTests.map(t => '<li>' + esc(t) + '</li>').join("");
+      document.getElementById("safetyProceduresList").innerHTML = (appData.part1Explosives.safetyProcedures || []).map(s => '<li>' + esc(s) + '</li>').join("");
+      document.getElementById("safetyTestsList").innerHTML = appData.part1Explosives.initiatorsAndTests.map(t => '<li>' + esc(t) + '</li>').join("");
       document.getElementById("lawStandardsGrid").innerHTML = appData.part1Explosives.lawStandards.map(sec =>
         '<div class="law-box"><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
       ).join("");
