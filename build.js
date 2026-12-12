@@ -339,6 +339,57 @@ function buildMarkdown(d) {
     sec.items.forEach(it => lines.push(`- ${it}`));
     lines.push("");
   });
+  if (d.part1Explosives.blastingGuide) {
+    const bg = d.part1Explosives.blastingGuide;
+    lines.push("### 2-5. 발파 방법 상세 정리 (교재 제2장 p.114~120)");
+    lines.push(`- **표준 발파 순서 (10단계):** ${bg.sequence}`);
+    lines.push("");
+    lines.push("#### 1) 천공위치 선정 및 천공");
+    lines.push(`- **선정 기준:** ${bg.drilling.position}`);
+    lines.push(`- **단위체적당 소비 에너지:** \`${bg.drilling.energyFormula}\``);
+    lines.push("- **경사천공 장점:** " + bg.drilling.inclinedPros.join(" / "));
+    lines.push("- **경사천공 단점:** " + bg.drilling.inclinedCons.join(" / "));
+    bg.drilling.rules.forEach(r => lines.push(`- [천공 준수] ${r}`));
+    lines.push("");
+    lines.push("#### 2) 전폭약포·천공점검·장전 및 폭약 선정·기폭점");
+    bg.charging.prepAndCheck.forEach(x => lines.push(`- ${x}`));
+    bg.charging.densityAndSafety.forEach(x => lines.push(`- ${x}`));
+    lines.push("- **폭약 선정 기준:** " + bg.charging.explosiveSelection.join(" / "));
+    bg.charging.anfoRules.forEach(x => lines.push(`- [ANFO 기준] ${x}`));
+    lines.push("- **뇌관의 기폭작용 3가지:** " + bg.charging.detonatorActions.join(" / "));
+    bg.charging.initiationTypes.forEach(x => lines.push(`- **${x.type}:** ${x.desc}`));
+    lines.push("");
+    lines.push("#### 3) 전색 · 대피 및 경계 · 대발파 사전 검토");
+    bg.stemmingAndGuard.stemming.forEach(x => lines.push(`- ${x}`));
+    lines.push("- **대피장소 3조건:** " + bg.stemmingAndGuard.shelterConditions.join(" / "));
+    lines.push("- **경계원 확인사항 4가지:** " + bg.stemmingAndGuard.guardChecks.join(" / "));
+    lines.push("- **대발파 사전 검토 4가지:** " + bg.stemmingAndGuard.largeBlastReview.join(" / "));
+    lines.push("");
+    lines.push("#### 4) 결선·점화 · 미주전류 · 소요전압 · 비전기/전자뇌관");
+    lines.push("");
+    lines.push("| 결선 방식 | 장점 | 단점 |");
+    lines.push("| :---: | :--- | :--- |");
+    bg.wiringAndFiring.wiringCompare.forEach(w => {
+      lines.push(`| **${w.type}** | ${w.pros.join("<br>")} | ${w.cons.join("<br>")} |`);
+    });
+    lines.push("");
+    lines.push(`- **미주전류 기준:** ${bg.wiringAndFiring.strayCurrent}`);
+    lines.push("- **전기발파 위험 환경:** " + bg.wiringAndFiring.dangerEnv.join(" / "));
+    bg.wiringAndFiring.postElectricBlast.forEach(x => lines.push(`- [전기발파 후] ${x}`));
+    bg.wiringAndFiring.voltageFormulas.forEach(v => lines.push(`- **소요전압 (${v.type}):** \`${v.formula}\``));
+    lines.push(`  - *(${bg.wiringAndFiring.voltageLegend})*`);
+    bg.wiringAndFiring.nonElectric.forEach(x => lines.push(`- [비전기식] ${x}`));
+    bg.wiringAndFiring.leadWireRules.forEach(x => lines.push(`- [모선 배선] ${x}`));
+    lines.push("- **전자뇌관 특징:** " + bg.wiringAndFiring.electronicDetonator.join(" / "));
+    lines.push("");
+    lines.push("#### 5) 발파 확인 · 불발/잔류약 원인 및 불발 시 처리 방법");
+    lines.push("- **불발 원인:** " + bg.checkAndMisfire.misfireCauses.join(" / "));
+    bg.checkAndMisfire.residualCauses.forEach(x => lines.push(`- [잔류약 원인] ${x}`));
+    bg.checkAndMisfire.misfireHandling.forEach(x => lines.push(`- [불발 처리] ${x}`));
+    lines.push("- **여기저기 불폭 원인:** " + bg.checkAndMisfire.scatteredMisfireCauses.join(" / "));
+    lines.push("- **직렬 결선 불발 원인:** " + bg.checkAndMisfire.seriesMisfireCauses.join(" / "));
+    lines.push("");
+  }
   lines.push("---");
   lines.push("");
   lines.push("## 3. 제1과정 ③ 회로 이론 (10점)");
@@ -780,6 +831,130 @@ function buildPrintHtml(d) {
         )
         .join("")}
     </div>
+
+    ${
+      d.part1Explosives.blastingGuide
+        ? (() => {
+            const bg = d.part1Explosives.blastingGuide;
+            return `
+    <div class="page-break"></div>
+    <h3>2-5. 발파 방법 상세 정리 (교재 제2장 p.114~120)</h3>
+    <div class="box blue"><strong>★ 표준 발파 순서 (10단계):</strong> ${esc(bg.sequence)}</div>
+
+    <div class="grid-2">
+      <div class="box">
+        <strong>1) 경사천공의 장점 (vs 수직천공)</strong>
+        <ul>${bg.drilling.inclinedPros.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="box">
+        <strong>2) 경사천공의 단점</strong>
+        <ul>${bg.drilling.inclinedCons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+    </div>
+    <div class="box blue">
+      <strong>천공 시 준수사항 &amp; 단위체적당 에너지 공식</strong>
+      <ul>
+        <li><span class="formula">${esc(bg.drilling.energyFormula)}</span></li>
+        ${bg.drilling.rules.map(x => `<li>${esc(x)}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <strong>장전·장약 &amp; 폭약 선정 기준</strong>
+        <ul>
+          ${bg.charging.prepAndCheck.map(x => `<li>${esc(x)}</li>`).join("")}
+          ${bg.charging.densityAndSafety.map(x => `<li>${esc(x)}</li>`).join("")}
+          <li><strong>폭약 선정:</strong> ${esc(bg.charging.explosiveSelection.join(" · "))}</li>
+        </ul>
+      </div>
+      <div class="box blue">
+        <strong>ANFO 장전 안전기준(고용노동부 고시) &amp; 기폭점 분류</strong>
+        <ul>
+          ${bg.charging.anfoRules.map(x => `<li>${esc(x)}</li>`).join("")}
+          ${bg.charging.initiationTypes.map(x => `<li><strong>${esc(x.type)}:</strong> ${esc(x.desc)}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <strong>전색 효과 · 대피장소 3조건</strong>
+        <ul>
+          ${bg.stemmingAndGuard.stemming.map(x => `<li>${esc(x)}</li>`).join("")}
+          <li><strong>대피장소 3조건:</strong> ${esc(bg.stemmingAndGuard.shelterConditions.join(" / "))}</li>
+        </ul>
+      </div>
+      <div class="box blue">
+        <strong>경계원 확인사항 · 대발파 사전 검토</strong>
+        <ul>
+          <li><strong>경계원 4확인:</strong> ${esc(bg.stemmingAndGuard.guardChecks.join(" / "))}</li>
+          <li><strong>대발파 사전 검토:</strong> ${esc(bg.stemmingAndGuard.largeBlastReview.join(" / "))}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+    <h3>2-5(계속). 결선·점화 · 미주전류 · 소요전압 · 발파 확인 및 불발 처리</h3>
+    <table class="tb-table" style="font-size:8pt;">
+      <thead><tr><th style="width:14%;">구분</th><th style="width:43%;">장점</th><th style="width:43%;">단점</th></tr></thead>
+      <tbody>
+        ${bg.wiringAndFiring.wiringCompare
+          .map(
+            w => `
+          <tr>
+            <td class="center tb-group"><strong>${esc(w.type)}</strong></td>
+            <td><ul style="margin:0; padding-left:14px;">${w.pros.map(p => `<li>${esc(p)}</li>`).join("")}</ul></td>
+            <td><ul style="margin:0; padding-left:14px;">${w.cons.map(c => `<li>${esc(c)}</li>`).join("")}</ul></td>
+          </tr>
+        `
+          )
+          .join("")}
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div class="box">
+        <strong>전기발파 안전 · 미주전류 · 소요전압 공식</strong>
+        <ul>
+          <li><strong>미주전류 기준:</strong> ${esc(bg.wiringAndFiring.strayCurrent)}</li>
+          <li><strong>위험 환경:</strong> ${esc(bg.wiringAndFiring.dangerEnv.join(" / "))}</li>
+          ${bg.wiringAndFiring.postElectricBlast.map(x => `<li>${esc(x)}</li>`).join("")}
+          ${bg.wiringAndFiring.voltageFormulas.map(v => `<li><strong>${esc(v.type)}:</strong> <span class="formula">${esc(v.formula)}</span></li>`).join("")}
+          <li class="muted">${esc(bg.wiringAndFiring.voltageLegend)}</li>
+        </ul>
+      </div>
+      <div class="box blue">
+        <strong>비전기식 뇌관 · 발파모선 · 전자뇌관</strong>
+        <ul>
+          ${bg.wiringAndFiring.nonElectric.map(x => `<li>${esc(x)}</li>`).join("")}
+          <li><strong>모선 배선:</strong> ${esc(bg.wiringAndFiring.leadWireRules.join(" / "))}</li>
+          <li><strong>전자뇌관:</strong> ${esc(bg.wiringAndFiring.electronicDetonator.join(" / "))}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <strong>발파 확인 — 불발·잔류약·불폭 원인</strong>
+        <ul>
+          <li><strong>불발 원인:</strong> ${esc(bg.checkAndMisfire.misfireCauses.join(" / "))}</li>
+          ${bg.checkAndMisfire.residualCauses.map(x => `<li>${esc(x)}</li>`).join("")}
+          <li><strong>여기저기 불폭 원인:</strong> ${esc(bg.checkAndMisfire.scatteredMisfireCauses.join(" / "))}</li>
+          <li><strong>직렬 결선 불발 원인:</strong> ${esc(bg.checkAndMisfire.seriesMisfireCauses.join(" / "))}</li>
+        </ul>
+      </div>
+      <div class="box blue">
+        <strong>불발 시 처리 방법 4가지 (총포화약법·교재)</strong>
+        <ul>
+          ${bg.checkAndMisfire.misfireHandling.map(x => `<li>${esc(x)}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+    `;
+          })()
+        : ""
+    }
   </section>
 
   <div class="page-break"></div>
@@ -1451,6 +1626,30 @@ function buildWebHtml(d) {
         <h2><span>⚖️ 2-4. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준</span><span class="badge green">독립 10점</span></h2>
         <div class="grid-2" id="lawStandardsGrid"></div>
       </div>
+
+      <!-- 2-5. 발파 방법 상세 정리 (교재 제2장 p.114~120) -->
+      <div class="card searchable">
+        <h2>
+          <span>🧨 2-5. 발파 방법 상세 정리 (교재 제2장 p.114~120)</span>
+          <span class="badge blue">클릭 분류</span>
+        </h2>
+        <div class="law-box" style="border-left-color:var(--blue); margin-bottom:12px;" id="blastSeqBox"></div>
+
+        <div class="sub-tabs" id="blastGuideTabs">
+          <button class="sub-tab active" data-bview="drill" onclick="setBlastView('drill')">1. 천공·준수사항</button>
+          <button class="sub-tab" data-bview="charge" onclick="setBlastView('charge')">2. 장전·폭약선정·기폭점</button>
+          <button class="sub-tab" data-bview="guard" onclick="setBlastView('guard')">3. 전색·대피·경계</button>
+          <button class="sub-tab" data-bview="wire" onclick="setBlastView('wire')">4. 결선·미주전류·소요전압</button>
+          <button class="sub-tab" data-bview="check" onclick="setBlastView('check')">5. 발파확인·불발처리</button>
+          <button class="sub-tab" data-bview="all" onclick="setBlastView('all')">📋 전체 보기</button>
+        </div>
+
+        <div id="blastView-drill"></div>
+        <div id="blastView-charge" style="display:none;"></div>
+        <div id="blastView-guard" style="display:none;"></div>
+        <div id="blastView-wire" style="display:none;"></div>
+        <div id="blastView-check" style="display:none;"></div>
+      </div>
     </section>
 
     <!-- TAB 3: PART 1 CIRCUIT -->
@@ -1877,6 +2076,15 @@ function buildWebHtml(d) {
       document.getElementById("expView-usage").style.display = (showAll || view === "usage") ? "block" : "none";
     }
 
+    function setBlastView(view) {
+      document.querySelectorAll("#blastGuideTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.bview === view));
+      const showAll = view === "all";
+      ["drill", "charge", "guard", "wire", "check"].forEach(k => {
+        const el = document.getElementById("blastView-" + k);
+        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
+      });
+    }
+
     function applyTheme() {
       if (uiState.theme === "light") document.body.classList.add("light-mode");
       else document.body.classList.remove("light-mode");
@@ -1947,6 +2155,63 @@ function buildWebHtml(d) {
       document.getElementById("lawStandardsGrid").innerHTML = appData.part1Explosives.lawStandards.map(sec =>
         '<div class="law-box"><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
       ).join("");
+
+      const bg = appData.part1Explosives.blastingGuide;
+      if (bg) {
+        document.getElementById("blastSeqBox").innerHTML = "<strong>★ 표준 발파 순서 (10단계):</strong> " + esc(bg.sequence);
+
+        document.getElementById("blastView-drill").innerHTML =
+          '<h3 style="margin-top:4px;">1) 천공위치 선정 및 천공 (수직천공 vs 경사천공)</h3>' +
+          '<div class="law-box" style="font-size:13px;"><strong>선정 기준:</strong> ' + esc(bg.drilling.position) + '<br/><div style="margin-top:6px;"><span class="formula-pill">' + esc(bg.drilling.energyFormula) + '</span></div></div>' +
+          '<div class="grid-2">' +
+            '<div class="law-box" style="border-left-color:var(--green);"><strong>경사천공의 장점</strong><ul class="clean" style="font-size:13px;">' + bg.drilling.inclinedPros.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--red);"><strong>경사천공의 단점</strong><ul class="clean" style="font-size:13px;">' + bg.drilling.inclinedCons.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+          '</div>' +
+          '<div class="law-box" style="border-left-color:var(--blue);"><strong>⚠️ 천공 시 준수사항</strong><ul class="clean" style="font-size:13px;">' + bg.drilling.rules.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>';
+
+        document.getElementById("blastView-charge").innerHTML =
+          '<h3 style="margin-top:8px;">2) 전폭약포 · 천공점검 · 장전 및 폭약 선정 · 기폭점</h3>' +
+          '<div class="grid-2">' +
+            '<div class="law-box"><strong>장전 밀도 · 사압현상 · 안전수칙</strong><ul class="clean" style="font-size:13px;">' + bg.charging.prepAndCheck.concat(bg.charging.densityAndSafety).map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--green);"><strong>🎯 암반·조건별 폭약의 선정</strong><ul class="clean" style="font-size:13px;">' + bg.charging.explosiveSelection.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div class="law-box" style="border-left-color:var(--blue);"><strong>ANFO 장전작업 안전기준 (고용노동부 고시)</strong><ul class="clean" style="font-size:13px;">' + bg.charging.anfoRules.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box"><strong>뇌관의 기폭작용 3가지 &amp; 기폭점 위치 분류</strong><ul class="clean" style="font-size:13px;"><li><strong>기폭작용:</strong> ' + esc(bg.charging.detonatorActions.join(" · ")) + '</li>' + bg.charging.initiationTypes.map(x => '<li><strong>' + esc(x.type) + ':</strong> ' + esc(x.desc) + '</li>').join("") + '</ul></div>' +
+          '</div>';
+
+        document.getElementById("blastView-guard").innerHTML =
+          '<h3 style="margin-top:8px;">3) 전색 · 대피 및 경계 · 대발파 사전 검토</h3>' +
+          '<div class="grid-2">' +
+            '<div class="law-box"><strong>전색의 효과 및 원칙</strong><ul class="clean" style="font-size:13px;">' + bg.stemmingAndGuard.stemming.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--green);"><strong>대피 장소 3조건</strong><ul class="clean" style="font-size:13px;">' + bg.stemmingAndGuard.shelterConditions.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--blue);"><strong>경계원 배치 시 확인사항 4가지</strong><ul class="clean" style="font-size:13px;">' + bg.stemmingAndGuard.guardChecks.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box"><strong>대발파 실시 시 사전 검토사항 4가지</strong><ul class="clean" style="font-size:13px;">' + bg.stemmingAndGuard.largeBlastReview.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+          '</div>';
+
+        document.getElementById("blastView-wire").innerHTML =
+          '<h3 style="margin-top:8px;">4) 결선 및 점화 · 미주전류 · 소요전압 · 비전기/전자뇌관</h3>' +
+          '<div class="table-wrap" style="margin-bottom:10px;"><table class="tb-table"><thead><tr><th class="center" style="width:110px;">구분</th><th class="center">장점</th><th class="center">단점</th></tr></thead><tbody>' +
+            bg.wiringAndFiring.wiringCompare.map(w =>
+              '<tr><td class="center tb-group"><strong>' + esc(w.type) + '</strong></td><td><ul class="clean" style="font-size:12.5px;">' + w.pros.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul></td><td><ul class="clean" style="font-size:12.5px;">' + w.cons.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul></td></tr>'
+            ).join("") +
+          '</tbody></table></div>' +
+          '<div class="grid-2">' +
+            '<div class="law-box" style="border-left-color:var(--red);"><strong>⚡ 미주전류 기준 &amp; 전기발파 위험 환경</strong><ul class="clean" style="font-size:13px;"><li><strong>미주전류:</strong> ' + esc(bg.wiringAndFiring.strayCurrent) + '</li><li><strong>위험 환경:</strong> ' + esc(bg.wiringAndFiring.dangerEnv.join(" · ")) + '</li>' + bg.wiringAndFiring.postElectricBlast.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--blue);"><strong>📐 발파 회로 소요 전압 계산 공식</strong><ul class="clean" style="font-size:13px;">' + bg.wiringAndFiring.voltageFormulas.map(v => '<li><strong>' + esc(v.type) + ':</strong> <span class="formula-pill">' + esc(v.formula) + '</span></li>').join("") + '<li style="color:var(--text-muted); font-size:12px;">' + esc(bg.wiringAndFiring.voltageLegend) + '</li></ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--green);"><strong>비전기식 뇌관의 결선·특징 (핵심 수치)</strong><ul class="clean" style="font-size:13px;">' + bg.wiringAndFiring.nonElectric.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box"><strong>발파모선·보조모선 배선 주의 &amp; 전자뇌관 특징</strong><ul class="clean" style="font-size:13px;">' + bg.wiringAndFiring.leadWireRules.map(x => '<li>' + esc(x) + '</li>').join("") + '<li><strong>전자뇌관 특징:</strong> ' + esc(bg.wiringAndFiring.electronicDetonator.join(" · ")) + '</li></ul></div>' +
+          '</div>';
+
+        document.getElementById("blastView-check").innerHTML =
+          '<h3 style="margin-top:8px;">5) 발파 확인 · 불발/잔류약 원인 및 불발 시 처리 방법</h3>' +
+          '<div class="grid-2">' +
+            '<div class="law-box" style="border-left-color:var(--red);"><strong>불발 및 잔류약 발생원인</strong><ul class="clean" style="font-size:13px;"><li><strong>불발 원인:</strong> ' + esc(bg.checkAndMisfire.misfireCauses.join(" · ")) + '</li>' + bg.checkAndMisfire.residualCauses.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--green);"><strong>✅ 불발 시 처리 방법 4가지</strong><ul class="clean" style="font-size:13px;">' + bg.checkAndMisfire.misfireHandling.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box"><strong>회로 여기저기 불폭 원인 3가지</strong><ul class="clean" style="font-size:13px;">' + bg.checkAndMisfire.scatteredMisfireCauses.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--blue);"><strong>직렬 결선 불발 원인 3가지</strong><ul class="clean" style="font-size:13px;">' + bg.checkAndMisfire.seriesMisfireCauses.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+          '</div>';
+      }
 
       // Tab 3: Circuit
       document.getElementById("circuitLawsBody").innerHTML = appData.part1Circuit.laws.map(l =>
