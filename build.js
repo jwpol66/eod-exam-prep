@@ -541,12 +541,29 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("## 2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)");
   lines.push("");
-  lines.push("### 2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법)");
-  d.part1Explosives.lawStandards.slice(0, 3).forEach(sec => {
-    lines.push(`#### ${sec.title}`);
-    sec.items.forEach(it => lines.push(`- ${it}`));
-    lines.push("");
-  });
+  lines.push("### 2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법 시행령·시행규칙 전문)");
+  if (d.part1Explosives.lawUseStorageTransport) {
+    const lust = d.part1Explosives.lawUseStorageTransport;
+    [
+      { label: "1) 화약류 사용 · 취급", list: lust.use },
+      { label: "2) 화약류 저장", list: lust.store },
+      { label: "3) 화약류 운반 · 적재 · 표지", list: lust.trans }
+    ].forEach(grp => {
+      lines.push(`#### ${grp.label}`);
+      grp.list.forEach(art => {
+        lines.push(`**${art.article}**`);
+        if (art.intro) lines.push(`> ${art.intro}`);
+        art.clauses.forEach(cl => lines.push(`- ${cl}`));
+        lines.push("");
+      });
+    });
+  } else {
+    d.part1Explosives.lawStandards.slice(0, 3).forEach(sec => {
+      lines.push(`#### ${sec.title}`);
+      sec.items.forEach(it => lines.push(`- ${it}`));
+      lines.push("");
+    });
+  }
   if (d.part1Explosives.blastingGuide) {
     const bg = d.part1Explosives.blastingGuide;
     lines.push("### 2-2-2. 화약류 발파 방법 상세 정리 (교재 제2장 p.114~120)");
@@ -1197,18 +1214,29 @@ function buildPrintHtml(d) {
 
   <section>
     <h2>2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)</h2>
-    <h3>2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법 시행령·시행규칙 전문 기준)</h3>
-    ${d.part1Explosives.lawStandards
-      .slice(0, 3)
-      .map(
-        sec => `
-      <div class="box">
-        <strong>${esc(sec.title)}</strong>
-        <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-      </div>
-    `
-      )
-      .join("")}
+    <h3>2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법 시행령·시행규칙 조문별 전문)</h3>
+    ${
+      d.part1Explosives.lawUseStorageTransport
+        ? (() => {
+            const lust = d.part1Explosives.lawUseStorageTransport;
+            const renderList = (arr, cls) =>
+              arr
+                .map(
+                  art => `
+      <div class="${cls}">
+        <strong>${esc(art.article)}</strong>
+        ${art.intro ? `<div class="muted" style="margin:2px 0 4px;">${esc(art.intro)}</div>` : ""}
+        <ul style="list-style:none; padding-left:4px;">${art.clauses.map(cl => `<li>${esc(cl)}</li>`).join("")}</ul>
+      </div>`
+                )
+                .join("");
+            return renderList(lust.use, "box") + renderList(lust.store, "box blue") + renderList(lust.trans, "box");
+          })()
+        : d.part1Explosives.lawStandards
+            .slice(0, 3)
+            .map(sec => `<div class="box"><strong>${esc(sec.title)}</strong><ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`)
+            .join("")
+    }
 
     ${
       d.part1Explosives.blastingGuide
@@ -2726,31 +2754,36 @@ function buildWebHtml(d) {
           '</tbody></table></div>';
       }
 
-      const allLaw = appData.part1Explosives.lawStandards || [];
-      const usColors = ["var(--accent)", "var(--blue)", "var(--green)"];
-      const usIds = ["usView-use", "usView-store", "usView-trans"];
-      allLaw.slice(0, 3).forEach((sec, idx) => {
-        const el = document.getElementById(usIds[idx]);
-        if (el) {
-          el.innerHTML = '<div class="law-box" style="border-left-color:' + usColors[idx] + ';"><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px; margin-top:6px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>';
-        }
-      });
+      const lust = appData.part1Explosives.lawUseStorageTransport;
+      if (lust) {
+        const renderArticleGroup = (arr, borderColor) =>
+          arr.map(art =>
+            '<div class="law-box" style="border-left-color:' + borderColor + '; margin-bottom:10px;">' +
+              '<strong style="font-size:14px;">' + esc(art.article) + '</strong>' +
+              (art.intro ? '<div style="font-size:12.5px; color:var(--text-muted); margin:4px 0 7px;">' + esc(art.intro) + '</div>' : '') +
+              '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + art.clauses.map(cl => '<li style="margin-bottom:5px;">' + esc(cl) + '</li>').join("") + '</ul>' +
+            '</div>'
+          ).join("");
+        document.getElementById("usView-use").innerHTML = renderArticleGroup(lust.use, "var(--accent)");
+        document.getElementById("usView-store").innerHTML = renderArticleGroup(lust.store, "var(--blue)");
+        document.getElementById("usView-trans").innerHTML = renderArticleGroup(lust.trans, "var(--green)");
+      }
       const lts = appData.part1Explosives.lawTechStandards;
       if (lts) {
         const renderStd = (blk, borderColor) =>
-          '<div class="law-box" style="border-left-color:' + borderColor + ';"><strong>' + esc(blk.article) + '</strong>' +
+          '<div class="law-box" style="border-left-color:' + borderColor + ';"><strong style="font-size:14px;">' + esc(blk.article) + '</strong>' +
           '<div style="font-size:12.5px; color:var(--text-muted); margin:4px 0 8px;">' + esc(blk.summary) + '</div>' +
-          '<ul class="clean" style="font-size:13px;">' + blk.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>';
+          '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + blk.items.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>';
         document.getElementById("ltView-blasting").innerHTML = renderStd(lts.blasting, "var(--accent)");
         document.getElementById("ltView-electric").innerHTML = renderStd(lts.electric, "var(--blue)");
         document.getElementById("ltView-large").innerHTML = renderStd(lts.large, "var(--red)");
         if (lts.misfire) document.getElementById("ltView-misfire").innerHTML = renderStd(lts.misfire, "var(--accent)");
         document.getElementById("ltView-disposal").innerHTML =
-          '<div class="law-box" style="border-left-color:var(--green); margin-bottom:10px;"><strong>' + esc(lts.disposal.article) + '</strong>' +
+          '<div class="law-box" style="border-left-color:var(--green); margin-bottom:10px;"><strong style="font-size:14px;">' + esc(lts.disposal.article) + '</strong>' +
           '<div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">' + esc(lts.disposal.summary) + '</div></div>' +
           '<div class="grid-2">' +
-            '<div class="law-box" style="border-left-color:var(--blue);"><strong>[제1항] 화약류 종류별 폐기 방법 (5종)</strong><ul class="clean" style="font-size:13px;">' + lts.disposal.byType.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>' +
-            '<div class="law-box" style="border-left-color:var(--red);"><strong>[제2~4항] 폭발 · 연소처리 시 안전기준</strong><ul class="clean" style="font-size:13px;">' + lts.disposal.safetyRules.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--blue);"><strong>[제1항] 화약류 종류별 폐기 방법 (제1호~제5호)</strong><ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + lts.disposal.byType.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--red);"><strong>[제2항~제4항] 폭발 · 연소처리 시 안전기준 및 준용</strong><ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + lts.disposal.safetyRules.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>' +
           '</div>';
       }
 
