@@ -13,11 +13,15 @@ const PDF_PATH = path.join(ROOT, "EOD_실기시험_대비정리.pdf");
 const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
 
 function esc(str) {
-  return String(str ?? "")
+  let s = String(str ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+  if (s.includes("①") && s.includes("②")) {
+    s = s.replace(/([^\n(\[])\s*(?:[\/·]\s*)?([①②③④⑤⑥⑦⑧⑨⑩])(?=\s)/g, "$1<br/>$2");
+  }
+  return s;
 }
 
 /* ==================== TEXTBOOK-EXACT TABLES (WEB & PDF SHARED) ==================== */
@@ -2540,7 +2544,13 @@ function buildWebHtml(d) {
       return [...(appData.flashcards || []), ...(uiState.localFlashcards || [])];
     }
     function saveUiState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(uiState)); } catch (e) {} }
-    function esc(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function esc(str) {
+      let s = String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      if (s.includes("①") && s.includes("②")) {
+        s = s.replace(/([^\\n(\\[])\\s*(?:[\\/·]\\s*)?([①②③④⑤⑥⑦⑧⑨⑩])(?=\\s)/g, "$1<br/>$2");
+      }
+      return s;
+    }
 
     /* ==================== NAVIGATION & THEME ==================== */
     function openTab(tabId, scrollElId) {
@@ -2971,7 +2981,7 @@ function buildWebHtml(d) {
       document.getElementById("fcTag").textContent = card.cat;
       document.getElementById("fcCounter").textContent = (fcIndex + 1) + " / " + list.length;
       document.getElementById("fcQuestion").textContent = card.q;
-      document.getElementById("fcAnswer").textContent = card.a;
+      document.getElementById("fcAnswer").innerHTML = esc(card.a);
       const isMastered = !!uiState.mastered[card.id];
       document.getElementById("fcMasterBtn").textContent = isMastered ? "✅ 암기 완료 (해제)" : "⬜ 암기 완료";
       const allFc = getAllFlashcards();
