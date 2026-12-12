@@ -267,6 +267,7 @@ function renderPyroDiagramsHtml(isPdf) {
             <text x="380" y="142" text-anchor="middle" fill="${accent}" font-size="11.5" font-weight="800">점화 진행 방향  ▶  점화약  →  연시약(지발)  →  기폭약(Primer)  →  첨장약(Base)  →  폭파약(본체)</text>
           </svg>
         </div>
+        <div style="margin-top:6px; font-size:${isPdf ? "8.2pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전기뇌관은 공업뇌관에 전기 점화장치를 결합한 것으로, 각선에 전류가 흐르면 다리선 저항열로 점화옥이 발화하고 연시약(순발은 생략) → 기폭약 → 첨장약 순으로 연쇄 기폭하여 본체 폭약을 폭굉시킵니다.</div>
       </div>
 
       <!-- 2. 공업뇌관 개략도 -->
@@ -284,6 +285,7 @@ function renderPyroDiagramsHtml(isPdf) {
           <text x="275" y="60" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="700">첨장약</text>
           <text x="190" y="100" text-anchor="middle" fill="${muted}" font-size="10.5">관체: 뇌홍=구리관 / 아지화연=알루미늄관 · 습기 흡습 주의</text>
         </svg>
+        <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 구리·알루미늄 관체 안에 첨장약과 기폭약을 넣고 상부에 내관을 씌워 밀폐도와 폭발력을 높인 기본 뇌관으로, 도화선의 불꽃 열을 전달받아 기폭합니다.</div>
       </div>
 
       <!-- 3. 비전기식 뇌관 개략도 -->
@@ -307,6 +309,7 @@ function renderPyroDiagramsHtml(isPdf) {
           <text x="308" y="60" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="700">첨장약</text>
           <text x="190" y="102" text-anchor="middle" fill="${muted}" font-size="10.5">정전기·미주전류·RF 안전 · 도통시험 불가 · 튜브 끝 절단 금지</text>
         </svg>
+        <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전선 대신 내벽에 미량 폭약(HMX+Al)을 도포한 플라스틱 도폭관으로 초속 약 2,000m의 충격파를 전달해 기폭하므로, 정전기·미주전류·무선전파에 매우 안전합니다.</div>
       </div>
 
       <!-- 4. 도화선 vs 도폭선 단면 구조 -->
@@ -333,6 +336,7 @@ function renderPyroDiagramsHtml(isPdf) {
           <text x="266" y="79" fill="${muted}" font-size="9.5">• 기준 폭속: 5,500 m/s↑</text>
           <text x="190" y="112" text-anchor="middle" fill="${muted}" font-size="10">도화선 = 연소 전달(점화용)  |  도폭선 = 폭굉 전달(기폭용)</text>
         </svg>
+        <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 도화선은 흑색화약 심약이 연소(100~140초/m)하며 불꽃을 전달하는 점화용이고, 도폭선은 PETN·RDX 심약이 초속 5,500m 이상으로 폭굉을 전달하는 기폭용 화공품입니다.</div>
       </div>
 
       <!-- 5. 성형폭약 (노이만/먼로 효과) 개념도 -->
@@ -358,6 +362,7 @@ function renderPyroDiagramsHtml(isPdf) {
           <text x="333" y="100" text-anchor="middle" fill="${muted}" font-size="9.5">강재·철판</text>
           <text x="175" y="112" text-anchor="middle" fill="${muted}" font-size="10">폭발 에너지를 중앙 제트로 집중 → 강재·다리·철판 절단</text>
         </svg>
+        <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 고폭속 폭약 앞면에 내각 45° 이상의 원추형 금속 라이너를 두어 폭발 에너지를 중앙의 초고속 금속 제트로 집중시키는 노이만(먼로) 효과로 강재·철판을 절단합니다.</div>
       </div>
     </div>`;
 }
