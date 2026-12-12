@@ -623,7 +623,7 @@ function buildMarkdown(d) {
     lines.push("### 2-2-3. 화약류 발파 · 전기발파 · 대발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙 2026.1.8.)");
     if (d.part1Explosives.lawTechStandards) {
       const lts = d.part1Explosives.lawTechStandards;
-      [lts.blasting, lts.electric, lts.large, lts.misfire].filter(Boolean).forEach(blk => {
+      [lts.blasting, lts.anfo, lts.electric, lts.large, lts.misfire, lts.postBlast].filter(Boolean).forEach(blk => {
         lines.push(`#### ${blk.article}`);
         lines.push(`- *${blk.summary}*`);
         blk.items.forEach(it => lines.push(`- ${it}`));
@@ -1382,25 +1382,41 @@ function buildPrintHtml(d) {
         ? (() => {
             const lts = d.part1Explosives.lawTechStandards;
             return `
-    <div class="grid-2">
-      <div class="box">
-        <strong>${esc(lts.blasting.article)}</strong>
-        <ul>${lts.blasting.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-      </div>
+    <div class="box">
+      <strong>${esc(lts.blasting.article)}</strong>
+      <ul style="list-style:none; padding-left:4px;">${lts.blasting.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+    </div>
+    ${
+      lts.anfo
+        ? `<div class="box blue" style="margin-top:6px;">
+      <strong>${esc(lts.anfo.article)}</strong>
+      <ul style="list-style:none; padding-left:4px;">${lts.anfo.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+    </div>`
+        : ""
+    }
+    <div class="grid-2" style="margin-top:6px;">
       <div class="box blue">
         <strong>${esc(lts.electric.article)}</strong>
-        <ul>${lts.electric.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+        <ul style="list-style:none; padding-left:4px;">${lts.electric.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
       </div>
-    </div>
-    <div class="box" style="margin-top:6px;">
-      <strong>${esc(lts.large.article)}</strong>
-      <ul>${lts.large.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+      <div class="box">
+        <strong>${esc(lts.large.article)}</strong>
+        <ul style="list-style:none; padding-left:4px;">${lts.large.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+      </div>
     </div>
     ${
       lts.misfire
         ? `<div class="box blue" style="margin-top:6px;">
       <strong>${esc(lts.misfire.article)}</strong>
-      <ul>${lts.misfire.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+      <ul style="list-style:none; padding-left:4px;">${lts.misfire.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+    </div>`
+        : ""
+    }
+    ${
+      lts.postBlast
+        ? `<div class="box" style="margin-top:6px;">
+      <strong>${esc(lts.postBlast.article)}</strong>
+      <ul style="list-style:none; padding-left:4px;">${lts.postBlast.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
     </div>`
         : ""
     }
@@ -2167,10 +2183,10 @@ function buildWebHtml(d) {
           <span class="badge green">시행규칙 2026.1.8. 시행</span>
         </h2>
         <div class="sub-tabs" id="lawTechTabs">
-          <button class="sub-tab active" data-ltview="blasting" onclick="setLawTechView('blasting')">1) 화약류 발파 (규칙 제29조의2)</button>
+          <button class="sub-tab active" data-ltview="blasting" onclick="setLawTechView('blasting')">1) 화약류·초유폭약 발파 (규칙 제29조의2)</button>
           <button class="sub-tab" data-ltview="electric" onclick="setLawTechView('electric')">2) 전기발파 (규칙 제29조의3)</button>
           <button class="sub-tab" data-ltview="large" onclick="setLawTechView('large')">3) 대발파 300kg↑ (규칙 제29조의4)</button>
-          <button class="sub-tab" data-ltview="misfire" onclick="setLawTechView('misfire')">4) 불발 조치 (규칙 제29조의5)</button>
+          <button class="sub-tab" data-ltview="misfire" onclick="setLawTechView('misfire')">4) 불발·발파 후 조치 (규칙 제29조의5~6)</button>
           <button class="sub-tab" data-ltview="disposal" onclick="setLawTechView('disposal')">5) 화약류 폐기 (규칙 제30조의2)</button>
           <button class="sub-tab" data-ltview="all" onclick="setLawTechView('all')">📋 5가지 모두 보기</button>
         </div>
@@ -2774,10 +2790,14 @@ function buildWebHtml(d) {
           '<div class="law-box" style="border-left-color:' + borderColor + ';"><strong style="font-size:14px;">' + esc(blk.article) + '</strong>' +
           '<div style="font-size:12.5px; color:var(--text-muted); margin:4px 0 8px;">' + esc(blk.summary) + '</div>' +
           '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + blk.items.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>';
-        document.getElementById("ltView-blasting").innerHTML = renderStd(lts.blasting, "var(--accent)");
+        document.getElementById("ltView-blasting").innerHTML =
+          renderStd(lts.blasting, "var(--accent)") +
+          (lts.anfo ? '<div style="margin-top:10px;">' + renderStd(lts.anfo, "var(--green)") + '</div>' : '');
         document.getElementById("ltView-electric").innerHTML = renderStd(lts.electric, "var(--blue)");
         document.getElementById("ltView-large").innerHTML = renderStd(lts.large, "var(--red)");
-        if (lts.misfire) document.getElementById("ltView-misfire").innerHTML = renderStd(lts.misfire, "var(--accent)");
+        document.getElementById("ltView-misfire").innerHTML =
+          (lts.misfire ? renderStd(lts.misfire, "var(--accent)") : '') +
+          (lts.postBlast ? '<div style="margin-top:10px;">' + renderStd(lts.postBlast, "var(--blue)") + '</div>' : '');
         document.getElementById("ltView-disposal").innerHTML =
           '<div class="law-box" style="border-left-color:var(--green); margin-bottom:10px;"><strong style="font-size:14px;">' + esc(lts.disposal.article) + '</strong>' +
           '<div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">' + esc(lts.disposal.summary) + '</div></div>' +
