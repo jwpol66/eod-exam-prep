@@ -207,6 +207,161 @@ function renderUsageClassTableHtml() {
     </table>`;
 }
 
+function renderPyroDiagramsHtml(isPdf) {
+  const stroke = isPdf ? "#1e293b" : "currentColor";
+  const muted = isPdf ? "#475569" : "#94a3b8";
+  const boxBg = isPdf ? "#f8fafc" : "rgba(148,163,184,0.08)";
+  const accent = isPdf ? "#b45309" : "#f59e0b";
+  const blue = isPdf ? "#0369a1" : "#38bdf8";
+  const green = isPdf ? "#15803d" : "#22c55e";
+  const red = isPdf ? "#b91c1c" : "#ef4444";
+  const cardCls = isPdf ? "box" : "law-box";
+  return `
+    <div class="grid-2" style="margin-bottom:10px;">
+      <!-- 1. 지발 전기뇌관 구조 개략도 -->
+      <div class="${cardCls}" style="grid-column: 1 / -1; border-left-color:${accent};">
+        <strong>1) 지발 전기뇌관 구조 개략도 (기폭 연쇄: 점화약 → 연시약 → 기폭약 → 첨장약 → 폭파약)</strong>
+        <div style="overflow-x:auto; margin-top:6px;">
+          <svg viewBox="0 0 760 155" width="100%" style="max-width:760px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+            <!-- 각선 -->
+            <path d="M18 58 Q45 50 75 60" fill="none" stroke="${blue}" stroke-width="2.5"/>
+            <path d="M18 82 Q45 90 75 80" fill="none" stroke="${blue}" stroke-width="2.5"/>
+            <text x="12" y="114" fill="${stroke}" font-size="11.5" font-weight="700">각선 (Ø0.4mm↑)</text>
+            <line x1="45" y1="88" x2="45" y2="100" stroke="${muted}" stroke-width="1"/>
+            <!-- 관체 외곽 (Shell) -->
+            <path d="M75 44 L670 44 A26 26 0 0 1 670 96 L75 96 Z" fill="${boxBg}" stroke="${stroke}" stroke-width="2.2"/>
+            <!-- 색전 (Plug) -->
+            <rect x="75" y="45" width="80" height="50" fill="rgba(100,116,139,0.28)" stroke="${stroke}" stroke-width="1.2"/>
+            <text x="115" y="74" text-anchor="middle" fill="${stroke}" font-size="11.5" font-weight="700">색전</text>
+            <text x="115" y="114" text-anchor="middle" fill="${muted}" font-size="10.5">(방수밀봉)</text>
+            <!-- 점화부 (다리선·점화옥) -->
+            <rect x="155" y="45" width="105" height="50" fill="rgba(56,189,248,0.14)" stroke="${stroke}" stroke-width="1.2"/>
+            <line x1="155" y1="62" x2="195" y2="64" stroke="${blue}" stroke-width="1.8"/>
+            <line x1="155" y1="78" x2="195" y2="76" stroke="${blue}" stroke-width="1.8"/>
+            <circle cx="204" cy="70" r="11" fill="rgba(245,158,11,0.35)" stroke="${accent}" stroke-width="1.8"/>
+            <line x1="196" y1="65" x2="196" y2="75" stroke="${red}" stroke-width="1.8"/>
+            <text x="207" y="34" text-anchor="middle" fill="${blue}" font-size="11" font-weight="700">다리선(Bridge) · 점화옥</text>
+            <line x1="204" y1="38" x2="204" y2="57" stroke="${blue}" stroke-width="1" stroke-dasharray="2,2"/>
+            <text x="207" y="114" text-anchor="middle" fill="${muted}" font-size="10">(트리니트로레졸신납)</text>
+            <!-- 연시장치 (연시약) -->
+            <rect x="260" y="45" width="115" height="50" fill="rgba(245,158,11,0.22)" stroke="${stroke}" stroke-width="1.2"/>
+            <text x="317" y="68" text-anchor="middle" fill="${stroke}" font-size="11.5" font-weight="700">연시장치</text>
+            <text x="317" y="83" text-anchor="middle" fill="${muted}" font-size="10">(지발 · 무가스약)</text>
+            <text x="317" y="114" text-anchor="middle" fill="${muted}" font-size="10">※ 순발은 생략</text>
+            <!-- 내관 + 기폭약 -->
+            <rect x="375" y="45" width="135" height="50" fill="rgba(239,68,68,0.18)" stroke="${stroke}" stroke-width="1.2"/>
+            <rect x="385" y="51" width="115" height="38" rx="4" fill="none" stroke="${red}" stroke-width="1.6" stroke-dasharray="4,2"/>
+            <text x="442" y="73" text-anchor="middle" fill="${stroke}" font-size="11.5" font-weight="700">기폭약 (내관)</text>
+            <text x="442" y="34" text-anchor="middle" fill="${red}" font-size="11" font-weight="700">내관 (밀폐도↑·유출방지)</text>
+            <line x1="442" y1="38" x2="442" y2="51" stroke="${red}" stroke-width="1" stroke-dasharray="2,2"/>
+            <text x="442" y="114" text-anchor="middle" fill="${muted}" font-size="10">(DDNP · 뇌홍 · 아지화연)</text>
+            <!-- 첨장약 -->
+            <path d="M510 45 L669 45 A25 25 0 0 1 669 95 L510 95 Z" fill="rgba(34,197,94,0.20)" stroke="${stroke}" stroke-width="1.2"/>
+            <text x="595" y="68" text-anchor="middle" fill="${stroke}" font-size="12" font-weight="700">첨장약 (Base Charge)</text>
+            <text x="595" y="84" text-anchor="middle" fill="${muted}" font-size="10">(RDX · PETN · 테트릴 · TNT)</text>
+            <!-- Shell 표시 -->
+            <text x="692" y="34" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="700">관체 (Shell)</text>
+            <text x="692" y="114" text-anchor="middle" fill="${muted}" font-size="10">(구리 · Al · 철)</text>
+            <line x1="688" y1="38" x2="678" y2="48" stroke="${muted}" stroke-width="1"/>
+            <!-- 하단 흐름 화살표 -->
+            <text x="380" y="142" text-anchor="middle" fill="${accent}" font-size="11.5" font-weight="800">점화 진행 방향  ▶  점화약  →  연시약(지발)  →  기폭약(Primer)  →  첨장약(Base)  →  폭파약(본체)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 2. 공업뇌관 개략도 -->
+      <div class="${cardCls}" style="border-left-color:${blue};">
+        <strong>2) 공업뇌관 (6호 · 8호) 구조 개략도</strong>
+        <svg viewBox="0 0 380 120" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 36 L332 36 A20 20 0 0 1 332 76 L22 76" fill="${boxBg}" stroke="${stroke}" stroke-width="2"/>
+          <rect x="22" y="37" width="98" height="38" fill="rgba(148,163,184,0.12)" stroke="${muted}" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="71" y="54" text-anchor="middle" fill="${muted}" font-size="10.5" font-weight="700">도화선 삽입구</text>
+          <text x="71" y="68" text-anchor="middle" fill="${muted}" font-size="9.5">(열·불꽃 전달)</text>
+          <rect x="120" y="37" width="95" height="38" fill="rgba(239,68,68,0.18)" stroke="${stroke}" stroke-width="1.2"/>
+          <rect x="126" y="42" width="83" height="28" rx="3" fill="none" stroke="${red}" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <text x="167" y="60" text-anchor="middle" fill="${stroke}" font-size="10.5" font-weight="700">기폭약+내관</text>
+          <path d="M215 37 L331 37 A19 19 0 0 1 331 75 L215 75 Z" fill="rgba(34,197,94,0.20)" stroke="${stroke}" stroke-width="1.2"/>
+          <text x="275" y="60" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="700">첨장약</text>
+          <text x="190" y="100" text-anchor="middle" fill="${muted}" font-size="10.5">관체: 뇌홍=구리관 / 아지화연=알루미늄관 · 습기 흡습 주의</text>
+        </svg>
+      </div>
+
+      <!-- 3. 비전기식 뇌관 개략도 -->
+      <div class="${cardCls}" style="border-left-color:${green};">
+        <strong>3) 비전기식 뇌관 (도폭관 · Shock Tube) 개략도</strong>
+        <svg viewBox="0 0 380 120" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
+          <!-- 충격튜브 -->
+          <rect x="12" y="48" width="105" height="16" fill="rgba(56,189,248,0.22)" stroke="${blue}" stroke-width="1.8"/>
+          <line x1="14" y1="56" x2="115" y2="56" stroke="${accent}" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <text x="64" y="32" text-anchor="middle" fill="${blue}" font-size="10" font-weight="700">도폭관 (HMX+Al 도포)</text>
+          <text x="64" y="82" text-anchor="middle" fill="${muted}" font-size="9.5">폭속 2,000 m/s</text>
+          <!-- 뇌관 본체 -->
+          <path d="M117 36 L342 36 A20 20 0 0 1 342 76 L117 76 Z" fill="${boxBg}" stroke="${stroke}" stroke-width="2"/>
+          <rect x="117" y="37" width="38" height="38" fill="rgba(100,116,139,0.25)" stroke="${stroke}" stroke-width="1"/>
+          <text x="136" y="60" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">밀봉</text>
+          <rect x="155" y="37" width="60" height="38" fill="rgba(245,158,11,0.22)" stroke="${stroke}" stroke-width="1"/>
+          <text x="185" y="60" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="700">연시소자</text>
+          <rect x="215" y="37" width="55" height="38" fill="rgba(239,68,68,0.18)" stroke="${stroke}" stroke-width="1"/>
+          <text x="242" y="60" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="700">기폭약</text>
+          <path d="M270 37 L341 37 A19 19 0 0 1 341 75 L270 75 Z" fill="rgba(34,197,94,0.20)" stroke="${stroke}" stroke-width="1"/>
+          <text x="308" y="60" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="700">첨장약</text>
+          <text x="190" y="102" text-anchor="middle" fill="${muted}" font-size="10.5">정전기·미주전류·RF 안전 · 도통시험 불가 · 튜브 끝 절단 금지</text>
+        </svg>
+      </div>
+
+      <!-- 4. 도화선 vs 도폭선 단면 구조 -->
+      <div class="${cardCls}" style="border-left-color:${accent};">
+        <strong>4) 도화선 vs 도폭선 단면 구조 비교</strong>
+        <svg viewBox="0 0 380 125" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
+          <!-- 도화선 -->
+          <circle cx="52" cy="48" r="24" fill="rgba(148,163,184,0.22)" stroke="${stroke}" stroke-width="2"/>
+          <circle cx="52" cy="48" r="15" fill="rgba(245,158,11,0.18)" stroke="${muted}" stroke-width="1.2" stroke-dasharray="2,2"/>
+          <circle cx="52" cy="48" r="7" fill="${stroke}"/>
+          <text x="90" y="36" fill="${accent}" font-size="11" font-weight="800">도화선 (제2종 완연)</text>
+          <text x="90" y="51" fill="${stroke}" font-size="10">• 심약: 분상 흑색화약</text>
+          <text x="90" y="65" fill="${muted}" font-size="9.5">• 백색 방수피복 (Ø4.6~4.8mm)</text>
+          <text x="90" y="79" fill="${muted}" font-size="9.5">• 연소속도: 100~140초/m (±7%)</text>
+          <!-- 구분선 -->
+          <line x1="196" y1="16" x2="196" y2="108" stroke="${muted}" stroke-width="1" stroke-dasharray="3,3"/>
+          <!-- 도폭선 -->
+          <circle cx="232" cy="48" r="24" fill="rgba(56,189,248,0.20)" stroke="${blue}" stroke-width="2"/>
+          <circle cx="232" cy="48" r="16" fill="rgba(34,197,94,0.15)" stroke="${muted}" stroke-width="1.2"/>
+          <circle cx="232" cy="48" r="8" fill="${red}"/>
+          <text x="266" y="36" fill="${blue}" font-size="11" font-weight="800">도폭선 (제1·2종)</text>
+          <text x="266" y="51" fill="${stroke}" font-size="10">• 1종: 주석·납관+피크린산/TNT</text>
+          <text x="266" y="65" fill="${stroke}" font-size="10">• 2종: PVC+RDX(H)/PETN(P)</text>
+          <text x="266" y="79" fill="${muted}" font-size="9.5">• 기준 폭속: 5,500 m/s↑</text>
+          <text x="190" y="112" text-anchor="middle" fill="${muted}" font-size="10">도화선 = 연소 전달(점화용)  |  도폭선 = 폭굉 전달(기폭용)</text>
+        </svg>
+      </div>
+
+      <!-- 5. 성형폭약 (노이만/먼로 효과) 개념도 -->
+      <div class="${cardCls}" style="border-left-color:${red};">
+        <strong>5) 성형폭약 (노이만 / 먼로 효과) 원리 개략도</strong>
+        <svg viewBox="0 0 380 125" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
+          <!-- 기폭점 -->
+          <circle cx="32" cy="54" r="7" fill="${accent}" stroke="${stroke}" stroke-width="1.4"/>
+          <text x="32" y="82" text-anchor="middle" fill="${accent}" font-size="9.5" font-weight="700">기폭점</text>
+          <!-- 폭약 본체 -->
+          <path d="M40 24 L205 24 L132 54 L205 84 L40 84 Z" fill="rgba(245,158,11,0.22)" stroke="${stroke}" stroke-width="1.8"/>
+          <text x="92" y="50" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="700">고폭속 폭약</text>
+          <text x="92" y="64" text-anchor="middle" fill="${muted}" font-size="9">(HMX·RDX·PETN)</text>
+          <!-- 원추형 금속 라이너 -->
+          <polyline points="205,24 132,54 205,84" fill="none" stroke="${blue}" stroke-width="3.5"/>
+          <text x="195" y="16" text-anchor="middle" fill="${blue}" font-size="9.5" font-weight="700">금속 라이너 (내각 45°↑ · 구리/Al/납)</text>
+          <!-- 중앙 집중 제트 -->
+          <line x1="145" y1="54" x2="295" y2="54" stroke="${red}" stroke-width="3.5"/>
+          <polygon points="295,48 312,54 295,60" fill="${red}"/>
+          <text x="252" y="43" text-anchor="middle" fill="${red}" font-size="10" font-weight="800">금속 제트 집중</text>
+          <!-- 피절단 강재 -->
+          <rect x="322" y="22" width="22" height="64" fill="rgba(100,116,139,0.35)" stroke="${stroke}" stroke-width="1.5"/>
+          <text x="333" y="100" text-anchor="middle" fill="${muted}" font-size="9.5">강재·철판</text>
+          <text x="175" y="112" text-anchor="middle" fill="${muted}" font-size="10">폭발 에너지를 중앙 제트로 집중 → 강재·다리·철판 절단</text>
+        </svg>
+      </div>
+    </div>`;
+}
+
 /* ==================== 1. GENERATE MARKDOWN ==================== */
 function buildMarkdown(d) {
   const lines = [];
@@ -894,6 +1049,7 @@ function buildPrintHtml(d) {
             return `
     <div class="page-break"></div>
     <h3>2-1-4. 화공품류(뇌관 · 도화선 · 도폭선 등) 구조·특성 및 취급 주의사항</h3>
+    ${renderPyroDiagramsHtml(true)}
     <div style="margin-bottom:4px; font-weight:800; font-size:8.8pt;">1) 뇌관류 구조 및 특성 비교</div>
     <table class="tb-table" style="font-size:7.6pt;">
       <thead>
@@ -1886,12 +2042,17 @@ function buildWebHtml(d) {
           <span class="badge blue">클릭 분류</span>
         </h2>
         <div class="sub-tabs" id="pyroTabs">
-          <button class="sub-tab active" data-pview="det" onclick="setPyroView('det')">1) 뇌관류 구조·비교</button>
+          <button class="sub-tab active" data-pview="diagram" onclick="setPyroView('diagram')">📐 구조 개략도 (도해)</button>
+          <button class="sub-tab" data-pview="det" onclick="setPyroView('det')">1) 뇌관류 구조·비교</button>
           <button class="sub-tab" data-pview="other" onclick="setPyroView('other')">2) 도화선·도폭선·기타 화공품</button>
           <button class="sub-tab" data-pview="safety" onclick="setPyroView('safety')">3) ⚠️ 뇌관 취급 주의사항</button>
           <button class="sub-tab" data-pview="all" onclick="setPyroView('all')">📋 모두 보기</button>
         </div>
-        <div id="pyroView-det"></div>
+        <div id="pyroView-diagram">
+          <h3 style="margin-top:4px;">📐 화공품류 핵심 구조 개략도 (뇌관 · 도화선 · 도폭선 · 성형폭약)</h3>
+          ${renderPyroDiagramsHtml(false)}
+        </div>
+        <div id="pyroView-det" style="display:none;"></div>
         <div id="pyroView-other" style="display:none;"></div>
         <div id="pyroView-safety" style="display:none;"></div>
       </div>
@@ -2389,7 +2550,7 @@ function buildWebHtml(d) {
     function setPyroView(view) {
       document.querySelectorAll("#pyroTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.pview === view));
       const showAll = view === "all";
-      ["det", "other", "safety"].forEach(k => {
+      ["diagram", "det", "other", "safety"].forEach(k => {
         const el = document.getElementById("pyroView-" + k);
         if (el) el.style.display = (showAll || view === k) ? "block" : "none";
       });
