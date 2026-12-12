@@ -341,7 +341,9 @@ function buildMarkdown(d) {
   });
   if (d.part1Explosives.blastingGuide) {
     const bg = d.part1Explosives.blastingGuide;
-    lines.push("### 2-5. 발파 방법 상세 정리 (교재 제2장 p.114~120)");
+    lines.push("---");
+    lines.push("");
+    lines.push("## 2-2. 발파 방법 상세 정리 (교재 제2장 p.114~120)");
     lines.push(`- **표준 발파 순서 (10단계):** ${bg.sequence}`);
     lines.push("");
     lines.push("#### 1) 천공위치 선정 및 천공");
@@ -837,8 +839,12 @@ function buildPrintHtml(d) {
         ? (() => {
             const bg = d.part1Explosives.blastingGuide;
             return `
-    <div class="page-break"></div>
-    <h3>2-5. 발파 방법 상세 정리 (교재 제2장 p.114~120)</h3>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <h2>2-2. 제1과정 ② 발파 방법 상세 정리 (교재 제2장 p.114~120)</h2>
     <div class="box blue"><strong>★ 표준 발파 순서 (10단계):</strong> ${esc(bg.sequence)}</div>
 
     <div class="grid-2">
@@ -1500,7 +1506,8 @@ function buildWebHtml(d) {
     </div>
     <nav class="nav-wrap" id="tabNav">
       <button class="tab-btn active" data-tab="part1-bg">🌐 1과정 ① 배경지식</button>
-      <button class="tab-btn" data-tab="part1-exp">⚖️ 1과정 ② 화약학·법령</button>
+      <button class="tab-btn" data-tab="part1-exp">⚖️ 1과정 ② 화약학·저장/운반</button>
+      <button class="tab-btn" data-tab="part1-blast">🧨 1과정 ②-2 발파 방법</button>
       <button class="tab-btn" data-tab="part1-cir">⚡ 1과정 ③ 회로이론</button>
       <button class="tab-btn" data-tab="part2-prac">🛡️ 2과정 실습·구술</button>
       <button class="tab-btn" data-tab="sync-tab">📓 나만의 노트 · 동기화</button>
@@ -1626,12 +1633,14 @@ function buildWebHtml(d) {
         <h2><span>⚖️ 2-4. 총포화약법상 저장·운반·사용(발파)·폐기 기술상의 기준</span><span class="badge green">독립 10점</span></h2>
         <div class="grid-2" id="lawStandardsGrid"></div>
       </div>
+    </section>
 
-      <!-- 2-5. 발파 방법 상세 정리 (교재 제2장 p.114~120) -->
+    <!-- TAB 2-2: BLASTING METHODS (DEDICATED CHAPTER) -->
+    <section id="part1-blast" class="tab-panel">
       <div class="card searchable">
         <h2>
-          <span>🧨 2-5. 발파 방법 상세 정리 (교재 제2장 p.114~120)</span>
-          <span class="badge blue">클릭 분류</span>
+          <span>🧨 발파 방법 상세 정리 (교재 제2장 p.114~120)</span>
+          <span class="badge blue">독립 챕터 · 클릭 분류</span>
         </h2>
         <div class="law-box" style="border-left-color:var(--blue); margin-bottom:12px;" id="blastSeqBox"></div>
 
@@ -1765,7 +1774,8 @@ function buildWebHtml(d) {
                 <select id="matCat">
                   <option value="나만의 노트">📓 자유 노트</option>
                   <option value="배경지식">1과정 ① 배경지식</option>
-                  <option value="화약학·법령">1과정 ② 화약학·법령</option>
+                  <option value="화약학·법령">1과정 ② 화약학·저장/운반</option>
+                  <option value="발파 방법">1과정 ②-2 발파 방법</option>
                   <option value="회로이론">1과정 ③ 회로이론</option>
                   <option value="2과정 실습·안전">2과정 실습·안전</option>
                   <option value="처리절차 구술">2과정 처리절차 구술</option>
