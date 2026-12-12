@@ -434,12 +434,29 @@ function buildMarkdown(d) {
     lines.push("- **여기저기 불폭 원인:** " + bg.checkAndMisfire.scatteredMisfireCauses.join(" / "));
     lines.push("- **직렬 결선 불발 원인:** " + bg.checkAndMisfire.seriesMisfireCauses.join(" / "));
     lines.push("");
-    lines.push("### 2-2-3. 화약류 발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙)");
-    d.part1Explosives.lawStandards.slice(3).forEach(sec => {
-      lines.push(`#### ${sec.title}`);
-      sec.items.forEach(it => lines.push(`- ${it}`));
+    lines.push("### 2-2-3. 화약류 발파 · 전기발파 · 대발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙 2026.1.8.)");
+    if (d.part1Explosives.lawTechStandards) {
+      const lts = d.part1Explosives.lawTechStandards;
+      [lts.blasting, lts.electric, lts.large].forEach(blk => {
+        lines.push(`#### ${blk.article}`);
+        lines.push(`- *${blk.summary}*`);
+        blk.items.forEach(it => lines.push(`- ${it}`));
+        lines.push("");
+      });
+      lines.push(`#### ${lts.disposal.article}`);
+      lines.push(`- *${lts.disposal.summary}*`);
+      lines.push("- **[제1항] 화약류 종류별 폐기 방법:**");
+      lts.disposal.byType.forEach(it => lines.push(`  - ${it}`));
+      lines.push("- **[제2~4항] 폭발·연소처리 시 안전기준 및 준용:**");
+      lts.disposal.safetyRules.forEach(it => lines.push(`  - ${it}`));
       lines.push("");
-    });
+    } else {
+      d.part1Explosives.lawStandards.slice(3).forEach(sec => {
+        lines.push(`#### ${sec.title}`);
+        sec.items.forEach(it => lines.push(`- ${it}`));
+        lines.push("");
+      });
+    }
   }
   lines.push("---");
   lines.push("");
@@ -1140,20 +1157,40 @@ function buildPrintHtml(d) {
       </div>
     </div>
 
-    <h3>2-2-3. 화약류 발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙)</h3>
+    <div class="page-break"></div>
+    <h3>2-2-3. 화약류 발파 · 전기발파 · 대발파 · 폐기 시 기술상의 기준 (시행규칙 2026.1.8.)</h3>
+    ${
+      d.part1Explosives.lawTechStandards
+        ? (() => {
+            const lts = d.part1Explosives.lawTechStandards;
+            return `
     <div class="grid-2">
-      ${d.part1Explosives.lawStandards
-        .slice(3)
-        .map(
-          sec => `
-        <div class="box">
-          <strong>${esc(sec.title)}</strong>
-          <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-        </div>
-      `
-        )
-        .join("")}
+      <div class="box">
+        <strong>${esc(lts.blasting.article)}</strong>
+        <ul>${lts.blasting.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+      </div>
+      <div class="box blue">
+        <strong>${esc(lts.electric.article)}</strong>
+        <ul>${lts.electric.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+      </div>
     </div>
+    <div class="box" style="margin-top:6px;">
+      <strong>${esc(lts.large.article)}</strong>
+      <ul>${lts.large.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+    </div>
+    <div class="grid-2" style="margin-top:6px;">
+      <div class="box blue">
+        <strong>${esc(lts.disposal.article)} — 제1항 (종류별 처리)</strong>
+        <ul>${lts.disposal.byType.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+      </div>
+      <div class="box">
+        <strong>화약류 폐기 — 제2~4항 (폭발·연소 안전기준)</strong>
+        <ul>${lts.disposal.safetyRules.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+      </div>
+    </div>`;
+          })()
+        : `<div class="grid-2">${d.part1Explosives.lawStandards.slice(3).map(sec => `<div class="box"><strong>${esc(sec.title)}</strong><ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`).join("")}</div>`
+    }
     `;
           })()
         : ""
@@ -1883,8 +1920,21 @@ function buildWebHtml(d) {
       </div>
 
       <div class="card searchable">
-        <h2><span>⚖️ 3. 화약류 발파 · 폐기 시 기술상의 기준</span><span class="badge green">총포화약법 시행규칙</span></h2>
-        <div class="grid-2" id="lawBlastDisposalGrid"></div>
+        <h2>
+          <span>⚖️ 3. 화약류 발파 · 전기발파 · 대발파 · 폐기 시 기술상의 기준</span>
+          <span class="badge green">시행규칙 2026.1.8. 시행</span>
+        </h2>
+        <div class="sub-tabs" id="lawTechTabs">
+          <button class="sub-tab active" data-ltview="blasting" onclick="setLawTechView('blasting')">1) 화약류 발파 (제29조의2)</button>
+          <button class="sub-tab" data-ltview="electric" onclick="setLawTechView('electric')">2) 전기발파 (제29조의3)</button>
+          <button class="sub-tab" data-ltview="large" onclick="setLawTechView('large')">3) 대발파 300kg↑ (제29조의4)</button>
+          <button class="sub-tab" data-ltview="disposal" onclick="setLawTechView('disposal')">4) 화약류 폐기 (제30조의2)</button>
+          <button class="sub-tab" data-ltview="all" onclick="setLawTechView('all')">📋 4가지 모두 보기</button>
+        </div>
+        <div id="ltView-blasting"></div>
+        <div id="ltView-electric" style="display:none;"></div>
+        <div id="ltView-large" style="display:none;"></div>
+        <div id="ltView-disposal" style="display:none;"></div>
       </div>
     </section>
 
@@ -2331,6 +2381,15 @@ function buildWebHtml(d) {
       });
     }
 
+    function setLawTechView(view) {
+      document.querySelectorAll("#lawTechTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.ltview === view));
+      const showAll = view === "all";
+      ["blasting", "electric", "large", "disposal"].forEach(k => {
+        const el = document.getElementById("ltView-" + k);
+        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
+      });
+    }
+
     function setBlastView(view) {
       document.querySelectorAll("#blastGuideTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.bview === view));
       const showAll = view === "all";
@@ -2444,9 +2503,23 @@ function buildWebHtml(d) {
       document.getElementById("lawStorageTransportGrid").innerHTML = allLaw.slice(0, 3).map((sec, idx) =>
         '<div class="law-box"' + (idx === 2 ? ' style="grid-column: 1 / -1;"' : '') + '><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
       ).join("");
-      document.getElementById("lawBlastDisposalGrid").innerHTML = allLaw.slice(3).map(sec =>
-        '<div class="law-box"><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
-      ).join("");
+      const lts = appData.part1Explosives.lawTechStandards;
+      if (lts) {
+        const renderStd = (blk, borderColor) =>
+          '<div class="law-box" style="border-left-color:' + borderColor + ';"><strong>' + esc(blk.article) + '</strong>' +
+          '<div style="font-size:12.5px; color:var(--text-muted); margin:4px 0 8px;">' + esc(blk.summary) + '</div>' +
+          '<ul class="clean" style="font-size:13px;">' + blk.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>';
+        document.getElementById("ltView-blasting").innerHTML = renderStd(lts.blasting, "var(--accent)");
+        document.getElementById("ltView-electric").innerHTML = renderStd(lts.electric, "var(--blue)");
+        document.getElementById("ltView-large").innerHTML = renderStd(lts.large, "var(--red)");
+        document.getElementById("ltView-disposal").innerHTML =
+          '<div class="law-box" style="border-left-color:var(--green); margin-bottom:10px;"><strong>' + esc(lts.disposal.article) + '</strong>' +
+          '<div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">' + esc(lts.disposal.summary) + '</div></div>' +
+          '<div class="grid-2">' +
+            '<div class="law-box" style="border-left-color:var(--blue);"><strong>[제1항] 화약류 종류별 폐기 방법 (5종)</strong><ul class="clean" style="font-size:13px;">' + lts.disposal.byType.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--red);"><strong>[제2~4항] 폭발 · 연소처리 시 안전기준</strong><ul class="clean" style="font-size:13px;">' + lts.disposal.safetyRules.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>' +
+          '</div>';
+      }
 
       const bg = appData.part1Explosives.blastingGuide;
       if (bg) {
