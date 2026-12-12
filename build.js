@@ -472,7 +472,10 @@ function buildMarkdown(d) {
   if (d.part1Explosives.explosionPrinciples) {
     const ep = d.part1Explosives.explosionPrinciples;
     lines.push("#### 폭발의 기본원리 (구술 3단계 핵심)");
-    lines.push(`- **1단계 · 개념 및 종류:** ${ep.concept}`);
+    lines.push(`- **1단계 · 폭발의 기본 원리 (구술 한 문장):** ${ep.concept}`);
+    if (ep.fourSteps && ep.fourSteps.length) {
+      ep.fourSteps.forEach(st => lines.push(`  - ${st}`));
+    }
     lines.push("- **2단계 · 화학적 폭발의 3대 성립 조건:**");
     ep.threeConditions.forEach(c => lines.push(`  - ${c}`));
     lines.push(`  - *${ep.oxygenNote}*`);
@@ -1001,8 +1004,13 @@ function buildPrintHtml(d) {
         ? `
     <div class="grid-2">
       <div class="box blue">
-        <strong>1단계 · 폭발의 개념 및 종류</strong><br/>
-        ${esc(d.part1Explosives.explosionPrinciples.concept)}
+        <strong>1단계 · 폭발의 기본 원리 (구술 핵심)</strong><br/>
+        <strong>🗣️</strong> ${esc(d.part1Explosives.explosionPrinciples.concept)}
+        ${
+          d.part1Explosives.explosionPrinciples.fourSteps
+            ? `<ul>${d.part1Explosives.explosionPrinciples.fourSteps.map(st => `<li>${esc(st)}</li>`).join("")}</ul>`
+            : ""
+        }
       </div>
       <div class="box">
         <strong>2단계 · 화학적 폭발의 3대 성립 조건</strong>
@@ -2632,7 +2640,9 @@ function buildWebHtml(d) {
       const ep = appData.part1Explosives.explosionPrinciples;
       if (ep) {
         document.getElementById("explosionPrinciplesGrid").innerHTML =
-          '<div class="law-box" style="border-left-color:var(--blue);"><strong>1단계 · 폭발의 개념 및 종류</strong><br/><span style="font-size:13px;">' + esc(ep.concept) + '</span></div>' +
+          '<div class="law-box" style="border-left-color:var(--blue);"><strong>1단계 · 폭발의 기본 원리 (구술 핵심)</strong><div style="font-size:13px; margin:5px 0 6px; font-weight:700;">🗣️ ' + esc(ep.concept) + '</div>' +
+            (ep.fourSteps ? '<ul class="clean" style="font-size:12.5px;">' + ep.fourSteps.map(st => '<li>' + esc(st) + '</li>').join("") + '</ul>' : '') +
+          '</div>' +
           '<div class="law-box"><strong>2단계 · 화학적 폭발의 3대 성립 조건</strong><ul class="clean" style="font-size:13px;">' +
             ep.threeConditions.map(c => '<li>' + esc(c) + '</li>').join("") +
             '<li style="color:var(--accent); font-weight:700;">' + esc(ep.oxygenNote) + '</li>' +
