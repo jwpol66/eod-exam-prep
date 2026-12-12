@@ -2128,9 +2128,9 @@ function buildWebHtml(d) {
           <span class="badge green">시행령 · 시행규칙</span>
         </h2>
         <div class="sub-tabs" id="lawUseStoreTabs">
-          <button class="sub-tab active" data-usview="use" onclick="setLawUseStoreView('use')">1) 사용·취급 (영16~17·칙29)</button>
-          <button class="sub-tab" data-usview="store" onclick="setLawUseStoreView('store')">2) 저장 방법 (영46·칙34)</button>
-          <button class="sub-tab" data-usview="trans" onclick="setLawUseStoreView('trans')">3) 운반·적재·표지 (칙38~40의4)</button>
+          <button class="sub-tab active" data-usview="use" onclick="setLawUseStoreView('use')">1) 사용·취급 (규칙29 · 영16~17)</button>
+          <button class="sub-tab" data-usview="store" onclick="setLawUseStoreView('store')">2) 저장 방법 (규칙34 · 영46)</button>
+          <button class="sub-tab" data-usview="trans" onclick="setLawUseStoreView('trans')">3) 운반·적재·표지 (규칙38~40의4)</button>
           <button class="sub-tab" data-usview="all" onclick="setLawUseStoreView('all')">📋 3가지 모두 보기</button>
         </div>
         <div id="usView-use"></div>
@@ -2167,11 +2167,11 @@ function buildWebHtml(d) {
           <span class="badge green">시행규칙 2026.1.8. 시행</span>
         </h2>
         <div class="sub-tabs" id="lawTechTabs">
-          <button class="sub-tab active" data-ltview="blasting" onclick="setLawTechView('blasting')">1) 화약류 발파 (제29조의2)</button>
-          <button class="sub-tab" data-ltview="electric" onclick="setLawTechView('electric')">2) 전기발파 (제29조의3)</button>
-          <button class="sub-tab" data-ltview="large" onclick="setLawTechView('large')">3) 대발파 300kg↑ (제29조의4)</button>
-          <button class="sub-tab" data-ltview="misfire" onclick="setLawTechView('misfire')">4) 불발 조치 (제29조의5)</button>
-          <button class="sub-tab" data-ltview="disposal" onclick="setLawTechView('disposal')">5) 화약류 폐기 (제30조의2)</button>
+          <button class="sub-tab active" data-ltview="blasting" onclick="setLawTechView('blasting')">1) 화약류 발파 (규칙 제29조의2)</button>
+          <button class="sub-tab" data-ltview="electric" onclick="setLawTechView('electric')">2) 전기발파 (규칙 제29조의3)</button>
+          <button class="sub-tab" data-ltview="large" onclick="setLawTechView('large')">3) 대발파 300kg↑ (규칙 제29조의4)</button>
+          <button class="sub-tab" data-ltview="misfire" onclick="setLawTechView('misfire')">4) 불발 조치 (규칙 제29조의5)</button>
+          <button class="sub-tab" data-ltview="disposal" onclick="setLawTechView('disposal')">5) 화약류 폐기 (규칙 제30조의2)</button>
           <button class="sub-tab" data-ltview="all" onclick="setLawTechView('all')">📋 5가지 모두 보기</button>
         </div>
         <div id="ltView-blasting"></div>
