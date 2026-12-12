@@ -1197,20 +1197,18 @@ function buildPrintHtml(d) {
 
   <section>
     <h2>2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)</h2>
-    <h3>2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법 기준)</h3>
-    <div class="grid-2">
-      ${d.part1Explosives.lawStandards
-        .slice(0, 3)
-        .map(
-          (sec, idx) => `
-        <div class="box"${idx === 2 ? ' style="grid-column: 1 / -1;"' : ""}>
-          <strong>${esc(sec.title)}</strong>
-          <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-        </div>
-      `
-        )
-        .join("")}
-    </div>
+    <h3>2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법 시행령·시행규칙 전문 기준)</h3>
+    ${d.part1Explosives.lawStandards
+      .slice(0, 3)
+      .map(
+        sec => `
+      <div class="box">
+        <strong>${esc(sec.title)}</strong>
+        <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
+      </div>
+    `
+      )
+      .join("")}
 
     ${
       d.part1Explosives.blastingGuide
@@ -2089,8 +2087,19 @@ function buildWebHtml(d) {
     <!-- TAB 2-2: STORAGE, TRANSPORT, BLASTING & DISPOSAL (10 PTS ROW 2) -->
     <section id="part1-blast" class="tab-panel">
       <div class="card searchable">
-        <h2><span>⚖️ 1. 화약류 사용, 저장 및 운반 방법</span><span class="badge green">총포화약법 · 10점 영역</span></h2>
-        <div class="grid-2" id="lawStorageTransportGrid"></div>
+        <h2>
+          <span>⚖️ 1. 화약류 사용, 저장 및 운반 방법 (생략 없는 법령 전문)</span>
+          <span class="badge green">시행령 · 시행규칙</span>
+        </h2>
+        <div class="sub-tabs" id="lawUseStoreTabs">
+          <button class="sub-tab active" data-usview="use" onclick="setLawUseStoreView('use')">1) 사용·취급 (영16~17·칙29)</button>
+          <button class="sub-tab" data-usview="store" onclick="setLawUseStoreView('store')">2) 저장 방법 (영46·칙34)</button>
+          <button class="sub-tab" data-usview="trans" onclick="setLawUseStoreView('trans')">3) 운반·적재·표지 (칙38~40의4)</button>
+          <button class="sub-tab" data-usview="all" onclick="setLawUseStoreView('all')">📋 3가지 모두 보기</button>
+        </div>
+        <div id="usView-use"></div>
+        <div id="usView-store" style="display:none;"></div>
+        <div id="usView-trans" style="display:none;"></div>
       </div>
 
       <div class="card searchable">
@@ -2578,6 +2587,15 @@ function buildWebHtml(d) {
       });
     }
 
+    function setLawUseStoreView(view) {
+      document.querySelectorAll("#lawUseStoreTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.usview === view));
+      const showAll = view === "all";
+      ["use", "store", "trans"].forEach(k => {
+        const el = document.getElementById("usView-" + k);
+        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
+      });
+    }
+
     function setLawTechView(view) {
       document.querySelectorAll("#lawTechTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.ltview === view));
       const showAll = view === "all";
@@ -2699,9 +2717,14 @@ function buildWebHtml(d) {
       }
 
       const allLaw = appData.part1Explosives.lawStandards || [];
-      document.getElementById("lawStorageTransportGrid").innerHTML = allLaw.slice(0, 3).map((sec, idx) =>
-        '<div class="law-box"' + (idx === 2 ? ' style="grid-column: 1 / -1;"' : '') + '><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
-      ).join("");
+      const usColors = ["var(--accent)", "var(--blue)", "var(--green)"];
+      const usIds = ["usView-use", "usView-store", "usView-trans"];
+      allLaw.slice(0, 3).forEach((sec, idx) => {
+        const el = document.getElementById(usIds[idx]);
+        if (el) {
+          el.innerHTML = '<div class="law-box" style="border-left-color:' + usColors[idx] + ';"><strong>' + esc(sec.title) + '</strong><ul class="clean" style="font-size:13px; margin-top:6px;">' + sec.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>';
+        }
+      });
       const lts = appData.part1Explosives.lawTechStandards;
       if (lts) {
         const renderStd = (blk, borderColor) =>
