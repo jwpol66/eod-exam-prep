@@ -363,10 +363,10 @@
         { "major": "혼합화약류 (폭약)", "sub": "질산에스테르 주성분", "examples": "다이너마이트" },
         { "major": "혼합화약류 (폭약)", "sub": "니트로화합물 주성분", "examples": "아마톨(질산암모늄+TNT), 옥톨(HMX+TNT), 암몬폭약, 콤포지션 계열 폭약(RDX 등)" },
         { "major": "혼합화약류 (폭약)", "sub": "액체산소폭약", "examples": "LOX" },
-        { "major": "화합화약류 (Compound)", "sub": "질산에스테르", "examples": "니트로글리세린(NG), 니트로셀룰로오스(면약, NC), 니트로글리콜, PETN(펜트리트)" },
-        { "major": "화합화약류 (Compound)", "sub": "니트로화합물", "examples": "TNT(트리니트로톨루엔), 피크린산, DNT(디니트로톨루엔), DNB, TNB, DNN(디니트로나프탈렌), TNN" },
-        { "major": "화합화약류 (Compound)", "sub": "니트라민류", "examples": "RDX(헥소겐), HMX(옥토겐), 테트릴, 니트로구아니딘(NGd)" },
-        { "major": "화합화약류 (Compound)", "sub": "그 밖의 화합화약류 (기폭약 용도)", "examples": "뇌홍, DDNP(디아조디니트로페놀), 테트라센 등" }
+        { "major": "화합화약류 (Compound)", "sub": "질산에스테르 (C-O-NO₂ · 질산+알코올 · 민감)", "examples": "니트로글리세린(NG), 니트로셀룰로오스(면약, NC), 니트로글리콜, PETN(펜트리트)" },
+        { "major": "화합화약류 (Compound)", "sub": "니트로화합물 (C-NO₂ · 둔감·안정 · 검은 연기)", "examples": "TNT(트리니트로톨루엔), 피크린산, DNT(디니트로톨루엔), DNB, TNB, DNN(디니트로나프탈렌), TNN" },
+        { "major": "화합화약류 (Compound)", "sub": "니트라민류 (N-NO₂ · 아민+니트로 · 초고속·고위력)", "examples": "RDX(헥소겐), HMX(옥토겐), 테트릴, 니트로구아니딘(NGd)" },
+        { "major": "화합화약류 (Compound)", "sub": "그 밖의 화합화약류 (기폭약 용도 · 극민감)", "examples": "뇌홍, DDNP(디아조디니트로페놀), 테트라센 등" }
       ]
     },
     "usageClass": [
