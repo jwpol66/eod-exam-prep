@@ -430,6 +430,7 @@ function buildMarkdown(d) {
   lines.push("| **화약** | 추진적 폭발에 사용되는 화약류 | 흑색화약, 무연화약, 콤포지트 추진제 등 |");
   lines.push("| **폭약** | 파괴적 폭발에 사용되는 화약류 | 니트로글리세린, 니트로글리콜, 면약, 다이너마이트, 초안폭약, 카알릿(카리트), 초유폭약, 함수폭약, DDNP, PETN, 뇌홍, 아지화연, TNT, RDX, 테트릴, 테트라센, 폭분, 점화약, 콤포지션 폭약 등 |");
   lines.push("| **화공품** | 화약 및 폭약을 써서 만든 공작물 | 뇌관류, 도화선, 도폭선, 꽃불류, 실탄, 공포탄, 포탄, 신호용 화공품, 미진동파쇄기, 신관, 화관 등 |");
+  lines.push("- **[고용노동부고시 제2023-34호 「발파 표준안전 작업지침」 제2조 보충 정의]** 화약(추진적 폭발 용도) · 폭약(파괴적 폭발 용도) · 화공품(화약 및 폭약을 사용 목적에 맞도록 섬유나 플라스틱으로 피복하거나, 통이나 관에 채우는 방법 등으로 가공한 공작물)");
   lines.push("");
   lines.push("### 2-1-2. 화약의 분류 (성능 · 조성 · 용도)");
   lines.push("#### 1) 성능에 의한 분류");
@@ -477,6 +478,9 @@ function buildMarkdown(d) {
     const ep = d.part1Explosives.explosionPrinciples;
     lines.push("#### 폭발의 기본원리 (구술 3단계 핵심)");
     lines.push(`- **1단계 · 폭발의 기본 원리 (구술 한 문장):** ${ep.concept}`);
+    if (ep.moelExplosionDef) {
+      lines.push(`  - **고용노동부 고시 정의:** ${ep.moelExplosionDef}`);
+    }
     if (ep.fourSteps && ep.fourSteps.length) {
       ep.fourSteps.forEach(st => lines.push(`  - ${st}`));
     }
@@ -647,6 +651,19 @@ function buildMarkdown(d) {
         lines.push("");
       });
     }
+  }
+  if (d.part1Explosives.moelGuideline) {
+    const mg = d.part1Explosives.moelGuideline;
+    lines.push(`### 2-2-4. ${mg.title}`);
+    lines.push("#### 1) 제2조 주요 용어 정의");
+    mg.definitions.forEach(x => lines.push(`- ${x}`));
+    lines.push("#### 2) 천공 · 장약 · 전색(복토) 안전기준");
+    mg.workSafety.forEach(x => lines.push(`- ${x}`));
+    lines.push("#### 3) 비전기 · 전자발파 작업순서 및 불발공 처리");
+    mg.modernBlasting.forEach(x => lines.push(`- ${x}`));
+    lines.push("#### 4) 낙뢰·이상기상 대책 및 [별표 2] 전기발파 정전기 재해예방");
+    mg.weatherAndStatic.forEach(x => lines.push(`- ${x}`));
+    lines.push("");
   }
   lines.push("---");
   lines.push("");
@@ -969,6 +986,7 @@ function buildPrintHtml(d) {
     ${renderSpeedTableHtml()}
     <div style="margin-top:6px; margin-bottom:4px; font-weight:800; font-size:9pt;">■ 법률적 정의</div>
     ${renderLegalDefTableHtml()}
+    <div class="box" style="margin-top:4px; font-size:8.2pt;"><strong>📘 고용노동부고시 「발파 표준안전 작업지침」(제2조) 보충 정의:</strong> 화약(추진적 폭발 용도) · 폭약(파괴적 폭발 용도) · <strong>화공품</strong>(화약 및 폭약을 사용 목적에 맞도록 섬유나 플라스틱으로 피복하거나, 통이나 관에 채우는 방법 등으로 가공한 공작물)</div>
 
     <h3>2-1-2. 화약의 분류 (성능 · 조성 · 용도)</h3>
     <div style="margin-bottom:4px; font-weight:800; font-size:9pt;">1) 성능에 의한 분류</div>
@@ -1027,6 +1045,7 @@ function buildPrintHtml(d) {
       <div class="box blue">
         <strong>1단계 · 폭발의 기본 원리 (구술 핵심)</strong><br/>
         <strong>🗣️</strong> ${esc(d.part1Explosives.explosionPrinciples.concept)}
+        ${d.part1Explosives.explosionPrinciples.moelExplosionDef ? `<div style="margin-top:4px; font-size:8.2pt; color:#0369a1;"><strong>📘 고용노동부 고시 정의:</strong> ${esc(d.part1Explosives.explosionPrinciples.moelExplosionDef)}</div>` : ""}
         ${
           d.part1Explosives.explosionPrinciples.fourSteps
             ? `<ul>${d.part1Explosives.explosionPrinciples.fourSteps.map(st => `<li>${esc(st)}</li>`).join("")}</ul>`
@@ -1436,6 +1455,36 @@ function buildPrintHtml(d) {
     </div>`;
           })()
         : `<div class="grid-2">${d.part1Explosives.lawStandards.slice(3).map(sec => `<div class="box"><strong>${esc(sec.title)}</strong><ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`).join("")}</div>`
+    }
+    ${
+      d.part1Explosives.moelGuideline
+        ? (() => {
+            const mg = d.part1Explosives.moelGuideline;
+            return `
+    <div class="page-break"></div>
+    <h3>2-2-4. ${esc(mg.title)}</h3>
+    <div class="grid-2">
+      <div class="box blue">
+        <strong>1) 제2조 주요 용어 정의</strong>
+        <ul style="list-style:none; padding-left:4px;">${mg.definitions.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="box">
+        <strong>2) 천공 · 장약 · 전색(복토) 안전기준</strong>
+        <ul style="list-style:none; padding-left:4px;">${mg.workSafety.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:6px;">
+      <div class="box">
+        <strong>3) 비전기 · 전자발파 작업순서 및 불발공 처리</strong>
+        <ul style="list-style:none; padding-left:4px;">${mg.modernBlasting.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="box blue">
+        <strong>4) 낙뢰·이상기상 및 [별표 2] 정전기 재해예방</strong>
+        <ul style="list-style:none; padding-left:4px;">${mg.weatherAndStatic.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+    </div>`;
+          })()
+        : ""
     }
     `;
           })()
@@ -2050,6 +2099,14 @@ function buildWebHtml(d) {
         <div class="table-wrap">
           ${renderLegalDefTableHtml()}
         </div>
+        <div class="law-box" style="border-left-color:var(--blue); margin-top:10px; font-size:13px;">
+          <strong>📘 고용노동부고시 「발파 표준안전 작업지침」(제2조) 보충 정의</strong>
+          <ul class="clean" style="font-size:12.5px; margin-top:4px;">
+            <li><strong>화약:</strong> 추진적 폭발의 용도로 사용하는 것 (총포화약법 제2조제3항제1호)</li>
+            <li><strong>폭약:</strong> 파괴적 폭발의 용도로 사용하는 것 (총포화약법 제2조제3항제2호)</li>
+            <li><strong>화공품:</strong> 화약 및 폭약을 사용 목적에 맞도록 섬유나 플라스틱으로 피복하거나, 통이나 관에 채우는 방법 등으로 가공한 공작물</li>
+          </ul>
+        </div>
       </div>
 
       <!-- 2-2. 화약의 분류 -->
@@ -2199,6 +2256,24 @@ function buildWebHtml(d) {
         <div id="ltView-large" style="display:none;"></div>
         <div id="ltView-misfire" style="display:none;"></div>
         <div id="ltView-disposal" style="display:none;"></div>
+      </div>
+
+      <div class="card searchable">
+        <h2>
+          <span>📘 4. 고용노동부 「발파 표준안전 작업지침」</span>
+          <span class="badge blue">고시 제2023-34호</span>
+        </h2>
+        <div class="sub-tabs" id="moelTabs">
+          <button class="sub-tab active" data-mview="def" onclick="setMoelView('def')">1) 제2조 용어 정의</button>
+          <button class="sub-tab" data-mview="work" onclick="setMoelView('work')">2) 천공·장약·전색 안전</button>
+          <button class="sub-tab" data-mview="modern" onclick="setMoelView('modern')">3) 비전기·전자발파·불발</button>
+          <button class="sub-tab" data-mview="static" onclick="setMoelView('static')">4) 이상기상·정전기 예방</button>
+          <button class="sub-tab" data-mview="all" onclick="setMoelView('all')">📋 4가지 모두 보기</button>
+        </div>
+        <div id="moelView-def"></div>
+        <div id="moelView-work" style="display:none;"></div>
+        <div id="moelView-modern" style="display:none;"></div>
+        <div id="moelView-static" style="display:none;"></div>
       </div>
     </section>
 
@@ -2669,6 +2744,15 @@ function buildWebHtml(d) {
       });
     }
 
+    function setMoelView(view) {
+      document.querySelectorAll("#moelTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.mview === view));
+      const showAll = view === "all";
+      ["def", "work", "modern", "static"].forEach(k => {
+        const el = document.getElementById("moelView-" + k);
+        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
+      });
+    }
+
     function setBlastView(view) {
       document.querySelectorAll("#blastGuideTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.bview === view));
       const showAll = view === "all";
@@ -2723,6 +2807,7 @@ function buildWebHtml(d) {
       if (ep) {
         document.getElementById("explosionPrinciplesGrid").innerHTML =
           '<div class="law-box" style="border-left-color:var(--blue);"><strong>1단계 · 폭발의 기본 원리 (구술 핵심)</strong><div style="font-size:13px; margin:5px 0 6px; font-weight:700;">🗣️ ' + esc(ep.concept) + '</div>' +
+            (ep.moelExplosionDef ? '<div style="font-size:12.5px; color:var(--blue); margin:0 0 6px; padding:5px 8px; background:var(--blue-soft); border-radius:6px;"><strong>📘 고용노동부 고시 정의:</strong> ' + esc(ep.moelExplosionDef) + '</div>' : '') +
             (ep.fourSteps ? '<ul class="clean" style="font-size:12.5px;">' + ep.fourSteps.map(st => '<li>' + esc(st) + '</li>').join("") + '</ul>' : '') +
           '</div>' +
           '<div class="law-box"><strong>2단계 · 화학적 폭발의 3대 성립 조건</strong><ul class="clean" style="font-size:13px;">' +
@@ -2815,6 +2900,17 @@ function buildWebHtml(d) {
             '<div class="law-box" style="border-left-color:var(--blue);"><strong>[제1항] 화약류 종류별 폐기 방법 (제1호~제5호)</strong><ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + lts.disposal.byType.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>' +
             '<div class="law-box" style="border-left-color:var(--red);"><strong>[제2항~제4항] 폭발 · 연소처리 시 안전기준 및 준용</strong><ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + lts.disposal.safetyRules.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>' +
           '</div>';
+      }
+
+      const mg = appData.part1Explosives.moelGuideline;
+      if (mg) {
+        const renderMoelBox = (title, items, color) =>
+          '<div class="law-box" style="border-left-color:' + color + ';"><strong style="font-size:14px;">' + esc(title) + '</strong>' +
+          '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px; margin-top:6px;">' + items.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>';
+        document.getElementById("moelView-def").innerHTML = renderMoelBox("1) 제2조 주요 용어 정의 (" + mg.title + ")", mg.definitions, "var(--blue)");
+        document.getElementById("moelView-work").innerHTML = renderMoelBox("2) 천공 · 장약 · 전색(복토) 작업 안전기준", mg.workSafety, "var(--accent)");
+        document.getElementById("moelView-modern").innerHTML = renderMoelBox("3) 비전기발파 · 전자발파 작업순서 및 불발공 처리", mg.modernBlasting, "var(--green)");
+        document.getElementById("moelView-static").innerHTML = renderMoelBox("4) 낙뢰·이상기상 대책 및 [별표 2] 전기발파 정전기 재해예방", mg.weatherAndStatic, "var(--red)");
       }
 
       const bg = appData.part1Explosives.blastingGuide;
