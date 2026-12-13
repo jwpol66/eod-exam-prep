@@ -460,11 +460,12 @@ function buildMarkdown(d) {
   if (d.part1Explosives.explosiveSpecs && d.part1Explosives.explosiveSpecs.length > 0) {
     lines.push("#### 4) 주요 화약·폭약 물성 및 특성 비교표");
     lines.push("");
-    lines.push("| 명칭 (분자식) | 형상 | 폭속 | 발화점 / 응고·융점 | 폭발 시 연기 | 주요 특성 |");
+    lines.push("| 명칭 (주성분·분자식) | 형상 | 폭속 | 발화점 / 응고·융점 | 폭발 시 연기 | ⭐ 출제 핵심 및 주요 특성 |");
     lines.push("| :--- | :--- | :--- | :--- | :--- | :--- |");
     d.part1Explosives.explosiveSpecs.forEach(sp => {
       const traitsStr = (sp.traits || []).join(" / ");
-      lines.push(`| **${sp.name}**<br>\`${sp.formula}\` | ${sp.form} | ${sp.vod} | 발화: ${sp.ignition}<br>응고·융점: ${sp.freezing} | ${sp.smoke || "-"} | ${traitsStr} |`);
+      const examStr = sp.examPoint ? `⭐ **${sp.examPoint}**<br>` : "";
+      lines.push(`| **${sp.name}**<br>\`${sp.formula}\` | ${sp.form} | ${sp.vod} | 발화: ${sp.ignition}<br>응고·융점: ${sp.freezing} | ${sp.smoke || "-"} | ${examStr}${traitsStr} |`);
     });
     lines.push("");
   }
@@ -966,7 +967,7 @@ function buildPrintHtml(d) {
             <td>${esc(sp.vod)}</td>
             <td><strong>발화:</strong> ${esc(sp.ignition)}<br/><strong>응고/융점:</strong> ${esc(sp.freezing)}</td>
             <td>${esc(sp.smoke || "-")}</td>
-            <td><ul style="margin:0; padding-left:12px;">${(sp.traits || []).map(tr => `<li>${esc(tr)}</li>`).join("")}</ul></td>
+            <td>${sp.examPoint ? `<div style="background:#fef3c7; border-left:2.5px solid #d97706; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#92400e;">⭐ ${esc(sp.examPoint)}</div>` : ""}<ul style="margin:0; padding-left:12px;">${(sp.traits || []).map(tr => `<li>${esc(tr)}</li>`).join("")}</ul></td>
           </tr>
         `
           )
@@ -3394,6 +3395,9 @@ function buildWebHtml(d) {
 
       const pop = document.getElementById("expPopover");
       const traitsHtml = (sp.traits || []).map(t => "<li>" + esc(t) + "</li>").join("");
+      const examHtml = sp.examPoint
+        ? '<div style="background:var(--accent-soft); border:1px solid rgba(245,158,11,0.45); border-left:3.5px solid var(--accent); border-radius:7px; padding:6px 9px; margin:7px 0; font-size:12px; font-weight:800; color:var(--accent); line-height:1.45;">⭐ 출제 핵심: ' + esc(sp.examPoint) + '</div>'
+        : '';
       pop.innerHTML =
         '<div class="exp-pop-head">' +
           '<div>' +
@@ -3402,6 +3406,7 @@ function buildWebHtml(d) {
           '</div>' +
           '<button class="exp-pop-close" onclick="hideExpPopover(true)" title="닫기">✕</button>' +
         '</div>' +
+        examHtml +
         '<div class="exp-spec-grid">' +
           '<div class="exp-spec-cell"><span class="exp-spec-lbl">형상</span><div class="exp-spec-val">' + esc(sp.form) + '</div></div>' +
           '<div class="exp-spec-cell"><span class="exp-spec-lbl">폭속</span><div class="exp-spec-val">' + esc(sp.vod) + '</div></div>' +
