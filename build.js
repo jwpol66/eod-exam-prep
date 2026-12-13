@@ -549,28 +549,11 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("## 2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)");
   lines.push("");
-  if (d.part1Explosives.moelGuideline) {
-    const mg = d.part1Explosives.moelGuideline;
-    lines.push(`### 2-2-1. ${mg.title}`);
-    lines.push("#### 1) 제2조 주요 용어 정의");
-    mg.definitions.forEach(x => lines.push(`- ${x}`));
-    if (mg.manageAndTransport) {
-      lines.push("#### 2) 관리 · 저장 · 취급소 · 사업장 내/차량 운반 (제7~9조)");
-      mg.manageAndTransport.forEach(x => lines.push(`- ${x}`));
-    }
-    lines.push("#### 3) 천공 · 장약 · 전색(복토) 안전기준");
-    mg.workSafety.forEach(x => lines.push(`- ${x}`));
-    lines.push("#### 4) 비전기 · 전자발파 작업순서 및 불발공 처리");
-    mg.modernBlasting.forEach(x => lines.push(`- ${x}`));
-    lines.push("#### 5) 낙뢰·이상기상 대책 및 [별표 2] 전기발파 정전기 재해예방");
-    mg.weatherAndStatic.forEach(x => lines.push(`- ${x}`));
-    lines.push("");
-  }
-  lines.push("### 2-2-2. 화약류 사용, 저장 및 운반 방법 (총포화약법 시행령·시행규칙 전문 — 지침 준용 법령)");
+  lines.push("### 2-2-1. 화약류 사용 · 저장 · 운반 방법 (고용노동부 지침 우선 + 총포화약법 위임 원문 통합)");
   if (d.part1Explosives.lawUseStorageTransport) {
     const lust = d.part1Explosives.lawUseStorageTransport;
     [
-      { label: "1) 화약류 사용 · 취급", list: lust.use },
+      { label: "1) 화약류 사용 · 취급 · 검사", list: lust.use },
       { label: "2) 화약류 저장", list: lust.store },
       { label: "3) 화약류 운반 · 적재 · 표지", list: lust.trans }
     ].forEach(grp => {
@@ -582,16 +565,27 @@ function buildMarkdown(d) {
         lines.push("");
       });
     });
-  } else {
-    d.part1Explosives.lawStandards.slice(0, 3).forEach(sec => {
-      lines.push(`#### ${sec.title}`);
-      sec.items.forEach(it => lines.push(`- ${it}`));
+  }
+  lines.push("### 2-2-2. 화약류 발파 · 폐기 시 기술상의 기준 (고용노동부 지침 우선 + 총포화약법 위임 원문 통합)");
+  if (d.part1Explosives.lawTechStandards) {
+    const lts = d.part1Explosives.lawTechStandards;
+    [lts.moelDrillCharge, lts.blasting, lts.anfo, lts.moelElectric, lts.electric, lts.moelModern, lts.large, lts.misfire, lts.postBlast].filter(Boolean).forEach(blk => {
+      lines.push(`#### ${blk.article}`);
+      lines.push(`- *${blk.summary}*`);
+      blk.items.forEach(it => lines.push(`- ${it}`));
       lines.push("");
     });
+    lines.push(`#### ${lts.disposal.article}`);
+    lines.push(`- *${lts.disposal.summary}*`);
+    lines.push("- **[제1항] 화약류 종류별 폐기 방법:**");
+    lts.disposal.byType.forEach(it => lines.push(`  - ${it}`));
+    lines.push("- **[제2~4항] 폭발·연소처리 시 안전기준 및 준용:**");
+    lts.disposal.safetyRules.forEach(it => lines.push(`  - ${it}`));
+    lines.push("");
   }
   if (d.part1Explosives.blastingGuide) {
     const bg = d.part1Explosives.blastingGuide;
-    lines.push("### 2-2-3. 화약류 발파 방법 상세 정리 (교재 제2장 p.114~120)");
+    lines.push("### 2-2-3. 화약류 발파 방법 교재 핵심 정리 (교재 제2장 p.114~120)");
     lines.push(`- **표준 발파 순서 (10단계):** ${bg.sequence}`);
     lines.push("");
     lines.push("#### 1) 천공위치 선정 및 천공");
@@ -645,29 +639,6 @@ function buildMarkdown(d) {
     lines.push("- **여기저기 불폭 원인:** " + bg.checkAndMisfire.scatteredMisfireCauses.join(" / "));
     lines.push("- **직렬 결선 불발 원인:** " + bg.checkAndMisfire.seriesMisfireCauses.join(" / "));
     lines.push("");
-    lines.push("### 2-2-4. 화약류 발파 · 전기발파 · 대발파 · 폐기 시 기술상의 기준 (총포화약법 시행규칙 2026.1.8.)");
-    if (d.part1Explosives.lawTechStandards) {
-      const lts = d.part1Explosives.lawTechStandards;
-      [lts.blasting, lts.anfo, lts.electric, lts.large, lts.misfire, lts.postBlast].filter(Boolean).forEach(blk => {
-        lines.push(`#### ${blk.article}`);
-        lines.push(`- *${blk.summary}*`);
-        blk.items.forEach(it => lines.push(`- ${it}`));
-        lines.push("");
-      });
-      lines.push(`#### ${lts.disposal.article}`);
-      lines.push(`- *${lts.disposal.summary}*`);
-      lines.push("- **[제1항] 화약류 종류별 폐기 방법:**");
-      lts.disposal.byType.forEach(it => lines.push(`  - ${it}`));
-      lines.push("- **[제2~4항] 폭발·연소처리 시 안전기준 및 준용:**");
-      lts.disposal.safetyRules.forEach(it => lines.push(`  - ${it}`));
-      lines.push("");
-    } else {
-      d.part1Explosives.lawStandards.slice(3).forEach(sec => {
-        lines.push(`#### ${sec.title}`);
-        sec.items.forEach(it => lines.push(`- ${it}`));
-        lines.push("");
-      });
-    }
   }
   lines.push("---");
   lines.push("");
@@ -1241,42 +1212,7 @@ function buildPrintHtml(d) {
 
   <section>
     <h2>2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)</h2>
-    ${
-      d.part1Explosives.moelGuideline
-        ? (() => {
-            const mg = d.part1Explosives.moelGuideline;
-            return `
-    <h3>2-2-1. ${esc(mg.title)}</h3>
-    <div class="grid-2">
-      <div class="box blue">
-        <strong>1) 제2조 주요 용어 정의</strong>
-        <ul style="list-style:none; padding-left:4px;">${mg.definitions.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-      <div class="box">
-        <strong>2) 관리 · 저장 · 취급소 · 운반 (제7~9조)</strong>
-        <ul style="list-style:none; padding-left:4px;">${(mg.manageAndTransport || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-    </div>
-    <div class="grid-2" style="margin-top:6px;">
-      <div class="box">
-        <strong>3) 천공 · 장약 · 전색(복토) 안전기준</strong>
-        <ul style="list-style:none; padding-left:4px;">${mg.workSafety.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-      <div class="box blue">
-        <strong>4) 비전기 · 전자발파 작업순서 및 불발공 처리</strong>
-        <ul style="list-style:none; padding-left:4px;">${mg.modernBlasting.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-    </div>
-    <div class="box" style="margin-top:6px;">
-      <strong>5) 낙뢰·이상기상 및 [별표 2] 정전기 재해예방</strong>
-      <ul style="list-style:none; padding-left:4px;">${mg.weatherAndStatic.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-    </div>`;
-          })()
-        : ""
-    }
-
-    <div class="page-break"></div>
-    <h3>2-2-2. 화약류 사용, 저장 및 운반 방법 (총포화약법 시행령·시행규칙 조문별 전문 — 지침 준용 법령)</h3>
+    <h3>2-2-1. 화약류 사용 · 저장 · 운반 방법 (고용노동부 지침 우선 + 총포화약법 위임 원문 통합)</h3>
     ${
       d.part1Explosives.lawUseStorageTransport
         ? (() => {
@@ -1294,10 +1230,33 @@ function buildPrintHtml(d) {
                 .join("");
             return renderList(lust.use, "box") + renderList(lust.store, "box blue") + renderList(lust.trans, "box");
           })()
-        : d.part1Explosives.lawStandards
-            .slice(0, 3)
-            .map(sec => `<div class="box"><strong>${esc(sec.title)}</strong><ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`)
-            .join("")
+        : ""
+    }
+
+    <div class="page-break"></div>
+    <h3>2-2-2. 화약류 발파 · 폐기 시 기술상의 기준 (고용노동부 지침 우선 + 총포화약법 위임 원문 통합)</h3>
+    ${
+      d.part1Explosives.lawTechStandards
+        ? (() => {
+            const lts = d.part1Explosives.lawTechStandards;
+            const boxOf = (blk, cls) => blk ? `<div class="${cls}" style="margin-top:6px;"><strong>${esc(blk.article)}</strong><ul style="list-style:none; padding-left:4px;">${blk.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>` : "";
+            return (
+              boxOf(lts.moelDrillCharge, "box blue") +
+              boxOf(lts.blasting, "box") +
+              boxOf(lts.anfo, "box blue") +
+              boxOf(lts.moelElectric, "box blue") +
+              boxOf(lts.electric, "box") +
+              boxOf(lts.moelModern, "box blue") +
+              boxOf(lts.large, "box") +
+              boxOf(lts.misfire, "box blue") +
+              boxOf(lts.postBlast, "box") +
+              `<div class="grid-2" style="margin-top:6px;">
+                <div class="box blue"><strong>${esc(lts.disposal.article)} — 제1항 (종류별 처리)</strong><ul style="list-style:none; padding-left:4px;">${lts.disposal.byType.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>
+                <div class="box"><strong>화약류 폐기 — 제2~4항 (폭발·연소 안전기준)</strong><ul style="list-style:none; padding-left:4px;">${lts.disposal.safetyRules.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>
+              </div>`
+            );
+          })()
+        : ""
     }
 
     ${
@@ -1306,7 +1265,7 @@ function buildPrintHtml(d) {
             const bg = d.part1Explosives.blastingGuide;
             return `
     <div class="page-break"></div>
-    <h3>2-2-3. 화약류 발파 방법 상세 정리 (교재 제2장 p.114~120)</h3>
+    <h3>2-2-3. 화약류 발파 방법 교재 핵심 정리 (교재 제2장 p.114~120)</h3>
     <div class="box blue"><strong>★ 표준 발파 순서 (10단계):</strong> ${esc(bg.sequence)}</div>
 
     <div class="box blue">
@@ -1436,65 +1395,6 @@ function buildPrintHtml(d) {
         </ul>
       </div>
     </div>
-
-    <div class="page-break"></div>
-    <h3>2-2-4. 화약류 발파 · 전기발파 · 대발파 · 폐기 시 기술상의 기준 (시행규칙 2026.1.8.)</h3>
-    ${
-      d.part1Explosives.lawTechStandards
-        ? (() => {
-            const lts = d.part1Explosives.lawTechStandards;
-            return `
-    <div class="box">
-      <strong>${esc(lts.blasting.article)}</strong>
-      <ul style="list-style:none; padding-left:4px;">${lts.blasting.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-    </div>
-    ${
-      lts.anfo
-        ? `<div class="box blue" style="margin-top:6px;">
-      <strong>${esc(lts.anfo.article)}</strong>
-      <ul style="list-style:none; padding-left:4px;">${lts.anfo.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-    </div>`
-        : ""
-    }
-    <div class="grid-2" style="margin-top:6px;">
-      <div class="box blue">
-        <strong>${esc(lts.electric.article)}</strong>
-        <ul style="list-style:none; padding-left:4px;">${lts.electric.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-      </div>
-      <div class="box">
-        <strong>${esc(lts.large.article)}</strong>
-        <ul style="list-style:none; padding-left:4px;">${lts.large.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-      </div>
-    </div>
-    ${
-      lts.misfire
-        ? `<div class="box blue" style="margin-top:6px;">
-      <strong>${esc(lts.misfire.article)}</strong>
-      <ul style="list-style:none; padding-left:4px;">${lts.misfire.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-    </div>`
-        : ""
-    }
-    ${
-      lts.postBlast
-        ? `<div class="box" style="margin-top:6px;">
-      <strong>${esc(lts.postBlast.article)}</strong>
-      <ul style="list-style:none; padding-left:4px;">${lts.postBlast.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-    </div>`
-        : ""
-    }
-    <div class="grid-2" style="margin-top:6px;">
-      <div class="box blue">
-        <strong>${esc(lts.disposal.article)} — 제1항 (종류별 처리)</strong>
-        <ul>${lts.disposal.byType.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-      </div>
-      <div class="box">
-        <strong>화약류 폐기 — 제2~4항 (폭발·연소 안전기준)</strong>
-        <ul>${lts.disposal.safetyRules.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-      </div>
-    </div>`;
-          })()
-        : `<div class="grid-2">${d.part1Explosives.lawStandards.slice(3).map(sec => `<div class="box"><strong>${esc(sec.title)}</strong><ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`).join("")}</div>`
-    }
     `;
           })()
         : ""
@@ -2210,33 +2110,13 @@ function buildWebHtml(d) {
     <section id="part1-blast" class="tab-panel">
       <div class="card searchable">
         <h2>
-          <span>📘 1. 고용노동부 「발파 표준안전 작업지침」</span>
-          <span class="badge blue">고시 제2023-34호 · 현장 핵심</span>
-        </h2>
-        <div class="sub-tabs" id="moelTabs">
-          <button class="sub-tab active" data-mview="def" onclick="setMoelView('def')">1) 제2조 용어 정의</button>
-          <button class="sub-tab" data-mview="trans" onclick="setMoelView('trans')">2) 관리·저장·취급소·운반</button>
-          <button class="sub-tab" data-mview="work" onclick="setMoelView('work')">3) 천공·장약·전색 안전</button>
-          <button class="sub-tab" data-mview="modern" onclick="setMoelView('modern')">4) 비전기·전자발파·불발</button>
-          <button class="sub-tab" data-mview="static" onclick="setMoelView('static')">5) 이상기상·정전기 예방</button>
-          <button class="sub-tab" data-mview="all" onclick="setMoelView('all')">📋 5가지 모두 보기</button>
-        </div>
-        <div id="moelView-def"></div>
-        <div id="moelView-trans" style="display:none;"></div>
-        <div id="moelView-work" style="display:none;"></div>
-        <div id="moelView-modern" style="display:none;"></div>
-        <div id="moelView-static" style="display:none;"></div>
-      </div>
-
-      <div class="card searchable">
-        <h2>
-          <span>⚖️ 2. 화약류 사용, 저장 및 운반 방법 (총포화약법 준용 원문)</span>
-          <span class="badge green">시행령 · 시행규칙</span>
+          <span>⚖️ 1. 화약류 사용 · 저장 · 운반 방법</span>
+          <span class="badge blue">고용노동부 지침 우선 + 총포법 위임 통합</span>
         </h2>
         <div class="sub-tabs" id="lawUseStoreTabs">
-          <button class="sub-tab active" data-usview="use" onclick="setLawUseStoreView('use')">1) 사용·취급 (규칙29 · 영16~17)</button>
-          <button class="sub-tab" data-usview="store" onclick="setLawUseStoreView('store')">2) 저장 방법 (규칙34 · 영46)</button>
-          <button class="sub-tab" data-usview="trans" onclick="setLawUseStoreView('trans')">3) 운반·적재·표지 (규칙38~40의4)</button>
+          <button class="sub-tab active" data-usview="use" onclick="setLawUseStoreView('use')">1) 사용·취급·검사 (지침8·10·11 + 총포법)</button>
+          <button class="sub-tab" data-usview="store" onclick="setLawUseStoreView('store')">2) 저장 방법 (지침7 → 총포법 위임)</button>
+          <button class="sub-tab" data-usview="trans" onclick="setLawUseStoreView('trans')">3) 운반·적재·표지 (지침9 + 총포법)</button>
           <button class="sub-tab" data-usview="all" onclick="setLawUseStoreView('all')">📋 3가지 모두 보기</button>
         </div>
         <div id="usView-use"></div>
@@ -2246,8 +2126,30 @@ function buildWebHtml(d) {
 
       <div class="card searchable">
         <h2>
-          <span>🧨 3. 화약류 발파 방법 상세 정리 (교재 제2장 p.114~120)</span>
-          <span class="badge blue">클릭 분류</span>
+          <span>⚖️ 2. 화약류 발파 · 폐기 시 기술상의 기준</span>
+          <span class="badge green">고용노동부 지침 우선 + 총포법 위임 통합</span>
+        </h2>
+        <div class="sub-tabs" id="lawTechTabs">
+          <button class="sub-tab active" data-ltview="blasting" onclick="setLawTechView('blasting')">1) 천공·장약·초유폭약 (지침12~14 + 규칙29의2)</button>
+          <button class="sub-tab" data-ltview="electric" onclick="setLawTechView('electric')">2) 전기발파·정전기 (지침16~21 + 규칙29의3)</button>
+          <button class="sub-tab" data-ltview="modern" onclick="setLawTechView('modern')">3) 비전기·전자발파·이상기상 (지침22~)</button>
+          <button class="sub-tab" data-ltview="large" onclick="setLawTechView('large')">4) 대발파 300kg↑ (규칙29의4)</button>
+          <button class="sub-tab" data-ltview="misfire" onclick="setLawTechView('misfire')">5) 불발·발파후 조치 (지침 + 규칙29의5~6)</button>
+          <button class="sub-tab" data-ltview="disposal" onclick="setLawTechView('disposal')">6) 화약류 폐기 (규칙30의2)</button>
+          <button class="sub-tab" data-ltview="all" onclick="setLawTechView('all')">📋 6가지 모두 보기</button>
+        </div>
+        <div id="ltView-blasting"></div>
+        <div id="ltView-electric" style="display:none;"></div>
+        <div id="ltView-modern" style="display:none;"></div>
+        <div id="ltView-large" style="display:none;"></div>
+        <div id="ltView-misfire" style="display:none;"></div>
+        <div id="ltView-disposal" style="display:none;"></div>
+      </div>
+
+      <div class="card searchable">
+        <h2>
+          <span>🧨 3. 화약류 발파 방법 교재 핵심 정리 (교재 제2장 p.114~120)</span>
+          <span class="badge blue">저항계산 · 소요전압 · 결선비교</span>
         </h2>
         <div class="law-box" style="border-left-color:var(--blue); margin-bottom:12px;" id="blastSeqBox"></div>
 
@@ -2255,7 +2157,7 @@ function buildWebHtml(d) {
           <button class="sub-tab active" data-bview="drill" onclick="setBlastView('drill')">1. 천공·준수사항</button>
           <button class="sub-tab" data-bview="charge" onclick="setBlastView('charge')">2. 장전·폭약선정·기폭점</button>
           <button class="sub-tab" data-bview="guard" onclick="setBlastView('guard')">3. 전색·대피·경계</button>
-          <button class="sub-tab" data-bview="wire" onclick="setBlastView('wire')">4. 결선·미주전류·소요전압</button>
+          <button class="sub-tab" data-bview="wire" onclick="setBlastView('wire')">4. 결선·저항계산·소요전압</button>
           <button class="sub-tab" data-bview="check" onclick="setBlastView('check')">5. 발파확인·불발처리</button>
           <button class="sub-tab" data-bview="all" onclick="setBlastView('all')">📋 전체 보기</button>
         </div>
@@ -2265,26 +2167,6 @@ function buildWebHtml(d) {
         <div id="blastView-guard" style="display:none;"></div>
         <div id="blastView-wire" style="display:none;"></div>
         <div id="blastView-check" style="display:none;"></div>
-      </div>
-
-      <div class="card searchable">
-        <h2>
-          <span>⚖️ 4. 화약류 발파 · 전기발파 · 대발파 · 폐기 시 기술상의 기준</span>
-          <span class="badge green">총포화약법 시행규칙 2026.1.8.</span>
-        </h2>
-        <div class="sub-tabs" id="lawTechTabs">
-          <button class="sub-tab active" data-ltview="blasting" onclick="setLawTechView('blasting')">1) 화약류·초유폭약 발파 (규칙 제29조의2)</button>
-          <button class="sub-tab" data-ltview="electric" onclick="setLawTechView('electric')">2) 전기발파 (규칙 제29조의3)</button>
-          <button class="sub-tab" data-ltview="large" onclick="setLawTechView('large')">3) 대발파 300kg↑ (규칙 제29조의4)</button>
-          <button class="sub-tab" data-ltview="misfire" onclick="setLawTechView('misfire')">4) 불발·발파 후 조치 (규칙 제29조의5~6)</button>
-          <button class="sub-tab" data-ltview="disposal" onclick="setLawTechView('disposal')">5) 화약류 폐기 (규칙 제30조의2)</button>
-          <button class="sub-tab" data-ltview="all" onclick="setLawTechView('all')">📋 5가지 모두 보기</button>
-        </div>
-        <div id="ltView-blasting"></div>
-        <div id="ltView-electric" style="display:none;"></div>
-        <div id="ltView-large" style="display:none;"></div>
-        <div id="ltView-misfire" style="display:none;"></div>
-        <div id="ltView-disposal" style="display:none;"></div>
       </div>
     </section>
 
@@ -2749,17 +2631,8 @@ function buildWebHtml(d) {
     function setLawTechView(view) {
       document.querySelectorAll("#lawTechTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.ltview === view));
       const showAll = view === "all";
-      ["blasting", "electric", "large", "misfire", "disposal"].forEach(k => {
+      ["blasting", "electric", "modern", "large", "misfire", "disposal"].forEach(k => {
         const el = document.getElementById("ltView-" + k);
-        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
-      });
-    }
-
-    function setMoelView(view) {
-      document.querySelectorAll("#moelTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.mview === view));
-      const showAll = view === "all";
-      ["def", "trans", "work", "modern", "static"].forEach(k => {
-        const el = document.getElementById("moelView-" + k);
         if (el) el.style.display = (showAll || view === k) ? "block" : "none";
       });
     }
@@ -2897,9 +2770,13 @@ function buildWebHtml(d) {
           '<div style="font-size:12.5px; color:var(--text-muted); margin:4px 0 8px;">' + esc(blk.summary) + '</div>' +
           '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + blk.items.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>';
         document.getElementById("ltView-blasting").innerHTML =
+          (lts.moelDrillCharge ? renderStd(lts.moelDrillCharge, "var(--blue)") + '<div style="margin-top:10px;"></div>' : '') +
           renderStd(lts.blasting, "var(--accent)") +
           (lts.anfo ? '<div style="margin-top:10px;">' + renderStd(lts.anfo, "var(--green)") + '</div>' : '');
-        document.getElementById("ltView-electric").innerHTML = renderStd(lts.electric, "var(--blue)");
+        document.getElementById("ltView-electric").innerHTML =
+          (lts.moelElectric ? renderStd(lts.moelElectric, "var(--blue)") + '<div style="margin-top:10px;"></div>' : '') +
+          renderStd(lts.electric, "var(--accent)");
+        if (lts.moelModern) document.getElementById("ltView-modern").innerHTML = renderStd(lts.moelModern, "var(--green)");
         document.getElementById("ltView-large").innerHTML = renderStd(lts.large, "var(--red)");
         document.getElementById("ltView-misfire").innerHTML =
           (lts.misfire ? renderStd(lts.misfire, "var(--accent)") : '') +
@@ -2911,18 +2788,6 @@ function buildWebHtml(d) {
             '<div class="law-box" style="border-left-color:var(--blue);"><strong>[제1항] 화약류 종류별 폐기 방법 (제1호~제5호)</strong><ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + lts.disposal.byType.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>' +
             '<div class="law-box" style="border-left-color:var(--red);"><strong>[제2항~제4항] 폭발 · 연소처리 시 안전기준 및 준용</strong><ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + lts.disposal.safetyRules.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>' +
           '</div>';
-      }
-
-      const mg = appData.part1Explosives.moelGuideline;
-      if (mg) {
-        const renderMoelBox = (title, items, color) =>
-          '<div class="law-box" style="border-left-color:' + color + ';"><strong style="font-size:14px;">' + esc(title) + '</strong>' +
-          '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px; margin-top:6px;">' + items.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>';
-        document.getElementById("moelView-def").innerHTML = renderMoelBox("1) 제2조 주요 용어 정의 (" + mg.title + ")", mg.definitions, "var(--blue)");
-        if (mg.manageAndTransport) document.getElementById("moelView-trans").innerHTML = renderMoelBox("2) 관리 · 저장 · 취급소 · 사업장 내/차량 운반 (제7~9조)", mg.manageAndTransport, "var(--green)");
-        document.getElementById("moelView-work").innerHTML = renderMoelBox("3) 천공 · 장약 · 전색(복토) 작업 안전기준", mg.workSafety, "var(--accent)");
-        document.getElementById("moelView-modern").innerHTML = renderMoelBox("4) 비전기발파 · 전자발파 작업순서 및 불발공 처리", mg.modernBlasting, "var(--green)");
-        document.getElementById("moelView-static").innerHTML = renderMoelBox("5) 낙뢰·이상기상 대책 및 [별표 2] 전기발파 정전기 재해예방", mg.weatherAndStatic, "var(--red)");
       }
 
       const bg = appData.part1Explosives.blastingGuide;
