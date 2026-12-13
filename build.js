@@ -888,69 +888,34 @@ function buildPrintHtml(d) {
         .map(c => `<div class="box"><strong>${esc(c.name)}</strong><br/>${esc(c.desc)}</div>`)
         .join("")}
     </div>
-    <h3>1-2. 국내 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region === "국내").length}건) — 개요·특성·폭약·기폭방식·피해·시사점</h3>
-    <table>
-      <thead>
-        <tr>
-          <th style="width:4%;">No</th>
-          <th style="width:16%;">사건명 (연도)</th>
-          <th style="width:23%;">개요 및 주요 특성</th>
-          <th style="width:20%;">사용 폭약 / 기폭방식</th>
-          <th style="width:16%;">피해</th>
-          <th>시사점</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${d.part1Background.cases
-          .filter(c => c.region === "국내")
-          .map(
-            (c, i) => `
-          <tr>
-            <td class="center">${i + 1}</td>
-            <td><strong>${esc(c.title)}</strong><br/><span class="muted">${esc(c.meta)}</span></td>
-            <td>${esc(c.overview)}<br/><strong>[특성]</strong> ${esc(c.characteristic || "-")}</td>
-            <td><strong>[폭약]</strong> ${esc(c.explosive || "-")}<br/><strong>[기폭]</strong> ${esc(c.initiation || "-")}</td>
-            <td>${esc(c.damage)}</td>
-            <td>${esc(c.lessons)}</td>
-          </tr>
-        `
-          )
-          .join("")}
-      </tbody>
-    </table>
-
-    <div class="page-break"></div>
-
-    <h3>1-3. 국외 주요 폭발물 사건 사례 (${d.part1Background.cases.filter(c => c.region !== "국내").length}건) — 개요·특성·폭약·기폭방식·피해·시사점</h3>
-    <table>
-      <thead>
-        <tr>
-          <th style="width:4%;">No</th>
-          <th style="width:16%;">사건명 (연도)</th>
-          <th style="width:23%;">개요 및 주요 특성</th>
-          <th style="width:20%;">사용 폭약 / 기폭방식</th>
-          <th style="width:16%;">피해</th>
-          <th>시사점</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${d.part1Background.cases
-          .filter(c => c.region !== "국내")
-          .map(
-            (c, i) => `
-          <tr>
-            <td class="center">${i + 1}</td>
-            <td><strong>${esc(c.title)}</strong><br/><span class="muted">${esc(c.meta)}</span></td>
-            <td>${esc(c.overview)}<br/><strong>[특성]</strong> ${esc(c.characteristic || "-")}</td>
-            <td><strong>[폭약]</strong> ${esc(c.explosive || "-")}<br/><strong>[기폭]</strong> ${esc(c.initiation || "-")}</td>
-            <td>${esc(c.damage)}</td>
-            <td>${esc(c.lessons)}</td>
-          </tr>
-        `
-          )
-          .join("")}
-      </tbody>
-    </table>
+    <h3>1-2. 국내외 주요 폭발물 사건 사례 목록 (총 ${d.part1Background.cases.length}건 · 제목 요약)</h3>
+    <div class="grid-2">
+      <div>
+        <table style="font-size:7.8pt;">
+          <thead><tr><th style="width:10%;">No</th><th>🇰🇷 국내 주요 사건 (${d.part1Background.cases.filter(c => c.region === "국내").length}건)</th><th style="width:30%;">연도 / 지역</th></tr></thead>
+          <tbody>
+            ${d.part1Background.cases
+              .filter(c => c.region === "국내")
+              .map((c, i) => `<tr><td class="center">${i + 1}</td><td><strong>${esc(c.title)}</strong></td><td class="muted">${esc(c.meta)}</td></tr>`)
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table style="font-size:7.8pt;">
+          <thead><tr><th style="width:10%;">No</th><th>🌍 국외 주요 사건 (${d.part1Background.cases.filter(c => c.region !== "국내").length}건)</th><th style="width:30%;">연도 / 국가</th></tr></thead>
+          <tbody>
+            ${d.part1Background.cases
+              .filter(c => c.region !== "국내")
+              .map((c, i) => `<tr><td class="center">${i + 1}</td><td><strong>${esc(c.title)}</strong></td><td class="muted">${esc(c.meta)}</td></tr>`)
+              .join("")}
+          </tbody>
+        </table>
+        <div class="box blue" style="font-size:7.8pt; margin-top:4px;">
+          <strong>※ 사건별 상세 안내:</strong> 각 사건의 개요·주요 특성·사용 폭약·기폭방식·피해·시사점은 웹페이지(<code>① 배경지식 → 국내외 사건 사례</code> 탭)에서 클릭해 확인하거나 추후 별도 부록 PDF로 출력할 수 있습니다.
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="page-break"></div>
@@ -1080,7 +1045,21 @@ function buildPrintHtml(d) {
     <h3>2-1-4. 화공품류(뇌관 · 도폭선 등) 구조·특성 및 취급 주의사항</h3>
     ${
       pg.moelTerms && pg.moelTerms.length
-        ? `<div class="box blue" style="margin-bottom:6px;"><strong>📘 고용노동부 「발파 표준안전 작업지침」(제2조) 핵심 용어 정의</strong><ul>${pg.moelTerms.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`
+        ? `<div style="margin-bottom:4px; font-weight:800; font-size:8.8pt;">0) 고용노동부 「발파 표준안전 작업지침」 제2조 용어 정의 (17종 전문)</div>
+    <table class="tb-table" style="font-size:7.4pt; margin-bottom:8px;">
+      <thead><tr><th style="width:6%;">No</th><th style="width:22%;">용어</th><th>정의 (고용노동부고시 제2023-34호 제2조)</th></tr></thead>
+      <tbody>
+        ${pg.moelTerms
+          .map((t, idx) => {
+            const clean = t.replace(/^\d+\.\s*/, "");
+            const sep = clean.indexOf(":");
+            const term = sep > 0 ? clean.slice(0, sep).trim() : "";
+            const def = sep > 0 ? clean.slice(sep + 1).trim() : clean;
+            return `<tr><td class="center tb-head"><strong>${idx + 1}</strong></td><td class="tb-head"><strong>${esc(term)}</strong></td><td>${esc(def)}</td></tr>`;
+          })
+          .join("")}
+      </tbody>
+    </table>`
         : ""
     }
     ${renderPyroDiagramsHtml(true)}
@@ -1963,33 +1942,43 @@ function buildWebHtml(d) {
   <main>
     <!-- TAB 1: PART 1 BACKGROUND (DEFAULT) -->
     <section id="part1-bg" class="tab-panel active">
-      <div class="card searchable">
-        <h2>
-          <span>🌐 1-1. 급조폭발물(IED) 정의 및 구성요소 (EDPS+C)</span>
-          <span class="badge">배점 20점</span>
-        </h2>
-        <div class="law-box" id="iedDefBox"></div>
-        <div class="grid-3" id="iedCompGrid"></div>
+      <div class="sub-tabs" id="bgSectionTabs" style="margin-bottom:14px;">
+        <button class="sub-tab active" data-bgview="ied" onclick="setBgView('ied')">💣 1) 급조폭발물(IED) 정의 · 구성요소 · 분류</button>
+        <button class="sub-tab" data-bgview="cases" onclick="setBgView('cases')">📰 2) 국내외 폭발물 사건 사례 (<span id="cntCasesTab">0</span>건)</button>
+        <button class="sub-tab" data-bgview="all" onclick="setBgView('all')">📋 모두 보기</button>
       </div>
 
-      <div class="card searchable">
-        <h2>
-          <span>📰 1-2. 국내외 주요 폭발물 사건 사례</span>
-          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <button class="btn btn-sm" onclick="toggleAllCases(true)">모두 펼치기</button>
-            <button class="btn btn-sm" onclick="toggleAllCases(false)">모두 접기</button>
-            <button class="btn btn-sm btn-primary" onclick="openEditorForm('case')">+ 사례 추가</button>
+      <div id="bgView-ied">
+        <div class="card searchable">
+          <h2>
+            <span>🌐 1-1. 급조폭발물(IED) 정의 및 구성요소 (EDPS+C)</span>
+            <span class="badge">배점 20점</span>
+          </h2>
+          <div class="law-box" id="iedDefBox"></div>
+          <div class="grid-3" id="iedCompGrid"></div>
+        </div>
+      </div>
+
+      <div id="bgView-cases" style="display:none;">
+        <div class="card searchable">
+          <h2>
+            <span>📰 1-2. 국내외 주요 폭발물 사건 사례</span>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="toggleAllCases(true)">모두 펼치기</button>
+              <button class="btn btn-sm" onclick="toggleAllCases(false)">모두 접기</button>
+              <button class="btn btn-sm btn-primary" onclick="openEditorForm('case')">+ 사례 추가</button>
+            </div>
+          </h2>
+          <div class="sub-tabs" id="caseFilterTabs">
+            <button class="sub-tab active" data-region="국내" onclick="setCaseFilter('국내')">🇰🇷 국내 사례 (<span id="cntKr">0</span>)</button>
+            <button class="sub-tab" data-region="국외" onclick="setCaseFilter('국외')">🌍 국외 사례 (<span id="cntAbroad">0</span>)</button>
+            <button class="sub-tab" data-region="전체" onclick="setCaseFilter('전체')">📋 전체 보기 (<span id="cntAll">0</span>)</button>
           </div>
-        </h2>
-        <div class="sub-tabs" id="caseFilterTabs">
-          <button class="sub-tab active" data-region="국내" onclick="setCaseFilter('국내')">🇰🇷 국내 사례 (<span id="cntKr">0</span>)</button>
-          <button class="sub-tab" data-region="국외" onclick="setCaseFilter('국외')">🌍 국외 사례 (<span id="cntAbroad">0</span>)</button>
-          <button class="sub-tab" data-region="전체" onclick="setCaseFilter('전체')">📋 전체 보기 (<span id="cntAll">0</span>)</button>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+            💡 국내/국외 버튼을 눌러 분류별로 확인하고, 각 사건을 클릭하면 채점표 기준(<strong>사용 폭약 · 특성 · 기폭방식 · 피해 · 시사점</strong>)이 펼쳐집니다.
+          </div>
+          <div id="casesListContainer"></div>
         </div>
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-          💡 국내/국외 버튼을 눌러 분류별로 확인하고, 각 사건을 클릭하면 채점표 기준(<strong>사용 폭약 · 특성 · 기폭방식 · 피해 · 시사점</strong>)이 펼쳐집니다.
-        </div>
-        <div id="casesListContainer"></div>
       </div>
     </section>
 
@@ -2080,15 +2069,16 @@ function buildWebHtml(d) {
           <span>🧨 2-4. 화공품류(뇌관 · 도폭선 등) 구조·특성 및 취급 주의사항</span>
           <span class="badge blue">클릭 분류</span>
         </h2>
-        <div id="pyroMoelTermsBox" style="margin-bottom:10px;"></div>
         <div class="sub-tabs" id="pyroTabs">
-          <button class="sub-tab active" data-pview="diagram" onclick="setPyroView('diagram')">📐 구조 개략도 (도해)</button>
+          <button class="sub-tab active" data-pview="terms" onclick="setPyroView('terms')">📘 0) 용어 정의 17종 (지침 제2조)</button>
+          <button class="sub-tab" data-pview="diagram" onclick="setPyroView('diagram')">📐 구조 개략도 (도해)</button>
           <button class="sub-tab" data-pview="det" onclick="setPyroView('det')">1) 뇌관류 구조·비교</button>
           <button class="sub-tab" data-pview="other" onclick="setPyroView('other')">2) 도폭선·성형폭약·기타 화공품</button>
           <button class="sub-tab" data-pview="safety" onclick="setPyroView('safety')">3) ⚠️ 뇌관 취급 주의사항</button>
           <button class="sub-tab" data-pview="all" onclick="setPyroView('all')">📋 모두 보기</button>
         </div>
-        <div id="pyroView-diagram">
+        <div id="pyroView-terms"></div>
+        <div id="pyroView-diagram" style="display:none;">
           <h3 style="margin-top:4px;">📐 화공품류 핵심 구조 개략도 (전기 · 비전기 · 전자뇌관 · 도폭선 · 성형폭약)</h3>
           ${renderPyroDiagramsHtml(false)}
         </div>
@@ -2567,6 +2557,8 @@ function buildWebHtml(d) {
       document.getElementById("cntKr").textContent = krList.length;
       document.getElementById("cntAbroad").textContent = abroadList.length;
       document.getElementById("cntAll").textContent = all.length;
+      const cntTabEl = document.getElementById("cntCasesTab");
+      if (cntTabEl) cntTabEl.textContent = all.length;
 
       const list = currentCaseFilter === "국내" ? krList : currentCaseFilter === "국외" ? abroadList : all;
       const container = document.getElementById("casesListContainer");
@@ -2608,10 +2600,19 @@ function buildWebHtml(d) {
       document.getElementById("expView-usage").style.display = (showAll || view === "usage") ? "block" : "none";
     }
 
+    function setBgView(view) {
+      document.querySelectorAll("#bgSectionTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.bgview === view));
+      const showAll = view === "all";
+      ["ied", "cases"].forEach(k => {
+        const el = document.getElementById("bgView-" + k);
+        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
+      });
+    }
+
     function setPyroView(view) {
       document.querySelectorAll("#pyroTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.pview === view));
       const showAll = view === "all";
-      ["diagram", "det", "other", "safety"].forEach(k => {
+      ["terms", "diagram", "det", "other", "safety"].forEach(k => {
         const el = document.getElementById("pyroView-" + k);
         if (el) el.style.display = (showAll || view === k) ? "block" : "none";
       });
@@ -2675,6 +2676,7 @@ function buildWebHtml(d) {
         if (firstMatch) {
           const panel = firstMatch.closest(".tab-panel");
           if (panel && !panel.classList.contains("active")) openTab(panel.id);
+          if (firstMatch.closest("#bgView-cases")) setBgView("cases");
         }
       }
     });
@@ -2714,9 +2716,19 @@ function buildWebHtml(d) {
 
       const pg = appData.part1Explosives.pyrotechnicsGuide;
       if (pg) {
-        const termsEl = document.getElementById("pyroMoelTermsBox");
+        const termsEl = document.getElementById("pyroView-terms");
         if (termsEl && pg.moelTerms && pg.moelTerms.length) {
-          termsEl.innerHTML = '<div class="law-box" style="border-left-color:var(--blue);"><strong>📘 고용노동부 「발파 표준안전 작업지침」(고시 제2023-34호 제2조) 핵심 용어 정의</strong><ul class="clean" style="font-size:12.5px; margin-top:5px;">' + pg.moelTerms.map(t => '<li>' + esc(t) + '</li>').join("") + '</ul></div>';
+          termsEl.innerHTML =
+            '<h3 style="margin-top:4px;">📘 고용노동부 「발파 표준안전 작업지침」(고시 제2023-34호 제2조) 용어 정의 17종</h3>' +
+            '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:48px;">No</th><th class="center" style="width:185px;">용어</th><th class="center">정의 원문</th></tr></thead><tbody>' +
+            pg.moelTerms.map((t, idx) => {
+              const clean = t.replace(/^\\d+\\.\\s*/, "");
+              const sep = clean.indexOf(":");
+              const term = sep > 0 ? clean.slice(0, sep).trim() : "";
+              const def = sep > 0 ? clean.slice(sep + 1).trim() : clean;
+              return '<tr><td class="center tb-head"><strong>' + (idx + 1) + '</strong></td><td class="tb-head"><strong>' + esc(term) + '</strong></td><td>' + esc(def) + '</td></tr>';
+            }).join("") +
+            '</tbody></table></div>';
         }
         document.getElementById("pyroView-det").innerHTML =
           '<h3 style="margin-top:4px;">1) 뇌관류 구조 및 특성 비교</h3>' +
