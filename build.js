@@ -549,7 +549,24 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("## 2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)");
   lines.push("");
-  lines.push("### 2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법 시행령·시행규칙 전문)");
+  if (d.part1Explosives.moelGuideline) {
+    const mg = d.part1Explosives.moelGuideline;
+    lines.push(`### 2-2-1. ${mg.title}`);
+    lines.push("#### 1) 제2조 주요 용어 정의");
+    mg.definitions.forEach(x => lines.push(`- ${x}`));
+    if (mg.manageAndTransport) {
+      lines.push("#### 2) 관리 · 저장 · 취급소 · 사업장 내/차량 운반 (제7~9조)");
+      mg.manageAndTransport.forEach(x => lines.push(`- ${x}`));
+    }
+    lines.push("#### 3) 천공 · 장약 · 전색(복토) 안전기준");
+    mg.workSafety.forEach(x => lines.push(`- ${x}`));
+    lines.push("#### 4) 비전기 · 전자발파 작업순서 및 불발공 처리");
+    mg.modernBlasting.forEach(x => lines.push(`- ${x}`));
+    lines.push("#### 5) 낙뢰·이상기상 대책 및 [별표 2] 전기발파 정전기 재해예방");
+    mg.weatherAndStatic.forEach(x => lines.push(`- ${x}`));
+    lines.push("");
+  }
+  lines.push("### 2-2-2. 화약류 사용, 저장 및 운반 방법 (총포화약법 시행령·시행규칙 전문 — 지침 준용 법령)");
   if (d.part1Explosives.lawUseStorageTransport) {
     const lust = d.part1Explosives.lawUseStorageTransport;
     [
@@ -571,19 +588,6 @@ function buildMarkdown(d) {
       sec.items.forEach(it => lines.push(`- ${it}`));
       lines.push("");
     });
-  }
-  if (d.part1Explosives.moelGuideline) {
-    const mg = d.part1Explosives.moelGuideline;
-    lines.push(`### 2-2-2. ${mg.title}`);
-    lines.push("#### 1) 제2조 주요 용어 정의");
-    mg.definitions.forEach(x => lines.push(`- ${x}`));
-    lines.push("#### 2) 천공 · 장약 · 전색(복토) 안전기준");
-    mg.workSafety.forEach(x => lines.push(`- ${x}`));
-    lines.push("#### 3) 비전기 · 전자발파 작업순서 및 불발공 처리");
-    mg.modernBlasting.forEach(x => lines.push(`- ${x}`));
-    lines.push("#### 4) 낙뢰·이상기상 대책 및 [별표 2] 전기발파 정전기 재해예방");
-    mg.weatherAndStatic.forEach(x => lines.push(`- ${x}`));
-    lines.push("");
   }
   if (d.part1Explosives.blastingGuide) {
     const bg = d.part1Explosives.blastingGuide;
@@ -1237,7 +1241,42 @@ function buildPrintHtml(d) {
 
   <section>
     <h2>2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)</h2>
-    <h3>2-2-1. 화약류 사용, 저장 및 운반 방법 (총포화약법 시행령·시행규칙 조문별 전문)</h3>
+    ${
+      d.part1Explosives.moelGuideline
+        ? (() => {
+            const mg = d.part1Explosives.moelGuideline;
+            return `
+    <h3>2-2-1. ${esc(mg.title)}</h3>
+    <div class="grid-2">
+      <div class="box blue">
+        <strong>1) 제2조 주요 용어 정의</strong>
+        <ul style="list-style:none; padding-left:4px;">${mg.definitions.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="box">
+        <strong>2) 관리 · 저장 · 취급소 · 운반 (제7~9조)</strong>
+        <ul style="list-style:none; padding-left:4px;">${(mg.manageAndTransport || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:6px;">
+      <div class="box">
+        <strong>3) 천공 · 장약 · 전색(복토) 안전기준</strong>
+        <ul style="list-style:none; padding-left:4px;">${mg.workSafety.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="box blue">
+        <strong>4) 비전기 · 전자발파 작업순서 및 불발공 처리</strong>
+        <ul style="list-style:none; padding-left:4px;">${mg.modernBlasting.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+    </div>
+    <div class="box" style="margin-top:6px;">
+      <strong>5) 낙뢰·이상기상 및 [별표 2] 정전기 재해예방</strong>
+      <ul style="list-style:none; padding-left:4px;">${mg.weatherAndStatic.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>`;
+          })()
+        : ""
+    }
+
+    <div class="page-break"></div>
+    <h3>2-2-2. 화약류 사용, 저장 및 운반 방법 (총포화약법 시행령·시행규칙 조문별 전문 — 지침 준용 법령)</h3>
     ${
       d.part1Explosives.lawUseStorageTransport
         ? (() => {
@@ -1259,37 +1298,6 @@ function buildPrintHtml(d) {
             .slice(0, 3)
             .map(sec => `<div class="box"><strong>${esc(sec.title)}</strong><ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`)
             .join("")
-    }
-
-    ${
-      d.part1Explosives.moelGuideline
-        ? (() => {
-            const mg = d.part1Explosives.moelGuideline;
-            return `
-    <div class="page-break"></div>
-    <h3>2-2-2. ${esc(mg.title)}</h3>
-    <div class="grid-2">
-      <div class="box blue">
-        <strong>1) 제2조 주요 용어 정의</strong>
-        <ul style="list-style:none; padding-left:4px;">${mg.definitions.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-      <div class="box">
-        <strong>2) 천공 · 장약 · 전색(복토) 안전기준</strong>
-        <ul style="list-style:none; padding-left:4px;">${mg.workSafety.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-    </div>
-    <div class="grid-2" style="margin-top:6px;">
-      <div class="box">
-        <strong>3) 비전기 · 전자발파 작업순서 및 불발공 처리</strong>
-        <ul style="list-style:none; padding-left:4px;">${mg.modernBlasting.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-      <div class="box blue">
-        <strong>4) 낙뢰·이상기상 및 [별표 2] 정전기 재해예방</strong>
-        <ul style="list-style:none; padding-left:4px;">${mg.weatherAndStatic.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-    </div>`;
-          })()
-        : ""
     }
 
     ${
@@ -2202,7 +2210,27 @@ function buildWebHtml(d) {
     <section id="part1-blast" class="tab-panel">
       <div class="card searchable">
         <h2>
-          <span>⚖️ 1. 화약류 사용, 저장 및 운반 방법 (생략 없는 법령 전문)</span>
+          <span>📘 1. 고용노동부 「발파 표준안전 작업지침」</span>
+          <span class="badge blue">고시 제2023-34호 · 현장 핵심</span>
+        </h2>
+        <div class="sub-tabs" id="moelTabs">
+          <button class="sub-tab active" data-mview="def" onclick="setMoelView('def')">1) 제2조 용어 정의</button>
+          <button class="sub-tab" data-mview="trans" onclick="setMoelView('trans')">2) 관리·저장·취급소·운반</button>
+          <button class="sub-tab" data-mview="work" onclick="setMoelView('work')">3) 천공·장약·전색 안전</button>
+          <button class="sub-tab" data-mview="modern" onclick="setMoelView('modern')">4) 비전기·전자발파·불발</button>
+          <button class="sub-tab" data-mview="static" onclick="setMoelView('static')">5) 이상기상·정전기 예방</button>
+          <button class="sub-tab" data-mview="all" onclick="setMoelView('all')">📋 5가지 모두 보기</button>
+        </div>
+        <div id="moelView-def"></div>
+        <div id="moelView-trans" style="display:none;"></div>
+        <div id="moelView-work" style="display:none;"></div>
+        <div id="moelView-modern" style="display:none;"></div>
+        <div id="moelView-static" style="display:none;"></div>
+      </div>
+
+      <div class="card searchable">
+        <h2>
+          <span>⚖️ 2. 화약류 사용, 저장 및 운반 방법 (총포화약법 준용 원문)</span>
           <span class="badge green">시행령 · 시행규칙</span>
         </h2>
         <div class="sub-tabs" id="lawUseStoreTabs">
@@ -2214,24 +2242,6 @@ function buildWebHtml(d) {
         <div id="usView-use"></div>
         <div id="usView-store" style="display:none;"></div>
         <div id="usView-trans" style="display:none;"></div>
-      </div>
-
-      <div class="card searchable">
-        <h2>
-          <span>📘 2. 고용노동부 「발파 표준안전 작업지침」</span>
-          <span class="badge blue">고시 제2023-34호 · 현장 핵심</span>
-        </h2>
-        <div class="sub-tabs" id="moelTabs">
-          <button class="sub-tab active" data-mview="def" onclick="setMoelView('def')">1) 제2조 용어 정의</button>
-          <button class="sub-tab" data-mview="work" onclick="setMoelView('work')">2) 천공·장약·전색 안전</button>
-          <button class="sub-tab" data-mview="modern" onclick="setMoelView('modern')">3) 비전기·전자발파·불발</button>
-          <button class="sub-tab" data-mview="static" onclick="setMoelView('static')">4) 이상기상·정전기 예방</button>
-          <button class="sub-tab" data-mview="all" onclick="setMoelView('all')">📋 4가지 모두 보기</button>
-        </div>
-        <div id="moelView-def"></div>
-        <div id="moelView-work" style="display:none;"></div>
-        <div id="moelView-modern" style="display:none;"></div>
-        <div id="moelView-static" style="display:none;"></div>
       </div>
 
       <div class="card searchable">
@@ -2748,7 +2758,7 @@ function buildWebHtml(d) {
     function setMoelView(view) {
       document.querySelectorAll("#moelTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.mview === view));
       const showAll = view === "all";
-      ["def", "work", "modern", "static"].forEach(k => {
+      ["def", "trans", "work", "modern", "static"].forEach(k => {
         const el = document.getElementById("moelView-" + k);
         if (el) el.style.display = (showAll || view === k) ? "block" : "none";
       });
@@ -2909,9 +2919,10 @@ function buildWebHtml(d) {
           '<div class="law-box" style="border-left-color:' + color + ';"><strong style="font-size:14px;">' + esc(title) + '</strong>' +
           '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px; margin-top:6px;">' + items.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>';
         document.getElementById("moelView-def").innerHTML = renderMoelBox("1) 제2조 주요 용어 정의 (" + mg.title + ")", mg.definitions, "var(--blue)");
-        document.getElementById("moelView-work").innerHTML = renderMoelBox("2) 천공 · 장약 · 전색(복토) 작업 안전기준", mg.workSafety, "var(--accent)");
-        document.getElementById("moelView-modern").innerHTML = renderMoelBox("3) 비전기발파 · 전자발파 작업순서 및 불발공 처리", mg.modernBlasting, "var(--green)");
-        document.getElementById("moelView-static").innerHTML = renderMoelBox("4) 낙뢰·이상기상 대책 및 [별표 2] 전기발파 정전기 재해예방", mg.weatherAndStatic, "var(--red)");
+        if (mg.manageAndTransport) document.getElementById("moelView-trans").innerHTML = renderMoelBox("2) 관리 · 저장 · 취급소 · 사업장 내/차량 운반 (제7~9조)", mg.manageAndTransport, "var(--green)");
+        document.getElementById("moelView-work").innerHTML = renderMoelBox("3) 천공 · 장약 · 전색(복토) 작업 안전기준", mg.workSafety, "var(--accent)");
+        document.getElementById("moelView-modern").innerHTML = renderMoelBox("4) 비전기발파 · 전자발파 작업순서 및 불발공 처리", mg.modernBlasting, "var(--green)");
+        document.getElementById("moelView-static").innerHTML = renderMoelBox("5) 낙뢰·이상기상 대책 및 [별표 2] 전기발파 정전기 재해예방", mg.weatherAndStatic, "var(--red)");
       }
 
       const bg = appData.part1Explosives.blastingGuide;
