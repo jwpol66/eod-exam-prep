@@ -271,30 +271,12 @@ function renderPyroDiagramsHtml(isPdf) {
             <text x="380" y="142" text-anchor="middle" fill="${accent}" font-size="11.5" font-weight="800">점화 진행 방향  ▶  점화약  →  연시약(지발)  →  기폭약(Primer)  →  첨장약(Base)  →  폭파약(본체)</text>
           </svg>
         </div>
-        <div style="margin-top:6px; font-size:${isPdf ? "8.2pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전기뇌관은 공업뇌관에 전기 점화장치를 결합한 것으로, 각선에 전류가 흐르면 다리선 저항열로 점화옥이 발화하고 연시약(순발은 생략) → 기폭약 → 첨장약 순으로 연쇄 기폭하여 본체 폭약을 폭굉시킵니다.</div>
+        <div style="margin-top:6px; font-size:${isPdf ? "8.2pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전기뇌관은 공업뇌관에 전기 점화장치를 결합한 것으로, 각선에 전류가 흐르면 다리선 저항열로 점화옥이 발화하고 연시약(순발은 생략) → 기폭약 → 첨장약 순으로 연쇄 기폭하여 본체 폭약을 폭굉시킵니다. <span style="color:${muted};">(※ 참고: 공업뇌관은 위 구조에서 전기 점화부를 뺀 기본 뼈대이며, 2023 고용노동부 지침에서는 도화선 발파가 삭제됨)</span></div>
       </div>
 
-      <!-- 2. 공업뇌관 개략도 -->
-      <div class="${cardCls}" style="border-left-color:${blue};">
-        <strong>2) 공업뇌관 (6호 · 8호) 구조 개략도</strong>
-        <svg viewBox="0 0 380 120" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
-          <path d="M22 36 L332 36 A20 20 0 0 1 332 76 L22 76" fill="${boxBg}" stroke="${stroke}" stroke-width="2"/>
-          <rect x="22" y="37" width="98" height="38" fill="rgba(148,163,184,0.12)" stroke="${muted}" stroke-width="1" stroke-dasharray="3,2"/>
-          <text x="71" y="54" text-anchor="middle" fill="${muted}" font-size="10.5" font-weight="700">도화선 삽입구</text>
-          <text x="71" y="68" text-anchor="middle" fill="${muted}" font-size="9.5">(열·불꽃 전달)</text>
-          <rect x="120" y="37" width="95" height="38" fill="rgba(239,68,68,0.18)" stroke="${stroke}" stroke-width="1.2"/>
-          <rect x="126" y="42" width="83" height="28" rx="3" fill="none" stroke="${red}" stroke-width="1.4" stroke-dasharray="3,2"/>
-          <text x="167" y="60" text-anchor="middle" fill="${stroke}" font-size="10.5" font-weight="700">기폭약+내관</text>
-          <path d="M215 37 L331 37 A19 19 0 0 1 331 75 L215 75 Z" fill="rgba(34,197,94,0.20)" stroke="${stroke}" stroke-width="1.2"/>
-          <text x="275" y="60" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="700">첨장약</text>
-          <text x="190" y="100" text-anchor="middle" fill="${muted}" font-size="10.5">관체: 뇌홍=구리관 / 아지화연=알루미늄관 · 습기 흡습 주의</text>
-        </svg>
-        <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 구리·알루미늄 관체 안에 첨장약과 기폭약을 넣고 상부에 내관을 씌워 밀폐도와 폭발력을 높인 기본 뇌관으로, 도화선의 불꽃 열을 전달받아 기폭합니다.</div>
-      </div>
-
-      <!-- 3. 비전기식 뇌관 개략도 -->
+      <!-- 2. 비전기식 뇌관 개략도 -->
       <div class="${cardCls}" style="border-left-color:${green};">
-        <strong>3) 비전기식 뇌관 (도폭관 · Shock Tube) 개략도</strong>
+        <strong>2) 비전기식 뇌관 (도폭관 · Shock Tube) 개략도</strong>
         <svg viewBox="0 0 380 120" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
           <!-- 충격튜브 -->
           <rect x="12" y="48" width="105" height="16" fill="rgba(56,189,248,0.22)" stroke="${blue}" stroke-width="1.8"/>
@@ -316,31 +298,45 @@ function renderPyroDiagramsHtml(isPdf) {
         <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전선 대신 내벽에 미량 폭약(HMX+Al)을 도포한 플라스틱 도폭관으로 초속 약 2,000m의 충격파를 전달해 기폭하므로, 정전기·미주전류·무선전파에 매우 안전합니다.</div>
       </div>
 
-      <!-- 4. 도화선 vs 도폭선 단면 구조 -->
-      <div class="${cardCls}" style="border-left-color:${accent};">
-        <strong>4) 도화선 vs 도폭선 단면 구조 비교</strong>
-        <svg viewBox="0 0 380 125" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
-          <!-- 도화선 -->
-          <circle cx="52" cy="48" r="24" fill="rgba(148,163,184,0.22)" stroke="${stroke}" stroke-width="2"/>
-          <circle cx="52" cy="48" r="15" fill="rgba(245,158,11,0.18)" stroke="${muted}" stroke-width="1.2" stroke-dasharray="2,2"/>
-          <circle cx="52" cy="48" r="7" fill="${stroke}"/>
-          <text x="90" y="36" fill="${accent}" font-size="11" font-weight="800">도화선 (제2종 완연)</text>
-          <text x="90" y="51" fill="${stroke}" font-size="10">• 심약: 분상 흑색화약</text>
-          <text x="90" y="65" fill="${muted}" font-size="9.5">• 백색 방수피복 (Ø4.6~4.8mm)</text>
-          <text x="90" y="79" fill="${muted}" font-size="9.5">• 연소속도: 100~140초/m (±7%)</text>
-          <!-- 구분선 -->
-          <line x1="196" y1="16" x2="196" y2="108" stroke="${muted}" stroke-width="1" stroke-dasharray="3,3"/>
-          <!-- 도폭선 -->
-          <circle cx="232" cy="48" r="24" fill="rgba(56,189,248,0.20)" stroke="${blue}" stroke-width="2"/>
-          <circle cx="232" cy="48" r="16" fill="rgba(34,197,94,0.15)" stroke="${muted}" stroke-width="1.2"/>
-          <circle cx="232" cy="48" r="8" fill="${red}"/>
-          <text x="266" y="36" fill="${blue}" font-size="11" font-weight="800">도폭선 (제1·2종)</text>
-          <text x="266" y="51" fill="${stroke}" font-size="10">• 1종: 주석·납관+피크린산/TNT</text>
-          <text x="266" y="65" fill="${stroke}" font-size="10">• 2종: PVC+RDX(H)/PETN(P)</text>
-          <text x="266" y="79" fill="${muted}" font-size="9.5">• 기준 폭속: 5,500 m/s↑</text>
-          <text x="190" y="112" text-anchor="middle" fill="${muted}" font-size="10">도화선 = 연소 전달(점화용)  |  도폭선 = 폭굉 전달(기폭용)</text>
+      <!-- 3. 전자뇌관 (IC 뇌관) 개략도 -->
+      <div class="${cardCls}" style="border-left-color:${blue};">
+        <strong>3) 전자뇌관 (IC 뇌관 · 1ms 정밀 초시) 개략도</strong>
+        <svg viewBox="0 0 380 120" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 48 Q28 44 48 50" fill="none" stroke="${blue}" stroke-width="2.2"/>
+          <path d="M10 64 Q28 68 48 62" fill="none" stroke="${blue}" stroke-width="2.2"/>
+          <text x="26" y="84" text-anchor="middle" fill="${muted}" font-size="9.5">통신 각선</text>
+          <path d="M48 36 L346 36 A20 20 0 0 1 346 76 L48 76 Z" fill="${boxBg}" stroke="${stroke}" stroke-width="2"/>
+          <rect x="48" y="37" width="38" height="38" fill="rgba(100,116,139,0.25)" stroke="${stroke}" stroke-width="1"/>
+          <text x="67" y="60" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">밀봉</text>
+          <rect x="86" y="37" width="88" height="38" fill="rgba(56,189,248,0.22)" stroke="${blue}" stroke-width="1.4"/>
+          <text x="130" y="54" text-anchor="middle" fill="${blue}" font-size="10" font-weight="800">IC 칩 · 커패시터</text>
+          <text x="130" y="67" text-anchor="middle" fill="${muted}" font-size="8.8">(1ms 정밀 시차)</text>
+          <rect x="174" y="37" width="44" height="38" fill="rgba(245,158,11,0.22)" stroke="${stroke}" stroke-width="1"/>
+          <text x="196" y="60" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">점화</text>
+          <rect x="218" y="37" width="54" height="38" fill="rgba(239,68,68,0.18)" stroke="${stroke}" stroke-width="1"/>
+          <text x="245" y="60" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="700">기폭약</text>
+          <path d="M272 37 L345 37 A19 19 0 0 1 345 75 L272 75 Z" fill="rgba(34,197,94,0.20)" stroke="${stroke}" stroke-width="1"/>
+          <text x="311" y="60" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="700">첨장약</text>
+          <text x="190" y="102" text-anchor="middle" fill="${muted}" font-size="10.5">고유 ID 양방향 자가진단 · 여굴·진동·파쇄도 정밀 제어 (고가)</text>
         </svg>
-        <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 도화선은 흑색화약 심약이 연소(100~140초/m)하며 불꽃을 전달하는 점화용이고, 도폭선은 PETN·RDX 심약이 초속 5,500m 이상으로 폭굉을 전달하는 기폭용 화공품입니다.</div>
+        <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 화약식 연시약 대신 내장 반도체 IC 칩으로 1ms 단위 초시를 정밀 제어하고 양방향 통신으로 회로 이상을 사전 진단하는 가장 안전한 뇌관입니다.</div>
+      </div>
+
+      <!-- 4. 도폭선 단면 구조 (vs 도화선 참고) -->
+      <div class="${cardCls}" style="border-left-color:${accent};">
+        <strong>4) 도폭선 단면 구조 (제1·2종 · vs 도화선 참고)</strong>
+        <svg viewBox="0 0 380 125" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
+          <!-- 도폭선 (메인) -->
+          <circle cx="54" cy="48" r="24" fill="rgba(56,189,248,0.22)" stroke="${blue}" stroke-width="2"/>
+          <circle cx="54" cy="48" r="16" fill="rgba(34,197,94,0.16)" stroke="${muted}" stroke-width="1.2"/>
+          <circle cx="54" cy="48" r="8" fill="${red}"/>
+          <text x="90" y="34" fill="${blue}" font-size="11.5" font-weight="800">도폭선 (기폭용 · 폭속 5,500 m/s↑)</text>
+          <text x="90" y="50" fill="${stroke}" font-size="10">• 1종: 주석·납관 + 피크린산/TNT (폭속 기준화약)</text>
+          <text x="90" y="65" fill="${stroke}" font-size="10">• 2종: 섬유·PVC + RDX(H도폭선) / PETN(P도폭선)</text>
+          <text x="90" y="80" fill="${muted}" font-size="9.5">• 용도: 동시발파 · PS/SB · 누설전류 우려지역 · 절단</text>
+          <text x="190" y="108" text-anchor="middle" fill="${muted}" font-size="9.8">※ 참고(지침 삭제): 도화선은 흑색화약 심약이 100~140초/m로 연소하는 점화용</text>
+        </svg>
+        <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 도폭선은 PETN(P도폭선)·RDX(H도폭선) 심약이 초속 5,500m 이상으로 폭굉파를 전달하는 기폭용 화공품으로, 동시발파·PS/SB 공법·누설전류 위험 지역에 사용됩니다.</div>
       </div>
 
       <!-- 5. 성형폭약 (노이만/먼로 효과) 개념도 -->
@@ -504,8 +500,13 @@ function buildMarkdown(d) {
 
   if (d.part1Explosives.pyrotechnicsGuide) {
     const pg = d.part1Explosives.pyrotechnicsGuide;
-    lines.push("### 2-1-4. 화공품류(뇌관 · 도화선 · 도폭선 등) 구조·특성 및 취급 주의사항");
+    lines.push("### 2-1-4. 화공품류(뇌관 · 도폭선 등) 구조·특성 및 취급 주의사항");
     lines.push("");
+    if (pg.moelTerms && pg.moelTerms.length) {
+      lines.push("#### [고용노동부 「발파 표준안전 작업지침」 제2조 핵심 용어 정의]");
+      pg.moelTerms.forEach(t => lines.push(`- ${t}`));
+      lines.push("");
+    }
     lines.push("#### 1) 뇌관류 구조 및 특성 비교");
     lines.push("| 뇌관 종류 | 작동 에너지 | 내부 구조 | 주요 특성 | 주의·단점 |");
     lines.push("| :--- | :--- | :--- | :--- | :--- |");
@@ -1076,7 +1077,12 @@ function buildPrintHtml(d) {
             const pg = d.part1Explosives.pyrotechnicsGuide;
             return `
     <div class="page-break"></div>
-    <h3>2-1-4. 화공품류(뇌관 · 도화선 · 도폭선 등) 구조·특성 및 취급 주의사항</h3>
+    <h3>2-1-4. 화공품류(뇌관 · 도폭선 등) 구조·특성 및 취급 주의사항</h3>
+    ${
+      pg.moelTerms && pg.moelTerms.length
+        ? `<div class="box blue" style="margin-bottom:6px;"><strong>📘 고용노동부 「발파 표준안전 작업지침」(제2조) 핵심 용어 정의</strong><ul>${pg.moelTerms.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`
+        : ""
+    }
     ${renderPyroDiagramsHtml(true)}
     <div style="margin-bottom:4px; font-weight:800; font-size:8.8pt;">1) 뇌관류 구조 및 특성 비교</div>
     <table class="tb-table" style="font-size:7.6pt;">
@@ -2068,21 +2074,22 @@ function buildWebHtml(d) {
         </div>
       </div>
 
-      <!-- 2-4. 화공품류(뇌관·도화선·도폭선 등) 구조·특성 및 취급 주의사항 -->
+      <!-- 2-4. 화공품류(뇌관·도폭선 등) 구조·특성 및 취급 주의사항 -->
       <div class="card searchable">
         <h2>
-          <span>🧨 2-4. 화공품류(뇌관·도화선·도폭선 등) 구조·특성 및 취급 주의사항</span>
+          <span>🧨 2-4. 화공품류(뇌관 · 도폭선 등) 구조·특성 및 취급 주의사항</span>
           <span class="badge blue">클릭 분류</span>
         </h2>
+        <div id="pyroMoelTermsBox" style="margin-bottom:10px;"></div>
         <div class="sub-tabs" id="pyroTabs">
           <button class="sub-tab active" data-pview="diagram" onclick="setPyroView('diagram')">📐 구조 개략도 (도해)</button>
           <button class="sub-tab" data-pview="det" onclick="setPyroView('det')">1) 뇌관류 구조·비교</button>
-          <button class="sub-tab" data-pview="other" onclick="setPyroView('other')">2) 도화선·도폭선·기타 화공품</button>
+          <button class="sub-tab" data-pview="other" onclick="setPyroView('other')">2) 도폭선·성형폭약·기타 화공품</button>
           <button class="sub-tab" data-pview="safety" onclick="setPyroView('safety')">3) ⚠️ 뇌관 취급 주의사항</button>
           <button class="sub-tab" data-pview="all" onclick="setPyroView('all')">📋 모두 보기</button>
         </div>
         <div id="pyroView-diagram">
-          <h3 style="margin-top:4px;">📐 화공품류 핵심 구조 개략도 (뇌관 · 도화선 · 도폭선 · 성형폭약)</h3>
+          <h3 style="margin-top:4px;">📐 화공품류 핵심 구조 개략도 (전기 · 비전기 · 전자뇌관 · 도폭선 · 성형폭약)</h3>
           ${renderPyroDiagramsHtml(false)}
         </div>
         <div id="pyroView-det" style="display:none;"></div>
@@ -2707,6 +2714,10 @@ function buildWebHtml(d) {
 
       const pg = appData.part1Explosives.pyrotechnicsGuide;
       if (pg) {
+        const termsEl = document.getElementById("pyroMoelTermsBox");
+        if (termsEl && pg.moelTerms && pg.moelTerms.length) {
+          termsEl.innerHTML = '<div class="law-box" style="border-left-color:var(--blue);"><strong>📘 고용노동부 「발파 표준안전 작업지침」(고시 제2023-34호 제2조) 핵심 용어 정의</strong><ul class="clean" style="font-size:12.5px; margin-top:5px;">' + pg.moelTerms.map(t => '<li>' + esc(t) + '</li>').join("") + '</ul></div>';
+        }
         document.getElementById("pyroView-det").innerHTML =
           '<h3 style="margin-top:4px;">1) 뇌관류 구조 및 특성 비교</h3>' +
           '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:15%;">뇌관 종류</th><th class="center" style="width:13%;">작동 에너지</th><th class="center" style="width:27%;">내부 구조</th><th class="center" style="width:25%;">주요 특성</th><th class="center">주의 · 단점</th></tr></thead><tbody>' +
