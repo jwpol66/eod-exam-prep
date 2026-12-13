@@ -387,6 +387,22 @@ function buildMarkdown(d) {
     lines.push(`- **${c.name}:** ${c.desc}`);
   });
   lines.push("");
+  if (d.part1Background.iedClassifications) {
+    const ic = d.part1Background.iedClassifications;
+    lines.push("#### 1) 운반 · 배치 수단별 분류 (P · V · D 등 BIED 계열)");
+    lines.push("| 약어 | 영문 명칭 | 한글 의미 | EOD 대응 포인트 |");
+    lines.push("| :--- | :--- | :--- | :--- |");
+    (ic.delivery || []).forEach(r => lines.push(`| **${r.code}** | ${r.eng} | **${r.kor}** | ${r.point} |`));
+    lines.push("");
+    lines.push("#### 2) 작동(기폭) 방식별 분류 (4대 축)");
+    lines.push("| 약어 | 영문 명칭 | 한글 의미 | EOD 현장 대응 핵심 |");
+    lines.push("| :--- | :--- | :--- | :--- |");
+    (ic.initiation || []).forEach(r => lines.push(`| **${r.code}** | ${r.eng} | **${r.kor}** | ${r.point} |`));
+    lines.push("");
+    lines.push("#### 3) 실기 구술 연관 위협 개념");
+    (ic.related || []).forEach(r => lines.push(`- **${r.code} (${r.kor}):** ${r.point}`));
+    lines.push("");
+  }
   lines.push("### 1-2. 국내외 주요 폭발물 사건 사례 및 대테러 시사점");
   lines.push("");
   const krCases = d.part1Background.cases.filter(c => c.region === "국내");
@@ -460,12 +476,12 @@ function buildMarkdown(d) {
   if (d.part1Explosives.explosiveSpecs && d.part1Explosives.explosiveSpecs.length > 0) {
     lines.push("#### 4) 주요 화약·폭약 물성 및 특성 비교표");
     lines.push("");
-    lines.push("| 명칭 (주성분·분자식) | 형상 | 폭속 | 발화점 / 응고·융점 | 폭발 시 연기 | ⭐ 출제 핵심 및 주요 특성 |");
+    lines.push("| 명칭 (주성분·분자식) | 형상 | 폭속 | 발화점 / 응고·융점 | 폭발 시 연기 | 🎯 주요 용도 및 특성 |");
     lines.push("| :--- | :--- | :--- | :--- | :--- | :--- |");
     d.part1Explosives.explosiveSpecs.forEach(sp => {
       const traitsStr = (sp.traits || []).join(" / ");
-      const examStr = sp.examPoint ? `⭐ **${sp.examPoint}**<br>` : "";
-      lines.push(`| **${sp.name}**<br>\`${sp.formula}\` | ${sp.form} | ${sp.vod} | 발화: ${sp.ignition}<br>응고·융점: ${sp.freezing} | ${sp.smoke || "-"} | ${examStr}${traitsStr} |`);
+      const usageStr = sp.usage ? `🎯 **용도:** ${sp.usage}<br>` : "";
+      lines.push(`| **${sp.name}**<br>\`${sp.formula}\` | ${sp.form} | ${sp.vod} | 발화: ${sp.ignition}<br>응고·융점: ${sp.freezing} | ${sp.smoke || "-"} | ${usageStr}${traitsStr} |`);
     });
     lines.push("");
   }
@@ -889,6 +905,37 @@ function buildPrintHtml(d) {
         .map(c => `<div class="box"><strong>${esc(c.name)}</strong><br/>${esc(c.desc)}</div>`)
         .join("")}
     </div>
+    ${
+      d.part1Background.iedClassifications
+        ? `
+    <h3>1-1-②. 급조폭발물(IED) 유형별 분류 (운반 · 작동방식 · 연관 위협)</h3>
+    <table style="font-size:8pt;">
+      <thead><tr><th style="width:14%;">약어</th><th style="width:24%;">영문 명칭</th><th style="width:17%;">한글 의미</th><th>EOD 대응 포인트 (운반·배치 수단별)</th></tr></thead>
+      <tbody>
+        ${(d.part1Background.iedClassifications.delivery || [])
+          .map(r => `<tr><td class="center"><strong>${esc(r.code)}</strong></td><td>${esc(r.eng)}</td><td><strong>${esc(r.kor)}</strong></td><td>${esc(r.point)}</td></tr>`)
+          .join("")}
+      </tbody>
+    </table>
+    <table style="font-size:8pt;">
+      <thead><tr><th style="width:14%;">약어</th><th style="width:24%;">영문 명칭</th><th style="width:17%;">한글 의미</th><th>EOD 현장 대응 핵심 (작동·기폭 방식별)</th></tr></thead>
+      <tbody>
+        ${(d.part1Background.iedClassifications.initiation || [])
+          .map(r => `<tr><td class="center"><strong>${esc(r.code)}</strong></td><td>${esc(r.eng)}</td><td><strong>${esc(r.kor)}</strong></td><td>${esc(r.point)}</td></tr>`)
+          .join("")}
+      </tbody>
+    </table>
+    <div class="box blue" style="font-size:8.2pt;">
+      <strong>실기 구술 연관 위협 개념:</strong>
+      <ul>
+        ${(d.part1Background.iedClassifications.related || [])
+          .map(r => `<li><strong>${esc(r.code)} (${esc(r.kor)}):</strong> ${esc(r.point)}</li>`)
+          .join("")}
+      </ul>
+    </div>
+    `
+        : ""
+    }
     <h3>1-2. 국내외 주요 폭발물 사건 사례 목록 (총 ${d.part1Background.cases.length}건 · 제목 요약)</h3>
     <div class="grid-2">
       <div>
@@ -967,7 +1014,7 @@ function buildPrintHtml(d) {
             <td>${esc(sp.vod)}</td>
             <td><strong>발화:</strong> ${esc(sp.ignition)}<br/><strong>응고/융점:</strong> ${esc(sp.freezing)}</td>
             <td>${esc(sp.smoke || "-")}</td>
-            <td>${sp.examPoint ? `<div style="background:#fef3c7; border-left:2.5px solid #d97706; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#92400e;">⭐ ${esc(sp.examPoint)}</div>` : ""}<ul style="margin:0; padding-left:12px;">${(sp.traits || []).map(tr => `<li>${esc(tr)}</li>`).join("")}</ul></td>
+            <td>${sp.usage ? `<div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: ${esc(sp.usage)}</div>` : ""}<ul style="margin:0; padding-left:12px;">${(sp.traits || []).map(tr => `<li>${esc(tr)}</li>`).join("")}</ul></td>
           </tr>
         `
           )
@@ -1958,6 +2005,13 @@ function buildWebHtml(d) {
           <div class="law-box" id="iedDefBox"></div>
           <div class="grid-3" id="iedCompGrid"></div>
         </div>
+        <div class="card searchable">
+          <h2>
+            <span>📋 1-1-②. 급조폭발물(IED) 유형별 분류</span>
+            <span class="badge blue">운반수단 · 작동방식 · 연관 위협</span>
+          </h2>
+          <div id="iedClassContainer"></div>
+        </div>
       </div>
 
       <div id="bgView-cases" style="display:none;">
@@ -1988,7 +2042,7 @@ function buildWebHtml(d) {
       <div class="notice">
         <span>✨</span>
         <div>
-          <strong>화약·폭약 물성 보기:</strong> 아래 표에서 <span class="exp-term" style="pointer-events:none;">점선 밑줄</span>이 표시된 화약·폭약 이름을 <strong>클릭(모바일: 터치)</strong>하면 <strong>분자식 · 형상 · 폭속 · 발화점 · 응고/융점 · 폭발 연기 색 · 주요 특성</strong>이 표시됩니다.
+          <strong>화약·폭약 물성 보기:</strong> 아래 표에서 <span class="exp-term" style="pointer-events:none;">점선 밑줄</span>이 표시된 화약·폭약 이름을 <strong>클릭(모바일: 터치)</strong>하면 <strong>한글 주성분·분자식 · 주요 용도 · 형상 · 폭속 · 발화점 · 응고/융점 · 폭발 연기 색 · 주요 특성</strong>이 표시됩니다.
         </div>
       </div>
 
@@ -2693,6 +2747,23 @@ function buildWebHtml(d) {
       document.getElementById("iedCompGrid").innerHTML = appData.part1Background.iedComponents.map(c =>
         '<div class="law-box"><strong>' + esc(c.name) + '</strong><br/><span style="font-size:13px; color:var(--text-muted);">' + esc(c.desc) + '</span></div>'
       ).join("");
+      const ic = appData.part1Background.iedClassifications;
+      const icEl = document.getElementById("iedClassContainer");
+      if (ic && icEl) {
+        icEl.innerHTML =
+          '<h3 style="margin-top:2px;">1) 운반 · 배치 수단별 분류 (P · V · D 등 BIED 계열)</h3>' +
+          '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:14%;">약어</th><th class="center" style="width:23%;">영문 명칭</th><th class="center" style="width:17%;">한글 의미</th><th class="center">EOD 대응 포인트</th></tr></thead><tbody>' +
+            (ic.delivery || []).map(r => '<tr><td class="center tb-head"><strong>' + esc(r.code) + '</strong></td><td>' + esc(r.eng) + '</td><td><strong>' + esc(r.kor) + '</strong></td><td>' + esc(r.point) + '</td></tr>').join("") +
+          '</tbody></table></div>' +
+          '<h3 style="margin-top:14px;">2) 작동(기폭) 방식별 분류 (EOD 현장 대응 4대 축)</h3>' +
+          '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:14%;">약어</th><th class="center" style="width:23%;">영문 명칭</th><th class="center" style="width:17%;">한글 의미</th><th class="center">EOD 현장 대응 핵심</th></tr></thead><tbody>' +
+            (ic.initiation || []).map(r => '<tr><td class="center tb-head"><strong>' + esc(r.code) + '</strong></td><td>' + esc(r.eng) + '</td><td><strong>' + esc(r.kor) + '</strong></td><td>' + esc(r.point) + '</td></tr>').join("") +
+          '</tbody></table></div>' +
+          '<h3 style="margin-top:14px;">3) 실기 구술 연관 위협 개념</h3>' +
+          '<div class="grid-3">' +
+            (ic.related || []).map(r => '<div class="law-box" style="border-left-color:var(--blue);"><strong>' + esc(r.code) + '</strong> <span class="badge blue" style="margin-left:4px;">' + esc(r.kor) + '</span><br/><span style="font-size:12.5px; color:var(--text-muted); display:block; margin-top:4px;">' + esc(r.point) + '</span></div>').join("") +
+          '</div>';
+      }
       renderCases();
 
       // Tab 2: Explosives & Law
@@ -3395,8 +3466,8 @@ function buildWebHtml(d) {
 
       const pop = document.getElementById("expPopover");
       const traitsHtml = (sp.traits || []).map(t => "<li>" + esc(t) + "</li>").join("");
-      const examHtml = sp.examPoint
-        ? '<div style="background:var(--accent-soft); border:1px solid rgba(245,158,11,0.45); border-left:3.5px solid var(--accent); border-radius:7px; padding:6px 9px; margin:7px 0; font-size:12px; font-weight:800; color:var(--accent); line-height:1.45;">⭐ 출제 핵심: ' + esc(sp.examPoint) + '</div>'
+      const usageHtml = sp.usage
+        ? '<div style="background:var(--blue-soft); border:1px solid rgba(56,189,248,0.45); border-left:3.5px solid var(--blue); border-radius:7px; padding:6px 9px; margin:7px 0; font-size:12px; font-weight:700; color:var(--blue); line-height:1.45;">🎯 주요 용도: <span style="color:var(--text); font-weight:600;">' + esc(sp.usage) + '</span></div>'
         : '';
       pop.innerHTML =
         '<div class="exp-pop-head">' +
@@ -3406,7 +3477,7 @@ function buildWebHtml(d) {
           '</div>' +
           '<button class="exp-pop-close" onclick="hideExpPopover(true)" title="닫기">✕</button>' +
         '</div>' +
-        examHtml +
+        usageHtml +
         '<div class="exp-spec-grid">' +
           '<div class="exp-spec-cell"><span class="exp-spec-lbl">형상</span><div class="exp-spec-val">' + esc(sp.form) + '</div></div>' +
           '<div class="exp-spec-cell"><span class="exp-spec-lbl">폭속</span><div class="exp-spec-val">' + esc(sp.vod) + '</div></div>' +
