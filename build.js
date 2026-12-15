@@ -476,12 +476,13 @@ function buildMarkdown(d) {
   if (d.part1Explosives.explosiveSpecs && d.part1Explosives.explosiveSpecs.length > 0) {
     lines.push("#### 4) 주요 화약·폭약 물성 및 특성 비교표");
     lines.push("");
-    lines.push("| 명칭 (주성분·분자식) | 형상 | 폭속 | 발화점 / 응고·융점 | 폭발 시 연기 | 🎯 주요 용도 및 특성 |");
+    lines.push("| 명칭 (주성분·분자식) | 형상 | 폭속 / 위력계수(RE) | 발화점 / 응고·융점 | 폭발 시 연기 | 🎯 주요 용도 및 특성 |");
     lines.push("| :--- | :--- | :--- | :--- | :--- | :--- |");
     d.part1Explosives.explosiveSpecs.forEach(sp => {
       const traitsStr = (sp.traits || []).join(" / ");
       const usageStr = sp.usage ? `🎯 **용도:** ${sp.usage}<br>` : "";
-      lines.push(`| **${sp.name}**<br>\`${sp.formula}\` | ${sp.form} | ${sp.vod} | 발화: ${sp.ignition}<br>응고·융점: ${sp.freezing} | ${sp.smoke || "-"} | ${usageStr}${traitsStr} |`);
+      const reStr = sp.re ? `<br>**RE(TNT=1):** ${sp.re}` : "";
+      lines.push(`| **${sp.name}**<br>\`${sp.formula}\` | ${sp.form} | ${sp.vod}${reStr} | 발화: ${sp.ignition}<br>응고·융점: ${sp.freezing} | ${sp.smoke || "-"} | ${usageStr}${traitsStr} |`);
     });
     lines.push("");
   }
@@ -992,16 +993,16 @@ function buildPrintHtml(d) {
       d.part1Explosives.explosiveSpecs && d.part1Explosives.explosiveSpecs.length > 0
         ? `
     <div class="page-break"></div>
-    <h3>2-2(부록). 주요 화약·폭약 핵심 물성 및 특성 비교표 (분자식·형상·폭속·발화점·응고/융점·폭발연기)</h3>
+    <h3>2-2(부록). 주요 화약·폭약 핵심 물성 및 특성 비교표 (주성분·분자식·폭속·위력계수 RE·발화점·응고/융점·폭발연기·용도)</h3>
     <table style="font-size:7.4pt;">
       <thead>
         <tr>
-          <th style="width:16%;">명칭 / 분자식</th>
-          <th style="width:12%;">형상</th>
-          <th style="width:13%;">폭속</th>
-          <th style="width:16%;">발화점 / 응고·융점</th>
-          <th style="width:14%;">폭발 시 연기</th>
-          <th>주요 특성 (흡습성·내수성·감도·취급 특성)</th>
+          <th style="width:16%;">명칭 / 주성분·분자식</th>
+          <th style="width:11%;">형상</th>
+          <th style="width:15%;">폭속 / 위력계수(RE)</th>
+          <th style="width:15%;">발화점 / 응고·융점</th>
+          <th style="width:13%;">폭발 시 연기</th>
+          <th>🎯 주요 용도 및 특성 (흡습성·내수성·감도·취급 특성)</th>
         </tr>
       </thead>
       <tbody>
@@ -1011,7 +1012,7 @@ function buildPrintHtml(d) {
           <tr>
             <td><strong>${esc(sp.name)}</strong><br/><span class="formula" style="font-size:6.8pt;">${esc(sp.formula)}</span></td>
             <td>${esc(sp.form)}</td>
-            <td>${esc(sp.vod)}</td>
+            <td>${esc(sp.vod)}${sp.re ? `<br/><strong style="color:#b45309;">RE(TNT=1):</strong> ${esc(sp.re)}` : ""}</td>
             <td><strong>발화:</strong> ${esc(sp.ignition)}<br/><strong>응고/융점:</strong> ${esc(sp.freezing)}</td>
             <td>${esc(sp.smoke || "-")}</td>
             <td>${sp.usage ? `<div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: ${esc(sp.usage)}</div>` : ""}<ul style="margin:0; padding-left:12px;">${(sp.traits || []).map(tr => `<li>${esc(tr)}</li>`).join("")}</ul></td>
@@ -2042,7 +2043,7 @@ function buildWebHtml(d) {
       <div class="notice">
         <span>✨</span>
         <div>
-          <strong>화약·폭약 물성 보기:</strong> 아래 표에서 <span class="exp-term" style="pointer-events:none;">점선 밑줄</span>이 표시된 화약·폭약 이름을 <strong>클릭(모바일: 터치)</strong>하면 <strong>한글 주성분·분자식 · 주요 용도 · 형상 · 폭속 · 발화점 · 응고/융점 · 폭발 연기 색 · 주요 특성</strong>이 표시됩니다.
+          <strong>화약·폭약 물성 보기:</strong> 아래 표에서 <span class="exp-term" style="pointer-events:none;">점선 밑줄</span>이 표시된 화약·폭약 이름을 <strong>클릭(모바일: 터치)</strong>하면 <strong>한글 주성분·분자식 · 주요 용도 · 형상 · 폭속 · 위력계수(RE, TNT=1.00) · 발화점 · 응고/융점 · 폭발 연기 색 · 주요 특성</strong>이 표시됩니다.
         </div>
       </div>
 
@@ -3483,7 +3484,8 @@ function buildWebHtml(d) {
           '<div class="exp-spec-cell"><span class="exp-spec-lbl">폭속</span><div class="exp-spec-val">' + esc(sp.vod) + '</div></div>' +
           '<div class="exp-spec-cell"><span class="exp-spec-lbl">발화점</span><div class="exp-spec-val">' + esc(sp.ignition) + '</div></div>' +
           '<div class="exp-spec-cell"><span class="exp-spec-lbl">응고점 / 융점</span><div class="exp-spec-val">' + esc(sp.freezing) + '</div></div>' +
-          '<div class="exp-spec-cell" style="grid-column: 1 / -1;"><span class="exp-spec-lbl">💨 폭발 시 연기 색</span><div class="exp-spec-val">' + esc(sp.smoke || "-") + '</div></div>' +
+          '<div class="exp-spec-cell"><span class="exp-spec-lbl">💥 위력계수 (RE · TNT=1.00)</span><div class="exp-spec-val" style="color:var(--accent); font-weight:800;">' + esc(sp.re || "-") + '</div></div>' +
+          '<div class="exp-spec-cell"><span class="exp-spec-lbl">💨 폭발 시 연기 색</span><div class="exp-spec-val">' + esc(sp.smoke || "-") + '</div></div>' +
         '</div>' +
         '<div class="exp-traits-box"><strong>주요 특성 (흡습성 · 내수성 · 감도 등)</strong><ul>' + traitsHtml + '</ul></div>';
 
