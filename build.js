@@ -1448,7 +1448,12 @@ function buildWebHtml(d) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
   <title>${esc(d.meta.title)}</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg: #0b1120;
@@ -1834,7 +1839,7 @@ function buildWebHtml(d) {
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-badge">EOD</div>
+        <img src="./icon-192.png" alt="Med-Eng EOD 10E" style="width:44px; height:44px; border-radius:10px; object-fit:cover; box-shadow:0 2px 10px rgba(245,158,11,0.28); flex-shrink:0;" />
         <div>
           <h1>경찰특공대 EOD 실기시험 대비 노트</h1>
           <p id="metaSubtext">${esc(d.meta.subtitle)} · 업데이트 ${esc(d.meta.updatedAt)}</p>
