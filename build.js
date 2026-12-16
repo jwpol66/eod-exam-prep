@@ -1541,10 +1541,52 @@ function buildWebHtml(d) {
     .search-box { position: relative; }
     .search-box input {
       background: var(--bg-soft); border: 1px solid var(--border); color: var(--text);
-      padding: 7px 10px 7px 30px; border-radius: 9px; font-size: 13px; width: 190px; outline: none;
+      padding: 7px 26px 7px 30px; border-radius: 9px; font-size: 13px; width: 205px; outline: none;
     }
     .search-box input:focus { border-color: var(--accent); }
-    .search-box::before { content: "🔍"; position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font-size: 11.5px; opacity: 0.7; }
+    .search-box::before { content: "🔍"; position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font-size: 11.5px; opacity: 0.7; pointer-events: none; }
+    .search-clear-btn {
+      display: none; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 800;
+      cursor: pointer; padding: 2px 4px; line-height: 1;
+    }
+    .search-clear-btn.show { display: inline-block; }
+    .search-clear-btn:hover { color: var(--accent); }
+    .search-results-pop {
+      display: none; position: absolute; top: calc(100% + 6px); right: 0;
+      width: min(470px, 92vw); max-height: 68vh; overflow-y: auto;
+      background: var(--bg-card); border: 1.5px solid var(--accent); border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); z-index: 900; padding: 6px;
+    }
+    .search-results-pop.show { display: block; }
+    .sr-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 8px 7px; font-size: 11.5px; color: var(--text-muted);
+      border-bottom: 1px solid var(--border); margin-bottom: 4px;
+    }
+    .sr-item {
+      display: block; width: 100%; text-align: left; border: none; background: transparent;
+      color: var(--text); padding: 8px 9px; border-radius: 8px; cursor: pointer;
+      border-bottom: 1px dashed var(--border); transition: background 0.12s;
+    }
+    .sr-item:last-child { border-bottom: none; }
+    .sr-item:hover { background: var(--bg-soft); }
+    .sr-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
+    .sr-loc { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: var(--blue-soft); color: var(--blue); }
+    .sr-loc.exp { background: var(--accent-soft); color: var(--accent); }
+    .sr-loc.case { background: var(--green-soft); color: var(--green); }
+    .sr-title { font-size: 12.5px; font-weight: 800; color: var(--text); }
+    .sr-snip { font-size: 11.5px; color: var(--text-muted); line-height: 1.45; word-break: keep-all; }
+    .sr-snip mark { background: var(--accent-soft); color: var(--accent); font-weight: 800; padding: 0 2px; border-radius: 3px; }
+    @keyframes jumpFlash {
+      0% { box-shadow: 0 0 0 3px var(--accent), 0 0 18px rgba(245,158,11,0.55); }
+      100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); }
+    }
+    .search-jump-flash { animation: jumpFlash 2.2s ease-out; outline: 2px solid var(--accent); border-radius: 8px; }
+    @media (max-width: 720px) {
+      .search-box input { width: 160px; }
+      .search-results-pop { left: 0; right: auto; width: 92vw; }
+    }
     .btn {
       border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
       padding: 7px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
@@ -1850,7 +1892,9 @@ function buildWebHtml(d) {
       </div>
       <div class="header-controls">
         <div class="search-box">
-          <input type="text" id="globalSearch" placeholder="키워드 검색 (폭굉, 200km...)" />
+          <input type="text" id="globalSearch" placeholder="전체 검색 (폭굉, 200km, TATP...)" autocomplete="off" />
+          <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearGlobalSearch()" title="검색 지우기">✕</button>
+          <div id="searchResultsPop" class="search-results-pop" role="listbox"></div>
         </div>
         <button class="btn btn-primary" onclick="openTab('sync-tab')">📓 노트</button>
         <a class="btn" href="./EOD_실기시험_대비정리.pdf" target="_blank" title="PDF 교안 열기">📄 PDF</a>
@@ -2595,20 +2639,262 @@ function buildWebHtml(d) {
       applyTheme(); saveUiState();
     });
 
-    /* ==================== GLOBAL SEARCH ==================== */
-    document.getElementById("globalSearch").addEventListener("input", e => {
-      const q = e.target.value.trim().toLowerCase();
-      document.querySelectorAll(".searchable").forEach(el => {
-        el.classList.remove("search-match");
-        if (q.length >= 2 && el.innerText.toLowerCase().includes(q)) el.classList.add("search-match");
-      });
-      if (q.length >= 2) {
-        const firstMatch = document.querySelector(".search-match");
-        if (firstMatch) {
-          const panel = firstMatch.closest(".tab-panel");
-          if (panel && !panel.classList.contains("active")) openTab(panel.id);
-          if (firstMatch.closest("#bgView-cases")) setBgView("cases");
+    /* ==================== GLOBAL SEARCH (FULL-TEXT + SUB-TAB AUTO-JUMP) ==================== */
+    let lastSearchResults = [];
+    const TAB_NAME_MAP = {
+      "part1-bg": "① 배경지식",
+      "part1-exp": "②-1 일반화약학",
+      "part1-blast": "②-2 사용·저장·운반·발파·폐기",
+      "part1-cir": "③ 회로이론",
+      "part2-prac": "2과정 실습·구술",
+      "sync-tab": "노트",
+      "qa-tab": "Q&A",
+      "score-ref": "채점표"
+    };
+    const SUBTAB_NAME_MAP = {
+      "bgView-ied": "IED 정의·분류", "bgView-cases": "사건 사례",
+      "expView-perf": "성능 분류", "expView-comp": "조성 분류", "expView-usage": "용도 분류",
+      "pyroView-electric": "전기뇌관", "pyroView-nonelec": "비전기뇌관", "pyroView-electronic": "전자뇌관",
+      "pyroView-detcord": "도폭선", "pyroView-fuseCap": "도화선·공업뇌관", "pyroView-shapedOther": "성형폭약·기타",
+      "flView-use": "총포법 사용·취급", "flView-store": "총포법 저장", "flView-trans": "총포법 운반",
+      "flView-blasting": "총포법 발파·초유", "flView-elecLarge": "총포법 전기·대발파", "flView-misfireDisposal": "총포법 불발·폐기",
+      "sbgView-ch1": "작업지침 제1장", "sbgView-ch2": "작업지침 제2장", "sbgView-ch3": "작업지침 제3장",
+      "sbgView-ch4_1": "작업지침 전기발파", "sbgView-ch4_2": "작업지침 비전기발파", "sbgView-ch4_3": "작업지침 전자발파",
+      "sbgView-ch5": "작업지침 제5장·별표",
+      "blastView-drill": "교재 천공", "blastView-charge": "교재 장전", "blastView-guard": "교재 전색·경계",
+      "blastView-wire": "교재 결선·저항", "blastView-check": "교재 발파확인·불발"
+    };
+
+    function makeSearchSnippet(rawText, q) {
+      const clean = String(rawText || "").replace(/\\s+/g, " ").trim();
+      const idx = clean.toLowerCase().indexOf(q);
+      if (idx < 0) return esc(clean.slice(0, 95));
+      const start = Math.max(0, idx - 32);
+      const end = Math.min(clean.length, idx + q.length + 58);
+      const prefix = start > 0 ? "…" : "";
+      const suffix = end < clean.length ? "…" : "";
+      const before = esc(clean.slice(start, idx));
+      const match = esc(clean.slice(idx, idx + q.length));
+      const after = esc(clean.slice(idx + q.length, end));
+      return prefix + before + "<mark>" + match + "</mark>" + after + suffix;
+    }
+
+    function flashElement(el) {
+      if (!el) return;
+      el.classList.remove("search-jump-flash");
+      void el.offsetWidth;
+      el.classList.add("search-jump-flash");
+      setTimeout(() => el.classList.remove("search-jump-flash"), 2300);
+    }
+
+    function openSubTabForElement(el) {
+      if (!el) return;
+      const bg = el.closest("[id^='bgView-']");
+      if (bg) setBgView(bg.id.replace("bgView-", ""));
+      const exp = el.closest("[id^='expView-']");
+      if (exp) setExpClassView(exp.id.replace("expView-", ""));
+      const pyro = el.closest("[id^='pyroView-']");
+      if (pyro) setPyroView(pyro.id.replace("pyroView-", ""));
+      const fl = el.closest("[id^='flView-']");
+      if (fl) setFirearmsLawView(fl.id.replace("flView-", ""));
+      const sbg = el.closest("[id^='sbgView-']");
+      if (sbg) setSbgView(sbg.id.replace("sbgView-", ""));
+      const bl = el.closest("[id^='blastView-']");
+      if (bl) setBlastView(bl.id.replace("blastView-", ""));
+    }
+
+    function collectSearchResults(q) {
+      const results = [];
+      const seenKey = new Set();
+
+      // 1. Explosive Specs (25종 팝업 물성·위력계수·용도·연기색)
+      const specs = (appData.part1Explosives && appData.part1Explosives.explosiveSpecs) || [];
+      specs.forEach((sp, idx) => {
+        const blob = [sp.name, sp.category, sp.formula, sp.usage, sp.form, sp.vod, sp.re, sp.ignition, sp.freezing, sp.smoke, ...(sp.traits || [])].join(" ");
+        if (blob.toLowerCase().includes(q)) {
+          results.push({
+            type: "expSpec",
+            badgeCls: "exp",
+            loc: "🧪 화약·폭약 물성",
+            title: sp.name + (sp.re ? " (RE: " + sp.re + ")" : ""),
+            snippet: makeSearchSnippet(blob, q),
+            specIdx: idx
+          });
         }
+      });
+
+      // 2. All 27 Incident Cases (국내 + 국외 전체)
+      const allCases = getAllCases();
+      allCases.forEach(c => {
+        const blob = [c.title, c.meta, c.overview, c.characteristic, c.explosive, c.initiation, c.damage, c.lessons].join(" ");
+        if (blob.toLowerCase().includes(q)) {
+          results.push({
+            type: "case",
+            badgeCls: "case",
+            loc: "📰 사건사례 · " + (c.region === "국내" ? "국내" : "국외"),
+            title: c.title + " (" + c.meta + ")",
+            snippet: makeSearchSnippet(blob, q),
+            caseTitle: c.title,
+            caseRegion: c.region === "국내" ? "국내" : "국외"
+          });
+        }
+      });
+
+      // 3. All DOM content blocks across ALL tabs & hidden sub-tabs (using textContent!)
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        const tabId = panel.id;
+        if (tabId === "sync-tab") {
+          // Search saved custom materials inside sync-tab
+          panel.querySelectorAll("#materialsListContainer .law-box").forEach(el => {
+            const txt = (el.textContent || "").trim();
+            if (txt.toLowerCase().includes(q)) {
+              const titleEl = el.querySelector("strong");
+              results.push({
+                type: "dom",
+                badgeCls: "",
+                loc: "📓 노트",
+                title: titleEl ? titleEl.textContent.trim().slice(0, 48) : "저장된 노트",
+                snippet: makeSearchSnippet(txt, q),
+                tabId,
+                el
+              });
+            }
+          });
+          return;
+        }
+        const candidates = panel.querySelectorAll(".law-box, table tbody tr, .qa-list-item, .check-item");
+        candidates.forEach(el => {
+          if (el.closest("#casesListContainer")) return; // handled in step 2
+          const txt = (el.textContent || "").trim();
+          if (!txt || !txt.toLowerCase().includes(q)) return;
+          const key = tabId + "|" + txt.slice(0, 60);
+          if (seenKey.has(key)) return;
+          seenKey.add(key);
+
+          const subEl = el.closest("[id^='bgView-'], [id^='expView-'], [id^='pyroView-'], [id^='flView-'], [id^='sbgView-'], [id^='blastView-']");
+          const subLabel = (subEl && SUBTAB_NAME_MAP[subEl.id]) ? " · " + SUBTAB_NAME_MAP[subEl.id] : "";
+          const strongEl = el.querySelector("strong, .qa-list-q");
+          const cardH2 = el.closest(".card") ? el.closest(".card").querySelector("h2 span") : null;
+          let title = strongEl ? strongEl.textContent.trim() : (cardH2 ? cardH2.textContent.trim() : TAB_NAME_MAP[tabId]);
+          if (title.length > 52) title = title.slice(0, 52) + "…";
+
+          results.push({
+            type: "dom",
+            badgeCls: "",
+            loc: (TAB_NAME_MAP[tabId] || tabId) + subLabel,
+            title,
+            snippet: makeSearchSnippet(txt, q),
+            tabId,
+            el
+          });
+        });
+      });
+
+      return results;
+    }
+
+    function renderSearchDropdown(q) {
+      const pop = document.getElementById("searchResultsPop");
+      const clearBtn = document.getElementById("searchClearBtn");
+      if (clearBtn) clearBtn.classList.toggle("show", q.length > 0);
+      if (q.length < 2) {
+        pop.classList.remove("show");
+        pop.innerHTML = "";
+        lastSearchResults = [];
+        return;
+      }
+      lastSearchResults = collectSearchResults(q);
+      if (lastSearchResults.length === 0) {
+        pop.innerHTML = '<div class="sr-header"><span>검색 결과 0건</span></div><div style="padding:14px 10px; font-size:12.5px; color:var(--text-muted); text-align:center;">일치하는 내용이 없습니다. 다른 키워드로 검색해 보세요.</div>';
+        pop.classList.add("show");
+        return;
+      }
+      const shown = lastSearchResults.slice(0, 40);
+      pop.innerHTML =
+        '<div class="sr-header"><span>총 <strong>' + lastSearchResults.length + '</strong>건 찾음 (클릭 시 해당 위치로 바로 이동)</span><span>Enter: 첫 결과</span></div>' +
+        shown.map((r, i) =>
+          '<button type="button" class="sr-item" onclick="jumpToSearchResult(' + i + ')">' +
+            '<div class="sr-top"><span class="sr-loc ' + r.badgeCls + '">' + esc(r.loc) + '</span><span class="sr-title">' + esc(r.title) + '</span></div>' +
+            '<div class="sr-snip">' + r.snippet + '</div>' +
+          '</button>'
+        ).join("");
+      pop.classList.add("show");
+    }
+
+    function jumpToSearchResult(idx) {
+      const r = lastSearchResults[idx];
+      if (!r) return;
+      document.getElementById("searchResultsPop").classList.remove("show");
+
+      if (r.type === "expSpec") {
+        openTab("part1-exp");
+        setExpClassView("all");
+        setTimeout(() => {
+          const termEl = document.querySelector('#part1-exp .exp-term[data-spec-idx="' + r.specIdx + '"]');
+          if (termEl) {
+            termEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => showExpPopover(termEl), 280);
+          }
+        }, 80);
+        return;
+      }
+
+      if (r.type === "case") {
+        openTab("part1-bg");
+        setBgView("cases");
+        setCaseFilter(r.caseRegion);
+        setTimeout(() => {
+          const cards = document.querySelectorAll("#casesListContainer .case-card");
+          for (const card of cards) {
+            const strong = card.querySelector(".case-title-wrap strong");
+            if (strong && strong.textContent.trim() === r.caseTitle) {
+              card.classList.add("open");
+              card.scrollIntoView({ behavior: "smooth", block: "center" });
+              flashElement(card);
+              break;
+            }
+          }
+        }, 80);
+        return;
+      }
+
+      if (r.type === "dom" && r.el) {
+        openTab(r.tabId);
+        openSubTabForElement(r.el);
+        setTimeout(() => {
+          r.el.scrollIntoView({ behavior: "smooth", block: "center" });
+          flashElement(r.el);
+        }, 80);
+      }
+    }
+
+    function clearGlobalSearch() {
+      const inp = document.getElementById("globalSearch");
+      inp.value = "";
+      renderSearchDropdown("");
+      inp.focus();
+    }
+
+    const globalSearchInput = document.getElementById("globalSearch");
+    globalSearchInput.addEventListener("input", e => {
+      renderSearchDropdown(e.target.value.trim().toLowerCase());
+    });
+    globalSearchInput.addEventListener("focus", e => {
+      const q = e.target.value.trim().toLowerCase();
+      if (q.length >= 2) renderSearchDropdown(q);
+    });
+    globalSearchInput.addEventListener("keydown", e => {
+      if (e.key === "Enter" && lastSearchResults.length > 0) {
+        e.preventDefault();
+        jumpToSearchResult(0);
+      } else if (e.key === "Escape") {
+        document.getElementById("searchResultsPop").classList.remove("show");
+      }
+    });
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".search-box")) {
+        const pop = document.getElementById("searchResultsPop");
+        if (pop) pop.classList.remove("show");
       }
     });
 
