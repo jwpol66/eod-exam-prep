@@ -522,7 +522,7 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("## 2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)");
   lines.push("");
-  lines.push("### 2-2-1. 화약류 사용·저장·운반 방법 및 발파·폐기 시 기술상의 기준 (총포화약법)");
+  lines.push("### 2-2-1. 화약류 사용·저장·운반 방법 및 발파·폐기 시 기술상의 기준 (「총포·도검·화약류 등의 안전관리에 관한 법률」)");
   if (d.part1Explosives.firearmsLaw) {
     const fl = d.part1Explosives.firearmsLaw;
     [
@@ -1136,7 +1136,7 @@ function buildPrintHtml(d) {
   <section>
     <h2>2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)</h2>
     <div class="notice" style="margin-bottom:8px;"><strong>📘 안내:</strong> PDF 교안 분량 최적화를 위해 본 단원에는 <strong>총포화약법(사용·저장·운반·발파·폐기 기술기준)</strong>과 <strong>교재 발파 핵심</strong>만 수록했습니다. <strong>「발파 표준안전 작업지침」(고용노동부고시 제2023-34호 제1~35조 · 별표 1~3) 전문 원문</strong>은 웹 학습허브(②-2 탭)에서 열람할 수 있습니다.</div>
-    <h3>2-2-1. 화약류 사용·저장·운반 방법 및 발파·폐기 시 기술상의 기준 (총포화약법)</h3>
+    <h3>2-2-1. 화약류 사용·저장·운반 방법 및 발파·폐기 시 기술상의 기준 (「총포·도검·화약류 등의 안전관리에 관한 법률」)</h3>
     ${
       d.part1Explosives.firearmsLaw
         ? (() => {
@@ -2029,8 +2029,8 @@ function buildWebHtml(d) {
     <section id="part1-blast" class="tab-panel">
       <div class="card searchable">
         <h2>
-          <span>⚖️ 1. 화약류 사용·저장·운반 방법 및 발파·폐기 시 기술상의 기준</span>
-          <span class="badge blue">총포화약법 시행령 · 시행규칙 원문</span>
+          <span>⚖️ 1. 화약류 사용·저장·운반 방법 및 발파·폐기 시 기술상의 기준 (「총포·도검·화약류 등의 안전관리에 관한 법률」)</span>
+          <span class="badge blue">시행령 · 시행규칙 원문</span>
         </h2>
         <div class="sub-tabs" id="firearmsLawTabs">
           <button class="sub-tab active" data-flview="use" onclick="setFirearmsLawView('use')">1) 사용·취급</button>
