@@ -211,7 +211,7 @@ function renderUsageClassTableHtml() {
     </table>`;
 }
 
-function renderPyroDiagramsHtml(isPdf) {
+function getPyroDiagramMap(isPdf) {
   const stroke = isPdf ? "#1e293b" : "currentColor";
   const muted = isPdf ? "#475569" : "#94a3b8";
   const boxBg = isPdf ? "#f8fafc" : "rgba(148,163,184,0.08)";
@@ -220,25 +220,19 @@ function renderPyroDiagramsHtml(isPdf) {
   const green = isPdf ? "#15803d" : "#22c55e";
   const red = isPdf ? "#b91c1c" : "#ef4444";
   const cardCls = isPdf ? "box" : "law-box";
-  return `
-    <div class="grid-2" style="margin-bottom:10px;">
-      <!-- 1. 지발 전기뇌관 구조 개략도 -->
-      <div class="${cardCls}" style="grid-column: 1 / -1; border-left-color:${accent};">
-        <strong>1) 지발 전기뇌관 구조 개략도 (기폭 연쇄: 점화약 → 연시약 → 기폭약 → 첨장약 → 폭파약)</strong>
+  return {
+    electric: `<div class="${cardCls}" style="border-left-color:${accent}; margin-bottom:8px;">
+        <strong>📐 전기뇌관(지발·순발) 구조 개략도 (점화약 → 연시약 → 기폭약 → 첨장약 → 폭파약)</strong>
         <div style="overflow-x:auto; margin-top:6px;">
           <svg viewBox="0 0 760 155" width="100%" style="max-width:760px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-            <!-- 각선 -->
             <path d="M18 58 Q45 50 75 60" fill="none" stroke="${blue}" stroke-width="2.5"/>
             <path d="M18 82 Q45 90 75 80" fill="none" stroke="${blue}" stroke-width="2.5"/>
             <text x="12" y="114" fill="${stroke}" font-size="11.5" font-weight="700">각선 (Ø0.4mm↑)</text>
             <line x1="45" y1="88" x2="45" y2="100" stroke="${muted}" stroke-width="1"/>
-            <!-- 관체 외곽 (Shell) -->
             <path d="M75 44 L670 44 A26 26 0 0 1 670 96 L75 96 Z" fill="${boxBg}" stroke="${stroke}" stroke-width="2.2"/>
-            <!-- 색전 (Plug) -->
             <rect x="75" y="45" width="80" height="50" fill="rgba(100,116,139,0.28)" stroke="${stroke}" stroke-width="1.2"/>
             <text x="115" y="74" text-anchor="middle" fill="${stroke}" font-size="11.5" font-weight="700">색전</text>
             <text x="115" y="114" text-anchor="middle" fill="${muted}" font-size="10.5">(방수밀봉)</text>
-            <!-- 점화부 (다리선·점화옥) -->
             <rect x="155" y="45" width="105" height="50" fill="rgba(56,189,248,0.14)" stroke="${stroke}" stroke-width="1.2"/>
             <line x1="155" y1="62" x2="195" y2="64" stroke="${blue}" stroke-width="1.8"/>
             <line x1="155" y1="78" x2="195" y2="76" stroke="${blue}" stroke-width="1.8"/>
@@ -247,43 +241,34 @@ function renderPyroDiagramsHtml(isPdf) {
             <text x="207" y="34" text-anchor="middle" fill="${blue}" font-size="11" font-weight="700">다리선(Bridge) · 점화옥</text>
             <line x1="204" y1="38" x2="204" y2="57" stroke="${blue}" stroke-width="1" stroke-dasharray="2,2"/>
             <text x="207" y="114" text-anchor="middle" fill="${muted}" font-size="10">(트리니트로레졸신납)</text>
-            <!-- 연시장치 (연시약) -->
             <rect x="260" y="45" width="115" height="50" fill="rgba(245,158,11,0.22)" stroke="${stroke}" stroke-width="1.2"/>
             <text x="317" y="68" text-anchor="middle" fill="${stroke}" font-size="11.5" font-weight="700">연시장치</text>
             <text x="317" y="83" text-anchor="middle" fill="${muted}" font-size="10">(지발 · 무가스약)</text>
             <text x="317" y="114" text-anchor="middle" fill="${muted}" font-size="10">※ 순발은 생략</text>
-            <!-- 내관 + 기폭약 -->
             <rect x="375" y="45" width="135" height="50" fill="rgba(239,68,68,0.18)" stroke="${stroke}" stroke-width="1.2"/>
             <rect x="385" y="51" width="115" height="38" rx="4" fill="none" stroke="${red}" stroke-width="1.6" stroke-dasharray="4,2"/>
             <text x="442" y="73" text-anchor="middle" fill="${stroke}" font-size="11.5" font-weight="700">기폭약 (내관)</text>
             <text x="442" y="34" text-anchor="middle" fill="${red}" font-size="11" font-weight="700">내관 (밀폐도↑·유출방지)</text>
             <line x1="442" y1="38" x2="442" y2="51" stroke="${red}" stroke-width="1" stroke-dasharray="2,2"/>
             <text x="442" y="114" text-anchor="middle" fill="${muted}" font-size="10">(DDNP · 뇌홍 · 아지화연)</text>
-            <!-- 첨장약 -->
             <path d="M510 45 L669 45 A25 25 0 0 1 669 95 L510 95 Z" fill="rgba(34,197,94,0.20)" stroke="${stroke}" stroke-width="1.2"/>
             <text x="595" y="68" text-anchor="middle" fill="${stroke}" font-size="12" font-weight="700">첨장약 (Base Charge)</text>
             <text x="595" y="84" text-anchor="middle" fill="${muted}" font-size="10">(RDX · PETN · 테트릴 · TNT)</text>
-            <!-- Shell 표시 -->
             <text x="692" y="34" text-anchor="middle" fill="${stroke}" font-size="11" font-weight="700">관체 (Shell)</text>
             <text x="692" y="114" text-anchor="middle" fill="${muted}" font-size="10">(구리 · Al · 철)</text>
             <line x1="688" y1="38" x2="678" y2="48" stroke="${muted}" stroke-width="1"/>
-            <!-- 하단 흐름 화살표 -->
             <text x="380" y="142" text-anchor="middle" fill="${accent}" font-size="11.5" font-weight="800">점화 진행 방향  ▶  점화약  →  연시약(지발)  →  기폭약(Primer)  →  첨장약(Base)  →  폭파약(본체)</text>
           </svg>
         </div>
-        <div style="margin-top:6px; font-size:${isPdf ? "8.2pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전기뇌관은 공업뇌관에 전기 점화장치를 결합한 것으로, 각선에 전류가 흐르면 다리선 저항열로 점화옥이 발화하고 연시약(순발은 생략) → 기폭약 → 첨장약 순으로 연쇄 기폭하여 본체 폭약을 폭굉시킵니다. <span style="color:${muted};">(※ 참고: 공업뇌관은 위 구조에서 전기 점화부를 뺀 기본 뼈대이며, 2023 고용노동부 지침에서는 도화선 발파가 삭제됨)</span></div>
-      </div>
-
-      <!-- 2. 비전기식 뇌관 개략도 -->
-      <div class="${cardCls}" style="border-left-color:${green};">
-        <strong>2) 비전기식 뇌관 (도폭관 · Shock Tube) 개략도</strong>
-        <svg viewBox="0 0 380 120" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
-          <!-- 충격튜브 -->
+        <div style="margin-top:6px; font-size:${isPdf ? "8.2pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전기뇌관은 각선에 전류가 흐르면 다리선 저항열로 점화옥이 발화하고 연시약(순발은 생략) → 기폭약 → 첨장약 순으로 연쇄 기폭하여 본체 폭약을 폭굉시키는 뇌관입니다.</div>
+      </div>`,
+    nonelec: `<div class="${cardCls}" style="border-left-color:${green}; margin-bottom:8px;">
+        <strong>📐 비전기식 뇌관 (시그널튜브 · Shock Tube) 구조 개략도</strong>
+        <svg viewBox="0 0 380 120" width="100%" style="max-width:520px; display:block; margin:6px auto 0;" xmlns="http://www.w3.org/2000/svg">
           <rect x="12" y="48" width="105" height="16" fill="rgba(56,189,248,0.22)" stroke="${blue}" stroke-width="1.8"/>
           <line x1="14" y1="56" x2="115" y2="56" stroke="${accent}" stroke-width="1.5" stroke-dasharray="5,3"/>
-          <text x="64" y="32" text-anchor="middle" fill="${blue}" font-size="10" font-weight="700">도폭관 (HMX+Al 도포)</text>
+          <text x="64" y="32" text-anchor="middle" fill="${blue}" font-size="10" font-weight="700">시그널튜브 (HMX+Al)</text>
           <text x="64" y="82" text-anchor="middle" fill="${muted}" font-size="9.5">폭속 2,000 m/s</text>
-          <!-- 뇌관 본체 -->
           <path d="M117 36 L342 36 A20 20 0 0 1 342 76 L117 76 Z" fill="${boxBg}" stroke="${stroke}" stroke-width="2"/>
           <rect x="117" y="37" width="38" height="38" fill="rgba(100,116,139,0.25)" stroke="${stroke}" stroke-width="1"/>
           <text x="136" y="60" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">밀봉</text>
@@ -295,13 +280,11 @@ function renderPyroDiagramsHtml(isPdf) {
           <text x="308" y="60" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="700">첨장약</text>
           <text x="190" y="102" text-anchor="middle" fill="${muted}" font-size="10.5">정전기·미주전류·RF 안전 · 도통시험 불가 · 튜브 끝 절단 금지</text>
         </svg>
-        <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전선 대신 내벽에 미량 폭약(HMX+Al)을 도포한 플라스틱 도폭관으로 초속 약 2,000m의 충격파를 전달해 기폭하므로, 정전기·미주전류·무선전파에 매우 안전합니다.</div>
-      </div>
-
-      <!-- 3. 전자뇌관 (IC 뇌관) 개략도 -->
-      <div class="${cardCls}" style="border-left-color:${blue};">
-        <strong>3) 전자뇌관 (IC 뇌관 · 1ms 정밀 초시) 개략도</strong>
-        <svg viewBox="0 0 380 120" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
+        <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전선 대신 내벽에 미량 폭약(HMX+Al)을 코팅한 플라스틱 시그널튜브로 초속 약 2,000m의 충격파를 전달해 기폭하므로, 정전기·미주전류·무선전파에 매우 안전합니다.</div>
+      </div>`,
+    electronic: `<div class="${cardCls}" style="border-left-color:${blue}; margin-bottom:8px;">
+        <strong>📐 전자뇌관 (IC 뇌관 · 1ms 정밀 초시) 구조 개략도</strong>
+        <svg viewBox="0 0 380 120" width="100%" style="max-width:520px; display:block; margin:6px auto 0;" xmlns="http://www.w3.org/2000/svg">
           <path d="M10 48 Q28 44 48 50" fill="none" stroke="${blue}" stroke-width="2.2"/>
           <path d="M10 64 Q28 68 48 62" fill="none" stroke="${blue}" stroke-width="2.2"/>
           <text x="26" y="84" text-anchor="middle" fill="${muted}" font-size="9.5">통신 각선</text>
@@ -320,13 +303,10 @@ function renderPyroDiagramsHtml(isPdf) {
           <text x="190" y="102" text-anchor="middle" fill="${muted}" font-size="10.5">고유 ID 양방향 자가진단 · 여굴·진동·파쇄도 정밀 제어 (고가)</text>
         </svg>
         <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 화약식 연시약 대신 내장 반도체 IC 칩으로 1ms 단위 초시를 정밀 제어하고 양방향 통신으로 회로 이상을 사전 진단하는 가장 안전한 뇌관입니다.</div>
-      </div>
-
-      <!-- 4. 도폭선 단면 구조 (vs 도화선 참고) -->
-      <div class="${cardCls}" style="border-left-color:${accent};">
-        <strong>4) 도폭선 단면 구조 (제1·2종 · vs 도화선 참고)</strong>
-        <svg viewBox="0 0 380 125" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
-          <!-- 도폭선 (메인) -->
+      </div>`,
+    cord: `<div class="${cardCls}" style="border-left-color:${accent}; margin-bottom:8px;">
+        <strong>📐 도폭선 단면 구조 (제1·2종 · 기준 폭속 5,500 m/s 이상)</strong>
+        <svg viewBox="0 0 380 115" width="100%" style="max-width:520px; display:block; margin:6px auto 0;" xmlns="http://www.w3.org/2000/svg">
           <circle cx="54" cy="48" r="24" fill="rgba(56,189,248,0.22)" stroke="${blue}" stroke-width="2"/>
           <circle cx="54" cy="48" r="16" fill="rgba(34,197,94,0.16)" stroke="${muted}" stroke-width="1.2"/>
           <circle cx="54" cy="48" r="8" fill="${red}"/>
@@ -334,37 +314,30 @@ function renderPyroDiagramsHtml(isPdf) {
           <text x="90" y="50" fill="${stroke}" font-size="10">• 1종: 주석·납관 + 피크린산/TNT (폭속 기준화약)</text>
           <text x="90" y="65" fill="${stroke}" font-size="10">• 2종: 섬유·PVC + RDX(H도폭선) / PETN(P도폭선)</text>
           <text x="90" y="80" fill="${muted}" font-size="9.5">• 용도: 동시발파 · PS/SB · 누설전류 우려지역 · 절단</text>
-          <text x="190" y="108" text-anchor="middle" fill="${muted}" font-size="9.8">※ 참고(지침 삭제): 도화선은 흑색화약 심약이 100~140초/m로 연소하는 점화용</text>
+          <text x="190" y="104" text-anchor="middle" fill="${muted}" font-size="9.8">※ 분기 방향은 폭파 진행방향 일치(불명확 시 90° 직각) · 끝단 5cm↑ 이격</text>
         </svg>
         <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 도폭선은 PETN(P도폭선)·RDX(H도폭선) 심약이 초속 5,500m 이상으로 폭굉파를 전달하는 기폭용 화공품으로, 동시발파·PS/SB 공법·누설전류 위험 지역에 사용됩니다.</div>
-      </div>
-
-      <!-- 5. 성형폭약 (노이만/먼로 효과) 개념도 -->
-      <div class="${cardCls}" style="border-left-color:${red};">
-        <strong>5) 성형폭약 (노이만 / 먼로 효과) 원리 개략도</strong>
-        <svg viewBox="0 0 380 125" width="100%" style="display:block; margin-top:6px;" xmlns="http://www.w3.org/2000/svg">
-          <!-- 기폭점 -->
+      </div>`,
+    shaped: `<div class="${cardCls}" style="border-left-color:${red}; margin-bottom:8px;">
+        <strong>📐 성형폭약 (노이만 / 먼로 효과) 원리 개략도</strong>
+        <svg viewBox="0 0 380 125" width="100%" style="max-width:520px; display:block; margin:6px auto 0;" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="54" r="7" fill="${accent}" stroke="${stroke}" stroke-width="1.4"/>
           <text x="32" y="82" text-anchor="middle" fill="${accent}" font-size="9.5" font-weight="700">기폭점</text>
-          <!-- 폭약 본체 -->
           <path d="M40 24 L205 24 L132 54 L205 84 L40 84 Z" fill="rgba(245,158,11,0.22)" stroke="${stroke}" stroke-width="1.8"/>
           <text x="92" y="50" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="700">고폭속 폭약</text>
           <text x="92" y="64" text-anchor="middle" fill="${muted}" font-size="9">(HMX·RDX·PETN)</text>
-          <!-- 원추형 금속 라이너 -->
           <polyline points="205,24 132,54 205,84" fill="none" stroke="${blue}" stroke-width="3.5"/>
           <text x="195" y="16" text-anchor="middle" fill="${blue}" font-size="9.5" font-weight="700">금속 라이너 (내각 45°↑ · 구리/Al/납)</text>
-          <!-- 중앙 집중 제트 -->
           <line x1="145" y1="54" x2="295" y2="54" stroke="${red}" stroke-width="3.5"/>
           <polygon points="295,48 312,54 295,60" fill="${red}"/>
           <text x="252" y="43" text-anchor="middle" fill="${red}" font-size="10" font-weight="800">금속 제트 집중</text>
-          <!-- 피절단 강재 -->
           <rect x="322" y="22" width="22" height="64" fill="rgba(100,116,139,0.35)" stroke="${stroke}" stroke-width="1.5"/>
           <text x="333" y="100" text-anchor="middle" fill="${muted}" font-size="9.5">강재·철판</text>
           <text x="175" y="112" text-anchor="middle" fill="${muted}" font-size="10">폭발 에너지를 중앙 제트로 집중 → 강재·다리·철판 절단</text>
         </svg>
         <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 고폭속 폭약 앞면에 내각 45° 이상의 원추형 금속 라이너를 두어 폭발 에너지를 중앙의 초고속 금속 제트로 집중시키는 노이만(먼로) 효과로 강재·철판을 절단합니다.</div>
-      </div>
-    </div>`;
+      </div>`
+  };
 }
 
 /* ==================== 1. GENERATE MARKDOWN ==================== */
@@ -442,7 +415,7 @@ function buildMarkdown(d) {
   lines.push("| **화약** | 추진적 폭발에 사용되는 화약류 | 흑색화약, 무연화약, 콤포지트 추진제 등 |");
   lines.push("| **폭약** | 파괴적 폭발에 사용되는 화약류 | 니트로글리세린, 니트로글리콜, 면약, 다이너마이트, 초안폭약, 카알릿(카리트), 초유폭약, 함수폭약, DDNP, PETN, 뇌홍, 아지화연, TNT, RDX, 테트릴, 테트라센, 폭분, 점화약, 콤포지션 폭약 등 |");
   lines.push("| **화공품** | 화약 및 폭약을 써서 만든 공작물 | 뇌관류, 도화선, 도폭선, 꽃불류, 실탄, 공포탄, 포탄, 신호용 화공품, 미진동파쇄기, 신관, 화관 등 |");
-  lines.push("- **[고용노동부고시 제2023-34호 「발파 표준안전 작업지침」 제2조 보충 정의]** 화약(추진적 폭발 용도) · 폭약(파괴적 폭발 용도) · 화공품(화약 및 폭약을 사용 목적에 맞도록 섬유나 플라스틱으로 피복하거나, 통이나 관에 채우는 방법 등으로 가공한 공작물)");
+  lines.push("- **[발파 표준안전 작업지침 제2조 보충 정의]** 화약(추진적 폭발 용도) · 폭약(파괴적 폭발 용도) · 화공품(화약 및 폭약을 사용 목적에 맞도록 섬유나 플라스틱으로 피복하거나, 통이나 관에 채우는 방법 등으로 가공한 공작물)");
   lines.push("");
   lines.push("### 2-1-2. 화약의 분류 (성능 · 조성 · 용도)");
   lines.push("#### 1) 성능에 의한 분류");
@@ -493,7 +466,7 @@ function buildMarkdown(d) {
     lines.push("#### 폭발의 기본원리 (구술 3단계 핵심)");
     lines.push(`- **1단계 · 폭발의 기본 원리 (구술 한 문장):** ${ep.concept}`);
     if (ep.moelExplosionDef) {
-      lines.push(`  - **고용노동부 고시 정의:** ${ep.moelExplosionDef}`);
+      lines.push(`  - **발파 표준안전 작업지침 정의:** ${ep.moelExplosionDef}`);
     }
     if (ep.fourSteps && ep.fourSteps.length) {
       ep.fourSteps.forEach(st => lines.push(`  - ${st}`));
@@ -516,50 +489,31 @@ function buildMarkdown(d) {
   (d.part1Explosives.safetyProcedures || []).forEach(s => lines.push(`- ${s}`));
   lines.push("");
 
-  if (d.part1Explosives.pyrotechnicsGuide) {
-    const pg = d.part1Explosives.pyrotechnicsGuide;
-    lines.push("### 2-1-4. 화공품류(뇌관 · 도폭선 등) 구조·특성 및 취급 주의사항");
+  if (d.part1Explosives.pyrotechnicsByItem && d.part1Explosives.pyrotechnicsByItem.length) {
+    lines.push("### 2-1-4. 화공품류(뇌관 · 도폭선 등) 품목별 구조 · 특성 · 성능시험");
     lines.push("");
-    if (pg.moelTerms && pg.moelTerms.length) {
-      lines.push("#### [고용노동부 「발파 표준안전 작업지침」 제2조 핵심 용어 정의]");
-      pg.moelTerms.forEach(t => lines.push(`- ${t}`));
+    d.part1Explosives.pyrotechnicsByItem.forEach(item => {
+      lines.push(`#### ${item.tabLabel} — ${item.title}`);
+      lines.push(`- **작동 에너지:** ${item.energy}`);
+      lines.push(`- **내부 구조:** ${item.structure}`);
+      lines.push("- **주요 특성:**");
+      (item.features || []).forEach(f => lines.push(`  - ${f}`));
+      lines.push("- **전용 성능시험 · 점검:**");
+      (item.tests || []).forEach(t => lines.push(`  - **${t.name}:** ${t.criteria}`));
+      lines.push("- **취급 주의사항:**");
+      (item.safety || []).forEach(s => lines.push(`  - ${s}`));
       lines.push("");
-    }
-    lines.push("#### 1) 뇌관류 구조 및 특성 비교");
-    lines.push("| 뇌관 종류 | 작동 에너지 | 내부 구조 | 주요 특성 | 주의·단점 |");
-    lines.push("| :--- | :--- | :--- | :--- | :--- |");
-    pg.detonators.forEach(dt => {
-      lines.push(`| **${dt.type}** | ${dt.energy} | ${dt.structure} | ${dt.features} | ${dt.notes} |`);
     });
-    lines.push("");
-    lines.push("#### 2) 도화선 · 도폭선 · 기타 화공품 구조 및 특성");
-    lines.push("| 화공품 | 심약 · 주성분 | 전파 속도 | 구조 및 특성 | 취급 핵심 |");
-    lines.push("| :--- | :--- | :--- | :--- | :--- |");
-    pg.otherPyrotechnics.forEach(op => {
-      lines.push(`| **${op.name}** | ${op.core} | ${op.speed} | ${op.structureAndFeatures} | ${op.handlingKey} |`);
-    });
-    lines.push("");
-    lines.push("#### 3) 뇌관 취급 시 필수 안전 주의사항");
-    pg.detonatorSafety.forEach(s => lines.push(`- ${s}`));
-    lines.push("");
   }
 
   if (d.part1Explosives.performanceTestsGuide) {
     const pt = d.part1Explosives.performanceTestsGuide;
-    lines.push("### 2-1-5. 화약류 및 화공품(뇌관) 각종 성능시험");
+    lines.push("### 2-1-5. 화약·폭약 공통 6대 성능시험");
     lines.push("");
-    lines.push("#### 1) 화약·폭약 주요 성능시험");
     lines.push("| 구분 | 대표 시험법 | 시험 방법 및 측정 지표 | 핵심 평가 목적 |");
     lines.push("| :--- | :--- | :--- | :--- |");
     pt.explosiveTests.forEach(t => {
       lines.push(`| **${t.category}** | ${t.testName} | ${t.methodAndMetric} | ${t.keyPoint} |`);
-    });
-    lines.push("");
-    lines.push("#### 2) 뇌관 · 도화선 · 도폭선 전용 성능시험");
-    lines.push("| 대상 | 시험명 | 시험 방법 및 판정 기준 | 시험 목적 |");
-    lines.push("| :--- | :--- | :--- | :--- |");
-    pt.pyroTests.forEach(t => {
-      lines.push(`| **${t.target}** | **${t.testName}** | ${t.methodAndCriteria} | ${t.purpose} |`);
     });
     lines.push("");
   }
@@ -568,39 +522,59 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("## 2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)");
   lines.push("");
-  lines.push("### 2-2-1. 화약류 사용 · 저장 · 운반 방법 (고용노동부 지침 우선 + 총포화약법 위임 원문 통합)");
-  if (d.part1Explosives.lawUseStorageTransport) {
-    const lust = d.part1Explosives.lawUseStorageTransport;
+  lines.push("### 2-2-1. 화약류 사용·저장·운반 방법 및 발파·폐기 시 기술상의 기준 (총포화약법)");
+  if (d.part1Explosives.firearmsLaw) {
+    const fl = d.part1Explosives.firearmsLaw;
     [
-      { label: "1) 화약류 사용 · 취급 · 검사", list: lust.use },
-      { label: "2) 화약류 저장", list: lust.store },
-      { label: "3) 화약류 운반 · 적재 · 표지", list: lust.trans }
+      { label: "1) 사용 · 취급", list: fl.use },
+      { label: "2) 저장", list: fl.store },
+      { label: "3) 운반 · 적재 · 표지", list: fl.trans },
+      { label: "4) 발파 · 초유폭약", list: fl.blasting },
+      { label: "5) 전기발파 · 대발파", list: fl.elecLarge },
+      { label: "6) 불발 · 발파 후 조치 · 폐기", list: fl.misfireDisposal }
     ].forEach(grp => {
       lines.push(`#### ${grp.label}`);
-      grp.list.forEach(art => {
+      (grp.list || []).forEach(art => {
         lines.push(`**${art.article}**`);
         if (art.intro) lines.push(`> ${art.intro}`);
-        art.clauses.forEach(cl => lines.push(`- ${cl}`));
+        (art.clauses || []).forEach(cl => lines.push(`- ${cl}`));
         lines.push("");
       });
     });
   }
-  lines.push("### 2-2-2. 화약류 발파 · 폐기 시 기술상의 기준 (고용노동부 지침 우선 + 총포화약법 위임 원문 통합)");
-  if (d.part1Explosives.lawTechStandards) {
-    const lts = d.part1Explosives.lawTechStandards;
-    [lts.moelDrillCharge, lts.blasting, lts.anfo, lts.moelElectric, lts.electric, lts.moelModern, lts.large, lts.misfire, lts.postBlast].filter(Boolean).forEach(blk => {
-      lines.push(`#### ${blk.article}`);
-      lines.push(`- *${blk.summary}*`);
-      blk.items.forEach(it => lines.push(`- ${it}`));
+  if (d.part1Explosives.standardBlastingGuideline) {
+    const sbg = d.part1Explosives.standardBlastingGuideline;
+    lines.push(`### 2-2-2. ${sbg.title} 전문 (${sbg.meta})`);
+    lines.push("");
+    (sbg.chapters || []).forEach(ch => {
+      lines.push(`#### ${ch.title}`);
+      (ch.sections || []).forEach(sec => {
+        if (sec.sectionTitle) lines.push(`##### ${sec.sectionTitle}`);
+        (sec.articles || []).forEach(a => {
+          lines.push(`**${a.heading}**`);
+          (a.lines || []).forEach(ln => lines.push(`- ${ln}`));
+          lines.push("");
+        });
+      });
+    });
+    (sbg.appendices || []).forEach(ap => {
+      lines.push(`#### ${ap.title}`);
+      if (ap.lines) ap.lines.forEach(ln => lines.push(`- ${ln}`));
+      if (ap.tableRows) {
+        lines.push("| 작업의 종류 | 대책 |");
+        lines.push("| :--- | :--- |");
+        ap.tableRows.forEach(r => lines.push(`| **${r.work}** | ${r.measures.join("<br>")} |`));
+      }
+      if (ap.subTables) {
+        ap.subTables.forEach(st => {
+          lines.push(`##### ${st.subTitle}`);
+          lines.push("| 원 인 | 대 책 |");
+          lines.push("| :--- | :--- |");
+          st.rows.forEach(r => lines.push(`| ${r.cause.replace(/\n/g, "<br>")} | ${r.action.replace(/\n/g, "<br>")} |`));
+        });
+      }
       lines.push("");
     });
-    lines.push(`#### ${lts.disposal.article}`);
-    lines.push(`- *${lts.disposal.summary}*`);
-    lines.push("- **[제1항] 화약류 종류별 폐기 방법:**");
-    lts.disposal.byType.forEach(it => lines.push(`  - ${it}`));
-    lines.push("- **[제2~4항] 폭발·연소처리 시 안전기준 및 준용:**");
-    lts.disposal.safetyRules.forEach(it => lines.push(`  - ${it}`));
-    lines.push("");
   }
   if (d.part1Explosives.blastingGuide) {
     const bg = d.part1Explosives.blastingGuide;
@@ -976,7 +950,7 @@ function buildPrintHtml(d) {
     ${renderSpeedTableHtml()}
     <div style="margin-top:6px; margin-bottom:4px; font-weight:800; font-size:9pt;">■ 법률적 정의</div>
     ${renderLegalDefTableHtml()}
-    <div class="box" style="margin-top:4px; font-size:8.2pt;"><strong>📘 고용노동부고시 「발파 표준안전 작업지침」(제2조) 보충 정의:</strong> 화약(추진적 폭발 용도) · 폭약(파괴적 폭발 용도) · <strong>화공품</strong>(화약 및 폭약을 사용 목적에 맞도록 섬유나 플라스틱으로 피복하거나, 통이나 관에 채우는 방법 등으로 가공한 공작물)</div>
+    <div class="box" style="margin-top:4px; font-size:8.2pt;"><strong>📘 「발파 표준안전 작업지침」(제2조) 보충 정의:</strong> 화약(추진적 폭발 용도) · 폭약(파괴적 폭발 용도) · <strong>화공품</strong>(화약 및 폭약을 사용 목적에 맞도록 섬유나 플라스틱으로 피복하거나, 통이나 관에 채우는 방법 등으로 가공한 공작물)</div>
 
     <h3>2-1-2. 화약의 분류 (성능 · 조성 · 용도)</h3>
     <div style="margin-bottom:4px; font-weight:800; font-size:9pt;">1) 성능에 의한 분류</div>
@@ -1035,7 +1009,7 @@ function buildPrintHtml(d) {
       <div class="box blue">
         <strong>1단계 · 폭발의 기본 원리 (구술 핵심)</strong><br/>
         <strong>🗣️</strong> ${esc(d.part1Explosives.explosionPrinciples.concept)}
-        ${d.part1Explosives.explosionPrinciples.moelExplosionDef ? `<div style="margin-top:4px; font-size:8.2pt; color:#0369a1;"><strong>📘 고용노동부 고시 정의:</strong> ${esc(d.part1Explosives.explosionPrinciples.moelExplosionDef)}</div>` : ""}
+        ${d.part1Explosives.explosionPrinciples.moelExplosionDef ? `<div style="margin-top:4px; font-size:8.2pt; color:#0369a1;"><strong>📘 발파 표준안전 작업지침 정의:</strong> ${esc(d.part1Explosives.explosionPrinciples.moelExplosionDef)}</div>` : ""}
         ${
           d.part1Explosives.explosionPrinciples.fourSteps
             ? `<ul>${d.part1Explosives.explosionPrinciples.fourSteps.map(st => `<li>${esc(st)}</li>`).join("")}</ul>`
@@ -1086,92 +1060,34 @@ function buildPrintHtml(d) {
       </div>
     </div>
     ${
-      d.part1Explosives.pyrotechnicsGuide
+      d.part1Explosives.pyrotechnicsByItem && d.part1Explosives.pyrotechnicsByItem.length
         ? (() => {
-            const pg = d.part1Explosives.pyrotechnicsGuide;
+            const diagMap = getPyroDiagramMap(true);
             return `
     <div class="page-break"></div>
-    <h3>2-1-4. 화공품류(뇌관 · 도폭선 등) 구조·특성 및 취급 주의사항</h3>
-    ${
-      pg.moelTerms && pg.moelTerms.length
-        ? `<div style="margin-bottom:4px; font-weight:800; font-size:8.8pt;">0) 고용노동부 「발파 표준안전 작업지침」 제2조 용어 정의 (17종 전문)</div>
-    <table class="tb-table" style="font-size:7.4pt; margin-bottom:8px;">
-      <thead><tr><th style="width:6%;">No</th><th style="width:22%;">용어</th><th>정의 (고용노동부고시 제2023-34호 제2조)</th></tr></thead>
-      <tbody>
-        ${pg.moelTerms
-          .map((t, idx) => {
-            const clean = t.replace(/^\d+\.\s*/, "");
-            const sep = clean.indexOf(":");
-            const term = sep > 0 ? clean.slice(0, sep).trim() : "";
-            const def = sep > 0 ? clean.slice(sep + 1).trim() : clean;
-            return `<tr><td class="center tb-head"><strong>${idx + 1}</strong></td><td class="tb-head"><strong>${esc(term)}</strong></td><td>${esc(def)}</td></tr>`;
-          })
-          .join("")}
-      </tbody>
-    </table>`
-        : ""
-    }
-    ${renderPyroDiagramsHtml(true)}
-    <div style="margin-bottom:4px; font-weight:800; font-size:8.8pt;">1) 뇌관류 구조 및 특성 비교</div>
-    <table class="tb-table" style="font-size:7.6pt;">
-      <thead>
-        <tr>
-          <th style="width:15%;">뇌관 종류</th>
-          <th style="width:13%;">작동 에너지</th>
-          <th style="width:27%;">내부 구조</th>
-          <th style="width:25%;">주요 특성</th>
-          <th>주의 · 단점</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${pg.detonators
-          .map(
-            dt => `
-          <tr>
-            <td class="tb-head"><strong>${esc(dt.type)}</strong></td>
-            <td class="center">${esc(dt.energy)}</td>
-            <td>${esc(dt.structure)}</td>
-            <td>${esc(dt.features)}</td>
-            <td>${esc(dt.notes)}</td>
-          </tr>
-        `
-          )
-          .join("")}
-      </tbody>
-    </table>
-
-    <div style="margin:6px 0 4px; font-weight:800; font-size:8.8pt;">2) 도화선 · 도폭선 · 기타 화공품 구조 및 특성</div>
-    <table class="tb-table" style="font-size:7.6pt;">
-      <thead>
-        <tr>
-          <th style="width:16%;">화공품</th>
-          <th style="width:18%;">심약 · 주성분</th>
-          <th style="width:14%;">전파 속도</th>
-          <th style="width:26%;">구조 및 특성</th>
-          <th>취급 핵심</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${pg.otherPyrotechnics
-          .map(
-            op => `
-          <tr>
-            <td class="tb-head"><strong>${esc(op.name)}</strong></td>
-            <td>${esc(op.core)}</td>
-            <td class="center">${esc(op.speed)}</td>
-            <td>${esc(op.structureAndFeatures)}</td>
-            <td>${esc(op.handlingKey)}</td>
-          </tr>
-        `
-          )
-          .join("")}
-      </tbody>
-    </table>
-
-    <div class="box" style="margin-top:6px;">
-      <strong>3) 뇌관 취급 시 필수 안전 주의사항</strong>
-      <ul>${pg.detonatorSafety.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+    <h3>2-1-4. 화공품류(뇌관 · 도폭선 등) 품목별 구조 · 특성 · 성능시험</h3>
+    ${d.part1Explosives.pyrotechnicsByItem
+      .map(
+        item => `
+    <div style="margin:8px 0 4px; font-weight:800; font-size:9.4pt; color:#0f172a; border-bottom:1.5px solid #cbd5e1; padding-bottom:2px;">${esc(item.tabLabel)} — ${esc(item.title)}</div>
+    ${item.diagramKey && diagMap[item.diagramKey] ? diagMap[item.diagramKey] : ""}
+    <div class="box blue" style="font-size:8pt;">
+      <strong>작동 에너지:</strong> ${esc(item.energy)}<br/>
+      <strong>내부 구조:</strong> ${esc(item.structure)}
+      <ul style="margin-top:3px;">${(item.features || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
     </div>
+    <table class="tb-table" style="font-size:7.6pt;">
+      <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
+      <tbody>
+        ${(item.tests || []).map(t => `<tr><td class="tb-head"><strong>${esc(t.name)}</strong></td><td>${esc(t.criteria)}</td></tr>`).join("")}
+      </tbody>
+    </table>
+    <div class="box" style="font-size:7.9pt;">
+      <strong>⚠️ 취급 주의사항:</strong>
+      <ul style="margin-top:2px;">${(item.safety || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+    </div>`
+      )
+      .join("")}
     `;
           })()
         : ""
@@ -1183,9 +1099,8 @@ function buildPrintHtml(d) {
             const pt = d.part1Explosives.performanceTestsGuide;
             return `
     <div class="page-break"></div>
-    <h3>2-1-5. 화약류 및 화공품(뇌관) 각종 성능시험</h3>
-    <div style="margin-bottom:4px; font-weight:800; font-size:8.8pt;">1) 화약·폭약 주요 성능시험</div>
-    <table class="tb-table" style="font-size:7.6pt;">
+    <h3>2-1-5. 화약·폭약 공통 6대 성능시험</h3>
+    <table class="tb-table" style="font-size:7.8pt;">
       <thead>
         <tr>
           <th style="width:16%;">구분</th>
@@ -1209,32 +1124,6 @@ function buildPrintHtml(d) {
           .join("")}
       </tbody>
     </table>
-
-    <div style="margin:6px 0 4px; font-weight:800; font-size:8.8pt;">2) 뇌관 · 도화선 · 도폭선 전용 성능시험</div>
-    <table class="tb-table" style="font-size:7.6pt;">
-      <thead>
-        <tr>
-          <th style="width:16%;">대상</th>
-          <th style="width:20%;">시험명</th>
-          <th style="width:38%;">시험 방법 및 판정 기준</th>
-          <th>시험 목적</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${pt.pyroTests
-          .map(
-            t => `
-          <tr>
-            <td class="tb-head"><strong>${esc(t.target)}</strong></td>
-            <td><strong>${esc(t.testName)}</strong></td>
-            <td>${esc(t.methodAndCriteria)}</td>
-            <td>${esc(t.purpose)}</td>
-          </tr>
-        `
-          )
-          .join("")}
-      </tbody>
-    </table>
     `;
           })()
         : ""
@@ -1246,48 +1135,32 @@ function buildPrintHtml(d) {
 
   <section>
     <h2>2-2. 제1과정 ②-2 사용·저장·운반·발파·폐기 (10점)</h2>
-    <h3>2-2-1. 화약류 사용 · 저장 · 운반 방법 (고용노동부 지침 우선 + 총포화약법 위임 원문 통합)</h3>
+    <div class="notice" style="margin-bottom:8px;"><strong>📘 안내:</strong> PDF 교안 분량 최적화를 위해 본 단원에는 <strong>총포화약법(사용·저장·운반·발파·폐기 기술기준)</strong>과 <strong>교재 발파 핵심</strong>만 수록했습니다. <strong>「발파 표준안전 작업지침」(고용노동부고시 제2023-34호 제1~35조 · 별표 1~3) 전문 원문</strong>은 웹 학습허브(②-2 탭)에서 열람할 수 있습니다.</div>
+    <h3>2-2-1. 화약류 사용·저장·운반 방법 및 발파·폐기 시 기술상의 기준 (총포화약법)</h3>
     ${
-      d.part1Explosives.lawUseStorageTransport
+      d.part1Explosives.firearmsLaw
         ? (() => {
-            const lust = d.part1Explosives.lawUseStorageTransport;
-            const renderList = (arr, cls) =>
-              arr
-                .map(
-                  art => `
+            const fl = d.part1Explosives.firearmsLaw;
+            const renderGroup = (label, arr, cls) => `
+      <div style="margin:6px 0 3px; font-weight:800; font-size:8.8pt; color:#0f172a;">${label}</div>
+      ${(arr || [])
+        .map(
+          art => `
       <div class="${cls}">
         <strong>${esc(art.article)}</strong>
         ${art.intro ? `<div class="muted" style="margin:2px 0 4px;">${esc(art.intro)}</div>` : ""}
-        <ul style="list-style:none; padding-left:4px;">${art.clauses.map(cl => `<li>${esc(cl)}</li>`).join("")}</ul>
+        <ul style="list-style:none; padding-left:4px;">${(art.clauses || []).map(cl => `<li>${esc(cl)}</li>`).join("")}</ul>
       </div>`
-                )
-                .join("");
-            return renderList(lust.use, "box") + renderList(lust.store, "box blue") + renderList(lust.trans, "box");
-          })()
-        : ""
-    }
-
-    <div class="page-break"></div>
-    <h3>2-2-2. 화약류 발파 · 폐기 시 기술상의 기준 (고용노동부 지침 우선 + 총포화약법 위임 원문 통합)</h3>
-    ${
-      d.part1Explosives.lawTechStandards
-        ? (() => {
-            const lts = d.part1Explosives.lawTechStandards;
-            const boxOf = (blk, cls) => blk ? `<div class="${cls}" style="margin-top:6px;"><strong>${esc(blk.article)}</strong><ul style="list-style:none; padding-left:4px;">${blk.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>` : "";
+        )
+        .join("")}`;
             return (
-              boxOf(lts.moelDrillCharge, "box blue") +
-              boxOf(lts.blasting, "box") +
-              boxOf(lts.anfo, "box blue") +
-              boxOf(lts.moelElectric, "box blue") +
-              boxOf(lts.electric, "box") +
-              boxOf(lts.moelModern, "box blue") +
-              boxOf(lts.large, "box") +
-              boxOf(lts.misfire, "box blue") +
-              boxOf(lts.postBlast, "box") +
-              `<div class="grid-2" style="margin-top:6px;">
-                <div class="box blue"><strong>${esc(lts.disposal.article)} — 제1항 (종류별 처리)</strong><ul style="list-style:none; padding-left:4px;">${lts.disposal.byType.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>
-                <div class="box"><strong>화약류 폐기 — 제2~4항 (폭발·연소 안전기준)</strong><ul style="list-style:none; padding-left:4px;">${lts.disposal.safetyRules.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>
-              </div>`
+              renderGroup("1) 화약류 사용 · 취급", fl.use, "box") +
+              renderGroup("2) 화약류 저장", fl.store, "box blue") +
+              renderGroup("3) 화약류 운반 · 적재 · 표지", fl.trans, "box") +
+              `<div class="page-break"></div>` +
+              renderGroup("4) 화약류 발파 · 초유폭약 기술상의 기준", fl.blasting, "box blue") +
+              renderGroup("5) 전기발파 · 대발파(300kg↑) 기술상의 기준", fl.elecLarge, "box") +
+              renderGroup("6) 불발 조치 · 발파 후 조치 · 화약류 폐기 기술상의 기준", fl.misfireDisposal, "box blue")
             );
           })()
         : ""
@@ -1299,7 +1172,7 @@ function buildPrintHtml(d) {
             const bg = d.part1Explosives.blastingGuide;
             return `
     <div class="page-break"></div>
-    <h3>2-2-3. 화약류 발파 방법 교재 핵심 정리 (교재 제2장 p.114~120)</h3>
+    <h3>2-2-2. 화약류 발파 방법 교재 핵심 정리 (교재 제2장 p.114~120)</h3>
     <div class="box blue"><strong>★ 표준 발파 순서 (10단계):</strong> ${esc(bg.sequence)}</div>
 
     <div class="box blue">
@@ -1321,7 +1194,7 @@ function buildPrintHtml(d) {
         </ul>
       </div>
       <div class="box blue">
-        <strong>ANFO 장전 안전기준(고용노동부 고시) &amp; 기폭점 분류</strong>
+        <strong>ANFO 장전 안전기준(발파 표준안전 작업지침) &amp; 기폭점 분류</strong>
         <ul>
           ${bg.charging.anfoRules.map(x => `<li>${esc(x)}</li>`).join("")}
           ${bg.charging.initiationTypes.map(x => `<li><strong>${esc(x.type)}:</strong> ${esc(x.desc)}</li>`).join("")}
@@ -1347,7 +1220,7 @@ function buildPrintHtml(d) {
     </div>
 
     <div class="page-break"></div>
-    <h3>2-2-3(계속). 결선·점화 · 미주전류 · 소요전압 · 발파 확인 및 불발 처리</h3>
+    <h3>2-2-2(계속). 결선·점화 · 미주전류 · 소요전압 · 발파 확인 및 불발 처리</h3>
     <table class="tb-table" style="font-size:8pt;">
       <thead><tr><th style="width:14%;">구분</th><th style="width:43%;">장점</th><th style="width:43%;">단점</th></tr></thead>
       <tbody>
@@ -2060,7 +1933,7 @@ function buildWebHtml(d) {
           ${renderLegalDefTableHtml()}
         </div>
         <div class="law-box" style="border-left-color:var(--blue); margin-top:10px; font-size:13px;">
-          <strong>📘 고용노동부고시 「발파 표준안전 작업지침」(제2조) 보충 정의</strong>
+          <strong>📘 「발파 표준안전 작업지침」(제2조) 보충 정의</strong>
           <ul class="clean" style="font-size:12.5px; margin-top:4px;">
             <li><strong>화약:</strong> 추진적 폭발의 용도로 사용하는 것 (총포화약법 제2조제3항제1호)</li>
             <li><strong>폭약:</strong> 파괴적 폭발의 용도로 사용하는 것 (총포화약법 제2조제3항제2호)</li>
@@ -2119,43 +1992,36 @@ function buildWebHtml(d) {
         </div>
       </div>
 
-      <!-- 2-4. 화공품류(뇌관·도폭선 등) 구조·특성 및 취급 주의사항 -->
+      <!-- 2-4. 화공품류(뇌관·도폭선 등) 품목별 구조·특성·성능시험 -->
       <div class="card searchable">
         <h2>
-          <span>🧨 2-4. 화공품류(뇌관 · 도폭선 등) 구조·특성 및 취급 주의사항</span>
-          <span class="badge blue">클릭 분류</span>
+          <span>🧨 2-4. 화공품류(뇌관 · 도폭선 등) 품목별 구조 · 특성 · 성능시험</span>
+          <span class="badge blue">품목별 핵심 정리</span>
         </h2>
         <div class="sub-tabs" id="pyroTabs">
-          <button class="sub-tab active" data-pview="terms" onclick="setPyroView('terms')">📘 0) 용어 정의 17종 (지침 제2조)</button>
-          <button class="sub-tab" data-pview="diagram" onclick="setPyroView('diagram')">📐 구조 개략도 (도해)</button>
-          <button class="sub-tab" data-pview="det" onclick="setPyroView('det')">1) 뇌관류 구조·비교</button>
-          <button class="sub-tab" data-pview="other" onclick="setPyroView('other')">2) 도폭선·성형폭약·기타 화공품</button>
-          <button class="sub-tab" data-pview="safety" onclick="setPyroView('safety')">3) ⚠️ 뇌관 취급 주의사항</button>
+          <button class="sub-tab active" data-pview="electric" onclick="setPyroView('electric')">1) 전기뇌관</button>
+          <button class="sub-tab" data-pview="nonelec" onclick="setPyroView('nonelec')">2) 비전기식 뇌관</button>
+          <button class="sub-tab" data-pview="electronic" onclick="setPyroView('electronic')">3) 전자뇌관 (IC)</button>
+          <button class="sub-tab" data-pview="detcord" onclick="setPyroView('detcord')">4) 도폭선</button>
+          <button class="sub-tab" data-pview="fuseCap" onclick="setPyroView('fuseCap')">5) 도화선·공업뇌관 (참고)</button>
+          <button class="sub-tab" data-pview="shapedOther" onclick="setPyroView('shapedOther')">6) 성형폭약·기타 화공품</button>
           <button class="sub-tab" data-pview="all" onclick="setPyroView('all')">📋 모두 보기</button>
         </div>
-        <div id="pyroView-terms"></div>
-        <div id="pyroView-diagram" style="display:none;">
-          <h3 style="margin-top:4px;">📐 화공품류 핵심 구조 개략도 (전기 · 비전기 · 전자뇌관 · 도폭선 · 성형폭약)</h3>
-          ${renderPyroDiagramsHtml(false)}
-        </div>
-        <div id="pyroView-det" style="display:none;"></div>
-        <div id="pyroView-other" style="display:none;"></div>
-        <div id="pyroView-safety" style="display:none;"></div>
+        <div id="pyroView-electric"></div>
+        <div id="pyroView-nonelec" style="display:none;"></div>
+        <div id="pyroView-electronic" style="display:none;"></div>
+        <div id="pyroView-detcord" style="display:none;"></div>
+        <div id="pyroView-fuseCap" style="display:none;"></div>
+        <div id="pyroView-shapedOther" style="display:none;"></div>
       </div>
 
-      <!-- 2-5. 화약류 및 화공품(뇌관) 각종 성능시험 -->
+      <!-- 2-5. 화약·폭약 공통 6대 성능시험 -->
       <div class="card searchable">
         <h2>
-          <span>🔬 2-5. 화약류 및 화공품(뇌관) 각종 성능시험</span>
-          <span class="badge green">화약시험 · 뇌관시험</span>
+          <span>🔬 2-5. 화약·폭약 공통 6대 성능시험</span>
+          <span class="badge green">폭속 · 맹도 · 위력 · 감도 · 안정도 · 후가스</span>
         </h2>
-        <div class="sub-tabs" id="testTabs">
-          <button class="sub-tab active" data-tview="exp" onclick="setTestView('exp')">1) 화약·폭약 주요 성능시험</button>
-          <button class="sub-tab" data-tview="pyro" onclick="setTestView('pyro')">2) 뇌관·화공품 전용 시험</button>
-          <button class="sub-tab" data-tview="all" onclick="setTestView('all')">📋 모두 보기</button>
-        </div>
         <div id="testView-exp"></div>
-        <div id="testView-pyro" style="display:none;"></div>
       </div>
     </section>
 
@@ -2163,40 +2029,49 @@ function buildWebHtml(d) {
     <section id="part1-blast" class="tab-panel">
       <div class="card searchable">
         <h2>
-          <span>⚖️ 1. 화약류 사용 · 저장 · 운반 방법</span>
-          <span class="badge blue">고용노동부 지침 우선 + 총포법 위임 통합</span>
+          <span>⚖️ 1. 화약류 사용·저장·운반 방법 및 발파·폐기 시 기술상의 기준</span>
+          <span class="badge blue">총포화약법 시행령 · 시행규칙 원문</span>
         </h2>
-        <div class="sub-tabs" id="lawUseStoreTabs">
-          <button class="sub-tab active" data-usview="use" onclick="setLawUseStoreView('use')">1) 사용·취급·검사 (지침8·10·11 + 총포법)</button>
-          <button class="sub-tab" data-usview="store" onclick="setLawUseStoreView('store')">2) 저장 방법 (지침7 → 총포법 위임)</button>
-          <button class="sub-tab" data-usview="trans" onclick="setLawUseStoreView('trans')">3) 운반·적재·표지 (지침9 + 총포법)</button>
-          <button class="sub-tab" data-usview="all" onclick="setLawUseStoreView('all')">📋 3가지 모두 보기</button>
+        <div class="sub-tabs" id="firearmsLawTabs">
+          <button class="sub-tab active" data-flview="use" onclick="setFirearmsLawView('use')">1) 사용·취급</button>
+          <button class="sub-tab" data-flview="store" onclick="setFirearmsLawView('store')">2) 저장</button>
+          <button class="sub-tab" data-flview="trans" onclick="setFirearmsLawView('trans')">3) 운반·적재·표지</button>
+          <button class="sub-tab" data-flview="blasting" onclick="setFirearmsLawView('blasting')">4) 발파·초유폭약</button>
+          <button class="sub-tab" data-flview="elecLarge" onclick="setFirearmsLawView('elecLarge')">5) 전기발파·대발파</button>
+          <button class="sub-tab" data-flview="misfireDisposal" onclick="setFirearmsLawView('misfireDisposal')">6) 불발·발파후·폐기</button>
+          <button class="sub-tab" data-flview="all" onclick="setFirearmsLawView('all')">📋 모두 보기</button>
         </div>
-        <div id="usView-use"></div>
-        <div id="usView-store" style="display:none;"></div>
-        <div id="usView-trans" style="display:none;"></div>
+        <div id="flView-use"></div>
+        <div id="flView-store" style="display:none;"></div>
+        <div id="flView-trans" style="display:none;"></div>
+        <div id="flView-blasting" style="display:none;"></div>
+        <div id="flView-elecLarge" style="display:none;"></div>
+        <div id="flView-misfireDisposal" style="display:none;"></div>
       </div>
 
       <div class="card searchable">
         <h2>
-          <span>⚖️ 2. 화약류 발파 · 폐기 시 기술상의 기준</span>
-          <span class="badge green">고용노동부 지침 우선 + 총포법 위임 통합</span>
+          <span>📘 2. 발파 표준안전 작업지침 전문</span>
+          <span class="badge green">원문 100% · 제1~35조 · 별표 1~3</span>
         </h2>
-        <div class="sub-tabs" id="lawTechTabs">
-          <button class="sub-tab active" data-ltview="blasting" onclick="setLawTechView('blasting')">1) 천공·장약·초유폭약 (지침12~14 + 규칙29의2)</button>
-          <button class="sub-tab" data-ltview="electric" onclick="setLawTechView('electric')">2) 전기발파·정전기 (지침16~21 + 규칙29의3)</button>
-          <button class="sub-tab" data-ltview="modern" onclick="setLawTechView('modern')">3) 비전기·전자발파·이상기상 (지침22~)</button>
-          <button class="sub-tab" data-ltview="large" onclick="setLawTechView('large')">4) 대발파 300kg↑ (규칙29의4)</button>
-          <button class="sub-tab" data-ltview="misfire" onclick="setLawTechView('misfire')">5) 불발·발파후 조치 (지침 + 규칙29의5~6)</button>
-          <button class="sub-tab" data-ltview="disposal" onclick="setLawTechView('disposal')">6) 화약류 폐기 (규칙30의2)</button>
-          <button class="sub-tab" data-ltview="all" onclick="setLawTechView('all')">📋 6가지 모두 보기</button>
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;" id="sbgMetaLine"></div>
+        <div class="sub-tabs" id="sbgTabs">
+          <button class="sub-tab active" data-sbgview="ch1" onclick="setSbgView('ch1')">제1장 총칙 (1~2조)</button>
+          <button class="sub-tab" data-sbgview="ch2" onclick="setSbgView('ch2')">제2장 취급·관리 (3~11조)</button>
+          <button class="sub-tab" data-sbgview="ch3" onclick="setSbgView('ch3')">제3장 천공·장약 (12~14조)</button>
+          <button class="sub-tab" data-sbgview="ch4_1" onclick="setSbgView('ch4_1')">제4장-1절 전기발파 (15~21조)</button>
+          <button class="sub-tab" data-sbgview="ch4_2" onclick="setSbgView('ch4_2')">제4장-2절 비전기발파 (22~26조)</button>
+          <button class="sub-tab" data-sbgview="ch4_3" onclick="setSbgView('ch4_3')">제4장-3절 전자발파 (27~31조)</button>
+          <button class="sub-tab" data-sbgview="ch5" onclick="setSbgView('ch5')">제5장 기폭·후조치 (32~35조+별표)</button>
+          <button class="sub-tab" data-sbgview="all" onclick="setSbgView('all')">📋 전문 모두 보기</button>
         </div>
-        <div id="ltView-blasting"></div>
-        <div id="ltView-electric" style="display:none;"></div>
-        <div id="ltView-modern" style="display:none;"></div>
-        <div id="ltView-large" style="display:none;"></div>
-        <div id="ltView-misfire" style="display:none;"></div>
-        <div id="ltView-disposal" style="display:none;"></div>
+        <div id="sbgView-ch1"></div>
+        <div id="sbgView-ch2" style="display:none;"></div>
+        <div id="sbgView-ch3" style="display:none;"></div>
+        <div id="sbgView-ch4_1" style="display:none;"></div>
+        <div id="sbgView-ch4_2" style="display:none;"></div>
+        <div id="sbgView-ch4_3" style="display:none;"></div>
+        <div id="sbgView-ch5" style="display:none;"></div>
       </div>
 
       <div class="card searchable">
@@ -2530,6 +2405,7 @@ function buildWebHtml(d) {
     const DATA_FILE = "content.json";
 
     const EMBEDDED_DATA = ${initialDataJson};
+    const PYRO_DIAGRAMS = ${JSON.stringify(getPyroDiagramMap(false)).replace(/<\//g, "<\\/")};
     let appData = JSON.parse(JSON.stringify(EMBEDDED_DATA));
 
     const STORAGE_KEY = "knp_eod_exam_prep_v2";
@@ -2668,35 +2544,26 @@ function buildWebHtml(d) {
     function setPyroView(view) {
       document.querySelectorAll("#pyroTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.pview === view));
       const showAll = view === "all";
-      ["terms", "diagram", "det", "other", "safety"].forEach(k => {
+      ["electric", "nonelec", "electronic", "detcord", "fuseCap", "shapedOther"].forEach(k => {
         const el = document.getElementById("pyroView-" + k);
         if (el) el.style.display = (showAll || view === k) ? "block" : "none";
       });
     }
 
-    function setTestView(view) {
-      document.querySelectorAll("#testTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.tview === view));
+    function setFirearmsLawView(view) {
+      document.querySelectorAll("#firearmsLawTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.flview === view));
       const showAll = view === "all";
-      ["exp", "pyro"].forEach(k => {
-        const el = document.getElementById("testView-" + k);
+      ["use", "store", "trans", "blasting", "elecLarge", "misfireDisposal"].forEach(k => {
+        const el = document.getElementById("flView-" + k);
         if (el) el.style.display = (showAll || view === k) ? "block" : "none";
       });
     }
 
-    function setLawUseStoreView(view) {
-      document.querySelectorAll("#lawUseStoreTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.usview === view));
+    function setSbgView(view) {
+      document.querySelectorAll("#sbgTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.sbgview === view));
       const showAll = view === "all";
-      ["use", "store", "trans"].forEach(k => {
-        const el = document.getElementById("usView-" + k);
-        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
-      });
-    }
-
-    function setLawTechView(view) {
-      document.querySelectorAll("#lawTechTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.ltview === view));
-      const showAll = view === "all";
-      ["blasting", "electric", "modern", "large", "misfire", "disposal"].forEach(k => {
-        const el = document.getElementById("ltView-" + k);
+      ["ch1", "ch2", "ch3", "ch4_1", "ch4_2", "ch4_3", "ch5"].forEach(k => {
+        const el = document.getElementById("sbgView-" + k);
         if (el) el.style.display = (showAll || view === k) ? "block" : "none";
       });
     }
@@ -2773,7 +2640,7 @@ function buildWebHtml(d) {
       if (ep) {
         document.getElementById("explosionPrinciplesGrid").innerHTML =
           '<div class="law-box" style="border-left-color:var(--blue);"><strong>1단계 · 폭발의 기본 원리 (구술 핵심)</strong><div style="font-size:13px; margin:5px 0 6px; font-weight:700;">🗣️ ' + esc(ep.concept) + '</div>' +
-            (ep.moelExplosionDef ? '<div style="font-size:12.5px; color:var(--blue); margin:0 0 6px; padding:5px 8px; background:var(--blue-soft); border-radius:6px;"><strong>📘 고용노동부 고시 정의:</strong> ' + esc(ep.moelExplosionDef) + '</div>' : '') +
+            (ep.moelExplosionDef ? '<div style="font-size:12.5px; color:var(--blue); margin:0 0 6px; padding:5px 8px; background:var(--blue-soft); border-radius:6px;"><strong>📘 발파 표준안전 작업지침 정의:</strong> ' + esc(ep.moelExplosionDef) + '</div>' : '') +
             (ep.fourSteps ? '<ul class="clean" style="font-size:12.5px;">' + ep.fourSteps.map(st => '<li>' + esc(st) + '</li>').join("") + '</ul>' : '') +
           '</div>' +
           '<div class="law-box"><strong>2단계 · 화학적 폭발의 3대 성립 조건</strong><ul class="clean" style="font-size:13px;">' +
@@ -2787,103 +2654,103 @@ function buildWebHtml(d) {
       document.getElementById("effectsList").innerHTML = appData.part1Explosives.effects.map(e => '<li>' + esc(e) + '</li>').join("");
       document.getElementById("safetyProceduresList").innerHTML = (appData.part1Explosives.safetyProcedures || []).map(s => '<li>' + esc(s) + '</li>').join("");
 
-      const pg = appData.part1Explosives.pyrotechnicsGuide;
-      if (pg) {
-        const termsEl = document.getElementById("pyroView-terms");
-        if (termsEl && pg.moelTerms && pg.moelTerms.length) {
-          termsEl.innerHTML =
-            '<h3 style="margin-top:4px;">📘 고용노동부 「발파 표준안전 작업지침」(고시 제2023-34호 제2조) 용어 정의 17종</h3>' +
-            '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:48px;">No</th><th class="center" style="width:185px;">용어</th><th class="center">정의 원문</th></tr></thead><tbody>' +
-            pg.moelTerms.map((t, idx) => {
-              const clean = t.replace(/^\\d+\\.\\s*/, "");
-              const sep = clean.indexOf(":");
-              const term = sep > 0 ? clean.slice(0, sep).trim() : "";
-              const def = sep > 0 ? clean.slice(sep + 1).trim() : clean;
-              return '<tr><td class="center tb-head"><strong>' + (idx + 1) + '</strong></td><td class="tb-head"><strong>' + esc(term) + '</strong></td><td>' + esc(def) + '</td></tr>';
-            }).join("") +
-            '</tbody></table></div>';
-        }
-        document.getElementById("pyroView-det").innerHTML =
-          '<h3 style="margin-top:4px;">1) 뇌관류 구조 및 특성 비교</h3>' +
-          '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:15%;">뇌관 종류</th><th class="center" style="width:13%;">작동 에너지</th><th class="center" style="width:27%;">내부 구조</th><th class="center" style="width:25%;">주요 특성</th><th class="center">주의 · 단점</th></tr></thead><tbody>' +
-            pg.detonators.map(dt =>
-              '<tr><td class="tb-head"><strong>' + esc(dt.type) + '</strong></td><td class="center">' + esc(dt.energy) + '</td><td>' + esc(dt.structure) + '</td><td>' + esc(dt.features) + '</td><td>' + esc(dt.notes) + '</td></tr>'
-            ).join("") +
-          '</tbody></table></div>';
-
-        document.getElementById("pyroView-other").innerHTML =
-          '<h3 style="margin-top:8px;">2) 도화선 · 도폭선 · 기타 화공품 구조 및 특성</h3>' +
-          '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:16%;">화공품</th><th class="center" style="width:19%;">심약 · 주성분</th><th class="center" style="width:14%;">전파 속도</th><th class="center" style="width:26%;">구조 및 특성</th><th class="center">취급 핵심</th></tr></thead><tbody>' +
-            pg.otherPyrotechnics.map(op =>
-              '<tr><td class="tb-head"><strong>' + esc(op.name) + '</strong></td><td>' + esc(op.core) + '</td><td class="center">' + esc(op.speed) + '</td><td>' + esc(op.structureAndFeatures) + '</td><td>' + esc(op.handlingKey) + '</td></tr>'
-            ).join("") +
-          '</tbody></table></div>';
-
-        document.getElementById("pyroView-safety").innerHTML =
-          '<h3 style="margin-top:8px;">3) ⚠️ 뇌관 취급 시 필수 안전 주의사항</h3>' +
-          '<div class="law-box" style="border-left-color:var(--red);"><ul class="clean" style="font-size:13px;">' +
-            pg.detonatorSafety.map(s => '<li>' + esc(s) + '</li>').join("") +
+      const pyroItems = appData.part1Explosives.pyrotechnicsByItem || [];
+      pyroItems.forEach(item => {
+        const el = document.getElementById("pyroView-" + item.id);
+        if (!el) return;
+        const diagHtml = (item.diagramKey && PYRO_DIAGRAMS[item.diagramKey]) ? PYRO_DIAGRAMS[item.diagramKey] : "";
+        el.innerHTML =
+          '<h3 style="margin-top:4px;">' + esc(item.tabLabel) + ' — ' + esc(item.title) + '</h3>' +
+          diagHtml +
+          '<div class="law-box" style="border-left-color:var(--blue); margin-bottom:10px;">' +
+            '<div style="font-size:13px;"><strong>⚡ 작동 에너지:</strong> ' + esc(item.energy) + '</div>' +
+            '<div style="font-size:13px; margin-top:4px;"><strong>🔧 내부 구조:</strong> ' + esc(item.structure) + '</div>' +
+            '<ul class="clean" style="font-size:13px; margin-top:6px;">' + (item.features || []).map(f => '<li>' + esc(f) + '</li>').join("") + '</ul>' +
+          '</div>' +
+          '<div class="table-wrap" style="margin-bottom:10px;"><table class="tb-table"><thead><tr><th class="center" style="width:24%;">🔬 전용 성능시험 · 점검</th><th class="center">시험 방법 및 판정 기준</th></tr></thead><tbody>' +
+            (item.tests || []).map(t => '<tr><td class="tb-head"><strong>' + esc(t.name) + '</strong></td><td>' + esc(t.criteria) + '</td></tr>').join("") +
+          '</tbody></table></div>' +
+          '<div class="law-box" style="border-left-color:var(--red);"><strong>⚠️ 취급 · 안전 주의사항</strong><ul class="clean" style="font-size:13px; margin-top:4px;">' +
+            (item.safety || []).map(s => '<li>' + esc(s) + '</li>').join("") +
           '</ul></div>';
-      }
+      });
 
       const pt = appData.part1Explosives.performanceTestsGuide;
       if (pt) {
         document.getElementById("testView-exp").innerHTML =
-          '<h3 style="margin-top:4px;">1) 화약·폭약 주요 성능시험</h3>' +
           '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:16%;">구분</th><th class="center" style="width:22%;">대표 시험법</th><th class="center" style="width:36%;">시험 방법 및 측정 지표</th><th class="center">핵심 평가 목적</th></tr></thead><tbody>' +
             pt.explosiveTests.map(t =>
               '<tr><td class="tb-head"><strong>' + esc(t.category) + '</strong></td><td><strong>' + esc(t.testName) + '</strong></td><td>' + esc(t.methodAndMetric) + '</td><td>' + esc(t.keyPoint) + '</td></tr>'
             ).join("") +
           '</tbody></table></div>';
-
-        document.getElementById("testView-pyro").innerHTML =
-          '<h3 style="margin-top:8px;">2) 뇌관 · 도화선 · 도폭선 전용 성능시험</h3>' +
-          '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:16%;">대상</th><th class="center" style="width:20%;">시험명</th><th class="center" style="width:38%;">시험 방법 및 판정 기준</th><th class="center">시험 목적</th></tr></thead><tbody>' +
-            pt.pyroTests.map(t =>
-              '<tr><td class="tb-head"><strong>' + esc(t.target) + '</strong></td><td><strong>' + esc(t.testName) + '</strong></td><td>' + esc(t.methodAndCriteria) + '</td><td>' + esc(t.purpose) + '</td></tr>'
-            ).join("") +
-          '</tbody></table></div>';
       }
 
-      const lust = appData.part1Explosives.lawUseStorageTransport;
-      if (lust) {
+      const fl = appData.part1Explosives.firearmsLaw;
+      if (fl) {
         const renderArticleGroup = (arr, borderColor) =>
-          arr.map(art =>
+          (arr || []).map(art =>
             '<div class="law-box" style="border-left-color:' + borderColor + '; margin-bottom:10px;">' +
               '<strong style="font-size:14px;">' + esc(art.article) + '</strong>' +
               (art.intro ? '<div style="font-size:12.5px; color:var(--text-muted); margin:4px 0 7px;">' + esc(art.intro) + '</div>' : '') +
-              '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + art.clauses.map(cl => '<li style="margin-bottom:5px;">' + esc(cl) + '</li>').join("") + '</ul>' +
+              '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + (art.clauses || []).map(cl => '<li style="margin-bottom:5px;">' + esc(cl) + '</li>').join("") + '</ul>' +
             '</div>'
           ).join("");
-        document.getElementById("usView-use").innerHTML = renderArticleGroup(lust.use, "var(--accent)");
-        document.getElementById("usView-store").innerHTML = renderArticleGroup(lust.store, "var(--blue)");
-        document.getElementById("usView-trans").innerHTML = renderArticleGroup(lust.trans, "var(--green)");
+        document.getElementById("flView-use").innerHTML = renderArticleGroup(fl.use, "var(--accent)");
+        document.getElementById("flView-store").innerHTML = renderArticleGroup(fl.store, "var(--blue)");
+        document.getElementById("flView-trans").innerHTML = renderArticleGroup(fl.trans, "var(--green)");
+        document.getElementById("flView-blasting").innerHTML = renderArticleGroup(fl.blasting, "var(--accent)");
+        document.getElementById("flView-elecLarge").innerHTML = renderArticleGroup(fl.elecLarge, "var(--red)");
+        document.getElementById("flView-misfireDisposal").innerHTML = renderArticleGroup(fl.misfireDisposal, "var(--blue)");
       }
-      const lts = appData.part1Explosives.lawTechStandards;
-      if (lts) {
-        const renderStd = (blk, borderColor) =>
-          '<div class="law-box" style="border-left-color:' + borderColor + ';"><strong style="font-size:14px;">' + esc(blk.article) + '</strong>' +
-          '<div style="font-size:12.5px; color:var(--text-muted); margin:4px 0 8px;">' + esc(blk.summary) + '</div>' +
-          '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + blk.items.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>';
-        document.getElementById("ltView-blasting").innerHTML =
-          (lts.moelDrillCharge ? renderStd(lts.moelDrillCharge, "var(--blue)") + '<div style="margin-top:10px;"></div>' : '') +
-          renderStd(lts.blasting, "var(--accent)") +
-          (lts.anfo ? '<div style="margin-top:10px;">' + renderStd(lts.anfo, "var(--green)") + '</div>' : '');
-        document.getElementById("ltView-electric").innerHTML =
-          (lts.moelElectric ? renderStd(lts.moelElectric, "var(--blue)") + '<div style="margin-top:10px;"></div>' : '') +
-          renderStd(lts.electric, "var(--accent)");
-        if (lts.moelModern) document.getElementById("ltView-modern").innerHTML = renderStd(lts.moelModern, "var(--green)");
-        document.getElementById("ltView-large").innerHTML = renderStd(lts.large, "var(--red)");
-        document.getElementById("ltView-misfire").innerHTML =
-          (lts.misfire ? renderStd(lts.misfire, "var(--accent)") : '') +
-          (lts.postBlast ? '<div style="margin-top:10px;">' + renderStd(lts.postBlast, "var(--blue)") + '</div>' : '');
-        document.getElementById("ltView-disposal").innerHTML =
-          '<div class="law-box" style="border-left-color:var(--green); margin-bottom:10px;"><strong style="font-size:14px;">' + esc(lts.disposal.article) + '</strong>' +
-          '<div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">' + esc(lts.disposal.summary) + '</div></div>' +
-          '<div class="grid-2">' +
-            '<div class="law-box" style="border-left-color:var(--blue);"><strong>[제1항] 화약류 종류별 폐기 방법 (제1호~제5호)</strong><ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + lts.disposal.byType.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>' +
-            '<div class="law-box" style="border-left-color:var(--red);"><strong>[제2항~제4항] 폭발 · 연소처리 시 안전기준 및 준용</strong><ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + lts.disposal.safetyRules.map(it => '<li style="margin-bottom:5px;">' + esc(it) + '</li>').join("") + '</ul></div>' +
-          '</div>';
+
+      const sbg = appData.part1Explosives.standardBlastingGuideline;
+      if (sbg) {
+        const metaEl = document.getElementById("sbgMetaLine");
+        if (metaEl) metaEl.textContent = sbg.title + " " + sbg.meta + " — 국가법령정보센터 원문 그대로 수록";
+        const renderAppHtml = (apps) => (apps || []).map(ap => {
+          let inner = "";
+          if (ap.lines) {
+            inner += '<ul class="clean" style="list-style:none; padding-left:4px; font-size:13px;">' + ap.lines.map(ln => '<li style="margin-bottom:4px;">' + esc(ln) + '</li>').join("") + '</ul>';
+          }
+          if (ap.tableRows) {
+            inner += '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:18%;">작업의 종류</th><th class="center">대책</th></tr></thead><tbody>' +
+              ap.tableRows.map(r => '<tr><td class="tb-head"><strong>' + esc(r.work) + '</strong></td><td><ul class="clean" style="font-size:12.5px; margin:0;">' + r.measures.map(m => '<li>' + esc(m) + '</li>').join("") + '</ul></td></tr>').join("") +
+            '</tbody></table></div>';
+          }
+          if (ap.subTables) {
+            inner += ap.subTables.map(st =>
+              '<h4 style="margin:10px 0 6px; font-size:13px; color:var(--accent);">' + esc(st.subTitle) + '</h4>' +
+              '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:48%;">원 인</th><th class="center">대 책</th></tr></thead><tbody>' +
+                st.rows.map(r => '<tr><td>' + esc(r.cause).replace(/\\n/g, "<br/>") + '</td><td>' + esc(r.action).replace(/\\n/g, "<br/>") + '</td></tr>').join("") +
+              '</tbody></table></div>'
+            ).join("");
+          }
+          return '<div class="law-box" style="border-left-color:var(--green); margin-top:10px;"><strong style="font-size:14px;">' + esc(ap.title) + '</strong><div style="margin-top:6px;">' + inner + '</div></div>';
+        }).join("");
+
+        (sbg.chapters || []).forEach(ch => {
+          const el = document.getElementById("sbgView-" + ch.id);
+          if (!el) return;
+          let html = '<h3 style="margin-top:4px;">' + esc(ch.title) + '</h3>';
+          (ch.sections || []).forEach(sec => {
+            if (sec.sectionTitle) html += '<div style="font-weight:800; font-size:13px; color:var(--blue); margin:10px 0 6px;">▪ ' + esc(sec.sectionTitle) + '</div>';
+            (sec.articles || []).forEach(a => {
+              html += '<div class="law-box" style="border-left-color:var(--blue); margin-bottom:8px;">' +
+                '<strong style="font-size:13.5px; color:var(--accent);">' + esc(a.heading) + '</strong>' +
+                '<div style="font-size:13px; margin-top:4px; line-height:1.65;">' +
+                  (a.lines || []).map(ln => {
+                    const isSub = /^[가나다라마바사아자차카타파하]\\./.test(ln);
+                    const isNum = /^\\d+\\./.test(ln);
+                    const pad = isSub ? "padding-left:20px;" : (isNum ? "padding-left:10px;" : "");
+                    return '<div style="margin-bottom:4px; ' + pad + '">' + esc(ln) + '</div>';
+                  }).join("") +
+                '</div>' +
+              '</div>';
+            });
+          });
+          if (ch.id === "ch5") html += renderAppHtml(sbg.appendices);
+          el.innerHTML = html;
+        });
       }
 
       const bg = appData.part1Explosives.blastingGuide;
@@ -2902,7 +2769,7 @@ function buildWebHtml(d) {
             '<div class="law-box" style="border-left-color:var(--green);"><strong>🎯 암반·조건별 폭약의 선정</strong><ul class="clean" style="font-size:13px;">' + bg.charging.explosiveSelection.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
           '</div>' +
           '<div class="grid-2">' +
-            '<div class="law-box" style="border-left-color:var(--blue);"><strong>ANFO 장전작업 안전기준 (고용노동부 고시)</strong><ul class="clean" style="font-size:13px;">' + bg.charging.anfoRules.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '<div class="law-box" style="border-left-color:var(--blue);"><strong>ANFO 장전작업 안전기준 (발파 표준안전 작업지침)</strong><ul class="clean" style="font-size:13px;">' + bg.charging.anfoRules.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
             '<div class="law-box"><strong>뇌관의 기폭작용 3가지 &amp; 기폭점 위치 분류</strong><ul class="clean" style="font-size:13px;"><li><strong>기폭작용:</strong> ' + esc(bg.charging.detonatorActions.join(" · ")) + '</li>' + bg.charging.initiationTypes.map(x => '<li><strong>' + esc(x.type) + ':</strong> ' + esc(x.desc) + '</li>').join("") + '</ul></div>' +
           '</div>';
 
