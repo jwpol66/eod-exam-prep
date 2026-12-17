@@ -488,6 +488,32 @@ function buildMarkdown(d) {
   lines.push("#### EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)");
   (d.part1Explosives.safetyProcedures || []).forEach(s => lines.push(`- ${s}`));
   lines.push("");
+  if (d.part1Explosives.explosionEffectsDetail) {
+    const eed = d.part1Explosives.explosionEffectsDetail;
+    lines.push(`#### 폭발의 3대 효과 상세 요약 (${eed.source})`);
+    (eed.threeEffects || []).forEach(ef => {
+      lines.push(`##### ${ef.title}`);
+      (ef.points || []).forEach(p => lines.push(`- ${p}`));
+      lines.push("");
+    });
+    if (eed.phaseExplosions) {
+      lines.push("#### 기상폭발 · 응상폭발 · 분진폭발");
+      lines.push(`- **${eed.phaseExplosions.gasPhase}**`);
+      lines.push(`- **${eed.phaseExplosions.condensedPhase}**`);
+      lines.push("| 구분 (공기 비중 = 1.0 기준) | 주요 기상폭발성 가스 · 유증기 비중 |");
+      lines.push("| :--- | :--- |");
+      (eed.phaseExplosions.gasGravityTable || []).forEach(r => lines.push(`| **${r.group}** | ${r.items} |`));
+      lines.push("");
+    }
+    if (eed.dustExplosion) {
+      lines.push(`- **분진폭발 원리:** ${eed.dustExplosion.mechanism}`);
+      lines.push(`- **분진폭발 연쇄 단계:** ${eed.dustExplosion.chainSteps}`);
+      lines.push("| 연소단계 | 내용 |");
+      lines.push("| :--- | :--- |");
+      (eed.dustExplosion.combustionTypes || []).forEach(r => lines.push(`| **${r.stage}** | ${r.desc} |`));
+      lines.push("");
+    }
+  }
 
   if (d.part1Explosives.pyrotechnicsByItem && d.part1Explosives.pyrotechnicsByItem.length) {
     lines.push("### 2-1-4. 화공품류(뇌관 · 도폭선 등) 품목별 구조 · 특성 · 성능시험");
@@ -1059,6 +1085,53 @@ function buildPrintHtml(d) {
         </ul>
       </div>
     </div>
+    ${
+      d.part1Explosives.explosionEffectsDetail
+        ? (() => {
+            const eed = d.part1Explosives.explosionEffectsDetail;
+            return `
+    <div style="margin:8px 0 4px; font-weight:800; font-size:9pt; color:#0f172a;">■ 폭발의 3대 효과 상세 (${esc(eed.source)})</div>
+    ${(eed.threeEffects || [])
+      .map(
+        ef => `
+    <div class="${ef.accent === "blue" ? "box blue" : "box"}" style="font-size:8pt;">
+      <strong>${esc(ef.title)}</strong>
+      <ul style="margin-top:3px;">${(ef.points || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    </div>`
+      )
+      .join("")}
+    <div style="margin:7px 0 4px; font-weight:800; font-size:9pt; color:#0f172a;">■ 기상폭발 · 응상폭발 · 분진폭발</div>
+    <div class="grid-2">
+      <div class="box blue" style="font-size:7.9pt;">
+        <strong>기상폭발 vs 응상폭발</strong>
+        <ul style="margin-top:3px;">
+          <li>${esc(eed.phaseExplosions.gasPhase)}</li>
+          <li>${esc(eed.phaseExplosions.condensedPhase)}</li>
+        </ul>
+        <table class="tb-table" style="font-size:7.3pt; margin-top:4px; margin-bottom:0;">
+          <thead><tr><th style="width:36%;">비중 구분 (공기=1.0)</th><th>가스 · 유증기 비중</th></tr></thead>
+          <tbody>
+            ${(eed.phaseExplosions.gasGravityTable || []).map(r => `<tr><td class="tb-head"><strong>${esc(r.group)}</strong></td><td>${esc(r.items)}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div class="box" style="font-size:7.9pt;">
+        <strong>분진폭발 (연쇄 3단계 · 3대 연소 원리)</strong>
+        <ul style="margin-top:3px;">
+          <li>${esc(eed.dustExplosion.mechanism)}</li>
+          <li>${esc(eed.dustExplosion.chainSteps)}</li>
+        </ul>
+        <table class="tb-table" style="font-size:7.3pt; margin-top:4px; margin-bottom:0;">
+          <thead><tr><th style="width:28%;">연소단계</th><th>내용</th></tr></thead>
+          <tbody>
+            ${(eed.dustExplosion.combustionTypes || []).map(r => `<tr><td class="tb-head"><strong>${esc(r.stage)}</strong></td><td>${esc(r.desc)}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+          })()
+        : ""
+    }
     ${
       d.part1Explosives.pyrotechnicsByItem && d.part1Explosives.pyrotechnicsByItem.length
         ? (() => {
@@ -2023,25 +2096,37 @@ function buildWebHtml(d) {
 
       <!-- 2-3. 폭발의 기본원리, 효과 및 안전절차 -->
       <div class="card searchable">
-        <h2><span>💥 2-3. 폭발의 기본원리, 효과 및 안전절차</span><span class="badge">10점 영역</span></h2>
-        <div class="grid-2" id="explosionPrinciplesGrid" style="margin-bottom:10px;"></div>
-        <h3 style="margin-top:6px;">3단계 · 반응 전파 원리 (연소 → 폭연 → 폭굉)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>구분</th><th>반응 전파 속도</th><th>전달 메커니즘</th><th>주요 특징</th></tr></thead>
-            <tbody id="combustionTableBody"></tbody>
-          </table>
+        <h2><span>💥 2-3. 폭발의 기본원리, 효과 및 안전절차</span><span class="badge">10점 영역 · 폭발물대응실무 반영</span></h2>
+        <div class="sub-tabs" id="effTabs">
+          <button class="sub-tab active" data-effview="principle" onclick="setEffView('principle')">1) 기본원리 · 안전절차</button>
+          <button class="sub-tab" data-effview="three" onclick="setEffView('three')">2) 폭발의 3대 효과 (압력·파동·열)</button>
+          <button class="sub-tab" data-effview="phase" onclick="setEffView('phase')">3) 기상·응상·분진폭발</button>
+          <button class="sub-tab" data-effview="all" onclick="setEffView('all')">📋 모두 보기</button>
         </div>
-        <div class="grid-2" style="margin-top:12px;">
-          <div class="law-box">
-            <strong>💥 폭발의 물리적 효과</strong>
-            <ul class="clean" style="font-size:13px;" id="effectsList"></ul>
+
+        <div id="effView-principle">
+          <div class="grid-2" id="explosionPrinciplesGrid" style="margin-bottom:10px;"></div>
+          <h3 style="margin-top:6px;">3단계 · 반응 전파 원리 (연소 → 폭연 → 폭굉)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>구분</th><th>반응 전파 속도</th><th>전달 메커니즘</th><th>주요 특징</th></tr></thead>
+              <tbody id="combustionTableBody"></tbody>
+            </table>
           </div>
-          <div class="law-box" style="border-left-color:var(--green);">
-            <strong>🛡️ EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)</strong>
-            <ul class="clean" style="font-size:13px;" id="safetyProceduresList"></ul>
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="law-box">
+              <strong>💥 폭발의 물리적 효과 (한눈에 요약)</strong>
+              <ul class="clean" style="font-size:13px;" id="effectsList"></ul>
+            </div>
+            <div class="law-box" style="border-left-color:var(--green);">
+              <strong>🛡️ EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)</strong>
+              <ul class="clean" style="font-size:13px;" id="safetyProceduresList"></ul>
+            </div>
           </div>
         </div>
+
+        <div id="effView-three" style="display:none;"></div>
+        <div id="effView-phase" style="display:none;"></div>
       </div>
 
       <!-- 2-4. 화공품류(뇌관·도폭선 등) 품목별 구조·특성·성능시험 -->
@@ -2631,6 +2716,15 @@ function buildWebHtml(d) {
       });
     }
 
+    function setEffView(view) {
+      document.querySelectorAll("#effTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.effview === view));
+      const showAll = view === "all";
+      ["principle", "three", "phase"].forEach(k => {
+        const el = document.getElementById("effView-" + k);
+        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
+      });
+    }
+
     function applyTheme() {
       if (uiState.theme === "light") document.body.classList.add("light-mode");
       else document.body.classList.remove("light-mode");
@@ -2656,6 +2750,7 @@ function buildWebHtml(d) {
     const SUBTAB_NAME_MAP = {
       "bgView-ied": "IED 정의·분류", "bgView-cases": "사건 사례",
       "expView-perf": "성능 분류", "expView-comp": "조성 분류", "expView-usage": "용도 분류",
+      "effView-principle": "폭발 원리·안전절차", "effView-three": "폭발 3대 효과(압력·파동·열)", "effView-phase": "기상·응상·분진폭발",
       "pyroView-electric": "전기뇌관", "pyroView-nonelec": "비전기뇌관", "pyroView-electronic": "전자뇌관",
       "pyroView-detcord": "도폭선", "pyroView-fuseCap": "도화선·공업뇌관", "pyroView-shapedOther": "성형폭약·기타",
       "flView-use": "총포법 사용·취급", "flView-store": "총포법 저장", "flView-trans": "총포법 운반",
@@ -2695,6 +2790,8 @@ function buildWebHtml(d) {
       if (bg) setBgView(bg.id.replace("bgView-", ""));
       const exp = el.closest("[id^='expView-']");
       if (exp) setExpClassView(exp.id.replace("expView-", ""));
+      const eff = el.closest("[id^='effView-']");
+      if (eff) setEffView(eff.id.replace("effView-", ""));
       const pyro = el.closest("[id^='pyroView-']");
       if (pyro) setPyroView(pyro.id.replace("pyroView-", ""));
       const fl = el.closest("[id^='flView-']");
@@ -2773,7 +2870,7 @@ function buildWebHtml(d) {
           if (seenKey.has(key)) return;
           seenKey.add(key);
 
-          const subEl = el.closest("[id^='bgView-'], [id^='expView-'], [id^='pyroView-'], [id^='flView-'], [id^='sbgView-'], [id^='blastView-']");
+          const subEl = el.closest("[id^='bgView-'], [id^='expView-'], [id^='effView-'], [id^='pyroView-'], [id^='flView-'], [id^='sbgView-'], [id^='blastView-']");
           const subLabel = (subEl && SUBTAB_NAME_MAP[subEl.id]) ? " · " + SUBTAB_NAME_MAP[subEl.id] : "";
           const strongEl = el.querySelector("strong, .qa-list-q");
           const cardH2 = el.closest(".card") ? el.closest(".card").querySelector("h2 span") : null;
@@ -2949,6 +3046,48 @@ function buildWebHtml(d) {
       ).join("");
       document.getElementById("effectsList").innerHTML = appData.part1Explosives.effects.map(e => '<li>' + esc(e) + '</li>').join("");
       document.getElementById("safetyProceduresList").innerHTML = (appData.part1Explosives.safetyProcedures || []).map(s => '<li>' + esc(s) + '</li>').join("");
+
+      const eed = appData.part1Explosives.explosionEffectsDetail;
+      if (eed) {
+        const colorMap = { accent: "var(--accent)", blue: "var(--blue)", red: "var(--red)" };
+        const threeEl = document.getElementById("effView-three");
+        if (threeEl) {
+          threeEl.innerHTML =
+            '<div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">📘 출처: ' + esc(eed.source) + '</div>' +
+            (eed.threeEffects || []).map(ef =>
+              '<div class="law-box" style="border-left-color:' + (colorMap[ef.accent] || "var(--accent)") + '; margin-bottom:10px;">' +
+                '<strong style="font-size:14px;">' + esc(ef.title) + '</strong>' +
+                '<ul class="clean" style="font-size:13px; margin-top:6px;">' + (ef.points || []).map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>' +
+              '</div>'
+            ).join("");
+        }
+        const phaseEl = document.getElementById("effView-phase");
+        if (phaseEl && eed.phaseExplosions && eed.dustExplosion) {
+          phaseEl.innerHTML =
+            '<div class="grid-2" style="margin-bottom:10px;">' +
+              '<div class="law-box" style="border-left-color:var(--blue);">' +
+                '<strong style="font-size:14px;">☁️ 기상폭발 vs 응상폭발</strong>' +
+                '<ul class="clean" style="font-size:13px; margin-top:6px;">' +
+                  '<li>' + esc(eed.phaseExplosions.gasPhase) + '</li>' +
+                  '<li>' + esc(eed.phaseExplosions.condensedPhase) + '</li>' +
+                '</ul>' +
+                '<div class="table-wrap" style="margin-top:8px;"><table class="tb-table"><thead><tr><th class="center" style="width:36%;">비중 구분 (공기=1.0)</th><th class="center">기상폭발성 가스 · 유증기</th></tr></thead><tbody>' +
+                  (eed.phaseExplosions.gasGravityTable || []).map(r => '<tr><td class="tb-head"><strong>' + esc(r.group) + '</strong></td><td>' + esc(r.items) + '</td></tr>').join("") +
+                '</tbody></table></div>' +
+              '</div>' +
+              '<div class="law-box" style="border-left-color:var(--accent);">' +
+                '<strong style="font-size:14px;">🌫️ 분진폭발 (연쇄 3단계 · 3대 연소 원리)</strong>' +
+                '<ul class="clean" style="font-size:13px; margin-top:6px;">' +
+                  '<li><strong>성립 원리:</strong> ' + esc(eed.dustExplosion.mechanism) + '</li>' +
+                  '<li><strong>연쇄 단계:</strong> ' + esc(eed.dustExplosion.chainSteps) + '</li>' +
+                '</ul>' +
+                '<div class="table-wrap" style="margin-top:8px;"><table class="tb-table"><thead><tr><th class="center" style="width:26%;">연소단계</th><th class="center">내용</th></tr></thead><tbody>' +
+                  (eed.dustExplosion.combustionTypes || []).map(r => '<tr><td class="tb-head"><strong>' + esc(r.stage) + '</strong></td><td>' + esc(r.desc) + '</td></tr>').join("") +
+                '</tbody></table></div>' +
+              '</div>' +
+            '</div>';
+        }
+      }
 
       const pyroItems = appData.part1Explosives.pyrotechnicsByItem || [];
       pyroItems.forEach(item => {
