@@ -663,7 +663,31 @@ function buildMarkdown(d) {
   lines.push("");
   lines.push("## 3. 제1과정 ③ 회로 이론 (10점)");
   lines.push("");
-  lines.push("### 3-1. 전기전자 기본 법칙");
+  if (d.part1Circuit.basics) {
+    const cb = d.part1Circuit.basics;
+    lines.push("### 3-1. 전기전자 기초 개념 (구술 15초 컷 · EOD 심화)");
+    lines.push(`- **🗣️ 옴의 법칙 연결 구술 모범 답안:** ${cb.oralScript}`);
+    lines.push("");
+    lines.push("| 항목 | 기호 / 단위 | 감독관용 1문장 구술 답변 | EOD 가산 포인트 |");
+    lines.push("| :--- | :---: | :--- | :--- |");
+    (cb.threeElements || []).forEach(e => lines.push(`| **${e.name}** | \`${e.sym}\` | ${e.oral} | ${e.eod} |`));
+    lines.push("");
+    (cb.followUpBasics || []).forEach(x => lines.push(`- ${x}`));
+    (cb.powerAndAcDc || []).forEach(x => lines.push(`- ${x}`));
+    lines.push("");
+    lines.push("| 구분 | 직렬 연결 | 병렬 연결 |");
+    lines.push("| :---: | :--- | :--- |");
+    (cb.seriesParallel || []).forEach(r => lines.push(`| **${r.item}** | ${r.series} | ${r.parallel} |`));
+    lines.push("");
+    (cb.materialsAndStates || []).forEach(x => lines.push(`- ${x}`));
+    lines.push("");
+    (cb.eodDeepDives || []).forEach(dd => {
+      lines.push(`#### ${dd.title}`);
+      (dd.points || []).forEach(p => lines.push(`- ${p}`));
+      lines.push("");
+    });
+  }
+  lines.push("### 3-2. 전기전자 기본 법칙");
   lines.push("");
   lines.push("| 법칙 | 공식 | 핵심 설명 |");
   lines.push("| :--- | :---: | :--- |");
@@ -671,7 +695,7 @@ function buildMarkdown(d) {
     lines.push(`| **${l.name}** | \`${l.formula}\` | ${l.desc} |`);
   });
   lines.push("");
-  lines.push("### 3-2. 일반 전자 회로 구성요소");
+  lines.push("### 3-3. 일반 전자 회로 구성요소");
   d.part1Circuit.components.forEach(comp => {
     lines.push(`#### ${comp.title}`);
     comp.items.forEach(it => lines.push(`- ${it}`));
@@ -1385,7 +1409,46 @@ function buildPrintHtml(d) {
 
   <section>
     <h2>3. 제1과정 ③ 회로 이론 (10점)</h2>
-    <h3>3-1. 전기전자 기본 법칙</h3>
+    ${
+      d.part1Circuit.basics
+        ? (() => {
+            const cb = d.part1Circuit.basics;
+            return `
+    <h3>3-1. 전기전자 기초 개념 (구술 15초 컷 · EOD 실무 심화)</h3>
+    <div class="box blue" style="font-size:8.2pt;"><strong>🗣️ 구술 모범 답안 (전압·전류·저항 → 옴의 법칙):</strong> ${esc(cb.oralScript)}</div>
+    <table class="tb-table" style="font-size:7.6pt;">
+      <thead><tr><th style="width:15%;">항목</th><th style="width:14%;">기호 / 단위</th><th style="width:36%;">감독관용 1문장 구술 답변</th><th>EOD 가산 포인트</th></tr></thead>
+      <tbody>
+        ${(cb.threeElements || []).map(e => `<tr><td class="tb-head"><strong>${esc(e.name)}</strong></td><td class="center"><span class="formula">${esc(e.sym)}</span></td><td>${esc(e.oral)}</td><td>${esc(e.eod)}</td></tr>`).join("")}
+      </tbody>
+    </table>
+    <div class="grid-2">
+      <div class="box" style="font-size:7.9pt;">
+        <strong>전력 · 직류(DC)/교류(AC) · 꼬리질문 대비</strong>
+        <ul>
+          ${(cb.followUpBasics || []).map(x => `<li>${esc(x)}</li>`).join("")}
+          ${(cb.powerAndAcDc || []).map(x => `<li>${esc(x)}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="box blue" style="font-size:7.9pt;">
+        <strong>도체·부도체·반도체 &amp; 단선·단락·접지 (EOD 3대 용어)</strong>
+        <ul>
+          ${(cb.materialsAndStates || []).map(x => `<li>${esc(x)}</li>`).join("")}
+        </ul>
+        <table class="tb-table" style="font-size:7.2pt; margin-top:4px; margin-bottom:0;">
+          <thead><tr><th style="width:18%;">구분</th><th style="width:41%;">직렬 연결</th><th style="width:41%;">병렬 연결</th></tr></thead>
+          <tbody>
+            ${(cb.seriesParallel || []).map(r => `<tr><td class="center tb-head"><strong>${esc(r.item)}</strong></td><td>${esc(r.series)}</td><td>${esc(r.parallel)}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    ${(cb.eodDeepDives || []).map(dd => `<div class="box" style="font-size:7.9pt;"><strong>💡 ${esc(dd.title)}</strong><ul>${(dd.points || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}
+    `;
+          })()
+        : ""
+    }
+    <h3>3-2. 전기전자 기본 법칙</h3>
     <table>
       <thead>
         <tr><th style="width:18%;">법칙</th><th style="width:22%;">공식</th><th>핵심 구술 설명</th></tr>
@@ -2237,9 +2300,25 @@ function buildWebHtml(d) {
 
     <!-- TAB 3: PART 1 CIRCUIT -->
     <section id="part1-cir" class="tab-panel">
+      <div class="card searchable">
+        <h2>
+          <span>💡 3-1. 전기전자 기초 개념 (구술 15초 컷 · EOD 실무 심화)</span>
+          <span class="badge blue">1단계 완전정복</span>
+        </h2>
+        <div class="sub-tabs" id="cirBasicTabs">
+          <button class="sub-tab active" data-cbview="core" onclick="setCirBasicView('core')">1) 전압·전류·저항 (구술 15초 컷)</button>
+          <button class="sub-tab" data-cbview="concepts" onclick="setCirBasicView('concepts')">2) 전력·DC/AC·직병렬·단선/단락/접지</button>
+          <button class="sub-tab" data-cbview="deep" onclick="setCirBasicView('deep')">3) 💡 EOD 실무 심화 3원리</button>
+          <button class="sub-tab" data-cbview="all" onclick="setCirBasicView('all')">📋 모두 보기</button>
+        </div>
+        <div id="cirBasicView-core"></div>
+        <div id="cirBasicView-concepts" style="display:none;"></div>
+        <div id="cirBasicView-deep" style="display:none;"></div>
+      </div>
+
       <div class="grid-2">
         <div class="card searchable">
-          <h2><span>⚡ 3-1. 전기전자 기본 법칙</span><span class="badge">10점</span></h2>
+          <h2><span>⚡ 3-2. 전기전자 기본 법칙</span><span class="badge">10점</span></h2>
           <div class="table-wrap">
             <table>
               <thead><tr><th>법칙</th><th>공식</th><th>구술 핵심 설명</th></tr></thead>
@@ -2274,7 +2353,7 @@ function buildWebHtml(d) {
         </div>
       </div>
       <div class="card searchable">
-        <h2><span>🔌 3-2. 일반 전자 회로 구성요소</span><span class="badge">스위치 · 정류소자 · 트랜지스터 등</span></h2>
+        <h2><span>🔌 3-3. 일반 전자 회로 구성요소</span><span class="badge">스위치 · 정류소자 · 트랜지스터 등</span></h2>
         <div class="grid-2" id="circuitCompGrid"></div>
       </div>
     </section>
@@ -2725,6 +2804,15 @@ function buildWebHtml(d) {
       });
     }
 
+    function setCirBasicView(view) {
+      document.querySelectorAll("#cirBasicTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.cbview === view));
+      const showAll = view === "all";
+      ["core", "concepts", "deep"].forEach(k => {
+        const el = document.getElementById("cirBasicView-" + k);
+        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
+      });
+    }
+
     function applyTheme() {
       if (uiState.theme === "light") document.body.classList.add("light-mode");
       else document.body.classList.remove("light-mode");
@@ -2759,7 +2847,8 @@ function buildWebHtml(d) {
       "sbgView-ch4_1": "작업지침 전기발파", "sbgView-ch4_2": "작업지침 비전기발파", "sbgView-ch4_3": "작업지침 전자발파",
       "sbgView-ch5": "작업지침 제5장·별표",
       "blastView-drill": "교재 천공", "blastView-charge": "교재 장전", "blastView-guard": "교재 전색·경계",
-      "blastView-wire": "교재 결선·저항", "blastView-check": "교재 발파확인·불발"
+      "blastView-wire": "교재 결선·저항", "blastView-check": "교재 발파확인·불발",
+      "cirBasicView-core": "전압·전류·저항", "cirBasicView-concepts": "전력·DC/AC·단선/단락/접지", "cirBasicView-deep": "EOD 실무 심화"
     };
 
     function makeSearchSnippet(rawText, q) {
@@ -2800,6 +2889,8 @@ function buildWebHtml(d) {
       if (sbg) setSbgView(sbg.id.replace("sbgView-", ""));
       const bl = el.closest("[id^='blastView-']");
       if (bl) setBlastView(bl.id.replace("blastView-", ""));
+      const cb = el.closest("[id^='cirBasicView-']");
+      if (cb) setCirBasicView(cb.id.replace("cirBasicView-", ""));
     }
 
     function collectSearchResults(q) {
@@ -2870,7 +2961,7 @@ function buildWebHtml(d) {
           if (seenKey.has(key)) return;
           seenKey.add(key);
 
-          const subEl = el.closest("[id^='bgView-'], [id^='expView-'], [id^='effView-'], [id^='pyroView-'], [id^='flView-'], [id^='sbgView-'], [id^='blastView-']");
+          const subEl = el.closest("[id^='bgView-'], [id^='expView-'], [id^='effView-'], [id^='pyroView-'], [id^='flView-'], [id^='sbgView-'], [id^='blastView-'], [id^='cirBasicView-']");
           const subLabel = (subEl && SUBTAB_NAME_MAP[subEl.id]) ? " · " + SUBTAB_NAME_MAP[subEl.id] : "";
           const strongEl = el.querySelector("strong, .qa-list-q");
           const cardH2 = el.closest(".card") ? el.closest(".card").querySelector("h2 span") : null;
@@ -3258,6 +3349,39 @@ function buildWebHtml(d) {
       }
 
       // Tab 3: Circuit
+      const cb = appData.part1Circuit.basics;
+      if (cb) {
+        const coreEl = document.getElementById("cirBasicView-core");
+        if (coreEl) {
+          coreEl.innerHTML =
+            '<div class="law-box" style="border-left-color:var(--blue); margin-bottom:10px;"><strong>🗣️ 옴의 법칙 연결 구술 모범 답안 (15초 컷)</strong><div style="font-size:13.5px; font-weight:700; margin-top:4px; line-height:1.55;">' + esc(cb.oralScript) + '</div></div>' +
+            '<div class="table-wrap" style="margin-bottom:10px;"><table class="tb-table"><thead><tr><th class="center" style="width:16%;">항목</th><th class="center" style="width:15%;">기호 / 단위</th><th class="center" style="width:35%;">감독관용 1문장 구술 답변</th><th class="center">EOD 가산 포인트</th></tr></thead><tbody>' +
+              (cb.threeElements || []).map(e => '<tr><td class="tb-head"><strong>' + esc(e.name) + '</strong></td><td class="center"><span class="formula-pill">' + esc(e.sym) + '</span></td><td>' + esc(e.oral) + '</td><td>' + esc(e.eod) + '</td></tr>').join("") +
+            '</tbody></table></div>' +
+            '<div class="law-box"><strong>⚠️ 단골 꼬리질문 대비 (전류/전자 방향 · 전선 저항 3요소)</strong><ul class="clean" style="font-size:13px; margin-top:4px;">' + (cb.followUpBasics || []).map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>';
+        }
+        const conEl = document.getElementById("cirBasicView-concepts");
+        if (conEl) {
+          conEl.innerHTML =
+            '<div class="grid-2" style="margin-bottom:10px;">' +
+              '<div class="law-box" style="border-left-color:var(--blue);"><strong>⚡ 전력(P) · 전력량(W) · 직류(DC)/교류(AC) · 정류</strong><ul class="clean" style="font-size:13px; margin-top:4px;">' + (cb.powerAndAcDc || []).map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+              '<div class="law-box" style="border-left-color:var(--green);"><strong>🛡️ 도체·부도체·반도체 &amp; 단선·단락·접지 (EOD 3대 용어)</strong><ul class="clean" style="font-size:13px; margin-top:4px;">' + (cb.materialsAndStates || []).map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' +
+            '</div>' +
+            '<h3 style="margin-top:4px;">직렬 연결 vs 병렬 연결 비교 (저항 · 건전지)</h3>' +
+            '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:16%;">구분</th><th class="center" style="width:42%;">직렬 연결</th><th class="center" style="width:42%;">병렬 연결</th></tr></thead><tbody>' +
+              (cb.seriesParallel || []).map(r => '<tr><td class="center tb-head"><strong>' + esc(r.item) + '</strong></td><td>' + esc(r.series) + '</td><td>' + esc(r.parallel) + '</td></tr>').join("") +
+            '</tbody></table></div>';
+        }
+        const deepEl = document.getElementById("cirBasicView-deep");
+        if (deepEl) {
+          deepEl.innerHTML = (cb.eodDeepDives || []).map((dd, idx) =>
+            '<div class="law-box" style="border-left-color:' + (idx === 0 ? "var(--red)" : idx === 1 ? "var(--accent)" : "var(--blue)") + '; margin-bottom:10px;">' +
+              '<strong style="font-size:14px;">💡 ' + esc(dd.title) + '</strong>' +
+              '<ul class="clean" style="font-size:13px; margin-top:5px;">' + (dd.points || []).map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>' +
+            '</div>'
+          ).join("");
+        }
+      }
       document.getElementById("circuitLawsBody").innerHTML = appData.part1Circuit.laws.map(l =>
         '<tr><td><strong>' + esc(l.name) + '</strong></td><td><span class="formula-pill">' + esc(l.formula) + '</span></td><td>' + esc(l.desc) + '</td></tr>'
       ).join("");

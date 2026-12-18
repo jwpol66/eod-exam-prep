@@ -115,7 +115,7 @@
     <div class="cover-badge">KNP-SOU · EOD 실기시험 통합 대비 교안</div>
     <h1>경찰특공대 폭발물처리요원(EOD) 실기시험 대비 통합 교안</h1>
     <p class="subtitle">폭발물처리요원 실기시험 채점표 100점 기준 · 제1과정 구술(5분/50점) + 제2과정 실습·구술(10분/50점)</p>
-    <div class="meta-row">버전: v4.1 · 최종 업데이트: 2026-12-17 · 자동 동기화 산출물 (Web / MD / PDF)</div>
+    <div class="meta-row">버전: v4.2 · 최종 업데이트: 2026-12-18 · 자동 동기화 산출물 (Web / MD / PDF)</div>
   </div>
 
   <div class="notice"><strong>안내:</strong> 본 자료는 공개된 대한민국 법령(총포화약법 등), 국가기술자격(화약류관리·전기전자) 기초 이론, 역사적 공개 사건 시사점 및 안전 수칙을 정리한 합법적 학습 자료입니다. 폭발물·기폭약포·기폭 회로의 직접적 제작·조립·결선 지침은 포함하지 않습니다.</div>
@@ -1216,7 +1216,39 @@
 
   <section>
     <h2>3. 제1과정 ③ 회로 이론 (10점)</h2>
-    <h3>3-1. 전기전자 기본 법칙</h3>
+    
+    <h3>3-1. 전기전자 기초 개념 (구술 15초 컷 · EOD 실무 심화)</h3>
+    <div class="box blue" style="font-size:8.2pt;"><strong>🗣️ 구술 모범 답안 (전압·전류·저항 → 옴의 법칙):</strong> 전압은 전류를 밀어주는 전기적 압력(전위차), 전류는 도선을 따라 흐르는 전하의 흐름, 저항은 그 흐름을 방해하는 성질입니다. 이 세 가지의 관계가 바로 옴의 법칙(I = V / R)으로, 전류는 전압에 비례하고 저항에 반비례합니다.</div>
+    <table class="tb-table" style="font-size:7.6pt;">
+      <thead><tr><th style="width:15%;">항목</th><th style="width:14%;">기호 / 단위</th><th style="width:36%;">감독관용 1문장 구술 답변</th><th>EOD 가산 포인트</th></tr></thead>
+      <tbody>
+        <tr><td class="tb-head"><strong>전압 (Voltage)</strong></td><td class="center"><span class="formula">V / 볼트(V)</span></td><td>전류를 흐르게 밀어주는 전기적 압력(전위차)입니다.</td><td>배터리 등 전원이 공급하는 힘 (비유: 수압)</td></tr><tr><td class="tb-head"><strong>전류 (Current)</strong></td><td class="center"><span class="formula">I / 암페어(A)</span></td><td>도선을 따라 단위 시간당 흐르는 전하(전자)의 흐름(양)입니다.</td><td>전기뇌관 기폭의 직접 원인 (도통시험 0.01A/10mA 이하 제한 · 비유: 물의 흐름)</td></tr><tr><td class="tb-head"><strong>저항 (Resistance)</strong></td><td class="center"><span class="formula">R / 옴(Ω)</span></td><td>전류의 흐름을 방해하는 정도입니다.</td><td>뇌관·모선 저항 측정으로 단선·단락 진단 및 소요전압 산출 (비유: 배관 마찰)</td></tr>
+      </tbody>
+    </table>
+    <div class="grid-2">
+      <div class="box" style="font-size:7.9pt;">
+        <strong>전력 · 직류(DC)/교류(AC) · 꼬리질문 대비</strong>
+        <ul>
+          <li>전류의 방향 vs 전자의 이동 방향: 약속된 전류 방향은 (+극 → -극), 실제 전자의 이동 방향은 (-극 → +극)으로 서로 반대!</li><li>전선 저항 결정 3요소 (R = ρ × L / A): 전선 길이(L)와 재질 고유저항(ρ)에 비례, 굵기·단면적(A)에 반비례 → 발파모선이 너무 길거나 가늘면 저항 증가로 불발 원인</li>
+          <li>전력(P, 단위 W): 1초(단위 시간)당 소비·공급되는 전기에너지 → P = V × I = I²R = V² / R</li><li>전력량(W, 단위 J 또는 Wh): 전력이 일정 시간(t) 동안 한 총 일의 양 → W = P × t = V × I × t (→ 줄의 법칙 발열량으로 직결)</li><li>직류(DC, Direct Current): 시간에 따라 전류의 방향과 크기가 일정 (건전지·배터리·대부분의 전자회로)</li><li>교류(AC, Alternating Current): 시간에 따라 전류의 방향과 크기가 주기적으로 변화 (가정용 220V, 60Hz = 1초에 60회 진동)</li><li>정류(Rectification): 교류(AC)를 직류(DC)로 변환하는 과정 → 정류소자(다이오드)의 핵심 역할</li>
+        </ul>
+      </div>
+      <div class="box blue" style="font-size:7.9pt;">
+        <strong>도체·부도체·반도체 &amp; 단선·단락·접지 (EOD 3대 용어)</strong>
+        <ul>
+          <li>도체 / 부도체 / 반도체:<br/>① 도체(구리·Al·철·물 등 전류 잘 흐름 → 누전 주의)<br/>② 부도체·절연체(고무·플라스틱·유리·건조 목재 → 피복·화약류 용기·장약봉 원칙)<br/>③ 반도체(Si·Ge 등 조건에 따라 도체/부도체 전환 → 다이오드·트랜지스터·IC 재료)</li><li>단선 (Open · 개방): 회로가 끊어져 전류가 흐르지 않는 상태 → 저항값 무한대(∞ Ω)</li><li>단락 (Short · 합선): 부하(저항) 없이 전선끼리 직접 연결된 상태 → 저항값 약 0 Ω (전원 연결 시 과전류·화재 위험 / 전원 없는 뇌관 각선은 정전기 오폭 방지용 안전 단락)</li><li>접지 (Ground / Earth): 인체·장비에 축적된 정전기나 누설전류를 대지(땅)로 안전하게 흘려보내(소산) 감전 및 정전기 오폭을 방지하는 조치</li>
+        </ul>
+        <table class="tb-table" style="font-size:7.2pt; margin-top:4px; margin-bottom:0;">
+          <thead><tr><th style="width:18%;">구분</th><th style="width:41%;">직렬 연결</th><th style="width:41%;">병렬 연결</th></tr></thead>
+          <tbody>
+            <tr><td class="center tb-head"><strong>저항 연결</strong></td><td>전류(I) 일정 · 전압(V) 분배 / 합성저항 커짐 (R = R₁ + R₂)</td><td>전압(V) 일정 · 전류(I) 분배 / 합성저항 작아짐 (1/R = 1/R₁ + 1/R₂)</td></tr><tr><td class="center tb-head"><strong>단선 시 특징</strong></td><td>1개만 끊어져도 전체 정지 (단선 확인 용이)</td><td>1개 끊어져도 나머지는 계속 작동 (단순 도통시험으로 단선 확인 어려움)</td></tr><tr><td class="center tb-head"><strong>건전지 연결</strong></td><td>전압이 합쳐져 세짐 (1.5V × 2 = 3V), 수명 그대로</td><td>전압 그대로 (1.5V), 용량(사용 시간·전류 공급능력) 증가</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="box" style="font-size:7.9pt;"><strong>💡 심화 ① 왜 전기뇌관 각선 양단을 꼬아 '단락(Short)'하면 안전할까?</strong><ul><li>전류가 흐르려면 반드시 양단 전압 차이(전위차)가 필요함 (I = (V₁ - V₂) / R)</li><li>각선 양단이 개방되어 있으면 한쪽에 정전기·RF 전압 유도 시 전위차가 생겨 뇌관 다리선으로 전류가 흘러 오폭 위험</li><li>양단을 꼬아 단락하면<br/>① 두 선의 전위가 같아져 전위차 0V가 되고<br/>② 외부 전류가 유입되어도 저항이 있는 다리선(1~2Ω) 대신 저항이 거의 0Ω인 구리선으로 전부 우회(바이패스)되어 안전!</li></ul></div><div class="box" style="font-size:7.9pt;"><strong>💡 심화 ② 도통시험 전류를 왜 하필 0.01A (10mA) 이하로 제한할까? (P = I²R 원리)</strong><ul><li>저항 발열(전력)은 전류의 제곱(I²)에 비례함 (P = I²R)</li><li>전기뇌관 규정 점화전류 1.0A 대비, 도통시험 전류를 1/100인 0.01A(10mA)로 낮추면 발열량은 1/100이 아니라 제곱인 1/10,000(만 분의 일)로 급감!</li><li>따라서 일반 멀티미터(내부 측정전류 수십 mA 가능) 사용 엄금, 반드시 0.01A 이하 전용 안전 도통시험기만 사용</li></ul></div><div class="box" style="font-size:7.9pt;"><strong>💡 심화 ③ 병렬 합성저항 3초 암산법 &amp; 발파모선 저항(R = ρL/A)</strong><ul><li>전류는 저항이 작은 길로 몰림 (100Ω과 10Ω 병렬 시 10Ω 쪽으로 전류 10배 흐름)</li><li>암산법 ① 같은 저항 n개 병렬: R합 = R / n (예: 2Ω 뇌관 4개 병렬 = 0.5Ω)</li><li>암산법 ② 다른 저항 2개 병렬('합분의 곱'): R합 = (R₁×R₂) / (R₁+R₂) (예: 3Ω·6Ω 병렬 = 18/9 = 2Ω · 항상 가장 작은 저항보다 더 작음)</li><li>발파모선 연결: 모선이 너무 길거나(L↑) 가늘거나(A↓) 여러 선을 이으면 저항이 커져 뇌관 도달 전류(I=V/R) 부족으로 불발 발생 → 작업지침 제21조 금지 근거!</li></ul></div>
+    
+    <h3>3-2. 전기전자 기본 법칙</h3>
     <table>
       <thead>
         <tr><th style="width:18%;">법칙</th><th style="width:22%;">공식</th><th>핵심 구술 설명</th></tr>
