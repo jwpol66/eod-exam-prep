@@ -917,7 +917,76 @@
         </div>
       </div>
       <div class="card searchable">
-        <h2><span>🔌 3-3. 일반 전자 회로 구성요소</span><span class="badge">스위치 · 정류소자 · 트랜지스터 등</span></h2>
+        <h2>
+          <span>🧮 3-3. 직렬(전압분배) · 병렬(전류분배) 계산기 &amp; 빈칸 퀴즈</span>
+          <span class="badge blue">공식 · 3저항 자동풀이 · 빈칸 연습</span>
+        </h2>
+        <div class="sub-tabs" id="cirCalcTabs">
+          <button class="sub-tab active" data-ccview="series" onclick="setCirCalcView('series')">① 직렬 · 전압분배 계산기</button>
+          <button class="sub-tab" data-ccview="parallel" onclick="setCirCalcView('parallel')">② 병렬 · 전류분배 계산기</button>
+          <button class="sub-tab" data-ccview="quiz" onclick="setCirCalcView('quiz')">③ 🎯 빈칸 채우기 연습</button>
+        </div>
+
+        <!-- 1) Series Voltage Divider Calculator -->
+        <div id="ccView-series">
+          <div class="law-box" style="border-left-color:var(--blue); font-size:12.5px; margin-bottom:10px;">
+            <strong>📐 직렬 회로 · 전압분배법칙 핵심 공식:</strong>
+            <span class="formula-pill">R총 = R₁ + R₂ + R₃</span>
+            <span class="formula-pill">I총 = I₁ = I₂ = I₃ = V / R총</span>
+            <span class="formula-pill">Vₙ = V × (Rₙ / R총)</span>
+            <span style="color:var(--text-muted);">(전류는 모두 같고, 전압은 각 저항 크기에 비례해 분배됨)</span>
+          </div>
+          <div id="seriesSvgBox" style="margin-bottom:10px;"></div>
+          <div class="grid-4" style="margin-bottom:10px;">
+            <div><label class="field-label">전원 전압 V (V)</label><input type="number" id="serV" value="12" step="any" oninput="calcSeriesDivider()" /></div>
+            <div><label class="field-label">저항 R₁ (Ω)</label><input type="number" id="serR1" value="2" step="any" oninput="calcSeriesDivider()" /></div>
+            <div><label class="field-label">저항 R₂ (Ω)</label><input type="number" id="serR2" value="4" step="any" oninput="calcSeriesDivider()" /></div>
+            <div><label class="field-label">저항 R₃ (Ω · 0/빈칸=2직렬)</label><input type="number" id="serR3" value="6" step="any" oninput="calcSeriesDivider()" /></div>
+          </div>
+          <div id="seriesCalcOut"></div>
+        </div>
+
+        <!-- 2) Parallel Current Divider Calculator -->
+        <div id="ccView-parallel" style="display:none;">
+          <div class="law-box" style="border-left-color:var(--green); font-size:12.5px; margin-bottom:10px;">
+            <strong>📐 병렬 회로 · 전류분배법칙 핵심 공식:</strong>
+            <span class="formula-pill">1/R총 = 1/R₁ + 1/R₂ + 1/R₃</span>
+            <span class="formula-pill">V₁ = V₂ = V₃ = V</span>
+            <span class="formula-pill">Iₙ = V / Rₙ = I총 × (R총 / Rₙ)</span>
+            <span style="color:var(--text-muted);">(전압은 모두 같고, 전류는 저항이 작을수록 더 많이 흐름 · 2병렬 시 I₁ = I총 × R₂/(R₁+R₂))</span>
+          </div>
+          <div id="parallelSvgBox" style="margin-bottom:10px;"></div>
+          <div class="grid-4" style="margin-bottom:10px;">
+            <div><label class="field-label">전원 전압 V (V)</label><input type="number" id="parV" value="12" step="any" oninput="calcParallelDivider()" /></div>
+            <div><label class="field-label">저항 R₁ (Ω)</label><input type="number" id="parR1" value="4" step="any" oninput="calcParallelDivider()" /></div>
+            <div><label class="field-label">저항 R₂ (Ω)</label><input type="number" id="parR2" value="6" step="any" oninput="calcParallelDivider()" /></div>
+            <div><label class="field-label">저항 R₃ (Ω · 0/빈칸=2병렬)</label><input type="number" id="parR3" value="12" step="any" oninput="calcParallelDivider()" /></div>
+          </div>
+          <div id="parallelCalcOut"></div>
+        </div>
+
+        <!-- 3) Fill-in-the-blank Quiz Mode -->
+        <div id="ccView-quiz" style="display:none;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+            <button class="btn btn-primary btn-sm" onclick="newCirQuiz('random')">🎲 랜덤 문제 출제</button>
+            <button class="btn btn-sm" onclick="newCirQuiz('series')">📏 직렬(전압분배) 문제</button>
+            <button class="btn btn-sm" onclick="newCirQuiz('parallel')">🔀 병렬(전류분배) 문제</button>
+            <span class="badge blue" id="cirQuizModeBadge">준비</span>
+          </div>
+          <div id="cirQuizSvgBox" style="margin-bottom:10px;"></div>
+          <div class="law-box" id="cirQuizPromptBox" style="border-left-color:var(--accent); margin-bottom:10px;"></div>
+          <div class="grid-3" id="cirQuizInputs" style="margin-bottom:10px;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+            <button class="btn btn-primary" onclick="gradeCirQuiz()">✅ 채점하기</button>
+            <button class="btn btn-green" onclick="revealCirQuiz()">👀 정답 · 풀이 보기</button>
+            <button class="btn" onclick="newCirQuiz('random')">다음 문제 →</button>
+          </div>
+          <div id="cirQuizFeedback"></div>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <h2><span>🔌 3-4. 일반 전자 회로 구성요소</span><span class="badge">스위치 · 정류소자 · 트랜지스터 등</span></h2>
         <div class="grid-2" id="circuitCompGrid"></div>
       </div>
     </section>
@@ -1375,6 +1444,17 @@
         const el = document.getElementById("cirBasicView-" + k);
         if (el) el.style.display = (showAll || view === k) ? "block" : "none";
       });
+    }
+
+    function setCirCalcView(view) {
+      document.querySelectorAll("#cirCalcTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.ccview === view));
+      ["series", "parallel", "quiz"].forEach(k => {
+        const el = document.getElementById("ccView-" + k);
+        if (el) el.style.display = (view === k) ? "block" : "none";
+      });
+      if (view === "series") calcSeriesDivider();
+      if (view === "parallel") calcParallelDivider();
+      if (view === "quiz" && !currentCirQuiz) newCirQuiz("random");
     }
 
     function applyTheme() {
@@ -1982,6 +2062,251 @@
         return '<tr>' + partCell + '<td><strong>' + esc(it.name) + '</strong></td><td class="center">' + esc(it.time) + '</td><td class="center"><strong>' + it.max + '점</strong></td><td style="font-size:12.5px;">' + esc(it.desc) + '</td></tr>';
       }).join("");
       enhanceExplosiveTerms();
+      calcSeriesDivider();
+      calcParallelDivider();
+      if (!currentCirQuiz) newCirQuiz("random");
+    }
+
+    /* ==================== SERIES & PARALLEL DIVIDER CALCULATOR + QUIZ ==================== */
+    function fmtNum(n) {
+      if (!isFinite(n)) return "-";
+      const r = Math.round(n * 1000) / 1000;
+      return String(r);
+    }
+
+    function renderSeriesCircuitSvg(V, rList) {
+      const boxes = rList.map((r, i) => {
+        const x = 135 + i * 155;
+        return '<rect x="' + x + '" y="22" width="90" height="32" rx="6" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2"/>' +
+          '<text x="' + (x + 45) + '" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">R' + (i + 1) + ' = ' + fmtNum(r) + 'Ω</text>';
+      });
+      const endX = 135 + (rList.length - 1) * 155 + 90;
+      const rightX = endX + 45;
+      let wires = '<path d="M52 38 L135 38" fill="none" stroke="currentColor" stroke-width="2"/>';
+      for (let i = 0; i < rList.length - 1; i++) {
+        const x1 = 135 + i * 155 + 90;
+        const x2 = 135 + (i + 1) * 155;
+        wires += '<line x1="' + x1 + '" y1="38" x2="' + x2 + '" y2="38" stroke="currentColor" stroke-width="2"/>';
+      }
+      wires += '<path d="M' + endX + ' 38 L' + rightX + ' 38 L' + rightX + ' 92 L52 92 L52 72" fill="none" stroke="currentColor" stroke-width="2"/>';
+      return '<svg viewBox="0 0 ' + (rightX + 25) + ' 108" width="100%" style="max-width:620px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">' +
+        wires +
+        '<circle cx="52" cy="55" r="18" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2.2"/>' +
+        '<text x="52" y="59" text-anchor="middle" fill="#f59e0b" font-size="11.5" font-weight="900">' + fmtNum(V) + 'V</text>' +
+        boxes.join("") +
+        '<text x="' + Math.round(rightX / 2) + '" y="84" text-anchor="middle" fill="#94a3b8" font-size="11">직렬 회로 (전류 I 동일 · 전압 V 분배)</text>' +
+      '</svg>';
+    }
+
+    function renderParallelCircuitSvg(V, rList) {
+      const topY = 26;
+      const stepY = 44;
+      const lastY = topY + (rList.length - 1) * stepY;
+      const midY = (topY + lastY) / 2;
+      let branches = "";
+      rList.forEach((r, i) => {
+        const y = topY + i * stepY;
+        branches += '<line x1="140" y1="' + y + '" x2="210" y2="' + y + '" stroke="currentColor" stroke-width="2"/>' +
+          '<rect x="210" y="' + (y - 15) + '" width="120" height="30" rx="6" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-width="2"/>' +
+          '<text x="270" y="' + (y + 4) + '" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">R' + (i + 1) + ' = ' + fmtNum(r) + 'Ω</text>' +
+          '<line x1="330" y1="' + y + '" x2="400" y2="' + y + '" stroke="currentColor" stroke-width="2"/>';
+      });
+      return '<svg viewBox="0 0 470 ' + (lastY + 34) + '" width="100%" style="max-width:520px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">' +
+        '<line x1="60" y1="' + topY + '" x2="140" y2="' + topY + '" stroke="currentColor" stroke-width="2"/>' +
+        '<line x1="140" y1="' + topY + '" x2="140" y2="' + lastY + '" stroke="currentColor" stroke-width="2"/>' +
+        '<line x1="400" y1="' + topY + '" x2="400" y2="' + lastY + '" stroke="currentColor" stroke-width="2"/>' +
+        '<line x1="60" y1="' + lastY + '" x2="400" y2="' + lastY + '" stroke="currentColor" stroke-width="2"/>' +
+        '<line x1="60" y1="' + topY + '" x2="60" y2="' + lastY + '" stroke="currentColor" stroke-width="2"/>' +
+        '<circle cx="60" cy="' + midY + '" r="19" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2.2"/>' +
+        '<text x="60" y="' + (midY + 4) + '" text-anchor="middle" fill="#f59e0b" font-size="11.5" font-weight="900">' + fmtNum(V) + 'V</text>' +
+        branches +
+        '<text x="270" y="' + (lastY + 24) + '" text-anchor="middle" fill="#94a3b8" font-size="11">병렬 회로 (전압 V 동일 · 전류 I 분배)</text>' +
+      '</svg>';
+    }
+
+    function calcSeriesDivider() {
+      const V = parseFloat(document.getElementById("serV").value);
+      const rVals = [
+        parseFloat(document.getElementById("serR1").value),
+        parseFloat(document.getElementById("serR2").value),
+        parseFloat(document.getElementById("serR3").value)
+      ].filter(x => !isNaN(x) && x > 0);
+      const outEl = document.getElementById("seriesCalcOut");
+      const svgEl = document.getElementById("seriesSvgBox");
+      if (isNaN(V) || V <= 0 || rVals.length < 2) {
+        if (svgEl) svgEl.innerHTML = "";
+        if (outEl) outEl.innerHTML = '<div class="law-box" style="border-left-color:var(--red); font-size:13px;">전압 V와 최소 2개 이상의 양수 저항값을 입력해 주세요.</div>';
+        return;
+      }
+      if (svgEl) svgEl.innerHTML = renderSeriesCircuitSvg(V, rVals);
+      const Rtot = rVals.reduce((a, b) => a + b, 0);
+      const Itot = V / Rtot;
+      const vList = rVals.map(r => V * (r / Rtot));
+      outEl.innerHTML =
+        '<div class="grid-3" style="margin-bottom:8px;">' +
+          '<div class="law-box" style="border-left-color:var(--accent);"><strong>① 총 합성저항 (R총)</strong><div style="font-size:18px; font-weight:900; color:var(--accent); margin-top:3px;">' + fmtNum(Rtot) + ' Ω</div><div style="font-size:11.5px; color:var(--text-muted);">' + rVals.map(fmtNum).join(" + ") + ' = ' + fmtNum(Rtot) + '</div></div>' +
+          '<div class="law-box" style="border-left-color:var(--blue);"><strong>② 회로 전체 전류 (I총)</strong><div style="font-size:18px; font-weight:900; color:var(--blue); margin-top:3px;">' + fmtNum(Itot) + ' A</div><div style="font-size:11.5px; color:var(--text-muted);">I = V / R총 = ' + fmtNum(V) + ' / ' + fmtNum(Rtot) + ' (모든 저항 동일)</div></div>' +
+          '<div class="law-box" style="border-left-color:var(--green);"><strong>③ KVL 검산 (전압 합)</strong><div style="font-size:15px; font-weight:800; color:var(--green); margin-top:5px;">' + vList.map(fmtNum).join(" + ") + ' = ' + fmtNum(V) + ' V ✅</div><div style="font-size:11.5px; color:var(--text-muted);">각 저항 분배 전압 합 = 전원 전압</div></div>' +
+        '</div>' +
+        '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center">구분</th><th class="center">저항값</th><th class="center">전압분배법칙 풀이</th><th class="center">분배 전압 (Vₙ)</th><th class="center">흐르는 전류 (Iₙ)</th></tr></thead><tbody>' +
+          rVals.map((r, i) => '<tr><td class="center tb-head"><strong>R' + (i + 1) + '</strong></td><td class="center">' + fmtNum(r) + ' Ω</td><td>' + fmtNum(V) + ' × (' + fmtNum(r) + ' / ' + fmtNum(Rtot) + ')</td><td class="center"><strong style="color:var(--accent);">' + fmtNum(vList[i]) + ' V</strong></td><td class="center">' + fmtNum(Itot) + ' A</td></tr>').join("") +
+        '</tbody></table></div>';
+    }
+
+    function calcParallelDivider() {
+      const V = parseFloat(document.getElementById("parV").value);
+      const rVals = [
+        parseFloat(document.getElementById("parR1").value),
+        parseFloat(document.getElementById("parR2").value),
+        parseFloat(document.getElementById("parR3").value)
+      ].filter(x => !isNaN(x) && x > 0);
+      const outEl = document.getElementById("parallelCalcOut");
+      const svgEl = document.getElementById("parallelSvgBox");
+      if (isNaN(V) || V <= 0 || rVals.length < 2) {
+        if (svgEl) svgEl.innerHTML = "";
+        if (outEl) outEl.innerHTML = '<div class="law-box" style="border-left-color:var(--red); font-size:13px;">전압 V와 최소 2개 이상의 양수 저항값을 입력해 주세요.</div>';
+        return;
+      }
+      if (svgEl) svgEl.innerHTML = renderParallelCircuitSvg(V, rVals);
+      const invSum = rVals.reduce((a, r) => a + 1 / r, 0);
+      const Rtot = 1 / invSum;
+      const iList = rVals.map(r => V / r);
+      const Itot = iList.reduce((a, b) => a + b, 0);
+      outEl.innerHTML =
+        '<div class="grid-3" style="margin-bottom:8px;">' +
+          '<div class="law-box" style="border-left-color:var(--accent);"><strong>① 총 합성저항 (R총)</strong><div style="font-size:18px; font-weight:900; color:var(--accent); margin-top:3px;">' + fmtNum(Rtot) + ' Ω</div><div style="font-size:11.5px; color:var(--text-muted);">1/R총 = ' + rVals.map(r => "1/" + fmtNum(r)).join(" + ") + '</div></div>' +
+          '<div class="law-box" style="border-left-color:var(--blue);"><strong>② 회로 총 전류 (I총)</strong><div style="font-size:18px; font-weight:900; color:var(--blue); margin-top:3px;">' + fmtNum(Itot) + ' A</div><div style="font-size:11.5px; color:var(--text-muted);">I총 = V / R총 = ' + fmtNum(V) + ' / ' + fmtNum(Rtot) + '</div></div>' +
+          '<div class="law-box" style="border-left-color:var(--green);"><strong>③ KCL 검산 (전류 합)</strong><div style="font-size:15px; font-weight:800; color:var(--green); margin-top:5px;">' + iList.map(fmtNum).join(" + ") + ' = ' + fmtNum(Itot) + ' A ✅</div><div style="font-size:11.5px; color:var(--text-muted);">각 가지 전류 합 = 전체 전류</div></div>' +
+        '</div>' +
+        '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center">구분</th><th class="center">저항값</th><th class="center">전류 풀이 (Iₙ = V / Rₙ)</th><th class="center">가지 전류 (Iₙ)</th><th class="center">걸리는 전압 (Vₙ)</th></tr></thead><tbody>' +
+          rVals.map((r, i) => '<tr><td class="center tb-head"><strong>R' + (i + 1) + '</strong></td><td class="center">' + fmtNum(r) + ' Ω</td><td>' + fmtNum(V) + ' / ' + fmtNum(r) + (rVals.length === 2 ? '  (= ' + fmtNum(Itot) + ' × ' + fmtNum(rVals[1 - i]) + '/' + fmtNum(rVals[0] + rVals[1]) + ')' : '') + '</td><td class="center"><strong style="color:var(--green);">' + fmtNum(iList[i]) + ' A</strong></td><td class="center">' + fmtNum(V) + ' V</td></tr>').join("") +
+        '</tbody></table></div>';
+    }
+
+    const CIR_QUIZ_BANK = [
+      // Series (clean integer answers)
+      { type: "series", V: 12, R: [2, 4, 6] },
+      { type: "series", V: 24, R: [2, 4, 6] },
+      { type: "series", V: 18, R: [1, 2, 6] },
+      { type: "series", V: 20, R: [2, 3, 5] },
+      { type: "series", V: 30, R: [3, 5, 7] },
+      { type: "series", V: 10, R: [2, 3, 5] },
+      { type: "series", V: 15, R: [1, 4, 10] },
+      // Parallel (clean integer/half-integer answers)
+      { type: "parallel", V: 12, R: [4, 6, 12] },
+      { type: "parallel", V: 24, R: [6, 8, 24] },
+      { type: "parallel", V: 12, R: [3, 6, 6] },
+      { type: "parallel", V: 18, R: [6, 9, 18] },
+      { type: "parallel", V: 12, R: [6, 6, 6] },
+      { type: "parallel", V: 20, R: [5, 10, 20] },
+      { type: "parallel", V: 12, R: [3, 6] }
+    ];
+    let currentCirQuiz = null;
+
+    function newCirQuiz(mode) {
+      const pool = mode === "series" ? CIR_QUIZ_BANK.filter(p => p.type === "series")
+        : mode === "parallel" ? CIR_QUIZ_BANK.filter(p => p.type === "parallel")
+        : CIR_QUIZ_BANK;
+      let pick = pool[Math.floor(Math.random() * pool.length)];
+      if (currentCirQuiz && pool.length > 1 && pick === currentCirQuiz) {
+        pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+      }
+      currentCirQuiz = pick;
+      const isSer = pick.type === "series";
+      document.getElementById("cirQuizModeBadge").textContent = isSer ? "📏 직렬 · 전압분배 문제" : "🔀 병렬 · 전류분배 문제";
+      document.getElementById("cirQuizSvgBox").innerHTML = isSer ? renderSeriesCircuitSvg(pick.V, pick.R) : renderParallelCircuitSvg(pick.V, pick.R);
+      document.getElementById("cirQuizPromptBox").innerHTML =
+        '<strong>문제:</strong> 전원 전압 <strong>' + pick.V + ' V</strong>에 저항 ' +
+        pick.R.map((r, i) => '<strong>R' + (i + 1) + '=' + r + 'Ω</strong>').join(', ') +
+        ' 이(가) <strong>' + (isSer ? '직렬' : '병렬') + '</strong>로 연결되어 있습니다. 아래 빈칸을 모두 채워 보세요!';
+
+      const fields = isSer
+        ? [
+            { id: "qRtot", label: "총 합성저항 R총 (Ω)" },
+            { id: "qItot", label: "전체 전류 I총 (A)" },
+            ...pick.R.map((_, i) => ({ id: "qSub" + i, label: "R" + (i + 1) + " 분배 전압 V" + (i + 1) + " (V)" }))
+          ]
+        : [
+            { id: "qRtot", label: "총 합성저항 R총 (Ω)" },
+            { id: "qItot", label: "총 전류 I총 (A)" },
+            ...pick.R.map((_, i) => ({ id: "qSub" + i, label: "R" + (i + 1) + " 가지 전류 I" + (i + 1) + " (A)" }))
+          ];
+
+      document.getElementById("cirQuizInputs").innerHTML = fields.map(f =>
+        '<div><label class="field-label">' + f.label + '</label><input type="number" id="' + f.id + '" step="any" placeholder="정답 입력" /></div>'
+      ).join("");
+      document.getElementById("cirQuizFeedback").innerHTML = "";
+    }
+
+    function getCirQuizSolution(q) {
+      if (q.type === "series") {
+        const Rtot = q.R.reduce((a, b) => a + b, 0);
+        const Itot = q.V / Rtot;
+        const subs = q.R.map(r => q.V * (r / Rtot));
+        return { Rtot, Itot, subs };
+      } else {
+        const Rtot = 1 / q.R.reduce((a, r) => a + 1 / r, 0);
+        const subs = q.R.map(r => q.V / r);
+        const Itot = subs.reduce((a, b) => a + b, 0);
+        return { Rtot, Itot, subs };
+      }
+    }
+
+    function gradeCirQuiz() {
+      if (!currentCirQuiz) return;
+      const q = currentCirQuiz;
+      const isSer = q.type === "series";
+      const sol = getCirQuizSolution(q);
+      const checks = [
+        { label: "총저항 R총", user: parseFloat(document.getElementById("qRtot").value), ans: sol.Rtot, unit: "Ω" },
+        { label: isSer ? "전체 전류 I총" : "총 전류 I총", user: parseFloat(document.getElementById("qItot").value), ans: sol.Itot, unit: "A" },
+        ...sol.subs.map((v, i) => ({
+          label: isSer ? ("V" + (i + 1)) : ("I" + (i + 1)),
+          user: parseFloat(document.getElementById("qSub" + i).value),
+          ans: v,
+          unit: isSer ? "V" : "A"
+        }))
+      ];
+      let correct = 0;
+      const rows = checks.map(c => {
+        const ok = !isNaN(c.user) && Math.abs(c.user - c.ans) <= 0.05;
+        if (ok) correct++;
+        return '<li>' + (ok ? '⭕' : '❌') + ' <strong>' + c.label + ':</strong> 내 답 <code>' + (isNaN(c.user) ? '미입력' : fmtNum(c.user)) + '</code> → 정답 <strong style="color:var(--green);">' + fmtNum(c.ans) + ' ' + c.unit + '</strong></li>';
+      }).join("");
+      const allOk = correct === checks.length;
+      document.getElementById("cirQuizFeedback").innerHTML =
+        '<div class="law-box" style="border-left-color:' + (allOk ? "var(--green)" : "var(--accent)") + ';">' +
+          '<strong>' + (allOk ? "🎉 완벽합니다! " : "📝 채점 결과: ") + correct + ' / ' + checks.length + ' 정답</strong>' +
+          '<ul class="clean" style="font-size:13px; margin-top:5px;">' + rows + '</ul>' +
+        '</div>';
+    }
+
+    function revealCirQuiz() {
+      if (!currentCirQuiz) return;
+      const q = currentCirQuiz;
+      const isSer = q.type === "series";
+      const sol = getCirQuizSolution(q);
+      document.getElementById("qRtot").value = fmtNum(sol.Rtot);
+      document.getElementById("qItot").value = fmtNum(sol.Itot);
+      sol.subs.forEach((v, i) => {
+        const el = document.getElementById("qSub" + i);
+        if (el) el.value = fmtNum(v);
+      });
+      const steps = isSer
+        ? [
+            "① 총 합성저항: R총 = " + q.R.join(" + ") + " = " + fmtNum(sol.Rtot) + " Ω",
+            "② 전체 전류(직렬 동일): I총 = V / R총 = " + q.V + " / " + fmtNum(sol.Rtot) + " = " + fmtNum(sol.Itot) + " A",
+            ...q.R.map((r, i) => "③ V" + (i + 1) + " = " + q.V + " × (" + r + " / " + fmtNum(sol.Rtot) + ") = " + fmtNum(sol.subs[i]) + " V")
+          ]
+        : [
+            "① 총 합성저항: 1/R총 = " + q.R.map(r => "1/" + r).join(" + ") + " → R총 = " + fmtNum(sol.Rtot) + " Ω",
+            "② 각 가지 전류(병렬 전압 " + q.V + "V 동일): " + q.R.map((r, i) => "I" + (i + 1) + " = " + q.V + "/" + r + " = " + fmtNum(sol.subs[i]) + "A").join(" · "),
+            "③ 총 전류: I총 = " + sol.subs.map(fmtNum).join(" + ") + " = " + fmtNum(sol.Itot) + " A"
+          ];
+      document.getElementById("cirQuizFeedback").innerHTML =
+        '<div class="law-box" style="border-left-color:var(--blue);"><strong>👀 정답 및 단계별 풀이</strong><ul class="clean" style="font-size:13px; margin-top:5px;">' +
+          steps.map(s => '<li>' + esc(s) + '</li>').join("") +
+        '</ul></div>';
     }
 
     /* ==================== CHECKLIST ==================== */
