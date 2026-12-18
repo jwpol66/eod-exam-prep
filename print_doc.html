@@ -115,7 +115,7 @@
     <div class="cover-badge">KNP-SOU · EOD 실기시험 통합 대비 교안</div>
     <h1>경찰특공대 폭발물처리요원(EOD) 실기시험 대비 통합 교안</h1>
     <p class="subtitle">폭발물처리요원 실기시험 채점표 100점 기준 · 제1과정 구술(5분/50점) + 제2과정 실습·구술(10분/50점)</p>
-    <div class="meta-row">버전: v4.4 · 최종 업데이트: 2026-12-19 · 자동 동기화 산출물 (Web / MD / PDF)</div>
+    <div class="meta-row">버전: v4.5 · 최종 업데이트: 2026-12-19 · 자동 동기화 산출물 (Web / MD / PDF)</div>
   </div>
 
   <div class="notice"><strong>안내:</strong> 본 자료는 공개된 대한민국 법령(총포화약법 등), 국가기술자격(화약류관리·전기전자) 기초 이론, 역사적 공개 사건 시사점 및 안전 수칙을 정리한 합법적 학습 자료입니다. 폭발물·기폭약포·기폭 회로의 직접적 제작·조립·결선 지침은 포함하지 않습니다.</div>
@@ -1300,29 +1300,181 @@
       </tbody>
     </table>
 
-    <h3>3-2. 일반 전자 회로 구성요소</h3>
-    <div class="grid-2">
-      
-        <div class="box blue">
-          <strong>1. 전자 스위치 및 센서류</strong>
-          <ul><li>접점 구분: NO(Normally Open, 평상시 열림·동작 시 닫힘) / NC(Normally Closed, 평상시 닫힘·동작 시 열림)</li><li>기계식: 푸시버튼, 토글, 슬라이드, 마이크로 스위치(미세 힘·변위로 정밀 접점 전환)</li><li>물리량 감지: 리드 스위치(자석 접근 시 접점 동작), 틸트(기울기) 스위치, 진동 센서, 광센서(CdS·포토트랜지스터), 온도 센서(서미스터)</li></ul>
-        </div>
-      
-        <div class="box blue">
-          <strong>2. 정류소자 (다이오드, Diode)</strong>
-          <ul><li>PN 접합 원리: 순방향 바이어스(애노드+, 캐소드-)에서 도통, 역방향에서 차단</li><li>주요 기능: 교류(AC) → 직류(DC) 변환(정류 작용), 역전압·역전류로부터 회로 보호</li><li>응용 소자: 브리지 다이오드(전파 정류), 제너 다이오드(역방향 항복전압 이용 정전압 유지), LED(발광 다이오드)</li></ul>
-        </div>
-      
-        <div class="box blue">
-          <strong>3. 트랜지스터 (Transistor, BJT / FET)</strong>
-          <ul><li>구조 (BJT): NPN형 / PNP형, 3단자 — 베이스(B), 컬렉터(C), 이미터(E)</li><li>스위칭 작용: 차단(Cut-off, OFF)과 포화(Saturation, ON) 상태를 이용해 미세 입력 신호로 부하 전류를 ON/OFF 제어</li><li>증폭 작용: 작은 베이스 전류 변화로 큰 컬렉터 전류를 비례 제어</li></ul>
-        </div>
-      
-        <div class="box blue">
-          <strong>4. 릴레이(Relay) · 커패시터(Capacitor) · 저항</strong>
-          <ul><li>릴레이: 전자석 코일에 소전류를 인가해 기계적 접점을 개폐하는 전자기 스위치(제어 회로와 주 부하 회로 절연)</li><li>커패시터(축전기): 전하 충·방전 소자. DC 차단·AC 통과, RC 시정수(τ = R·C)를 통한 지연·필터·전압 평활 기능</li><li>저항(Resistor): 전류 제한 및 전압 분배 (4색띠: 흑0 갈1 적2 등3 황4 녹5 청6 자7 회8 백9)</li></ul>
-        </div>
-      
+    <h3>3-3. 일반 전자 회로 구성요소 (스위치 · 정류소자 · 트랜지스터 등)</h3>
+    
+    <div class="box blue" style="font-size:8pt;"><strong>🗣️ 구성요소 전체 요약:</strong> 전자 회로는 전류·전압을 다듬는 수동소자(저항·콘덴서·코일), 일방통행·증폭·스위칭을 담당하는 반도체 소자(다이오드·트랜지스터·SCR), 그리고 물리적·전기적 개폐를 담당하는 릴레이·스위치·센서로 구성됩니다.</div>
+    <h4 style="margin:6px 0 3px; font-size:9pt;">1) 수동소자 3대장 (저항 · 콘덴서 · 코일) 및 4색띠 판독</h4>
+    <table class="tb-table" style="font-size:7.5pt;">
+      <thead><tr><th style="width:16%;">소자</th><th style="width:12%;">기호 / 단위</th><th style="width:27%;">구술 1문장 정의</th><th style="width:15%;">DC / AC 특성</th><th>극성 · 실물 구분 &amp; EOD 포인트</th></tr></thead>
+      <tbody>
+        <tr><td class="tb-head"><strong>저항 (Resistor)</strong></td><td class="center"><span class="formula">R / Ω (옴)</span></td><td>전류의 흐름을 방해해 전류 크기를 제한하고, 직렬 연결로 전압을 분배하는 가장 기본적인 수동소자입니다.</td><td>DC·AC 모두 동일하게 전류 방해 (주파수 무관)</td><td>극성 없음 · 4색띠(검갈빨주노초파보회흰)로 저항값 판독 · 가변저항(볼륨)은 회전/슬라이드로 저항값 연속 조절 [EOD] LED 과전류 보호저항, 전압 분배, RC 시정수 회로 구성</td></tr><tr><td class="tb-head"><strong>콘덴서 / 커패시터 (Capacitor)</strong></td><td class="center"><span class="formula">C / F (패럿, μF·pF)</span></td><td>두 극판 사이에 전하(전기에너지)를 일시 저장했다가 방전하는 축전 소자입니다.</td><td>DC 차단 · AC 통과 (직류는 충전 완료 후 흐름 정지)</td><td>전해 콘덴서는 극성 있음(긴 다리 +, 짧은 다리·몸체 흰/회색 띠 −), 세라믹·필름은 극성 없음 · RC 시정수(τ = R × C)로 지연·평활·노이즈 필터 수행 [EOD] 전원 제거 후에도 잔류 전하가 남아 순간 방전될 수 있으므로 방전·절연 확인 필수!</td></tr><tr><td class="tb-head"><strong>코일 / 인덕터 (Inductor)</strong></td><td class="center"><span class="formula">L / H (헨리, mH)</span></td><td>도선을 감아 전류가 흐를 때 자기장을 형성하고, 전류의 급격한 변화를 방해(역기전력)하는 소자입니다.</td><td>DC 통과 · AC 방해 (주파수가 높을수록 방해 증가)</td><td>극성 없음 · 전자석·릴레이 구동 코일·변압기(트랜스)·RF 필터의 핵심 소자 [EOD] 코일 전원 차단 시 높은 역기전력(스파이크 전압)이 발생하므로 보호용 플라이백 다이오드를 병렬 연결</td></tr>
+      </tbody>
+    </table>
+    <div class="box" style="font-size:7.6pt; margin-bottom:6px;">
+      <strong>🎨 4색띠 저항 판독:</strong> 암기 구호: 검(0) · 갈(1) · 빨(2) · 주(3) · 노(4) · 초(5) · 파(6) · 보(7) · 회(8) · 흰(9)  /  오차띠: 금(±5%) · 은(±10%)  ※ 4색띠 공식 = (1번 숫자)(2번 숫자) × 10^(3번 숫자) Ω
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:3px; margin-top:5px;">
+    <span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#111827; color:#ffffff; border:1px solid #475569;">0 검</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#78350f; color:#ffffff; border:1px solid #92400e;">1 갈</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#dc2626; color:#ffffff; border:1px solid #ef4444;">2 빨</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#f97316; color:#ffffff; border:1px solid #fb923c;">3 주</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#facc15; color:#111827; border:1px solid #ca8a04;">4 노</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#16a34a; color:#ffffff; border:1px solid #22c55e;">5 초</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#2563eb; color:#ffffff; border:1px solid #3b82f6;">6 파</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#7c3aed; color:#ffffff; border:1px solid #8b5cf6;">7 보</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#64748b; color:#ffffff; border:1px solid #94a3b8;">8 회</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#f8fafc; color:#111827; border:1px solid #94a3b8;">9 흰</span>
+    <span style="font-size:7.4pt; opacity:0.6; margin:0 2px;">|</span>
+    <span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#d97706; color:#ffffff; border:1px solid #f59e0b;">금 ±5%</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#cbd5e1; color:#111827; border:1px solid #94a3b8;">은 ±10%</span>
+  </div>
+    </div>
+
+    <h4 style="margin:6px 0 3px; font-size:9pt;">2) 반도체 · 정류소자 · 트랜지스터 · SCR</h4>
+    <div class="box blue" style="border-left-color:#0369a1; margin-bottom:7px;">
+    <strong>📐 핵심 반도체 · 정류소자 5종 회로 기호 한눈에 보기</strong>
+    <div style="overflow-x:auto; margin-top:6px;">
+      <svg viewBox="0 0 760 132" width="100%" style="max-width:760px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+        <!-- 1. Diode -->
+        <rect x="4" y="4" width="144" height="124" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="76" y="22" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800">① 다이오드 (정류)</text>
+        <line x1="20" y1="64" x2="54" y2="64" stroke="#1e293b" stroke-width="2.2"/>
+        <polygon points="54,48 54,80 86,64" fill="rgba(56,189,248,0.28)" stroke="#0369a1" stroke-width="2"/>
+        <line x1="86" y1="47" x2="86" y2="81" stroke="#1e293b" stroke-width="3"/>
+        <line x1="86" y1="64" x2="132" y2="64" stroke="#1e293b" stroke-width="2.2"/>
+        <text x="29" y="55" text-anchor="middle" fill="#b91c1c" font-size="10" font-weight="800">A(+)</text>
+        <text x="118" y="55" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="800">K(−)</text>
+        <text x="76" y="102" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">은·흰띠 쪽이 K(−)</text>
+        <text x="76" y="116" text-anchor="middle" fill="#475569" font-size="9">A(+) → K(−) 일방통행</text>
+
+        <!-- 2. LED -->
+        <rect x="156" y="4" width="144" height="124" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="228" y="22" text-anchor="middle" fill="#15803d" font-size="11" font-weight="800">② LED (발광)</text>
+        <line x1="172" y1="68" x2="206" y2="68" stroke="#1e293b" stroke-width="2.2"/>
+        <polygon points="206,53 206,83 236,68" fill="rgba(34,197,94,0.28)" stroke="#15803d" stroke-width="2"/>
+        <line x1="236" y1="52" x2="236" y2="84" stroke="#1e293b" stroke-width="3"/>
+        <line x1="236" y1="68" x2="284" y2="68" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="224" y1="48" x2="238" y2="35" stroke="#b45309" stroke-width="1.8"/>
+        <polygon points="239,34 231,36 237,42" fill="#b45309"/>
+        <line x1="236" y1="52" x2="250" y2="39" stroke="#b45309" stroke-width="1.8"/>
+        <polygon points="251,38 243,40 249,46" fill="#b45309"/>
+        <text x="184" y="58" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="800">긴(+)</text>
+        <text x="270" y="58" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="800">짧(−)</text>
+        <text x="228" y="102" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">평면 깎인 쪽 K(−)</text>
+        <text x="228" y="116" text-anchor="middle" fill="#475569" font-size="9">보호저항 직렬 필수</text>
+
+        <!-- 3. Zener -->
+        <rect x="308" y="4" width="144" height="124" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="380" y="22" text-anchor="middle" fill="#b45309" font-size="11" font-weight="800">③ 제너 다이오드</text>
+        <line x1="324" y1="64" x2="358" y2="64" stroke="#1e293b" stroke-width="2.2"/>
+        <polygon points="358,48 358,80 390,64" fill="rgba(245,158,11,0.26)" stroke="#b45309" stroke-width="2"/>
+        <polyline points="383,48 390,48 390,80 397,80" fill="none" stroke="#1e293b" stroke-width="2.8"/>
+        <line x1="390" y1="64" x2="436" y2="64" stroke="#1e293b" stroke-width="2.2"/>
+        <text x="334" y="55" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">A</text>
+        <text x="424" y="55" text-anchor="middle" fill="#b45309" font-size="10" font-weight="800">K(Z)</text>
+        <text x="380" y="102" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">역방향 연결 사용</text>
+        <text x="380" y="116" text-anchor="middle" fill="#475569" font-size="9">정전압 유지·과전압 보호</text>
+
+        <!-- 4. Transistor NPN -->
+        <rect x="460" y="4" width="144" height="124" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="532" y="22" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800">④ 트랜지스터 (NPN)</text>
+        <circle cx="534" cy="64" r="26" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
+        <line x1="484" y1="64" x2="520" y2="64" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="520" y1="47" x2="520" y2="81" stroke="#1e293b" stroke-width="3.2"/>
+        <line x1="520" y1="56" x2="548" y2="41" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="548" y1="41" x2="548" y2="30" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="520" y1="72" x2="548" y2="87" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="548" y1="87" x2="548" y2="96" stroke="#1e293b" stroke-width="2.2"/>
+        <polygon points="547,86 537,86 542,78" fill="#b91c1c"/>
+        <text x="478" y="60" text-anchor="middle" fill="#b45309" font-size="10" font-weight="800">B</text>
+        <text x="562" y="40" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="800">C</text>
+        <text x="562" y="92" text-anchor="middle" fill="#b91c1c" font-size="10" font-weight="800">E</text>
+        <text x="532" y="106" text-anchor="middle" fill="#1e293b" font-size="9.3" font-weight="700">나감=NPN · 들어옴=PNP</text>
+        <text x="532" y="119" text-anchor="middle" fill="#475569" font-size="9">증폭 + 전자 스위칭</text>
+
+        <!-- 5. SCR -->
+        <rect x="612" y="4" width="144" height="124" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="684" y="22" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="800">⑤ SCR (사이리스터)</text>
+        <line x1="628" y1="60" x2="662" y2="60" stroke="#1e293b" stroke-width="2.2"/>
+        <polygon points="662,45 662,75 694,60" fill="rgba(239,68,68,0.22)" stroke="#b91c1c" stroke-width="2"/>
+        <line x1="694" y1="45" x2="694" y2="75" stroke="#1e293b" stroke-width="3"/>
+        <line x1="694" y1="60" x2="740" y2="60" stroke="#1e293b" stroke-width="2.2"/>
+        <polyline points="694,70 676,88 660,88" fill="none" stroke="#b45309" stroke-width="2.2"/>
+        <text x="637" y="51" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="800">A(+)</text>
+        <text x="728" y="51" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="800">K(−)</text>
+        <text x="649" y="91" text-anchor="middle" fill="#b45309" font-size="10" font-weight="800">G</text>
+        <text x="684" y="106" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">G 순간 트리거 → ON</text>
+        <text x="684" y="119" text-anchor="middle" fill="#475569" font-size="9">전원 차단 전까지 자기유지</text>
+      </svg>
+    </div>
+  </div>
+    <table class="tb-table" style="font-size:7.4pt;">
+      <thead><tr><th style="width:16%;">소자</th><th style="width:15%;">단자 / 극성</th><th style="width:27%;">구술 1문장 정의</th><th style="width:20%;">주요 역할</th><th>실물 구분 · 구술 포인트</th></tr></thead>
+      <tbody>
+        <tr><td class="tb-head"><strong>다이오드 (Diode · 정류소자)</strong></td><td>2단자 · 애노드(A, +) / 캐소드(K, −)</td><td>PN 접합을 이용해 순방향(애노드+ → 캐소드−)으로만 전류를 흐르게 하고 역방향은 차단하는 전기적 일방통행(체크밸브) 소자입니다.</td><td>① 정류 작용(AC→DC 변환, 브리지 다이오드 4개로 전파정류)<br/>② 역전류·역전압 및 코일 역기전력(플라이백) 보호<br/>③ 신호 검파</td><td>몸체 끝 은색·흰색 띠 쪽이 캐소드(−) · 멀티미터 다이오드 모드: 순방향 0.6–0.7V(실리콘) 도통, 역방향 OL(차단)이면 정상</td></tr><tr><td class="tb-head"><strong>LED (발광 다이오드)</strong></td><td>2단자 · 긴 다리(+) / 짧은 다리·평면(−)</td><td>순방향 전류가 흐를 때 빛을 방출하는 다이오드로, 동작 상태 표시등으로 널리 쓰입니다.</td><td>전원·신호 인가 여부 육안 표시 (역방향 연결 시 불이 켜지지 않음)</td><td>긴 다리가 애노드(+), 짧은 다리 및 둥근 테두리의 평평하게 깎인 면 쪽이 캐소드(−) ※ 과전류 소손 방지를 위해 보호저항 직렬 연결 필수</td></tr><tr><td class="tb-head"><strong>제너 다이오드 (Zener Diode)</strong></td><td>2단자 · 역방향 동작 특화</td><td>일반 다이오드와 달리 역방향으로 연결하여, 일정 항복전압(제너 전압) 이상에서 일정한 전압을 유지하는 정전압 소자입니다.</td><td>전원 회로의 정전압 유지(레귤레이션) 및 과전압(서지)으로부터 민감한 반도체 보호</td><td>회로도 기호의 캐소드 막대가 'Z' 모양으로 꺾여 있음 · 역방향으로 연결해 사용하는 것이 정상</td></tr><tr><td class="tb-head"><strong>트랜지스터 (BJT · NPN / PNP)</strong></td><td>3단자 · 베이스(B) / 컬렉터(C) / 이미터(E)</td><td>베이스(B)의 작은 신호 전류로 컬렉터(C)–이미터(E) 사이의 큰 전류를 제어하여 '증폭'과 '전자 스위칭(ON/OFF)'을 수행하는 핵심 반도체입니다.</td><td>① 증폭 작용(미세 신호 확대)<br/>② 전자 스위칭 작용(차단 Cut-off = OFF / 포화 Saturation = ON, 기계 접점 없이 고속 개폐)</td><td>기호 화살표(이미터 E)가 밖으로 나가면 NPN(Not Pointing iN), 안으로 들어오면 PNP ※ 참고: FET(전계효과 트랜지스터)는 게이트(G) '전압'으로 드레인(D)–소스(S) 제어</td></tr><tr><td class="tb-head"><strong>SCR (사이리스터 · 실리콘 제어 정류기)</strong></td><td>3단자 · 애노드(A) / 캐소드(K) / 게이트(G)</td><td>게이트(G)에 순간 트리거 신호만 들어가면 도통(ON)되고, 게이트 신호를 떼어도 전원이 끊길 때까지 ON 상태를 스스로 유지(자기유지·래칭)하는 반도체 스위치입니다.</td><td>단발성 트리거 신호에 의한 지속 도통(래칭 스위치), 대전류 위상·전력 제어</td><td>[EOD 핵심] 일반 트랜지스터와 달리 한 번 도통(ON)되면 게이트(G) 신호를 제거해도 꺼지지 않으며, 주 전류(A–K)를 차단해야만 복귀(OFF)되는 특성을 반드시 구분해야 함</td></tr>
+      </tbody>
+    </table>
+
+    <h4 style="margin:6px 0 3px; font-size:9pt;">3) 릴레이(COM / NO / NC) · 각종 스위치 · 전자 센서 · 타이머 IC</h4>
+    <div class="box" style="border-left-color:#b45309; margin-bottom:7px;">
+    <strong>📐 릴레이 (Relay · 전자계전기) 절연 제어 및 COM / NO / NC 접점 구조</strong>
+    <div style="overflow-x:auto; margin-top:6px;">
+      <svg viewBox="0 0 740 154" width="100%" style="max-width:740px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left Control Side -->
+        <rect x="8" y="12" width="246" height="130" rx="8" fill="#f8fafc" stroke="#0369a1" stroke-width="1.4"/>
+        <text x="131" y="30" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="800">① 제어 회로 (소전류 입력)</text>
+        <line x1="34" y1="62" x2="144" y2="62" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="34" y1="106" x2="144" y2="106" stroke="#1e293b" stroke-width="2.2"/>
+        <circle cx="34" cy="62" r="4.5" fill="#b91c1c"/>
+        <circle cx="34" cy="106" r="4.5" fill="#0369a1"/>
+        <text x="22" y="66" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="900">+</text>
+        <text x="22" y="110" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="900">−</text>
+        <rect x="144" y="48" width="62" height="72" rx="6" fill="rgba(56,189,248,0.18)" stroke="#0369a1" stroke-width="2"/>
+        <line x1="144" y1="64" x2="206" y2="64" stroke="#0369a1" stroke-width="1.4"/>
+        <line x1="144" y1="78" x2="206" y2="78" stroke="#0369a1" stroke-width="1.4"/>
+        <line x1="144" y1="92" x2="206" y2="92" stroke="#0369a1" stroke-width="1.4"/>
+        <line x1="144" y1="106" x2="206" y2="106" stroke="#0369a1" stroke-width="1.4"/>
+        <text x="175" y="132" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="700">전자석 코일 (Coil)</text>
+        <text x="86" y="88" text-anchor="middle" fill="#475569" font-size="10">작은 전류 인가</text>
+
+        <!-- Isolation Barrier -->
+        <line x1="296" y1="14" x2="296" y2="142" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <text x="296" y="28" text-anchor="middle" fill="#b45309" font-size="10" font-weight="800">전기적 절연</text>
+        <line x1="214" y1="84" x2="364" y2="84" stroke="#b45309" stroke-width="2" stroke-dasharray="4,3"/>
+        <polygon points="366,84 356,79 356,89" fill="#b45309"/>
+        <text x="296" y="75" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="700">자기력 구동 ▶</text>
+
+        <!-- Right Load Side -->
+        <rect x="336" y="12" width="396" height="130" rx="8" fill="#f8fafc" stroke="#15803d" stroke-width="1.4"/>
+        <text x="534" y="30" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="800">② 부하 회로 (대전류 · 기계식 접점 COM / NO / NC)</text>
+
+        <!-- COM terminal -->
+        <line x1="354" y1="86" x2="416" y2="86" stroke="#1e293b" stroke-width="2.4"/>
+        <circle cx="416" cy="86" r="5" fill="#b45309" stroke="#1e293b" stroke-width="1.5"/>
+        <text x="386" y="106" text-anchor="middle" fill="#b45309" font-size="11" font-weight="800">COM (공통)</text>
+
+        <!-- NC terminal (normally closed - resting state) -->
+        <circle cx="534" cy="56" r="5" fill="#15803d" stroke="#1e293b" stroke-width="1.5"/>
+        <line x1="539" y1="56" x2="574" y2="56" stroke="#15803d" stroke-width="2.4"/>
+        <text x="582" y="60" fill="#15803d" font-size="11" font-weight="800">NC (평상시 닫힘 · ON)</text>
+
+        <!-- NO terminal (normally open) -->
+        <circle cx="534" cy="116" r="5" fill="#0369a1" stroke="#1e293b" stroke-width="1.5"/>
+        <line x1="539" y1="116" x2="574" y2="116" stroke="#0369a1" stroke-width="2.4"/>
+        <text x="582" y="120" fill="#0369a1" font-size="11" font-weight="800">NO (동작 시 닫힘 · OFF→ON)</text>
+
+        <!-- Switch Armature Blade: resting on NC + dashed arrow to NO -->
+        <line x1="420" y1="85" x2="529" y2="57" stroke="#15803d" stroke-width="3.2"/>
+        <line x1="420" y1="87" x2="527" y2="114" stroke="#0369a1" stroke-width="2" stroke-dasharray="4,3"/>
+        <path d="M500 72 Q508 86 500 100" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <polygon points="498,103 496,94 504,97" fill="#b91c1c"/>
+        <text x="480" y="90" text-anchor="end" fill="#b91c1c" font-size="9.5" font-weight="800">여자 시 전환</text>
+      </svg>
+    </div>
+    <div style="margin-top:5px; font-size:8pt; line-height:1.5;"><strong>🗣️ 구술 1문장:</strong> 릴레이는 코일에 작은 제어 전류를 흘려 전자석을 만들고, 그 자기력으로 절연된 기계식 접점(<strong>COM–NO/NC</strong>)을 전환하여 소전류로 대전류 부하 회로를 안전하게 제어하는 전자기 스위치입니다.</div>
+  </div>
+    <div class="box blue" style="font-size:7.6pt; margin-bottom:6px;">
+      <strong>⚡ 접점 기본 용어 (COM / NO / NC):</strong>
+      <ul><li><strong>COM (Common · 공통단자):</strong> 릴레이나 전환 스위치(c접점)에서 NO와 NC 사이를 오가는 움직이는 기준 단자입니다.</li><li><strong>NO (Normally Open · 상시개방 · a접점):</strong> 평상시에는 열려(OFF·차단) 있다가, 스위치가 눌리거나 릴레이 코일이 여자(동작)되면 닫혀서(ON·도통) 전류가 흐릅니다.</li><li><strong>NC (Normally Closed · 상시폐쇄 · b접점):</strong> 평상시에는 닫혀(ON·도통) 있다가, 스위치가 눌리거나 릴레이 코일이 여자(동작)되면 열려서(OFF·차단) 전류가 끊어집니다.</li></ul>
+    </div>
+    <table class="tb-table" style="font-size:7.5pt;">
+      <thead><tr><th style="width:19%;">구분</th><th style="width:25%;">주요 소자 종류</th><th>작동 원리 및 핵심 특성</th></tr></thead>
+      <tbody>
+        <tr><td class="tb-head"><strong>기계식 수동 스위치</strong></td><td><strong>토글(Toggle) · 슬라이드(Slide) · 푸시버튼(Push) · 로터리</strong></td><td>사람의 물리적 조작으로 내부 금속 접점을 직접 붙이거나 떼어 회로를 개폐 (토글·슬라이드는 상태 유지, 푸시버튼은 누르는 동안만 전환)</td></tr><tr><td class="tb-head"><strong>정밀·환경 반응 기계식 스위치</strong></td><td><strong>마이크로 스위치 · 리드(Reed) 스위치 · 기울기(틸트) · 진동 스위치</strong></td><td>① 마이크로 스위치: 미세한 압력·변위·레버 해제로 정밀하게 NO/NC 전환<br/>② 리드 스위치: 유리관 속 자성 금속판이 자석(자기장) 접근 시 접촉<br/>③ 기울기/진동 스위치: 내부 금속구·접점이 기울어지거나 흔들릴 때 접촉</td></tr><tr><td class="tb-head"><strong>광·온도 수동 센서</strong></td><td><strong>CdS 광센서(조도센서) · 서미스터(온도센서)</strong></td><td>① CdS 광센서: 빛이 밝아질수록 저항값이 급격히 작아지고, 어두울수록 저항값이 커짐<br/>② 서미스터: 온도 변화에 따라 저항 변화 (NTC는 온도↑ 저항↓, PTC는 온도↑ 저항↑)</td></tr><tr><td class="tb-head"><strong>능동 센서 · 타이머 IC</strong></td><td><strong>적외선(IR) · 초음파 · 포토트랜지스터 · 타이머 IC (NE555)</strong></td><td>① 적외선·초음파·포토트랜지스터: 비접촉으로 물체 거리·움직임·광신호 변화를 전기 신호로 변환<br/>② 타이머 IC(NE555): 외부 저항(R)과 콘덴서(C)의 시정수(τ = RC)를 이용해 일정 시간 지연(단안정) 또는 주기적 펄스(비안정) 생성</td></tr>
+      </tbody>
+    </table>
+    <div class="box" style="font-size:7.6pt;">
+      <strong>💡 EOD 현장 실물 · X-ray 식별 포인트</strong>
+      <ul><li>실물·X-ray 식별 포인트: 콘덴서(원통형 캔·잔류 전하 주의), 릴레이(사각 박스 내부 코일+접점), 리드 스위치(얇은 유리관·자석 반응), CdS(표면 지그재그 수광면·빛 반응) 등 소자 외형과 반응 물리량을 구분할 수 있어야 합니다.</li><li>접점 상태 오판 주의: NC(상시폐쇄) 회로는 평상시 도통 상태가 정상이며, 외부 자극 해제·차단 시 상태가 반전될 수 있으므로 육안·계측 전 임의 접촉이나 물리적 변형을 절대 금지합니다.</li><li>반도체 극성·특성 숙지: 다이오드는 띠 방향(캐소드 −), 전해 콘덴서는 흰띠(−), 트랜지스터는 화살표 방향(NPN 나감 / PNP 들어옴), SCR은 래칭(자기유지) 특성을 1문장으로 즉시 구술할 수 있어야 합니다.</li></ul>
     </div>
   </section>
 

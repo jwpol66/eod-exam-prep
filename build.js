@@ -340,6 +340,190 @@ function getPyroDiagramMap(isPdf) {
   };
 }
 
+function renderResistorColorLegendHtml(isPdf) {
+  const bands = [
+    { n: "0", k: "검", bg: "#111827", fg: "#ffffff", bd: "#475569" },
+    { n: "1", k: "갈", bg: "#78350f", fg: "#ffffff", bd: "#92400e" },
+    { n: "2", k: "빨", bg: "#dc2626", fg: "#ffffff", bd: "#ef4444" },
+    { n: "3", k: "주", bg: "#f97316", fg: "#ffffff", bd: "#fb923c" },
+    { n: "4", k: "노", bg: "#facc15", fg: "#111827", bd: "#ca8a04" },
+    { n: "5", k: "초", bg: "#16a34a", fg: "#ffffff", bd: "#22c55e" },
+    { n: "6", k: "파", bg: "#2563eb", fg: "#ffffff", bd: "#3b82f6" },
+    { n: "7", k: "보", bg: "#7c3aed", fg: "#ffffff", bd: "#8b5cf6" },
+    { n: "8", k: "회", bg: "#64748b", fg: "#ffffff", bd: "#94a3b8" },
+    { n: "9", k: "흰", bg: "#f8fafc", fg: "#111827", bd: "#94a3b8" }
+  ];
+  const tol = [
+    { label: "금 ±5%", bg: "#d97706", fg: "#ffffff", bd: "#f59e0b" },
+    { label: "은 ±10%", bg: "#cbd5e1", fg: "#111827", bd: "#94a3b8" }
+  ];
+  const pad = isPdf ? "1.5px 5px" : "3px 7px";
+  const fs = isPdf ? "7.4pt" : "11.5px";
+  return `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:${isPdf ? "3px" : "5px"}; margin-top:5px;">
+    ${bands.map(b => `<span style="display:inline-block; padding:${pad}; border-radius:5px; font-size:${fs}; font-weight:800; background:${b.bg}; color:${b.fg}; border:1px solid ${b.bd};">${b.n} ${b.k}</span>`).join("")}
+    <span style="font-size:${fs}; opacity:0.6; margin:0 2px;">|</span>
+    ${tol.map(t => `<span style="display:inline-block; padding:${pad}; border-radius:5px; font-size:${fs}; font-weight:800; background:${t.bg}; color:${t.fg}; border:1px solid ${t.bd};">${t.label}</span>`).join("")}
+  </div>`;
+}
+
+function renderSemiSymbolsStripHtml(isPdf) {
+  const stroke = isPdf ? "#1e293b" : "currentColor";
+  const muted = isPdf ? "#475569" : "#94a3b8";
+  const panelBg = isPdf ? "#f8fafc" : "rgba(148,163,184,0.08)";
+  const panelBd = isPdf ? "#cbd5e1" : "rgba(148,163,184,0.28)";
+  const accent = isPdf ? "#b45309" : "#f59e0b";
+  const blue = isPdf ? "#0369a1" : "#38bdf8";
+  const green = isPdf ? "#15803d" : "#22c55e";
+  const red = isPdf ? "#b91c1c" : "#ef4444";
+  const cardCls = isPdf ? "box blue" : "law-box";
+  return `<div class="${cardCls}" style="border-left-color:${blue}; margin-bottom:${isPdf ? "7px" : "10px"};">
+    <strong>📐 핵심 반도체 · 정류소자 5종 회로 기호 한눈에 보기</strong>
+    <div style="overflow-x:auto; margin-top:6px;">
+      <svg viewBox="0 0 760 132" width="100%" style="max-width:760px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+        <!-- 1. Diode -->
+        <rect x="4" y="4" width="144" height="124" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="76" y="22" text-anchor="middle" fill="${blue}" font-size="11" font-weight="800">① 다이오드 (정류)</text>
+        <line x1="20" y1="64" x2="54" y2="64" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="54,48 54,80 86,64" fill="rgba(56,189,248,0.28)" stroke="${blue}" stroke-width="2"/>
+        <line x1="86" y1="47" x2="86" y2="81" stroke="${stroke}" stroke-width="3"/>
+        <line x1="86" y1="64" x2="132" y2="64" stroke="${stroke}" stroke-width="2.2"/>
+        <text x="29" y="55" text-anchor="middle" fill="${red}" font-size="10" font-weight="800">A(+)</text>
+        <text x="118" y="55" text-anchor="middle" fill="${blue}" font-size="10" font-weight="800">K(−)</text>
+        <text x="76" y="102" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">은·흰띠 쪽이 K(−)</text>
+        <text x="76" y="116" text-anchor="middle" fill="${muted}" font-size="9">A(+) → K(−) 일방통행</text>
+
+        <!-- 2. LED -->
+        <rect x="156" y="4" width="144" height="124" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="228" y="22" text-anchor="middle" fill="${green}" font-size="11" font-weight="800">② LED (발광)</text>
+        <line x1="172" y1="68" x2="206" y2="68" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="206,53 206,83 236,68" fill="rgba(34,197,94,0.28)" stroke="${green}" stroke-width="2"/>
+        <line x1="236" y1="52" x2="236" y2="84" stroke="${stroke}" stroke-width="3"/>
+        <line x1="236" y1="68" x2="284" y2="68" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="224" y1="48" x2="238" y2="35" stroke="${accent}" stroke-width="1.8"/>
+        <polygon points="239,34 231,36 237,42" fill="${accent}"/>
+        <line x1="236" y1="52" x2="250" y2="39" stroke="${accent}" stroke-width="1.8"/>
+        <polygon points="251,38 243,40 249,46" fill="${accent}"/>
+        <text x="184" y="58" text-anchor="middle" fill="${red}" font-size="9.5" font-weight="800">긴(+)</text>
+        <text x="270" y="58" text-anchor="middle" fill="${blue}" font-size="9.5" font-weight="800">짧(−)</text>
+        <text x="228" y="102" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">평면 깎인 쪽 K(−)</text>
+        <text x="228" y="116" text-anchor="middle" fill="${muted}" font-size="9">보호저항 직렬 필수</text>
+
+        <!-- 3. Zener -->
+        <rect x="308" y="4" width="144" height="124" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="380" y="22" text-anchor="middle" fill="${accent}" font-size="11" font-weight="800">③ 제너 다이오드</text>
+        <line x1="324" y1="64" x2="358" y2="64" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="358,48 358,80 390,64" fill="rgba(245,158,11,0.26)" stroke="${accent}" stroke-width="2"/>
+        <polyline points="383,48 390,48 390,80 397,80" fill="none" stroke="${stroke}" stroke-width="2.8"/>
+        <line x1="390" y1="64" x2="436" y2="64" stroke="${stroke}" stroke-width="2.2"/>
+        <text x="334" y="55" text-anchor="middle" fill="${muted}" font-size="10" font-weight="700">A</text>
+        <text x="424" y="55" text-anchor="middle" fill="${accent}" font-size="10" font-weight="800">K(Z)</text>
+        <text x="380" y="102" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">역방향 연결 사용</text>
+        <text x="380" y="116" text-anchor="middle" fill="${muted}" font-size="9">정전압 유지·과전압 보호</text>
+
+        <!-- 4. Transistor NPN -->
+        <rect x="460" y="4" width="144" height="124" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="532" y="22" text-anchor="middle" fill="${blue}" font-size="11" font-weight="800">④ 트랜지스터 (NPN)</text>
+        <circle cx="534" cy="64" r="26" fill="none" stroke="${panelBd}" stroke-width="1.6"/>
+        <line x1="484" y1="64" x2="520" y2="64" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="520" y1="47" x2="520" y2="81" stroke="${stroke}" stroke-width="3.2"/>
+        <line x1="520" y1="56" x2="548" y2="41" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="548" y1="41" x2="548" y2="30" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="520" y1="72" x2="548" y2="87" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="548" y1="87" x2="548" y2="96" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="547,86 537,86 542,78" fill="${red}"/>
+        <text x="478" y="60" text-anchor="middle" fill="${accent}" font-size="10" font-weight="800">B</text>
+        <text x="562" y="40" text-anchor="middle" fill="${blue}" font-size="10" font-weight="800">C</text>
+        <text x="562" y="92" text-anchor="middle" fill="${red}" font-size="10" font-weight="800">E</text>
+        <text x="532" y="106" text-anchor="middle" fill="${stroke}" font-size="9.3" font-weight="700">나감=NPN · 들어옴=PNP</text>
+        <text x="532" y="119" text-anchor="middle" fill="${muted}" font-size="9">증폭 + 전자 스위칭</text>
+
+        <!-- 5. SCR -->
+        <rect x="612" y="4" width="144" height="124" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="684" y="22" text-anchor="middle" fill="${red}" font-size="11" font-weight="800">⑤ SCR (사이리스터)</text>
+        <line x1="628" y1="60" x2="662" y2="60" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="662,45 662,75 694,60" fill="rgba(239,68,68,0.22)" stroke="${red}" stroke-width="2"/>
+        <line x1="694" y1="45" x2="694" y2="75" stroke="${stroke}" stroke-width="3"/>
+        <line x1="694" y1="60" x2="740" y2="60" stroke="${stroke}" stroke-width="2.2"/>
+        <polyline points="694,70 676,88 660,88" fill="none" stroke="${accent}" stroke-width="2.2"/>
+        <text x="637" y="51" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="800">A(+)</text>
+        <text x="728" y="51" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="800">K(−)</text>
+        <text x="649" y="91" text-anchor="middle" fill="${accent}" font-size="10" font-weight="800">G</text>
+        <text x="684" y="106" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">G 순간 트리거 → ON</text>
+        <text x="684" y="119" text-anchor="middle" fill="${muted}" font-size="9">전원 차단 전까지 자기유지</text>
+      </svg>
+    </div>
+  </div>`;
+}
+
+function renderRelayDiagramHtml(isPdf) {
+  const stroke = isPdf ? "#1e293b" : "currentColor";
+  const muted = isPdf ? "#475569" : "#94a3b8";
+  const panelBg = isPdf ? "#f8fafc" : "rgba(148,163,184,0.08)";
+  const panelBd = isPdf ? "#cbd5e1" : "rgba(148,163,184,0.32)";
+  const accent = isPdf ? "#b45309" : "#f59e0b";
+  const blue = isPdf ? "#0369a1" : "#38bdf8";
+  const green = isPdf ? "#15803d" : "#22c55e";
+  const red = isPdf ? "#b91c1c" : "#ef4444";
+  const cardCls = isPdf ? "box" : "law-box";
+  return `<div class="${cardCls}" style="border-left-color:${accent}; margin-bottom:${isPdf ? "7px" : "10px"};">
+    <strong>📐 릴레이 (Relay · 전자계전기) 절연 제어 및 COM / NO / NC 접점 구조</strong>
+    <div style="overflow-x:auto; margin-top:6px;">
+      <svg viewBox="0 0 740 154" width="100%" style="max-width:740px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left Control Side -->
+        <rect x="8" y="12" width="246" height="130" rx="8" fill="${panelBg}" stroke="${blue}" stroke-width="1.4"/>
+        <text x="131" y="30" text-anchor="middle" fill="${blue}" font-size="11.5" font-weight="800">① 제어 회로 (소전류 입력)</text>
+        <line x1="34" y1="62" x2="144" y2="62" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="34" y1="106" x2="144" y2="106" stroke="${stroke}" stroke-width="2.2"/>
+        <circle cx="34" cy="62" r="4.5" fill="${red}"/>
+        <circle cx="34" cy="106" r="4.5" fill="${blue}"/>
+        <text x="22" y="66" text-anchor="middle" fill="${red}" font-size="12" font-weight="900">+</text>
+        <text x="22" y="110" text-anchor="middle" fill="${blue}" font-size="13" font-weight="900">−</text>
+        <rect x="144" y="48" width="62" height="72" rx="6" fill="rgba(56,189,248,0.18)" stroke="${blue}" stroke-width="2"/>
+        <line x1="144" y1="64" x2="206" y2="64" stroke="${blue}" stroke-width="1.4"/>
+        <line x1="144" y1="78" x2="206" y2="78" stroke="${blue}" stroke-width="1.4"/>
+        <line x1="144" y1="92" x2="206" y2="92" stroke="${blue}" stroke-width="1.4"/>
+        <line x1="144" y1="106" x2="206" y2="106" stroke="${blue}" stroke-width="1.4"/>
+        <text x="175" y="132" text-anchor="middle" fill="${stroke}" font-size="10.5" font-weight="700">전자석 코일 (Coil)</text>
+        <text x="86" y="88" text-anchor="middle" fill="${muted}" font-size="10">작은 전류 인가</text>
+
+        <!-- Isolation Barrier -->
+        <line x1="296" y1="14" x2="296" y2="142" stroke="${accent}" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <text x="296" y="28" text-anchor="middle" fill="${accent}" font-size="10" font-weight="800">전기적 절연</text>
+        <line x1="214" y1="84" x2="364" y2="84" stroke="${accent}" stroke-width="2" stroke-dasharray="4,3"/>
+        <polygon points="366,84 356,79 356,89" fill="${accent}"/>
+        <text x="296" y="75" text-anchor="middle" fill="${accent}" font-size="9.5" font-weight="700">자기력 구동 ▶</text>
+
+        <!-- Right Load Side -->
+        <rect x="336" y="12" width="396" height="130" rx="8" fill="${panelBg}" stroke="${green}" stroke-width="1.4"/>
+        <text x="534" y="30" text-anchor="middle" fill="${green}" font-size="11.5" font-weight="800">② 부하 회로 (대전류 · 기계식 접점 COM / NO / NC)</text>
+
+        <!-- COM terminal -->
+        <line x1="354" y1="86" x2="416" y2="86" stroke="${stroke}" stroke-width="2.4"/>
+        <circle cx="416" cy="86" r="5" fill="${accent}" stroke="${stroke}" stroke-width="1.5"/>
+        <text x="386" y="106" text-anchor="middle" fill="${accent}" font-size="11" font-weight="800">COM (공통)</text>
+
+        <!-- NC terminal (normally closed - resting state) -->
+        <circle cx="534" cy="56" r="5" fill="${green}" stroke="${stroke}" stroke-width="1.5"/>
+        <line x1="539" y1="56" x2="574" y2="56" stroke="${green}" stroke-width="2.4"/>
+        <text x="582" y="60" fill="${green}" font-size="11" font-weight="800">NC (평상시 닫힘 · ON)</text>
+
+        <!-- NO terminal (normally open) -->
+        <circle cx="534" cy="116" r="5" fill="${blue}" stroke="${stroke}" stroke-width="1.5"/>
+        <line x1="539" y1="116" x2="574" y2="116" stroke="${blue}" stroke-width="2.4"/>
+        <text x="582" y="120" fill="${blue}" font-size="11" font-weight="800">NO (동작 시 닫힘 · OFF→ON)</text>
+
+        <!-- Switch Armature Blade: resting on NC + dashed arrow to NO -->
+        <line x1="420" y1="85" x2="529" y2="57" stroke="${green}" stroke-width="3.2"/>
+        <line x1="420" y1="87" x2="527" y2="114" stroke="${blue}" stroke-width="2" stroke-dasharray="4,3"/>
+        <path d="M500 72 Q508 86 500 100" fill="none" stroke="${red}" stroke-width="1.8"/>
+        <polygon points="498,103 496,94 504,97" fill="${red}"/>
+        <text x="480" y="90" text-anchor="end" fill="${red}" font-size="9.5" font-weight="800">여자 시 전환</text>
+      </svg>
+    </div>
+    <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 1문장:</strong> 릴레이는 코일에 작은 제어 전류를 흘려 전자석을 만들고, 그 자기력으로 절연된 기계식 접점(<strong>COM–NO/NC</strong>)을 전환하여 소전류로 대전류 부하 회로를 안전하게 제어하는 전자기 스위치입니다.</div>
+  </div>`;
+}
+
 /* ==================== 1. GENERATE MARKDOWN ==================== */
 function buildMarkdown(d) {
   const lines = [];
@@ -695,12 +879,48 @@ function buildMarkdown(d) {
     lines.push(`| **${l.name}** | \`${l.formula}\` | ${l.desc} |`);
   });
   lines.push("");
-  lines.push("### 3-3. 일반 전자 회로 구성요소");
-  d.part1Circuit.components.forEach(comp => {
-    lines.push(`#### ${comp.title}`);
-    comp.items.forEach(it => lines.push(`- ${it}`));
+  lines.push("### 3-3. 일반 전자 회로 구성요소 (스위치 · 정류소자 · 트랜지스터 등)");
+  lines.push("");
+  if (d.part1Circuit.componentGuide) {
+    const cg = d.part1Circuit.componentGuide;
+    lines.push(`> **🗣️ 전체 요약:** ${cg.oralOverview}`);
     lines.push("");
-  });
+    lines.push("#### 1) 수동소자 3대장 (저항 · 콘덴서 · 코일) 및 4색띠 저항 판독");
+    lines.push("| 소자 | 기호 / 단위 | 구술 1문장 정의 | DC / AC 특성 | 극성 · 실물 구분 & EOD 포인트 |");
+    lines.push("| :--- | :---: | :--- | :--- | :--- |");
+    (cg.passive || []).forEach(p => {
+      lines.push(`| **${p.name}** | \`${p.sym}\` | ${p.oral} | ${p.dcAc} | ${p.detail} |`);
+    });
+    lines.push("");
+    lines.push(`- **4색띠 저항 암기:** ${cg.resistorColorTip}`);
+    lines.push("");
+    lines.push("#### 2) 반도체 · 정류소자 · 트랜지스터 · SCR");
+    lines.push("| 소자 | 단자 / 극성 | 구술 1문장 정의 | 주요 역할 | 실물 구분 · 구술 포인트 |");
+    lines.push("| :--- | :--- | :--- | :--- | :--- |");
+    (cg.semiconductors || []).forEach(s => {
+      lines.push(`| **${s.name}** | ${s.pins} | ${s.oral} | ${s.roles} | ${s.check} |`);
+    });
+    lines.push("");
+    lines.push("#### 3) 릴레이(COM / NO / NC) · 각종 스위치 · 전자 센서 · 타이머 IC");
+    lines.push(`- **릴레이 구술 1문장:** ${cg.relayOral}`);
+    (cg.switchContacts || []).forEach(sc => lines.push(`- **${sc.term}:** ${sc.desc}`));
+    lines.push("");
+    lines.push("| 구분 | 주요 소자 종류 | 작동 원리 및 핵심 특성 |");
+    lines.push("| :--- | :--- | :--- |");
+    (cg.switchesAndSensors || []).forEach(sw => {
+      lines.push(`| **${sw.category}** | ${sw.types} | ${sw.principle} |`);
+    });
+    lines.push("");
+    lines.push("**💡 EOD 현장 식별·안전 포인트:**");
+    (cg.eodIdentificationTips || []).forEach(t => lines.push(`- ${t}`));
+    lines.push("");
+  } else {
+    d.part1Circuit.components.forEach(comp => {
+      lines.push(`#### ${comp.title}`);
+      comp.items.forEach(it => lines.push(`- ${it}`));
+      lines.push("");
+    });
+  }
   lines.push("---");
   lines.push("");
   lines.push("## 4. 제2과정 실습·구술 안전 수칙 및 평가 전략 (50점 / 10분)");
@@ -1468,19 +1688,53 @@ function buildPrintHtml(d) {
       </tbody>
     </table>
 
-    <h3>3-2. 일반 전자 회로 구성요소</h3>
-    <div class="grid-2">
-      ${d.part1Circuit.components
-        .map(
-          comp => `
-        <div class="box blue">
-          <strong>${esc(comp.title)}</strong>
-          <ul>${comp.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>
-        </div>
-      `
-        )
-        .join("")}
+    <h3>3-3. 일반 전자 회로 구성요소 (스위치 · 정류소자 · 트랜지스터 등)</h3>
+    ${
+      d.part1Circuit.componentGuide
+        ? (() => {
+            const cg = d.part1Circuit.componentGuide;
+            return `
+    <div class="box blue" style="font-size:8pt;"><strong>🗣️ 구성요소 전체 요약:</strong> ${esc(cg.oralOverview)}</div>
+    <h4 style="margin:6px 0 3px; font-size:9pt;">1) 수동소자 3대장 (저항 · 콘덴서 · 코일) 및 4색띠 판독</h4>
+    <table class="tb-table" style="font-size:7.5pt;">
+      <thead><tr><th style="width:16%;">소자</th><th style="width:12%;">기호 / 단위</th><th style="width:27%;">구술 1문장 정의</th><th style="width:15%;">DC / AC 특성</th><th>극성 · 실물 구분 &amp; EOD 포인트</th></tr></thead>
+      <tbody>
+        ${(cg.passive || []).map(p => `<tr><td class="tb-head"><strong>${esc(p.name)}</strong></td><td class="center"><span class="formula">${esc(p.sym)}</span></td><td>${esc(p.oral)}</td><td>${esc(p.dcAc)}</td><td>${esc(p.detail)}</td></tr>`).join("")}
+      </tbody>
+    </table>
+    <div class="box" style="font-size:7.6pt; margin-bottom:6px;">
+      <strong>🎨 4색띠 저항 판독:</strong> ${esc(cg.resistorColorTip)}
+      ${renderResistorColorLegendHtml(true)}
     </div>
+
+    <h4 style="margin:6px 0 3px; font-size:9pt;">2) 반도체 · 정류소자 · 트랜지스터 · SCR</h4>
+    ${renderSemiSymbolsStripHtml(true)}
+    <table class="tb-table" style="font-size:7.4pt;">
+      <thead><tr><th style="width:16%;">소자</th><th style="width:15%;">단자 / 극성</th><th style="width:27%;">구술 1문장 정의</th><th style="width:20%;">주요 역할</th><th>실물 구분 · 구술 포인트</th></tr></thead>
+      <tbody>
+        ${(cg.semiconductors || []).map(s => `<tr><td class="tb-head"><strong>${esc(s.name)}</strong></td><td>${esc(s.pins)}</td><td>${esc(s.oral)}</td><td>${esc(s.roles)}</td><td>${esc(s.check)}</td></tr>`).join("")}
+      </tbody>
+    </table>
+
+    <h4 style="margin:6px 0 3px; font-size:9pt;">3) 릴레이(COM / NO / NC) · 각종 스위치 · 전자 센서 · 타이머 IC</h4>
+    ${renderRelayDiagramHtml(true)}
+    <div class="box blue" style="font-size:7.6pt; margin-bottom:6px;">
+      <strong>⚡ 접점 기본 용어 (COM / NO / NC):</strong>
+      <ul>${(cg.switchContacts || []).map(sc => `<li><strong>${esc(sc.term)}:</strong> ${esc(sc.desc)}</li>`).join("")}</ul>
+    </div>
+    <table class="tb-table" style="font-size:7.5pt;">
+      <thead><tr><th style="width:19%;">구분</th><th style="width:25%;">주요 소자 종류</th><th>작동 원리 및 핵심 특성</th></tr></thead>
+      <tbody>
+        ${(cg.switchesAndSensors || []).map(sw => `<tr><td class="tb-head"><strong>${esc(sw.category)}</strong></td><td><strong>${esc(sw.types)}</strong></td><td>${esc(sw.principle)}</td></tr>`).join("")}
+      </tbody>
+    </table>
+    <div class="box" style="font-size:7.6pt;">
+      <strong>💡 EOD 현장 실물 · X-ray 식별 포인트</strong>
+      <ul>${(cg.eodIdentificationTips || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    </div>`;
+          })()
+        : `<div class="grid-2">${d.part1Circuit.components.map(comp => `<div class="box blue"><strong>${esc(comp.title)}</strong><ul>${comp.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`).join("")}</div>`
+    }
   </section>
 
   <section>
@@ -2370,8 +2624,66 @@ function buildWebHtml(d) {
       </div>
 
       <div class="card searchable">
-        <h2><span>🔌 3-3. 일반 전자 회로 구성요소</span><span class="badge">스위치 · 정류소자 · 트랜지스터 등</span></h2>
-        <div class="grid-2" id="circuitCompGrid"></div>
+        <h2><span>🔌 3-3. 일반 전자 회로 구성요소</span><span class="badge">스위치 · 정류소자 · 트랜지스터 · 릴레이</span></h2>
+        <div class="sub-tabs" id="cirCompTabs">
+          <button class="sub-tab active" data-ccview="passive" onclick="setCirCompView('passive')">1) 수동소자 (R·C·L + 저항 색띠)</button>
+          <button class="sub-tab" data-ccview="semi" onclick="setCirCompView('semi')">2) 반도체 · 정류소자 · TR · SCR</button>
+          <button class="sub-tab" data-ccview="switch" onclick="setCirCompView('switch')">3) 릴레이(COM/NO/NC) · 스위치 · 센서</button>
+          <button class="sub-tab" data-ccview="all" onclick="setCirCompView('all')">📋 모두 보기</button>
+        </div>
+        <div id="cirCompView-passive">
+          <div id="cirCompPassiveContent"></div>
+          <div class="law-box" style="border-left-color:var(--accent); margin-top:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <strong>🎨 4색띠 저항 판독표 &amp; 실시간 색띠 판독기</strong>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="setColorPreset(2,2,1,5)">220Ω</button>
+                <button type="button" class="btn btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="setColorPreset(1,0,2,5)">1kΩ</button>
+                <button type="button" class="btn btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="setColorPreset(4,7,2,5)">4.7kΩ</button>
+                <button type="button" class="btn btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="setColorPreset(1,0,3,5)">10kΩ</button>
+              </div>
+            </div>
+            <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:4px;">암기: <strong>검(0)·갈(1)·빨(2)·주(3)·노(4)·초(5)·파(6)·보(7)·회(8)·흰(9)</strong> · 오차: <strong>금(±5%) · 은(±10%)</strong> · 공식 = (1째)(2째) × 10<sup>(3째)</sup> Ω</div>
+            ${renderResistorColorLegendHtml(false)}
+            <div class="grid-2" style="margin-top:10px; gap:10px; align-items:center;">
+              <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px;">
+                <div>
+                  <label style="font-size:11px; margin:0 0 3px; display:block; color:var(--text-muted); font-weight:700;">1째 자리</label>
+                  <select id="rb1" style="padding:5px 4px; font-size:12px;" onchange="renderColorBandCalc()">
+                    <option value="1" selected>1 갈</option><option value="2">2 빨</option><option value="3">3 주</option><option value="4">4 노</option><option value="5">5 초</option><option value="6">6 파</option><option value="7">7 보</option><option value="8">8 회</option><option value="9">9 흰</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size:11px; margin:0 0 3px; display:block; color:var(--text-muted); font-weight:700;">2째 자리</label>
+                  <select id="rb2" style="padding:5px 4px; font-size:12px;" onchange="renderColorBandCalc()">
+                    <option value="0" selected>0 검</option><option value="1">1 갈</option><option value="2">2 빨</option><option value="3">3 주</option><option value="4">4 노</option><option value="5">5 초</option><option value="6">6 파</option><option value="7">7 보</option><option value="8">8 회</option><option value="9">9 흰</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size:11px; margin:0 0 3px; display:block; color:var(--text-muted); font-weight:700;">3째 승수</label>
+                  <select id="rb3" style="padding:5px 4px; font-size:12px;" onchange="renderColorBandCalc()">
+                    <option value="0">검 ×1</option><option value="1">갈 ×10</option><option value="2" selected>빨 ×100</option><option value="3">주 ×1k</option><option value="4">노 ×10k</option><option value="5">초 ×100k</option><option value="6">파 ×1M</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size:11px; margin:0 0 3px; display:block; color:var(--text-muted); font-weight:700;">4째 오차</label>
+                  <select id="rb4" style="padding:5px 4px; font-size:12px;" onchange="renderColorBandCalc()">
+                    <option value="5" selected>금 ±5%</option><option value="10">은 ±10%</option>
+                  </select>
+                </div>
+              </div>
+              <div id="rbOutBox" style="background:var(--bg-elev); border:1px solid var(--border); border-radius:8px; padding:8px 10px; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:74px;"></div>
+            </div>
+          </div>
+        </div>
+        <div id="cirCompView-semi" style="display:none;">
+          ${renderSemiSymbolsStripHtml(false)}
+          <div id="cirCompSemiContent"></div>
+        </div>
+        <div id="cirCompView-switch" style="display:none;">
+          ${renderRelayDiagramHtml(false)}
+          <div id="cirCompSwitchContent"></div>
+        </div>
       </div>
     </section>
 
@@ -2831,6 +3143,16 @@ function buildWebHtml(d) {
       if (showAll || view === "concepts") renderCirSim();
     }
 
+    function setCirCompView(view) {
+      document.querySelectorAll("#cirCompTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.ccview === view));
+      const showAll = view === "all";
+      ["passive", "semi", "switch"].forEach(k => {
+        const el = document.getElementById("cirCompView-" + k);
+        if (el) el.style.display = (showAll || view === k) ? "block" : "none";
+      });
+      if (showAll || view === "passive") renderColorBandCalc();
+    }
+
     function applyTheme() {
       if (uiState.theme === "light") document.body.classList.add("light-mode");
       else document.body.classList.remove("light-mode");
@@ -2866,7 +3188,8 @@ function buildWebHtml(d) {
       "sbgView-ch5": "작업지침 제5장·별표",
       "blastView-drill": "교재 천공", "blastView-charge": "교재 장전", "blastView-guard": "교재 전색·경계",
       "blastView-wire": "교재 결선·저항", "blastView-check": "교재 발파확인·불발",
-      "cirBasicView-core": "전압·전류·저항", "cirBasicView-concepts": "전력·DC/AC·단선/단락/접지", "cirBasicView-deep": "EOD 실무 심화"
+      "cirBasicView-core": "전압·전류·저항", "cirBasicView-concepts": "전력·DC/AC·단선/단락/접지", "cirBasicView-deep": "EOD 실무 심화",
+      "cirCompView-passive": "수동소자(R·C·L)·색띠", "cirCompView-semi": "반도체·정류소자·TR·SCR", "cirCompView-switch": "릴레이·스위치·센서"
     };
 
     function makeSearchSnippet(rawText, q) {
@@ -2909,6 +3232,8 @@ function buildWebHtml(d) {
       if (bl) setBlastView(bl.id.replace("blastView-", ""));
       const cb = el.closest("[id^='cirBasicView-']");
       if (cb) setCirBasicView(cb.id.replace("cirBasicView-", ""));
+      const cc = el.closest("[id^='cirCompView-']");
+      if (cc) setCirCompView(cc.id.replace("cirCompView-", ""));
     }
 
     function collectSearchResults(q) {
@@ -2979,7 +3304,7 @@ function buildWebHtml(d) {
           if (seenKey.has(key)) return;
           seenKey.add(key);
 
-          const subEl = el.closest("[id^='bgView-'], [id^='expView-'], [id^='effView-'], [id^='pyroView-'], [id^='flView-'], [id^='sbgView-'], [id^='blastView-'], [id^='cirBasicView-']");
+          const subEl = el.closest("[id^='bgView-'], [id^='expView-'], [id^='effView-'], [id^='pyroView-'], [id^='flView-'], [id^='sbgView-'], [id^='blastView-'], [id^='cirBasicView-'], [id^='cirCompView-']");
           const subLabel = (subEl && SUBTAB_NAME_MAP[subEl.id]) ? " · " + SUBTAB_NAME_MAP[subEl.id] : "";
           const strongEl = el.querySelector("strong, .qa-list-q");
           const cardH2 = el.closest(".card") ? el.closest(".card").querySelector("h2 span") : null;
@@ -3407,9 +3732,44 @@ function buildWebHtml(d) {
           .replace(/(※)/g, '<br/><span style="color:var(--accent); font-weight:700;">$1</span>');
         return '<tr><td class="tb-head"><strong>' + esc(l.name) + '</strong></td><td class="center"><span class="formula-pill" style="display:inline-block; white-space:normal;">' + esc(l.formula) + '</span></td><td style="line-height:1.65;">' + formattedDesc + '</td></tr>';
       }).join("");
-      document.getElementById("circuitCompGrid").innerHTML = appData.part1Circuit.components.map(comp =>
-        '<div class="law-box"><strong>' + esc(comp.title) + '</strong><ul class="clean" style="font-size:13px;">' + comp.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
-      ).join("");
+      const cg = appData.part1Circuit.componentGuide;
+      if (cg) {
+        const fmtEod = s => esc(s)
+          .replace(/(\\[EOD[^\\]]*\\])/g, '<br/><span style="color:var(--blue); font-weight:800;">💡 $1</span>')
+          .replace(/(※)/g, '<br/><span style="color:var(--accent); font-weight:700;">$1</span>');
+
+        const pasEl = document.getElementById("cirCompPassiveContent");
+        if (pasEl) {
+          pasEl.innerHTML =
+            '<div class="law-box" style="border-left-color:var(--blue); margin-bottom:10px;"><strong>🗣️ 전자 회로 구성요소 전체 요약 (구술 도입부)</strong><div style="font-size:13px; margin-top:4px; line-height:1.55;">' + esc(cg.oralOverview) + '</div></div>' +
+            '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:17%;">소자</th><th class="center" style="width:13%;">기호 / 단위</th><th class="center" style="width:27%;">구술 1문장 정의</th><th class="center" style="width:16%;">DC / AC 특성</th><th class="center">극성 · 실물 구분 &amp; EOD 포인트</th></tr></thead><tbody>' +
+              (cg.passive || []).map(p => '<tr><td class="tb-head"><strong>' + esc(p.name) + '</strong></td><td class="center"><span class="formula-pill">' + esc(p.sym) + '</span></td><td>' + esc(p.oral) + '</td><td><strong>' + esc(p.dcAc) + '</strong></td><td style="line-height:1.6;">' + fmtEod(p.detail) + '</td></tr>').join("") +
+            '</tbody></table></div>';
+        }
+        const semiEl = document.getElementById("cirCompSemiContent");
+        if (semiEl) {
+          semiEl.innerHTML =
+            '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:17%;">소자</th><th class="center" style="width:15%;">단자 / 극성</th><th class="center" style="width:26%;">구술 1문장 정의</th><th class="center" style="width:20%;">주요 역할</th><th class="center">실물 구분 · 구술 포인트</th></tr></thead><tbody>' +
+              (cg.semiconductors || []).map(s => '<tr><td class="tb-head"><strong>' + esc(s.name) + '</strong></td><td style="font-size:12.5px;"><strong>' + esc(s.pins) + '</strong></td><td>' + esc(s.oral) + '</td><td>' + esc(s.roles) + '</td><td style="line-height:1.6;">' + fmtEod(s.check) + '</td></tr>').join("") +
+            '</tbody></table></div>';
+        }
+        const swEl = document.getElementById("cirCompSwitchContent");
+        if (swEl) {
+          swEl.innerHTML =
+            '<div class="grid-3" style="margin-bottom:10px; gap:8px;">' +
+              (cg.switchContacts || []).map((sc, idx) =>
+                '<div class="law-box" style="margin-bottom:0; border-left-color:' + (idx === 0 ? "var(--accent)" : idx === 1 ? "var(--blue)" : "var(--green)") + ';"><strong>' + esc(sc.term) + '</strong><div style="font-size:12.5px; margin-top:4px; line-height:1.5;">' + esc(sc.desc) + '</div></div>'
+              ).join("") +
+            '</div>' +
+            '<div class="table-wrap" style="margin-bottom:10px;"><table class="tb-table"><thead><tr><th class="center" style="width:20%;">구분</th><th class="center" style="width:26%;">주요 소자 종류</th><th class="center">작동 원리 및 핵심 특성</th></tr></thead><tbody>' +
+              (cg.switchesAndSensors || []).map(sw => '<tr><td class="tb-head"><strong>' + esc(sw.category) + '</strong></td><td><strong>' + esc(sw.types) + '</strong></td><td style="line-height:1.6;">' + esc(sw.principle) + '</td></tr>').join("") +
+            '</tbody></table></div>' +
+            '<div class="law-box" style="border-left-color:var(--red);"><strong>💡 EOD 현장 실물 · X-ray 식별 및 안전 포인트</strong><ul class="clean" style="font-size:13px; margin-top:5px;">' +
+              (cg.eodIdentificationTips || []).map(t => '<li>' + esc(t) + '</li>').join("") +
+            '</ul></div>';
+        }
+        renderColorBandCalc();
+      }
 
       // Tab 4: Part 2 Practical
       renderChecklist();
@@ -4301,6 +4661,73 @@ function buildWebHtml(d) {
     window.addEventListener("scroll", () => {
       if (activeTermEl) hideExpPopover(true);
     }, { passive: true });
+
+    /* ==================== 4-BAND RESISTOR COLOR READER ==================== */
+    const RB_COLORS = [
+      { n: "검", hex: "#111827" },
+      { n: "갈", hex: "#78350f" },
+      { n: "빨", hex: "#dc2626" },
+      { n: "주", hex: "#f97316" },
+      { n: "노", hex: "#facc15" },
+      { n: "초", hex: "#16a34a" },
+      { n: "파", hex: "#2563eb" },
+      { n: "보", hex: "#7c3aed" },
+      { n: "회", hex: "#64748b" },
+      { n: "흰", hex: "#f8fafc" }
+    ];
+
+    function setColorPreset(b1, b2, b3, b4) {
+      const e1 = document.getElementById("rb1");
+      const e2 = document.getElementById("rb2");
+      const e3 = document.getElementById("rb3");
+      const e4 = document.getElementById("rb4");
+      if (e1) e1.value = String(b1);
+      if (e2) e2.value = String(b2);
+      if (e3) e3.value = String(b3);
+      if (e4) e4.value = String(b4);
+      renderColorBandCalc();
+    }
+
+    function fmtOhm(val) {
+      if (val >= 1000000) return (val / 1000000).toFixed(val % 1000000 === 0 ? 0 : 2).replace(/\\.?0+$/, "") + " MΩ";
+      if (val >= 1000) return (val / 1000).toFixed(val % 1000 === 0 ? 0 : 2).replace(/\\.?0+$/, "") + " kΩ";
+      return val + " Ω";
+    }
+
+    function renderColorBandCalc() {
+      const box = document.getElementById("rbOutBox");
+      if (!box) return;
+      const d1 = parseInt(document.getElementById("rb1").value, 10) || 0;
+      const d2 = parseInt(document.getElementById("rb2").value, 10) || 0;
+      const d3 = parseInt(document.getElementById("rb3").value, 10) || 0;
+      const tol = parseInt(document.getElementById("rb4").value, 10) || 5;
+      const base = d1 * 10 + d2;
+      const mult = Math.pow(10, d3);
+      const ohms = base * mult;
+      const c1 = RB_COLORS[d1] || RB_COLORS[1];
+      const c2 = RB_COLORS[d2] || RB_COLORS[0];
+      const c3 = RB_COLORS[d3] || RB_COLORS[2];
+      const c4Hex = tol === 5 ? "#d97706" : "#cbd5e1";
+      const c4Name = tol === 5 ? "금" : "은";
+
+      const svg =
+        '<svg viewBox="0 0 180 56" width="150" height="48" style="flex:0 0 auto; display:block;" xmlns="http://www.w3.org/2000/svg">' +
+          '<line x1="4" y1="28" x2="36" y2="28" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="144" y1="28" x2="176" y2="28" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>' +
+          '<rect x="34" y="10" width="112" height="36" rx="14" fill="#e2c799" stroke="#a16207" stroke-width="2"/>' +
+          '<rect x="50" y="11" width="11" height="34" fill="' + c1.hex + '" stroke="rgba(0,0,0,0.25)" stroke-width="0.6"/>' +
+          '<rect x="70" y="11" width="11" height="34" fill="' + c2.hex + '" stroke="rgba(0,0,0,0.25)" stroke-width="0.6"/>' +
+          '<rect x="90" y="11" width="11" height="34" fill="' + c3.hex + '" stroke="rgba(0,0,0,0.25)" stroke-width="0.6"/>' +
+          '<rect x="120" y="11" width="10" height="34" fill="' + c4Hex + '" stroke="rgba(0,0,0,0.25)" stroke-width="0.6"/>' +
+        '</svg>';
+
+      box.innerHTML =
+        svg +
+        '<div style="flex:1; min-width:0; line-height:1.45;">' +
+          '<div style="font-size:15px; font-weight:900; color:var(--accent);">' + fmtOhm(ohms) + ' <span style="font-size:12px; color:var(--text-muted); font-weight:700;">±' + tol + '%</span></div>' +
+          '<div style="font-size:11.5px; color:var(--text-muted);">' + c1.n + '(' + d1 + ')·' + c2.n + '(' + d2 + ')·' + c3.n + '(×10<sup>' + d3 + '</sup>)·' + c4Name + ' = <strong>' + ohms.toLocaleString("ko-KR") + ' Ω</strong></div>' +
+        '</div>';
+    }
 
     /* ==================== INIT ==================== */
     updateGhBadge();
