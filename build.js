@@ -375,81 +375,105 @@ function renderSemiSymbolsStripHtml(isPdf) {
   const blue = isPdf ? "#0369a1" : "#38bdf8";
   const green = isPdf ? "#15803d" : "#22c55e";
   const red = isPdf ? "#b91c1c" : "#ef4444";
+  const purple = isPdf ? "#6d28d9" : "#a78bfa";
   const cardCls = isPdf ? "box blue" : "law-box";
   return `<div class="${cardCls}" style="border-left-color:${blue}; margin-bottom:${isPdf ? "7px" : "10px"};">
-    <strong>📐 핵심 반도체 · 정류소자 5종 회로 기호 한눈에 보기</strong>
+    <strong>📐 핵심 반도체 · 정류소자 6종 회로 기호 한눈에 보기 (BJT vs MOSFET 비교 포함)</strong>
     <div style="overflow-x:auto; margin-top:6px;">
-      <svg viewBox="0 0 760 132" width="100%" style="max-width:760px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-        <!-- 1. Diode -->
-        <rect x="4" y="4" width="144" height="124" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
-        <text x="76" y="22" text-anchor="middle" fill="${blue}" font-size="11" font-weight="800">① 다이오드 (정류)</text>
-        <line x1="20" y1="64" x2="54" y2="64" stroke="${stroke}" stroke-width="2.2"/>
-        <polygon points="54,48 54,80 86,64" fill="rgba(56,189,248,0.28)" stroke="${blue}" stroke-width="2"/>
-        <line x1="86" y1="47" x2="86" y2="81" stroke="${stroke}" stroke-width="3"/>
-        <line x1="86" y1="64" x2="132" y2="64" stroke="${stroke}" stroke-width="2.2"/>
-        <text x="29" y="55" text-anchor="middle" fill="${red}" font-size="10" font-weight="800">A(+)</text>
-        <text x="118" y="55" text-anchor="middle" fill="${blue}" font-size="10" font-weight="800">K(−)</text>
-        <text x="76" y="102" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">은·흰띠 쪽이 K(−)</text>
-        <text x="76" y="116" text-anchor="middle" fill="${muted}" font-size="9">A(+) → K(−) 일방통행</text>
+      <svg viewBox="0 0 856 134" width="100%" style="max-width:856px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+        <!-- 1. Diode (x=4..138, cx=71) -->
+        <rect x="4" y="4" width="134" height="126" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="71" y="21" text-anchor="middle" fill="${blue}" font-size="10.5" font-weight="800">① 다이오드 (정류)</text>
+        <line x1="18" y1="64" x2="50" y2="64" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="50,49 50,79 80,64" fill="rgba(56,189,248,0.28)" stroke="${blue}" stroke-width="2"/>
+        <line x1="80" y1="48" x2="80" y2="80" stroke="${stroke}" stroke-width="3"/>
+        <line x1="80" y1="64" x2="124" y2="64" stroke="${stroke}" stroke-width="2.2"/>
+        <text x="28" y="55" text-anchor="middle" fill="${red}" font-size="9.5" font-weight="800">A(+)</text>
+        <text x="111" y="55" text-anchor="middle" fill="${blue}" font-size="9.5" font-weight="800">K(−)</text>
+        <text x="71" y="103" text-anchor="middle" fill="${stroke}" font-size="9.2" font-weight="700">은·흰띠 쪽이 K(−)</text>
+        <text x="71" y="117" text-anchor="middle" fill="${muted}" font-size="8.6">A(+) → K(−) 일방통행</text>
 
-        <!-- 2. LED -->
-        <rect x="156" y="4" width="144" height="124" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
-        <text x="228" y="22" text-anchor="middle" fill="${green}" font-size="11" font-weight="800">② LED (발광)</text>
-        <line x1="172" y1="68" x2="206" y2="68" stroke="${stroke}" stroke-width="2.2"/>
-        <polygon points="206,53 206,83 236,68" fill="rgba(34,197,94,0.28)" stroke="${green}" stroke-width="2"/>
-        <line x1="236" y1="52" x2="236" y2="84" stroke="${stroke}" stroke-width="3"/>
-        <line x1="236" y1="68" x2="284" y2="68" stroke="${stroke}" stroke-width="2.2"/>
-        <line x1="224" y1="48" x2="238" y2="35" stroke="${accent}" stroke-width="1.8"/>
-        <polygon points="239,34 231,36 237,42" fill="${accent}"/>
-        <line x1="236" y1="52" x2="250" y2="39" stroke="${accent}" stroke-width="1.8"/>
-        <polygon points="251,38 243,40 249,46" fill="${accent}"/>
-        <text x="184" y="58" text-anchor="middle" fill="${red}" font-size="9.5" font-weight="800">긴(+)</text>
-        <text x="270" y="58" text-anchor="middle" fill="${blue}" font-size="9.5" font-weight="800">짧(−)</text>
-        <text x="228" y="102" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">평면 깎인 쪽 K(−)</text>
-        <text x="228" y="116" text-anchor="middle" fill="${muted}" font-size="9">보호저항 직렬 필수</text>
+        <!-- 2. LED (x=146..280, cx=213) -->
+        <rect x="146" y="4" width="134" height="126" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="213" y="21" text-anchor="middle" fill="${green}" font-size="10.5" font-weight="800">② LED (발광)</text>
+        <line x1="160" y1="68" x2="192" y2="68" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="192,54 192,82 220,68" fill="rgba(34,197,94,0.28)" stroke="${green}" stroke-width="2"/>
+        <line x1="220" y1="53" x2="220" y2="83" stroke="${stroke}" stroke-width="3"/>
+        <line x1="220" y1="68" x2="266" y2="68" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="208" y1="48" x2="221" y2="36" stroke="${accent}" stroke-width="1.8"/>
+        <polygon points="222,35 214,37 220,43" fill="${accent}"/>
+        <line x1="220" y1="52" x2="233" y2="40" stroke="${accent}" stroke-width="1.8"/>
+        <polygon points="234,39 226,41 232,47" fill="${accent}"/>
+        <text x="172" y="58" text-anchor="middle" fill="${red}" font-size="9" font-weight="800">긴(+)</text>
+        <text x="253" y="58" text-anchor="middle" fill="${blue}" font-size="9" font-weight="800">짧(−)</text>
+        <text x="213" y="103" text-anchor="middle" fill="${stroke}" font-size="9.2" font-weight="700">평면 깎인 쪽 K(−)</text>
+        <text x="213" y="117" text-anchor="middle" fill="${muted}" font-size="8.6">보호저항 직렬 필수</text>
 
-        <!-- 3. Zener -->
-        <rect x="308" y="4" width="144" height="124" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
-        <text x="380" y="22" text-anchor="middle" fill="${accent}" font-size="11" font-weight="800">③ 제너 다이오드</text>
-        <line x1="324" y1="64" x2="358" y2="64" stroke="${stroke}" stroke-width="2.2"/>
-        <polygon points="358,48 358,80 390,64" fill="rgba(245,158,11,0.26)" stroke="${accent}" stroke-width="2"/>
-        <polyline points="383,48 390,48 390,80 397,80" fill="none" stroke="${stroke}" stroke-width="2.8"/>
-        <line x1="390" y1="64" x2="436" y2="64" stroke="${stroke}" stroke-width="2.2"/>
-        <text x="334" y="55" text-anchor="middle" fill="${muted}" font-size="10" font-weight="700">A</text>
-        <text x="424" y="55" text-anchor="middle" fill="${accent}" font-size="10" font-weight="800">K(Z)</text>
-        <text x="380" y="102" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">역방향 연결 사용</text>
-        <text x="380" y="116" text-anchor="middle" fill="${muted}" font-size="9">정전압 유지·과전압 보호</text>
+        <!-- 3. Zener (x=288..422, cx=355) -->
+        <rect x="288" y="4" width="134" height="126" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="355" y="21" text-anchor="middle" fill="${accent}" font-size="10.5" font-weight="800">③ 제너 다이오드</text>
+        <line x1="302" y1="64" x2="334" y2="64" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="334,49 334,79 364,64" fill="rgba(245,158,11,0.26)" stroke="${accent}" stroke-width="2"/>
+        <polyline points="357,49 364,49 364,79 371,79" fill="none" stroke="${stroke}" stroke-width="2.6"/>
+        <line x1="364" y1="64" x2="408" y2="64" stroke="${stroke}" stroke-width="2.2"/>
+        <text x="312" y="55" text-anchor="middle" fill="${muted}" font-size="9.5" font-weight="700">A</text>
+        <text x="396" y="55" text-anchor="middle" fill="${accent}" font-size="9.5" font-weight="800">K(Z)</text>
+        <text x="355" y="103" text-anchor="middle" fill="${stroke}" font-size="9.2" font-weight="700">역방향 연결 사용</text>
+        <text x="355" y="117" text-anchor="middle" fill="${muted}" font-size="8.6">정전압 유지·과전압 보호</text>
 
-        <!-- 4. Transistor NPN -->
-        <rect x="460" y="4" width="144" height="124" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
-        <text x="532" y="22" text-anchor="middle" fill="${blue}" font-size="11" font-weight="800">④ 트랜지스터 (NPN)</text>
-        <circle cx="534" cy="64" r="26" fill="none" stroke="${panelBd}" stroke-width="1.6"/>
-        <line x1="484" y1="64" x2="520" y2="64" stroke="${stroke}" stroke-width="2.2"/>
-        <line x1="520" y1="47" x2="520" y2="81" stroke="${stroke}" stroke-width="3.2"/>
-        <line x1="520" y1="56" x2="548" y2="41" stroke="${stroke}" stroke-width="2.2"/>
-        <line x1="548" y1="41" x2="548" y2="30" stroke="${stroke}" stroke-width="2.2"/>
-        <line x1="520" y1="72" x2="548" y2="87" stroke="${stroke}" stroke-width="2.2"/>
-        <line x1="548" y1="87" x2="548" y2="96" stroke="${stroke}" stroke-width="2.2"/>
-        <polygon points="547,86 537,86 542,78" fill="${red}"/>
-        <text x="478" y="60" text-anchor="middle" fill="${accent}" font-size="10" font-weight="800">B</text>
-        <text x="562" y="40" text-anchor="middle" fill="${blue}" font-size="10" font-weight="800">C</text>
-        <text x="562" y="92" text-anchor="middle" fill="${red}" font-size="10" font-weight="800">E</text>
-        <text x="532" y="106" text-anchor="middle" fill="${stroke}" font-size="9.3" font-weight="700">나감=NPN · 들어옴=PNP</text>
-        <text x="532" y="119" text-anchor="middle" fill="${muted}" font-size="9">증폭 + 전자 스위칭</text>
+        <!-- 4. Transistor BJT NPN (x=430..564, cx=497) -->
+        <rect x="430" y="4" width="134" height="126" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="497" y="21" text-anchor="middle" fill="${blue}" font-size="10.5" font-weight="800">④ 트랜지스터 (BJT)</text>
+        <circle cx="499" cy="64" r="25" fill="none" stroke="${panelBd}" stroke-width="1.5"/>
+        <line x1="452" y1="64" x2="486" y2="64" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="486" y1="48" x2="486" y2="80" stroke="${stroke}" stroke-width="3"/>
+        <line x1="486" y1="56" x2="513" y2="42" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="513" y1="42" x2="513" y2="31" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="486" y1="72" x2="513" y2="86" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="513" y1="86" x2="513" y2="95" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="512,85 502,85 507,77" fill="${red}"/>
+        <text x="446" y="60" text-anchor="middle" fill="${accent}" font-size="9.5" font-weight="800">B</text>
+        <text x="526" y="40" text-anchor="middle" fill="${blue}" font-size="9.5" font-weight="800">C</text>
+        <text x="526" y="91" text-anchor="middle" fill="${red}" font-size="9.5" font-weight="800">E</text>
+        <text x="497" y="106" text-anchor="middle" fill="${stroke}" font-size="8.8" font-weight="700">나감=NPN · 들어옴=PNP</text>
+        <text x="497" y="119" text-anchor="middle" fill="${muted}" font-size="8.6">전류 제어 · B가 붙음</text>
 
-        <!-- 5. SCR -->
-        <rect x="612" y="4" width="144" height="124" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
-        <text x="684" y="22" text-anchor="middle" fill="${red}" font-size="11" font-weight="800">⑤ SCR (사이리스터)</text>
-        <line x1="628" y1="60" x2="662" y2="60" stroke="${stroke}" stroke-width="2.2"/>
-        <polygon points="662,45 662,75 694,60" fill="rgba(239,68,68,0.22)" stroke="${red}" stroke-width="2"/>
-        <line x1="694" y1="45" x2="694" y2="75" stroke="${stroke}" stroke-width="3"/>
-        <line x1="694" y1="60" x2="740" y2="60" stroke="${stroke}" stroke-width="2.2"/>
-        <polyline points="694,70 676,88 660,88" fill="none" stroke="${accent}" stroke-width="2.2"/>
-        <text x="637" y="51" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="800">A(+)</text>
-        <text x="728" y="51" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="800">K(−)</text>
-        <text x="649" y="91" text-anchor="middle" fill="${accent}" font-size="10" font-weight="800">G</text>
-        <text x="684" y="106" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="700">G 순간 트리거 → ON</text>
-        <text x="684" y="119" text-anchor="middle" fill="${muted}" font-size="9">전원 차단 전까지 자기유지</text>
+        <!-- 5. MOSFET N-ch (x=572..706, cx=639) -->
+        <rect x="572" y="4" width="134" height="126" rx="8" fill="${panelBg}" stroke="${purple}" stroke-width="1.4"/>
+        <text x="639" y="21" text-anchor="middle" fill="${purple}" font-size="10.5" font-weight="800">⑤ 모스펫 (MOSFET)</text>
+        <circle cx="642" cy="64" r="25" fill="none" stroke="${panelBd}" stroke-width="1.5"/>
+        <!-- Gate (insulated with visible gap) -->
+        <line x1="592" y1="76" x2="625" y2="76" stroke="${stroke}" stroke-width="2.2"/>
+        <line x1="625" y1="47" x2="625" y2="81" stroke="${purple}" stroke-width="2.4"/>
+        <!-- Broken 3-segment enhancement channel separated by gap at x=633 -->
+        <line x1="633" y1="46" x2="633" y2="55" stroke="${stroke}" stroke-width="2.6"/>
+        <line x1="633" y1="59" x2="633" y2="69" stroke="${stroke}" stroke-width="2.6"/>
+        <line x1="633" y1="73" x2="633" y2="82" stroke="${stroke}" stroke-width="2.6"/>
+        <!-- Drain (top) -->
+        <polyline points="633,50 656,50 656,31" fill="none" stroke="${stroke}" stroke-width="2.1"/>
+        <!-- Source + Body arrow pointing IN (N-ch) -->
+        <polyline points="633,77 656,77 656,95" fill="none" stroke="${stroke}" stroke-width="2.1"/>
+        <polyline points="656,77 656,64 635,64" fill="none" stroke="${stroke}" stroke-width="1.8"/>
+        <polygon points="635,64 643,60 643,68" fill="${purple}"/>
+        <text x="586" y="73" text-anchor="middle" fill="${purple}" font-size="9.5" font-weight="800">G</text>
+        <text x="669" y="40" text-anchor="middle" fill="${blue}" font-size="9.5" font-weight="800">D</text>
+        <text x="669" y="91" text-anchor="middle" fill="${green}" font-size="9.5" font-weight="800">S</text>
+        <text x="639" y="106" text-anchor="middle" fill="${stroke}" font-size="8.8" font-weight="700">G 떨어짐(절연 산화막)</text>
+        <text x="639" y="119" text-anchor="middle" fill="${muted}" font-size="8.6">전압 제어 · 정전기 취약</text>
+
+        <!-- 6. SCR (x=714..848, cx=781) -->
+        <rect x="714" y="4" width="134" height="126" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="781" y="21" text-anchor="middle" fill="${red}" font-size="10.5" font-weight="800">⑥ SCR (사이리스터)</text>
+        <line x1="728" y1="60" x2="760" y2="60" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="760,46 760,74 790,60" fill="rgba(239,68,68,0.22)" stroke="${red}" stroke-width="2"/>
+        <line x1="790" y1="46" x2="790" y2="74" stroke="${stroke}" stroke-width="3"/>
+        <line x1="790" y1="60" x2="834" y2="60" stroke="${stroke}" stroke-width="2.2"/>
+        <polyline points="790,70 774,87 758,87" fill="none" stroke="${accent}" stroke-width="2.2"/>
+        <text x="738" y="51" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="800">A(+)</text>
+        <text x="822" y="51" text-anchor="middle" fill="${stroke}" font-size="9.5" font-weight="800">K(−)</text>
+        <text x="748" y="90" text-anchor="middle" fill="${accent}" font-size="9.5" font-weight="800">G</text>
+        <text x="781" y="106" text-anchor="middle" fill="${stroke}" font-size="9" font-weight="700">G 순간 트리거 → ON</text>
+        <text x="781" y="119" text-anchor="middle" fill="${muted}" font-size="8.6">전원 차단 전까지 자기유지</text>
       </svg>
     </div>
   </div>`;
@@ -894,7 +918,7 @@ function buildMarkdown(d) {
     lines.push("");
     lines.push(`- **4색띠 저항 암기:** ${cg.resistorColorTip}`);
     lines.push("");
-    lines.push("#### 2) 반도체 · 정류소자 · 트랜지스터 · SCR");
+    lines.push("#### 2) 반도체 · 정류소자 · 트랜지스터(BJT) · 모스펫(MOSFET) · SCR");
     lines.push("| 소자 | 단자 / 극성 | 구술 1문장 정의 | 주요 역할 | 실물 구분 · 구술 포인트 |");
     lines.push("| :--- | :--- | :--- | :--- | :--- |");
     (cg.semiconductors || []).forEach(s => {
@@ -1707,7 +1731,7 @@ function buildPrintHtml(d) {
       ${renderResistorColorLegendHtml(true)}
     </div>
 
-    <h4 style="margin:6px 0 3px; font-size:9pt;">2) 반도체 · 정류소자 · 트랜지스터 · SCR</h4>
+    <h4 style="margin:6px 0 3px; font-size:9pt;">2) 반도체 · 정류소자 · 트랜지스터(BJT) · 모스펫(MOSFET) · SCR</h4>
     ${renderSemiSymbolsStripHtml(true)}
     <table class="tb-table" style="font-size:7.4pt;">
       <thead><tr><th style="width:16%;">소자</th><th style="width:15%;">단자 / 극성</th><th style="width:27%;">구술 1문장 정의</th><th style="width:20%;">주요 역할</th><th>실물 구분 · 구술 포인트</th></tr></thead>
@@ -2627,7 +2651,7 @@ function buildWebHtml(d) {
         <h2><span>🔌 3-3. 일반 전자 회로 구성요소</span><span class="badge">스위치 · 정류소자 · 트랜지스터 · 릴레이</span></h2>
         <div class="sub-tabs" id="cirCompTabs">
           <button class="sub-tab active" data-ccview="passive" onclick="setCirCompView('passive')">1) 수동소자 (R·C·L + 저항 색띠)</button>
-          <button class="sub-tab" data-ccview="semi" onclick="setCirCompView('semi')">2) 반도체 · 정류소자 · TR · SCR</button>
+          <button class="sub-tab" data-ccview="semi" onclick="setCirCompView('semi')">2) 반도체 · 정류소자 · TR · MOSFET · SCR</button>
           <button class="sub-tab" data-ccview="switch" onclick="setCirCompView('switch')">3) 릴레이(COM/NO/NC) · 스위치 · 센서</button>
           <button class="sub-tab" data-ccview="all" onclick="setCirCompView('all')">📋 모두 보기</button>
         </div>
@@ -3189,7 +3213,7 @@ function buildWebHtml(d) {
       "blastView-drill": "교재 천공", "blastView-charge": "교재 장전", "blastView-guard": "교재 전색·경계",
       "blastView-wire": "교재 결선·저항", "blastView-check": "교재 발파확인·불발",
       "cirBasicView-core": "전압·전류·저항", "cirBasicView-concepts": "전력·DC/AC·단선/단락/접지", "cirBasicView-deep": "EOD 실무 심화",
-      "cirCompView-passive": "수동소자(R·C·L)·색띠", "cirCompView-semi": "반도체·정류소자·TR·SCR", "cirCompView-switch": "릴레이·스위치·센서"
+      "cirCompView-passive": "수동소자(R·C·L)·색띠", "cirCompView-semi": "반도체·정류소자·TR·MOSFET·SCR", "cirCompView-switch": "릴레이·스위치·센서"
     };
 
     function makeSearchSnippet(rawText, q) {
