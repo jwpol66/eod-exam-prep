@@ -2316,40 +2316,19 @@ function buildWebHtml(d) {
         <div id="cirBasicView-deep" style="display:none;"></div>
       </div>
 
-      <div class="grid-2">
-        <div class="card searchable">
-          <h2><span>⚡ 3-2. 전기전자 기본 법칙</span><span class="badge">10점</span></h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>법칙</th><th>공식</th><th>구술 핵심 설명</th></tr></thead>
-              <tbody id="circuitLawsBody"></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="card searchable">
-          <h2><span>🧮 옴의 법칙 &amp; 합성저항 간편 계산기</span><span class="badge blue">참고 도구</span></h2>
-          <div class="law-box">
-            <strong>① 옴의 법칙 &amp; 소비전력 (2개 입력)</strong>
-            <div class="grid-3" style="margin-top: 8px;">
-              <div><label class="field-label">전압 V (V)</label><input type="number" id="calcV" placeholder="예: 9" step="any" /></div>
-              <div><label class="field-label">전류 I (A)</label><input type="number" id="calcI" placeholder="자동 계산" step="any" /></div>
-              <div><label class="field-label">저항 R (Ω)</label><input type="number" id="calcR" placeholder="예: 100" step="any" /></div>
-            </div>
-            <div style="display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" onclick="calcOhm()">계산</button>
-              <button class="btn btn-sm" onclick="clearOhm()">지우기</button>
-              <span id="ohmResult" style="font-size:12.5px; font-weight:700; color:var(--green);"></span>
-            </div>
-          </div>
-          <div class="law-box" style="border-left-color: var(--blue);">
-            <strong>② 직렬 · 병렬 합성저항</strong>
-            <label class="field-label" style="margin-top:8px;">저항값 목록 (Ω, 쉼표 구분)</label>
-            <input type="text" id="resList" value="10, 20, 30" />
-            <div style="display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" onclick="calcResistors()">계산</button>
-              <span id="resResult" style="font-size:12.5px; font-weight:700; color:var(--blue);"></span>
-            </div>
-          </div>
+      <div class="card searchable">
+        <h2><span>⚡ 3-2. 전기전자 기본 법칙 (핵심 7대 법칙)</span><span class="badge">10점 · 구술 1문장 &amp; EOD 연계</span></h2>
+        <div class="table-wrap">
+          <table class="tb-table">
+            <thead>
+              <tr>
+                <th class="center" style="width:21%;">법칙</th>
+                <th class="center" style="width:24%;">공식 · 손가락 암기</th>
+                <th class="center">구술 핵심 설명 및 EOD 현장 연결</th>
+              </tr>
+            </thead>
+            <tbody id="circuitLawsBody"></tbody>
+          </table>
         </div>
       </div>
       <div class="card searchable">
@@ -3382,9 +3361,13 @@ function buildWebHtml(d) {
           ).join("");
         }
       }
-      document.getElementById("circuitLawsBody").innerHTML = appData.part1Circuit.laws.map(l =>
-        '<tr><td><strong>' + esc(l.name) + '</strong></td><td><span class="formula-pill">' + esc(l.formula) + '</span></td><td>' + esc(l.desc) + '</td></tr>'
-      ).join("");
+      document.getElementById("circuitLawsBody").innerHTML = appData.part1Circuit.laws.map(l => {
+        const rawDesc = esc(l.desc);
+        const formattedDesc = rawDesc
+          .replace(/(\\[EOD[^\\]]*\\])/g, '<br/><span style="color:var(--blue); font-weight:800;">💡 $1</span>')
+          .replace(/(※)/g, '<br/><span style="color:var(--accent); font-weight:700;">$1</span>');
+        return '<tr><td class="tb-head"><strong>' + esc(l.name) + '</strong></td><td class="center"><span class="formula-pill" style="display:inline-block; white-space:normal;">' + esc(l.formula) + '</span></td><td style="line-height:1.65;">' + formattedDesc + '</td></tr>';
+      }).join("");
       document.getElementById("circuitCompGrid").innerHTML = appData.part1Circuit.components.map(comp =>
         '<div class="law-box"><strong>' + esc(comp.title) + '</strong><ul class="clean" style="font-size:13px;">' + comp.items.map(it => '<li>' + esc(it) + '</li>').join("") + '</ul></div>'
       ).join("");
@@ -3434,30 +3417,6 @@ function buildWebHtml(d) {
     }
     function toggleCheck(idx) { uiState.checklist[idx] = !uiState.checklist[idx]; saveUiState(); renderChecklist(); }
     function resetChecklist() { uiState.checklist = {}; saveUiState(); renderChecklist(); }
-
-    /* ==================== CIRCUIT CALCULATOR ==================== */
-    function calcOhm() {
-      const v = parseFloat(document.getElementById("calcV").value);
-      const i = parseFloat(document.getElementById("calcI").value);
-      const r = parseFloat(document.getElementById("calcR").value);
-      const resEl = document.getElementById("ohmResult");
-      let V = v, I = i, R = r;
-      if (!isNaN(v) && !isNaN(r) && isNaN(i) && r !== 0) { I = V / R; document.getElementById("calcI").value = Number(I.toFixed(4)); }
-      else if (!isNaN(v) && !isNaN(i) && isNaN(r) && i !== 0) { R = V / I; document.getElementById("calcR").value = Number(R.toFixed(4)); }
-      else if (!isNaN(i) && !isNaN(r) && isNaN(v)) { V = I * R; document.getElementById("calcV").value = Number(V.toFixed(4)); }
-      else if (!isNaN(v) && !isNaN(i) && !isNaN(r) && r !== 0) { I = V / R; document.getElementById("calcI").value = Number(I.toFixed(4)); }
-      else { resEl.textContent = "정확히 2개의 값을 입력하세요 (0 제외)."; return; }
-      resEl.textContent = "V=" + V.toFixed(3) + "V · I=" + I.toFixed(4) + "A · R=" + R.toFixed(2) + "Ω · P=" + (V * I).toFixed(3) + "W";
-    }
-    function clearOhm() { document.getElementById("calcV").value = ""; document.getElementById("calcI").value = ""; document.getElementById("calcR").value = ""; document.getElementById("ohmResult").textContent = ""; }
-    function calcResistors() {
-      const vals = document.getElementById("resList").value.split(",").map(x => parseFloat(x.trim())).filter(x => !isNaN(x) && x > 0);
-      const out = document.getElementById("resResult");
-      if (vals.length === 0) { out.textContent = "양수 저항값을 쉼표로 구분해 입력하세요."; return; }
-      const series = vals.reduce((a, b) => a + b, 0);
-      const parallel = 1 / vals.reduce((a, b) => a + 1 / b, 0);
-      out.textContent = "직렬: " + series.toFixed(2) + " Ω | 병렬: " + parallel.toFixed(3) + " Ω";
-    }
 
     /* ==================== FLASHCARDS ==================== */
     let fcOrder = [];
