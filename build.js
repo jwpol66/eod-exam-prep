@@ -2315,34 +2315,38 @@ function buildWebHtml(d) {
         <div id="cirBasicView-concepts" style="display:none;">
           <div id="cirConceptsContent"></div>
           <h3 style="margin-top:14px;">🧮 직렬 · 병렬 인터랙티브 회로 시뮬레이터 (저항 추가 · 실시간 회로도)</h3>
-          <div class="grid-2" style="align-items:start;">
-            <!-- Left Panel: Controls, Dynamic Resistors & Calculation Results -->
-            <div class="law-box" style="border-left-color:var(--blue); margin-bottom:0;">
-              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-                <button type="button" class="sub-tab active" id="simModeSeriesBtn" onclick="setCirSimMode('series')">📏 직렬 (전압분배)</button>
-                <button type="button" class="sub-tab" id="simModeParallelBtn" onclick="setCirSimMode('parallel')">🔀 병렬 (전류분배)</button>
-              </div>
-              <div id="simFormulaHint" style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;"></div>
-              <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; margin-bottom:10px;">
-                <div style="width:120px;">
-                  <label class="field-label">전원 전압 V (V)</label>
-                  <input type="number" id="simV" value="12" step="any" oninput="renderCirSim()" />
+          <div class="grid-2" style="align-items:stretch;">
+            <!-- Left Panel: Controls, Single-Row Resistors & Tabbed Step-by-Step Solution -->
+            <div class="law-box" style="border-left-color:var(--blue); margin-bottom:0; display:flex; flex-direction:column;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <button type="button" class="sub-tab active" id="simModeSeriesBtn" onclick="setCirSimMode('series')">📏 직렬 (전압분배)</button>
+                  <button type="button" class="sub-tab" id="simModeParallelBtn" onclick="setCirSimMode('parallel')">🔀 병렬 (전류분배)</button>
                 </div>
-                <button type="button" class="btn btn-primary btn-sm" onclick="addSimResistor()">+ 저항 추가</button>
-                <button type="button" class="btn btn-sm" onclick="resetSimDefaults()">초기화</button>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="addSimResistor()">+ 저항</button>
+                  <button type="button" class="btn btn-sm" onclick="resetSimDefaults()">초기화</button>
+                </div>
               </div>
-              <div id="simResistorInputs" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:10px;"></div>
-              <div id="simCalcOut"></div>
+              <div id="simFormulaHint" style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;"></div>
+              <div style="display:flex; gap:8px; align-items:flex-end; margin-bottom:8px;">
+                <div style="width:92px; flex-shrink:0;">
+                  <label class="field-label">전원 V (V)</label>
+                  <input type="number" id="simV" value="12" step="any" style="padding:5px 7px; font-size:12.5px;" oninput="renderCirSim()" />
+                </div>
+                <div id="simResistorInputs" style="flex:1; display:grid; gap:5px; min-width:0;"></div>
+              </div>
+              <div id="simCalcOut" style="flex:1;"></div>
             </div>
 
-            <!-- Right Panel: Live Auto-Generated Circuit SVG -->
-            <div class="law-box" style="border-left-color:var(--accent); margin-bottom:0;">
+            <!-- Right Panel: Fixed-Height Auto-Scaling Live Circuit SVG -->
+            <div class="law-box" style="border-left-color:var(--accent); margin-bottom:0; display:flex; flex-direction:column;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <strong style="font-size:13.5px;" id="simSvgTitle">📐 실시간 회로도</strong>
                 <span class="badge blue" id="simCountBadge">저항 3개</span>
               </div>
-              <div id="simSvgBox" style="background:var(--bg-elev); border:1px solid var(--border); border-radius:10px; padding:12px 8px; overflow-x:auto;"></div>
-              <div id="simSummaryNote" style="font-size:12px; color:var(--text-muted); margin-top:8px; line-height:1.5;"></div>
+              <div id="simSvgBox" style="background:var(--bg-elev); border:1px solid var(--border); border-radius:10px; padding:8px; height:240px; display:flex; align-items:center; justify-content:center; overflow:hidden;"></div>
+              <div id="simSummaryNote" style="font-size:12px; color:var(--text-muted); margin-top:8px; line-height:1.45;"></div>
             </div>
           </div>
         </div>
@@ -3439,7 +3443,8 @@ function buildWebHtml(d) {
     /* ==================== INTERACTIVE DYNAMIC SERIES/PARALLEL CIRCUIT SIMULATOR ==================== */
     let cirSimState = {
       mode: "series",
-      resistors: [2, 4, 6]
+      resistors: [2, 4, 6],
+      selectedIdx: 0
     };
 
     function fmtNum(n) {
@@ -3450,6 +3455,7 @@ function buildWebHtml(d) {
 
     function setCirSimMode(mode) {
       cirSimState.mode = mode;
+      cirSimState.selectedIdx = 0;
       document.getElementById("simModeSeriesBtn").classList.toggle("active", mode === "series");
       document.getElementById("simModeParallelBtn").classList.toggle("active", mode === "parallel");
       if (mode === "series" && cirSimState.resistors.join(",") === "4,6,12") {
@@ -3466,6 +3472,7 @@ function buildWebHtml(d) {
       if (cirSimState.resistors.length >= 6) return;
       const defaultNext = cirSimState.mode === "series" ? 4 : 12;
       cirSimState.resistors.push(defaultNext);
+      cirSimState.selectedIdx = cirSimState.resistors.length - 1;
       renderSimInputs();
       renderCirSim();
     }
@@ -3473,7 +3480,15 @@ function buildWebHtml(d) {
     function removeSimResistor(idx) {
       if (cirSimState.resistors.length <= 2) return;
       cirSimState.resistors.splice(idx, 1);
+      if (cirSimState.selectedIdx >= cirSimState.resistors.length) {
+        cirSimState.selectedIdx = cirSimState.resistors.length - 1;
+      }
       renderSimInputs();
+      renderCirSim();
+    }
+
+    function selectSimResistor(idx) {
+      cirSimState.selectedIdx = idx;
       renderCirSim();
     }
 
@@ -3485,6 +3500,7 @@ function buildWebHtml(d) {
     function resetSimDefaults() {
       document.getElementById("simV").value = 12;
       cirSimState.resistors = cirSimState.mode === "series" ? [2, 4, 6] : [4, 6, 12];
+      cirSimState.selectedIdx = 0;
       renderSimInputs();
       renderCirSim();
     }
@@ -3492,71 +3508,112 @@ function buildWebHtml(d) {
     function renderSimInputs() {
       const box = document.getElementById("simResistorInputs");
       if (!box) return;
-      const canDel = cirSimState.resistors.length > 2;
+      const n = cirSimState.resistors.length;
+      const canDel = n > 2;
+      box.style.gridTemplateColumns = "repeat(" + n + ", minmax(0, 1fr))";
       box.innerHTML = cirSimState.resistors.map((val, i) =>
-        '<div style="display:flex; gap:4px; align-items:flex-end;">' +
-          '<div style="flex:1;">' +
-            '<label class="field-label">저항 R' + (i + 1) + ' (Ω)</label>' +
-            '<input type="number" value="' + (isNaN(val) ? "" : val) + '" step="any" oninput="updateSimResistor(' + i + ', this.value)" />' +
+        '<div style="min-width:0;">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">' +
+            '<label class="field-label" style="margin:0; font-size:11px;">R' + (i + 1) + '(Ω)</label>' +
+            (canDel ? '<button type="button" onclick="removeSimResistor(' + i + ')" title="R' + (i + 1) + ' 삭제" style="border:none; background:transparent; color:var(--red); font-size:11px; font-weight:900; cursor:pointer; padding:0 2px; line-height:1;">✕</button>' : '') +
           '</div>' +
-          (canDel ? '<button type="button" class="btn btn-sm btn-danger" style="height:34px; padding:0 8px;" onclick="removeSimResistor(' + i + ')" title="삭제">✕</button>' : '') +
+          '<input type="number" value="' + (isNaN(val) ? "" : val) + '" step="any" style="padding:5px 5px; font-size:12.5px; text-align:center;" oninput="updateSimResistor(' + i + ', this.value)" onfocus="selectSimResistor(' + i + ')" />' +
         '</div>'
       ).join("");
     }
 
-    function renderSeriesCircuitSvg(V, rList, vList, Itot) {
+    function renderSeriesCircuitSvg(V, rList, vList, Itot, selIdx) {
       const n = rList.length;
-      const boxW = n >= 5 ? 78 : 88;
-      const gap = n >= 5 ? 24 : 34;
+      const boxW = 86;
+      const gap = 28;
       const startX = 112;
-      const boxes = rList.map((r, i) => {
-        const x = startX + i * (boxW + gap);
-        return '<rect x="' + x + '" y="22" width="' + boxW + '" height="32" rx="6" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2"/>' +
-          '<text x="' + (x + boxW / 2) + '" y="42" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">R' + (i + 1) + '=' + fmtNum(r) + 'Ω</text>' +
-          '<text x="' + (x + boxW / 2) + '" y="70" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="800">' + fmtNum(vList[i]) + 'V</text>';
-      });
+      const topY = 46;
+      const botY = 126;
+      const srcX = 48;
+      const srcY = (topY + botY) / 2;
+      const srcR = 20;
       const endX = startX + (n - 1) * (boxW + gap) + boxW;
-      const rightX = endX + 34;
-      let wires = '<path d="M46 38 L' + startX + ' 38" fill="none" stroke="currentColor" stroke-width="2"/>';
+      const rightX = endX + 36;
+
+      let wires =
+        '<path d="M' + srcX + ' ' + (srcY - srcR) + ' L' + srcX + ' ' + topY + ' L' + startX + ' ' + topY + '" fill="none" stroke="currentColor" stroke-width="2.2"/>' +
+        '<path d="M' + endX + ' ' + topY + ' L' + rightX + ' ' + topY + ' L' + rightX + ' ' + botY + ' L' + srcX + ' ' + botY + ' L' + srcX + ' ' + (srcY + srcR) + '" fill="none" stroke="currentColor" stroke-width="2.2"/>';
       for (let i = 0; i < n - 1; i++) {
         const x1 = startX + i * (boxW + gap) + boxW;
         const x2 = startX + (i + 1) * (boxW + gap);
-        wires += '<line x1="' + x1 + '" y1="38" x2="' + x2 + '" y2="38" stroke="currentColor" stroke-width="2"/>';
+        wires += '<line x1="' + x1 + '" y1="' + topY + '" x2="' + x2 + '" y2="' + topY + '" stroke="currentColor" stroke-width="2.2"/>';
       }
-      wires += '<path d="M' + endX + ' 38 L' + rightX + ' 38 L' + rightX + ' 104 L46 104 L46 78" fill="none" stroke="currentColor" stroke-width="2"/>';
-      return '<svg viewBox="0 0 ' + (rightX + 20) + ' 122" width="100%" style="min-width:340px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">' +
+
+      const boxes = rList.map((r, i) => {
+        const x = startX + i * (boxW + gap);
+        const isSel = i === selIdx;
+        const strokeCol = isSel ? "#f59e0b" : "#38bdf8";
+        const fillCol = isSel ? "rgba(245,158,11,0.28)" : "rgba(56,189,248,0.18)";
+        return '<g style="cursor:pointer;" onclick="selectSimResistor(' + i + ')">' +
+          '<rect x="' + x + '" y="' + (topY - 17) + '" width="' + boxW + '" height="34" rx="7" fill="' + fillCol + '" stroke="' + strokeCol + '" stroke-width="' + (isSel ? "2.8" : "2") + '"/>' +
+          '<text x="' + (x + boxW / 2) + '" y="' + (topY + 4) + '" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">R' + (i + 1) + '=' + fmtNum(r) + 'Ω</text>' +
+          '<text x="' + (x + boxW / 2) + '" y="' + (topY + 34) + '" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="900">' + fmtNum(vList[i]) + 'V</text>' +
+        '</g>';
+      }).join("");
+
+      return '<svg viewBox="0 0 ' + (rightX + 24) + ' 156" preserveAspectRatio="xMidYMid meet" style="width:100%; height:100%; max-height:220px; display:block;" xmlns="http://www.w3.org/2000/svg">' +
         wires +
-        '<circle cx="46" cy="59" r="19" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2.2"/>' +
-        '<text x="46" y="63" text-anchor="middle" fill="#f59e0b" font-size="11.5" font-weight="900">' + fmtNum(V) + 'V</text>' +
-        boxes.join("") +
-        '<text x="' + Math.round((46 + rightX) / 2) + '" y="96" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800">◀ 전체 전류 I = ' + fmtNum(Itot) + ' A (모든 저항 동일) ▶</text>' +
+        '<text x="' + (srcX - 18) + '" y="' + (srcY - srcR - 5) + '" fill="#f59e0b" font-size="12" font-weight="900">+</text>' +
+        '<text x="' + (srcX - 17) + '" y="' + (srcY + srcR + 14) + '" fill="#94a3b8" font-size="13" font-weight="900">−</text>' +
+        '<circle cx="' + srcX + '" cy="' + srcY + '" r="' + srcR + '" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="2.4"/>' +
+        '<text x="' + srcX + '" y="' + (srcY + 4) + '" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="900">' + fmtNum(V) + 'V</text>' +
+        boxes +
+        '<text x="' + Math.round((srcX + rightX) / 2) + '" y="' + (botY + 20) + '" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">◀ 전체 전류 I = ' + fmtNum(Itot) + ' A (모든 저항 동일) ▶</text>' +
       '</svg>';
     }
 
-    function renderParallelCircuitSvg(V, rList, iList, Itot) {
+    function renderParallelCircuitSvg(V, rList, iList, Itot, selIdx) {
+      const n = rList.length;
       const topY = 28;
       const stepY = 44;
-      const lastY = topY + (rList.length - 1) * stepY;
-      const midY = (topY + lastY) / 2;
+      const lastY = topY + (n - 1) * stepY;
+      const returnY = lastY + 34; // dedicated bottom return wire well below last resistor!
+      const srcX = 50;
+      const leftBusX = 128;
+      const boxX = 176;
+      const boxW = 116;
+      const rightBusX = 342;
+      const srcY = (topY + returnY) / 2;
+      const srcR = 20;
+
+      // Outer loop: source top -> topY -> leftBusX; rightBusX -> returnY -> source bottom
+      let wires =
+        '<path d="M' + srcX + ' ' + (srcY - srcR) + ' L' + srcX + ' ' + topY + ' L' + leftBusX + ' ' + topY + '" fill="none" stroke="currentColor" stroke-width="2.2"/>' +
+        '<line x1="' + leftBusX + '" y1="' + topY + '" x2="' + leftBusX + '" y2="' + lastY + '" stroke="currentColor" stroke-width="2.2"/>' +
+        '<line x1="' + rightBusX + '" y1="' + topY + '" x2="' + rightBusX + '" y2="' + returnY + '" stroke="currentColor" stroke-width="2.2"/>' +
+        '<path d="M' + rightBusX + ' ' + returnY + ' L' + srcX + ' ' + returnY + ' L' + srcX + ' ' + (srcY + srcR) + '" fill="none" stroke="currentColor" stroke-width="2.2"/>';
+
       let branches = "";
       rList.forEach((r, i) => {
         const y = topY + i * stepY;
-        branches += '<line x1="128" y1="' + y + '" x2="188" y2="' + y + '" stroke="currentColor" stroke-width="2"/>' +
-          '<rect x="188" y="' + (y - 15) + '" width="106" height="30" rx="6" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-width="2"/>' +
-          '<text x="241" y="' + (y + 4) + '" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">R' + (i + 1) + ' = ' + fmtNum(r) + 'Ω</text>' +
-          '<line x1="294" y1="' + y + '" x2="365" y2="' + y + '" stroke="currentColor" stroke-width="2"/>' +
-          '<text x="374" y="' + (y + 4) + '" fill="#22c55e" font-size="11.5" font-weight="800">I' + (i + 1) + '=' + fmtNum(iList[i]) + 'A</text>';
+        const isSel = i === selIdx;
+        const strokeCol = isSel ? "#f59e0b" : "#22c55e";
+        const fillCol = isSel ? "rgba(245,158,11,0.26)" : "rgba(34,197,94,0.18)";
+        branches +=
+          '<line x1="' + leftBusX + '" y1="' + y + '" x2="' + boxX + '" y2="' + y + '" stroke="currentColor" stroke-width="2.2"/>' +
+          '<line x1="' + (boxX + boxW) + '" y1="' + y + '" x2="' + rightBusX + '" y2="' + y + '" stroke="currentColor" stroke-width="2.2"/>' +
+          '<circle cx="' + leftBusX + '" cy="' + y + '" r="3.2" fill="currentColor"/>' +
+          '<circle cx="' + rightBusX + '" cy="' + y + '" r="3.2" fill="currentColor"/>' +
+          '<g style="cursor:pointer;" onclick="selectSimResistor(' + i + ')">' +
+            '<rect x="' + boxX + '" y="' + (y - 15) + '" width="' + boxW + '" height="30" rx="7" fill="' + fillCol + '" stroke="' + strokeCol + '" stroke-width="' + (isSel ? "2.8" : "2") + '"/>' +
+            '<text x="' + (boxX + boxW / 2) + '" y="' + (y + 4) + '" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">R' + (i + 1) + ' = ' + fmtNum(r) + 'Ω</text>' +
+            '<text x="' + (rightBusX + 10) + '" y="' + (y + 4) + '" fill="' + (isSel ? "#f59e0b" : "#22c55e") + '" font-size="12" font-weight="900">I' + (i + 1) + '=' + fmtNum(iList[i]) + 'A</text>' +
+          '</g>';
       });
-      return '<svg viewBox="0 0 445 ' + (lastY + 38) + '" width="100%" style="min-width:320px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">' +
-        '<line x1="54" y1="' + topY + '" x2="128" y2="' + topY + '" stroke="currentColor" stroke-width="2"/>' +
-        '<line x1="128" y1="' + topY + '" x2="128" y2="' + lastY + '" stroke="currentColor" stroke-width="2"/>' +
-        '<line x1="365" y1="' + topY + '" x2="365" y2="' + lastY + '" stroke="currentColor" stroke-width="2"/>' +
-        '<line x1="54" y1="' + lastY + '" x2="365" y2="' + lastY + '" stroke="currentColor" stroke-width="2"/>' +
-        '<line x1="54" y1="' + topY + '" x2="54" y2="' + lastY + '" stroke="currentColor" stroke-width="2"/>' +
-        '<circle cx="54" cy="' + midY + '" r="19" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2.2"/>' +
-        '<text x="54" y="' + (midY + 4) + '" text-anchor="middle" fill="#f59e0b" font-size="11.5" font-weight="900">' + fmtNum(V) + 'V</text>' +
+
+      return '<svg viewBox="0 0 432 ' + (returnY + 30) + '" preserveAspectRatio="xMidYMid meet" style="width:100%; height:100%; max-height:220px; display:block;" xmlns="http://www.w3.org/2000/svg">' +
+        wires +
+        '<text x="' + (srcX - 18) + '" y="' + (srcY - srcR - 5) + '" fill="#f59e0b" font-size="12" font-weight="900">+</text>' +
+        '<text x="' + (srcX - 17) + '" y="' + (srcY + srcR + 14) + '" fill="#94a3b8" font-size="13" font-weight="900">−</text>' +
+        '<circle cx="' + srcX + '" cy="' + srcY + '" r="' + srcR + '" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="2.4"/>' +
+        '<text x="' + srcX + '" y="' + (srcY + 4) + '" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="900">' + fmtNum(V) + 'V</text>' +
         branches +
-        '<text x="241" y="' + (lastY + 26) + '" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800">총 전류 I총 = ' + fmtNum(Itot) + ' A · 각 가지 전압 ' + fmtNum(V) + 'V 동일</text>' +
+        '<text x="' + Math.round((srcX + rightBusX) / 2) + '" y="' + (returnY + 20) + '" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">총 전류 I총 = ' + fmtNum(Itot) + ' A · 각 가지 전압 ' + fmtNum(V) + 'V 동일</text>' +
       '</svg>';
     }
 
@@ -3564,6 +3621,9 @@ function buildWebHtml(d) {
       const V = parseFloat(document.getElementById("simV").value);
       const rVals = cirSimState.resistors.filter(x => !isNaN(x) && x > 0);
       const isSer = cirSimState.mode === "series";
+      if (cirSimState.selectedIdx >= cirSimState.resistors.length) cirSimState.selectedIdx = 0;
+      const selIdx = cirSimState.selectedIdx;
+
       const hintEl = document.getElementById("simFormulaHint");
       const titleEl = document.getElementById("simSvgTitle");
       const cntEl = document.getElementById("simCountBadge");
@@ -3576,50 +3636,72 @@ function buildWebHtml(d) {
           ? '<span class="formula-pill">R총 = R₁+R₂+…</span> <span class="formula-pill">I = V/R총</span> <span class="formula-pill">Vₙ = V×(Rₙ/R총)</span>'
           : '<span class="formula-pill">1/R총 = 1/R₁+1/R₂+…</span> <span class="formula-pill">V 동일</span> <span class="formula-pill">Iₙ = V/Rₙ</span>';
       }
-      if (titleEl) titleEl.textContent = isSer ? "📐 실시간 직렬 회로도 (전압분배)" : "📐 실시간 병렬 회로도 (전류분배)";
+      if (titleEl) titleEl.textContent = isSer ? "📐 실시간 직렬 회로도 (저항 클릭 가능)" : "📐 실시간 병렬 회로도 (저항 클릭 가능)";
       if (cntEl) cntEl.textContent = "저항 " + cirSimState.resistors.length + "개 (최대 6개)";
 
       if (isNaN(V) || V <= 0 || rVals.length < 2 || rVals.length !== cirSimState.resistors.length) {
-        if (svgEl) svgEl.innerHTML = '<div style="text-align:center; padding:24px; font-size:12.5px; color:var(--text-muted);">전원 V와 모든 저항에 0보다 큰 값을 입력하면 실시간 회로도가 표시됩니다.</div>';
+        if (svgEl) svgEl.innerHTML = '<div style="text-align:center; padding:16px; font-size:12.5px; color:var(--text-muted);">전원 V와 모든 저항에 0보다 큰 값을 입력하면 실시간 회로도가 표시됩니다.</div>';
         if (outEl) outEl.innerHTML = "";
         if (noteEl) noteEl.textContent = "";
         return;
       }
 
+      const tabsHtml =
+        '<div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:7px;">' +
+          rVals.map((r, i) =>
+            '<button type="button" class="sub-tab ' + (i === selIdx ? "active" : "") + '" style="padding:3px 9px; font-size:11.5px;" onclick="selectSimResistor(' + i + ')">R' + (i + 1) + ' (' + fmtNum(r) + 'Ω)</button>'
+          ).join("") +
+        '</div>';
+
       if (isSer) {
         const Rtot = rVals.reduce((a, b) => a + b, 0);
         const Itot = V / Rtot;
         const vList = rVals.map(r => V * (r / Rtot));
-        if (svgEl) svgEl.innerHTML = renderSeriesCircuitSvg(V, rVals, vList, Itot);
+        const rSel = rVals[selIdx];
+        const vSel = vList[selIdx];
+        if (svgEl) svgEl.innerHTML = renderSeriesCircuitSvg(V, rVals, vList, Itot, selIdx);
         if (outEl) {
           outEl.innerHTML =
-            '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; font-size:12.5px;">' +
+            '<div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px; font-size:12px;">' +
               '<span class="badge">총저항 R총 = <strong>' + fmtNum(Rtot) + ' Ω</strong></span>' +
               '<span class="badge blue">전체 전류 I = <strong>' + fmtNum(Itot) + ' A</strong></span>' +
-              '<span class="badge green">KVL 검산: ' + vList.map(fmtNum).join("+") + '=' + fmtNum(V) + 'V ✅</span>' +
+              '<span class="badge green">검산: ' + vList.map(fmtNum).join("+") + '=' + fmtNum(V) + 'V ✅</span>' +
             '</div>' +
-            '<div class="table-wrap"><table class="tb-table" style="font-size:12px;"><thead><tr><th class="center">저항</th><th class="center">전압분배 풀이</th><th class="center">분배 전압 (Vₙ)</th><th class="center">전류 (I)</th></tr></thead><tbody>' +
-              rVals.map((r, i) => '<tr><td class="center tb-head"><strong>R' + (i + 1) + ' (' + fmtNum(r) + 'Ω)</strong></td><td>' + fmtNum(V) + ' × ' + fmtNum(r) + '/' + fmtNum(Rtot) + '</td><td class="center"><strong style="color:var(--accent);">' + fmtNum(vList[i]) + ' V</strong></td><td class="center">' + fmtNum(Itot) + ' A</td></tr>').join("") +
-            '</tbody></table></div>';
+            tabsHtml +
+            '<div style="background:var(--bg-elev); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:9px 11px; font-size:12.5px; line-height:1.65;">' +
+              '<div><strong>🎯 R' + (selIdx + 1) + ' (' + fmtNum(rSel) + ' Ω) 상세 풀이</strong></div>' +
+              '<div>① 총 합성저항: R총 = ' + rVals.map(fmtNum).join(' + ') + ' = <strong>' + fmtNum(Rtot) + ' Ω</strong></div>' +
+              '<div>② 직렬 전류(동일): I' + (selIdx + 1) + ' = V / R총 = ' + fmtNum(V) + ' / ' + fmtNum(Rtot) + ' = <strong style="color:var(--blue);">' + fmtNum(Itot) + ' A</strong></div>' +
+              '<div>③ 전압분배법칙: V' + (selIdx + 1) + ' = ' + fmtNum(V) + ' × (' + fmtNum(rSel) + ' / ' + fmtNum(Rtot) + ') = <strong style="color:var(--accent);">' + fmtNum(vSel) + ' V</strong></div>' +
+            '</div>';
         }
-        if (noteEl) noteEl.innerHTML = '💡 <strong>직렬 핵심:</strong> 저항을 추가할수록 총저항(<strong>' + fmtNum(Rtot) + 'Ω</strong>)이 커지고 전체 전류(<strong>' + fmtNum(Itot) + 'A</strong>)는 작아지며, 각 저항 크기에 비례해 전압이 나눠 걸립니다.';
+        if (noteEl) noteEl.innerHTML = '💡 <strong>직렬 핵심:</strong> 저항을 추가할수록 총저항(<strong>' + fmtNum(Rtot) + 'Ω</strong>)↑ · 전류(<strong>' + fmtNum(Itot) + 'A</strong>)↓, 각 저항 크기에 비례해 전압이 나눠 걸립니다.';
       } else {
         const Rtot = 1 / rVals.reduce((a, r) => a + 1 / r, 0);
         const iList = rVals.map(r => V / r);
         const Itot = iList.reduce((a, b) => a + b, 0);
-        if (svgEl) svgEl.innerHTML = renderParallelCircuitSvg(V, rVals, iList, Itot);
+        const rSel = rVals[selIdx];
+        const iSel = iList[selIdx];
+        const twoParFormula = rVals.length === 2
+          ? ' = ' + fmtNum(Itot) + ' × ' + fmtNum(rVals[1 - selIdx]) + '/(' + fmtNum(rVals[0]) + '+' + fmtNum(rVals[1]) + ')'
+          : ' = ' + fmtNum(Itot) + ' × (' + fmtNum(Rtot) + '/' + fmtNum(rSel) + ')';
+        if (svgEl) svgEl.innerHTML = renderParallelCircuitSvg(V, rVals, iList, Itot, selIdx);
         if (outEl) {
           outEl.innerHTML =
-            '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; font-size:12.5px;">' +
+            '<div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px; font-size:12px;">' +
               '<span class="badge">총저항 R총 = <strong>' + fmtNum(Rtot) + ' Ω</strong></span>' +
               '<span class="badge blue">총 전류 I총 = <strong>' + fmtNum(Itot) + ' A</strong></span>' +
-              '<span class="badge green">KCL 검산: ' + iList.map(fmtNum).join("+") + '=' + fmtNum(Itot) + 'A ✅</span>' +
+              '<span class="badge green">검산: ' + iList.map(fmtNum).join("+") + '=' + fmtNum(Itot) + 'A ✅</span>' +
             '</div>' +
-            '<div class="table-wrap"><table class="tb-table" style="font-size:12px;"><thead><tr><th class="center">저항</th><th class="center">전류 풀이</th><th class="center">가지 전류 (Iₙ)</th><th class="center">전압 (V)</th></tr></thead><tbody>' +
-              rVals.map((r, i) => '<tr><td class="center tb-head"><strong>R' + (i + 1) + ' (' + fmtNum(r) + 'Ω)</strong></td><td>' + fmtNum(V) + ' / ' + fmtNum(r) + (rVals.length === 2 ? ' (= ' + fmtNum(Itot) + '×' + fmtNum(rVals[1 - i]) + '/' + fmtNum(rVals[0] + rVals[1]) + ')' : '') + '</td><td class="center"><strong style="color:var(--green);">' + fmtNum(iList[i]) + ' A</strong></td><td class="center">' + fmtNum(V) + ' V</td></tr>').join("") +
-            '</tbody></table></div>';
+            tabsHtml +
+            '<div style="background:var(--bg-elev); border:1px solid var(--border); border-left:3px solid var(--green); border-radius:8px; padding:9px 11px; font-size:12.5px; line-height:1.65;">' +
+              '<div><strong>🎯 R' + (selIdx + 1) + ' (' + fmtNum(rSel) + ' Ω) 상세 풀이</strong></div>' +
+              '<div>① 총 합성저항: 1/R총 = ' + rVals.map(r => '1/' + fmtNum(r)).join(' + ') + ' → R총 = <strong>' + fmtNum(Rtot) + ' Ω</strong></div>' +
+              '<div>② 병렬 전압(동일): V' + (selIdx + 1) + ' = 전원 전압 = <strong style="color:var(--accent);">' + fmtNum(V) + ' V</strong></div>' +
+              '<div>③ 전류분배법칙: I' + (selIdx + 1) + ' = ' + fmtNum(V) + ' / ' + fmtNum(rSel) + twoParFormula + ' = <strong style="color:var(--green);">' + fmtNum(iSel) + ' A</strong></div>' +
+            '</div>';
         }
-        if (noteEl) noteEl.innerHTML = '💡 <strong>병렬 핵심:</strong> 저항을 추가할수록 총저항(<strong>' + fmtNum(Rtot) + 'Ω</strong>)은 가장 작은 저항보다 더 작아지고 총전류(<strong>' + fmtNum(Itot) + 'A</strong>)는 커지며, 저항이 작은 쪽으로 전류가 더 많이 흐릅니다.';
+        if (noteEl) noteEl.innerHTML = '💡 <strong>병렬 핵심:</strong> 저항을 추가할수록 총저항(<strong>' + fmtNum(Rtot) + 'Ω</strong>)↓ · 총전류(<strong>' + fmtNum(Itot) + 'A</strong>)↑, 저항이 작은 쪽으로 전류가 더 많이 흐릅니다.';
       }
     }
 
