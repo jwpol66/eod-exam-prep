@@ -544,7 +544,7 @@ function renderRelayDiagramHtml(isPdf) {
         <text x="480" y="90" text-anchor="end" fill="${red}" font-size="9.5" font-weight="800">여자 시 전환</text>
       </svg>
     </div>
-    <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 1문장:</strong> 릴레이는 코일에 작은 제어 전류를 흘려 전자석을 만들고, 그 자기력으로 절연된 기계식 접점(<strong>COM–NO/NC</strong>)을 전환하여 소전류로 대전류 부하 회로를 안전하게 제어하는 전자기 스위치입니다.</div>
+    <div style="margin-top:5px; font-size:${isPdf ? "8pt" : "12.5px"}; line-height:1.5;"><strong>🗣️ 구술 1문장:</strong> 릴레이는 코일에 작은 제어 전류를 흘려 전자석을 만들고, 그 자기력으로 절연된 기계식 접점(<strong>COM–NO/NC</strong>)을 전환하여 소전류로 대전류 부하 회로를 안전하게 제어하는 전자기 스위치입니다.<div style="margin-top:3px; color:${isPdf ? "#15803d" : "var(--green)"}; font-size:${isPdf ? "7.4pt" : "12px"};"><strong>🔌 연결법:</strong> 왼쪽 코일 단자에 제어 전원(소전류·보호 다이오드 역병렬 권장)을 연결하고, 오른쪽은 부하 전원을 <strong>COM</strong>에 연결한 뒤 목적에 따라 <strong>NO</strong>(동작 시 ON) 또는 <strong>NC</strong>(평상시 ON) 단자를 부하와 직렬 연결합니다.</div></div>
   </div>`;
 }
 
@@ -913,7 +913,7 @@ function buildMarkdown(d) {
     lines.push("| 소자 | 기호 / 단위 | 구술 1문장 정의 | DC / AC 특성 | 극성 · 실물 구분 & EOD 포인트 |");
     lines.push("| :--- | :---: | :--- | :--- | :--- |");
     (cg.passive || []).forEach(p => {
-      lines.push(`| **${p.name}** | \`${p.sym}\` | ${p.oral} | ${p.dcAc} | ${p.detail} |`);
+      lines.push(`| **${p.name}** | \`${p.sym}\` | ${p.oral}${p.conn ? `<br/>**🔌 연결법:** ${p.conn}` : ""} | ${p.dcAc} | ${p.detail} |`);
     });
     lines.push("");
     lines.push(`- **4색띠 저항 암기:** ${cg.resistorColorTip}`);
@@ -922,7 +922,7 @@ function buildMarkdown(d) {
     lines.push("| 소자 | 단자 / 극성 | 구술 1문장 정의 | 주요 역할 | 실물 구분 · 구술 포인트 |");
     lines.push("| :--- | :--- | :--- | :--- | :--- |");
     (cg.semiconductors || []).forEach(s => {
-      lines.push(`| **${s.name}** | ${s.pins} | ${s.oral} | ${s.roles} | ${s.check} |`);
+      lines.push(`| **${s.name}** | ${s.pins} | ${s.oral}${s.conn ? `<br/>**🔌 연결법:** ${s.conn}` : ""} | ${s.roles} | ${s.check} |`);
     });
     lines.push("");
     lines.push("#### 3) 릴레이(COM / NO / NC) · 각종 스위치 · 전자 센서 · 타이머 IC");
@@ -932,7 +932,7 @@ function buildMarkdown(d) {
     lines.push("| 구분 | 주요 소자 종류 | 작동 원리 및 핵심 특성 |");
     lines.push("| :--- | :--- | :--- |");
     (cg.switchesAndSensors || []).forEach(sw => {
-      lines.push(`| **${sw.category}** | ${sw.types} | ${sw.principle} |`);
+      lines.push(`| **${sw.category}** | ${sw.types} | ${sw.principle}${sw.conn ? `<br/>**🔌 연결법:** ${sw.conn}` : ""} |`);
     });
     lines.push("");
     lines.push("**💡 EOD 현장 식별·안전 포인트:**");
@@ -1723,7 +1723,7 @@ function buildPrintHtml(d) {
     <table class="tb-table" style="font-size:7.5pt;">
       <thead><tr><th style="width:16%;">소자</th><th style="width:12%;">기호 / 단위</th><th style="width:27%;">구술 1문장 정의</th><th style="width:15%;">DC / AC 특성</th><th>극성 · 실물 구분 &amp; EOD 포인트</th></tr></thead>
       <tbody>
-        ${(cg.passive || []).map(p => `<tr><td class="tb-head"><strong>${esc(p.name)}</strong></td><td class="center"><span class="formula">${esc(p.sym)}</span></td><td>${esc(p.oral)}</td><td>${esc(p.dcAc)}</td><td>${esc(p.detail)}</td></tr>`).join("")}
+        ${(cg.passive || []).map(p => `<tr><td class="tb-head"><strong>${esc(p.name)}</strong></td><td class="center"><span class="formula">${esc(p.sym)}</span></td><td>${esc(p.oral)}${p.conn ? `<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> ${esc(p.conn)}</div>` : ""}</td><td>${esc(p.dcAc)}</td><td>${esc(p.detail)}</td></tr>`).join("")}
       </tbody>
     </table>
     <div class="box" style="font-size:7.6pt; margin-bottom:6px;">
@@ -1736,7 +1736,7 @@ function buildPrintHtml(d) {
     <table class="tb-table" style="font-size:7.4pt;">
       <thead><tr><th style="width:16%;">소자</th><th style="width:15%;">단자 / 극성</th><th style="width:27%;">구술 1문장 정의</th><th style="width:20%;">주요 역할</th><th>실물 구분 · 구술 포인트</th></tr></thead>
       <tbody>
-        ${(cg.semiconductors || []).map(s => `<tr><td class="tb-head"><strong>${esc(s.name)}</strong></td><td>${esc(s.pins)}</td><td>${esc(s.oral)}</td><td>${esc(s.roles)}</td><td>${esc(s.check)}</td></tr>`).join("")}
+        ${(cg.semiconductors || []).map(s => `<tr><td class="tb-head"><strong>${esc(s.name)}</strong></td><td>${esc(s.pins)}</td><td>${esc(s.oral)}${s.conn ? `<div style="margin-top:3px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> ${esc(s.conn)}</div>` : ""}</td><td>${esc(s.roles)}</td><td>${esc(s.check)}</td></tr>`).join("")}
       </tbody>
     </table>
 
@@ -1749,7 +1749,7 @@ function buildPrintHtml(d) {
     <table class="tb-table" style="font-size:7.5pt;">
       <thead><tr><th style="width:19%;">구분</th><th style="width:25%;">주요 소자 종류</th><th>작동 원리 및 핵심 특성</th></tr></thead>
       <tbody>
-        ${(cg.switchesAndSensors || []).map(sw => `<tr><td class="tb-head"><strong>${esc(sw.category)}</strong></td><td><strong>${esc(sw.types)}</strong></td><td>${esc(sw.principle)}</td></tr>`).join("")}
+        ${(cg.switchesAndSensors || []).map(sw => `<tr><td class="tb-head"><strong>${esc(sw.category)}</strong></td><td><strong>${esc(sw.types)}</strong></td><td>${esc(sw.principle)}${sw.conn ? `<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> ${esc(sw.conn)}</div>` : ""}</td></tr>`).join("")}
       </tbody>
     </table>
     <div class="box" style="font-size:7.6pt;">
@@ -3766,15 +3766,15 @@ function buildWebHtml(d) {
         if (pasEl) {
           pasEl.innerHTML =
             '<div class="law-box" style="border-left-color:var(--blue); margin-bottom:10px;"><strong>🗣️ 전자 회로 구성요소 전체 요약 (구술 도입부)</strong><div style="font-size:13px; margin-top:4px; line-height:1.55;">' + esc(cg.oralOverview) + '</div></div>' +
-            '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:17%;">소자</th><th class="center" style="width:13%;">기호 / 단위</th><th class="center" style="width:27%;">구술 1문장 정의</th><th class="center" style="width:16%;">DC / AC 특성</th><th class="center">극성 · 실물 구분 &amp; EOD 포인트</th></tr></thead><tbody>' +
-              (cg.passive || []).map(p => '<tr><td class="tb-head"><strong>' + esc(p.name) + '</strong></td><td class="center"><span class="formula-pill">' + esc(p.sym) + '</span></td><td>' + esc(p.oral) + '</td><td><strong>' + esc(p.dcAc) + '</strong></td><td style="line-height:1.6;">' + fmtEod(p.detail) + '</td></tr>').join("") +
+            '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:17%;">소자</th><th class="center" style="width:13%;">기호 / 단위</th><th class="center" style="width:30%;">구술 1문장 정의 · 연결법</th><th class="center" style="width:14%;">DC / AC 특성</th><th class="center">극성 · 실물 구분 &amp; EOD 포인트</th></tr></thead><tbody>' +
+              (cg.passive || []).map(p => '<tr><td class="tb-head"><strong>' + esc(p.name) + '</strong></td><td class="center"><span class="formula-pill">' + esc(p.sym) + '</span></td><td style="line-height:1.58;">' + esc(p.oral) + (p.conn ? '<div style="margin-top:5px; padding-top:4px; border-top:1px dashed var(--border); font-size:12px; color:var(--green);"><strong style="font-weight:800;">🔌 연결법:</strong> ' + esc(p.conn) + '</div>' : '') + '</td><td><strong>' + esc(p.dcAc) + '</strong></td><td style="line-height:1.6;">' + fmtEod(p.detail) + '</td></tr>').join("") +
             '</tbody></table></div>';
         }
         const semiEl = document.getElementById("cirCompSemiContent");
         if (semiEl) {
           semiEl.innerHTML =
-            '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:17%;">소자</th><th class="center" style="width:15%;">단자 / 극성</th><th class="center" style="width:26%;">구술 1문장 정의</th><th class="center" style="width:20%;">주요 역할</th><th class="center">실물 구분 · 구술 포인트</th></tr></thead><tbody>' +
-              (cg.semiconductors || []).map(s => '<tr><td class="tb-head"><strong>' + esc(s.name) + '</strong></td><td style="font-size:12.5px;"><strong>' + esc(s.pins) + '</strong></td><td>' + esc(s.oral) + '</td><td>' + esc(s.roles) + '</td><td style="line-height:1.6;">' + fmtEod(s.check) + '</td></tr>').join("") +
+            '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center" style="width:16%;">소자</th><th class="center" style="width:14%;">단자 / 극성</th><th class="center" style="width:30%;">구술 1문장 정의 · 연결법</th><th class="center" style="width:18%;">주요 역할</th><th class="center">실물 구분 · 구술 포인트</th></tr></thead><tbody>' +
+              (cg.semiconductors || []).map(s => '<tr><td class="tb-head"><strong>' + esc(s.name) + '</strong></td><td style="font-size:12.5px;"><strong>' + esc(s.pins) + '</strong></td><td style="line-height:1.58;">' + esc(s.oral) + (s.conn ? '<div style="margin-top:5px; padding-top:4px; border-top:1px dashed var(--border); font-size:12px; color:var(--green);"><strong style="font-weight:800;">🔌 연결법:</strong> ' + esc(s.conn) + '</div>' : '') + '</td><td>' + esc(s.roles) + '</td><td style="line-height:1.6;">' + fmtEod(s.check) + '</td></tr>').join("") +
             '</tbody></table></div>';
         }
         const swEl = document.getElementById("cirCompSwitchContent");
@@ -3785,8 +3785,8 @@ function buildWebHtml(d) {
                 '<div class="law-box" style="margin-bottom:0; border-left-color:' + (idx === 0 ? "var(--accent)" : idx === 1 ? "var(--blue)" : "var(--green)") + ';"><strong>' + esc(sc.term) + '</strong><div style="font-size:12.5px; margin-top:4px; line-height:1.5;">' + esc(sc.desc) + '</div></div>'
               ).join("") +
             '</div>' +
-            '<div class="table-wrap" style="margin-bottom:10px;"><table class="tb-table"><thead><tr><th class="center" style="width:20%;">구분</th><th class="center" style="width:26%;">주요 소자 종류</th><th class="center">작동 원리 및 핵심 특성</th></tr></thead><tbody>' +
-              (cg.switchesAndSensors || []).map(sw => '<tr><td class="tb-head"><strong>' + esc(sw.category) + '</strong></td><td><strong>' + esc(sw.types) + '</strong></td><td style="line-height:1.6;">' + esc(sw.principle) + '</td></tr>').join("") +
+            '<div class="table-wrap" style="margin-bottom:10px;"><table class="tb-table"><thead><tr><th class="center" style="width:20%;">구분</th><th class="center" style="width:25%;">주요 소자 종류</th><th class="center">작동 원리 · 연결법</th></tr></thead><tbody>' +
+              (cg.switchesAndSensors || []).map(sw => '<tr><td class="tb-head"><strong>' + esc(sw.category) + '</strong></td><td><strong>' + esc(sw.types) + '</strong></td><td style="line-height:1.6;">' + esc(sw.principle) + (sw.conn ? '<div style="margin-top:5px; padding-top:4px; border-top:1px dashed var(--border); font-size:12px; color:var(--green);"><strong style="font-weight:800;">🔌 연결법:</strong> ' + esc(sw.conn) + '</div>' : '') + '</td></tr>').join("") +
             '</tbody></table></div>' +
             '<div class="law-box" style="border-left-color:var(--red);"><strong>💡 EOD 현장 실물 · X-ray 식별 및 안전 포인트</strong><ul class="clean" style="font-size:13px; margin-top:5px;">' +
               (cg.eodIdentificationTips || []).map(t => '<li>' + esc(t) + '</li>').join("") +
