@@ -1415,7 +1415,7 @@ function buildPrintHtml(d) {
             const cb = d.part1Circuit.basics;
             return `
     <h3>3-1. 전기전자 기초 개념 (구술 15초 컷 · EOD 실무 심화)</h3>
-    <div class="box blue" style="font-size:8.2pt;"><strong>🗣️ 구술 모범 답안 (전압·전류·저항 → 옴의 법칙):</strong> ${esc(cb.oralScript)}</div>
+    <div class="box blue" style="font-size:8.2pt;"><strong>🗣️ 구술 모범 답안 (전류·전압·저항 → 옴의 법칙 I=V/R):</strong> ${esc(cb.oralScript)}</div>
     <table class="tb-table" style="font-size:7.6pt;">
       <thead><tr><th style="width:15%;">항목</th><th style="width:14%;">기호 / 단위</th><th style="width:36%;">감독관용 1문장 구술 답변</th><th>EOD 가산 포인트</th></tr></thead>
       <tbody>
@@ -2306,13 +2306,75 @@ function buildWebHtml(d) {
           <span class="badge blue">1단계 완전정복</span>
         </h2>
         <div class="sub-tabs" id="cirBasicTabs">
-          <button class="sub-tab active" data-cbview="core" onclick="setCirBasicView('core')">1) 전압·전류·저항 (구술 15초 컷)</button>
-          <button class="sub-tab" data-cbview="concepts" onclick="setCirBasicView('concepts')">2) 전력·DC/AC·직병렬·단선/단락/접지</button>
+          <button class="sub-tab active" data-cbview="core" onclick="setCirBasicView('core')">1) 전류·전압·저항 (구술 15초 컷)</button>
+          <button class="sub-tab" data-cbview="concepts" onclick="setCirBasicView('concepts')">2) 전력·DC/AC·직병렬(계산기·퀴즈)·단선/단락</button>
           <button class="sub-tab" data-cbview="deep" onclick="setCirBasicView('deep')">3) 💡 EOD 실무 심화 3원리</button>
           <button class="sub-tab" data-cbview="all" onclick="setCirBasicView('all')">📋 모두 보기</button>
         </div>
         <div id="cirBasicView-core"></div>
-        <div id="cirBasicView-concepts" style="display:none;"></div>
+        <div id="cirBasicView-concepts" style="display:none;">
+          <div id="cirConceptsContent"></div>
+          <h3 style="margin-top:14px;">🧮 직렬(전압분배) vs 병렬(전류분배) 실시간 계산기 (좌·우 비교)</h3>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <!-- Left: Series Voltage Divider -->
+            <div class="law-box" style="border-left-color:var(--blue); margin-bottom:0;">
+              <strong style="font-size:14px;">① 직렬 · 전압분배 계산기 (R₁·R₂·R₃)</strong>
+              <div style="font-size:11.5px; color:var(--text-muted); margin:4px 0 8px;">
+                <span class="formula-pill">R총 = R₁+R₂+R₃</span>
+                <span class="formula-pill">I = V/R총</span>
+                <span class="formula-pill">Vₙ = V×(Rₙ/R총)</span>
+              </div>
+              <div id="seriesSvgBox" style="margin-bottom:8px;"></div>
+              <div class="grid-4" style="gap:6px; margin-bottom:8px;">
+                <div><label class="field-label">V (V)</label><input type="number" id="serV" value="12" step="any" oninput="calcSeriesDivider()" /></div>
+                <div><label class="field-label">R₁ (Ω)</label><input type="number" id="serR1" value="2" step="any" oninput="calcSeriesDivider()" /></div>
+                <div><label class="field-label">R₂ (Ω)</label><input type="number" id="serR2" value="4" step="any" oninput="calcSeriesDivider()" /></div>
+                <div><label class="field-label">R₃ (0=생략)</label><input type="number" id="serR3" value="6" step="any" oninput="calcSeriesDivider()" /></div>
+              </div>
+              <div id="seriesCalcOut"></div>
+            </div>
+
+            <!-- Right: Parallel Current Divider -->
+            <div class="law-box" style="border-left-color:var(--green); margin-bottom:0;">
+              <strong style="font-size:14px;">② 병렬 · 전류분배 계산기 (R₁·R₂·R₃)</strong>
+              <div style="font-size:11.5px; color:var(--text-muted); margin:4px 0 8px;">
+                <span class="formula-pill">1/R총 = 1/R₁+1/R₂+1/R₃</span>
+                <span class="formula-pill">V 동일</span>
+                <span class="formula-pill">Iₙ = V/Rₙ</span>
+              </div>
+              <div id="parallelSvgBox" style="margin-bottom:8px;"></div>
+              <div class="grid-4" style="gap:6px; margin-bottom:8px;">
+                <div><label class="field-label">V (V)</label><input type="number" id="parV" value="12" step="any" oninput="calcParallelDivider()" /></div>
+                <div><label class="field-label">R₁ (Ω)</label><input type="number" id="parR1" value="4" step="any" oninput="calcParallelDivider()" /></div>
+                <div><label class="field-label">R₂ (Ω)</label><input type="number" id="parR2" value="6" step="any" oninput="calcParallelDivider()" /></div>
+                <div><label class="field-label">R₃ (0=생략)</label><input type="number" id="parR3" value="12" step="any" oninput="calcParallelDivider()" /></div>
+              </div>
+              <div id="parallelCalcOut"></div>
+            </div>
+          </div>
+
+          <!-- Quiz Box directly below side-by-side calculators -->
+          <div class="law-box" style="border-left-color:var(--accent);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <strong style="font-size:14px;">🎯 직렬 · 병렬 빈칸 채우기 연습</strong>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <button class="btn btn-primary btn-sm" onclick="newCirQuiz('random')">🎲 랜덤 출제</button>
+                <button class="btn btn-sm" onclick="newCirQuiz('series')">📏 직렬 문제</button>
+                <button class="btn btn-sm" onclick="newCirQuiz('parallel')">🔀 병렬 문제</button>
+                <span class="badge blue" id="cirQuizModeBadge">준비</span>
+              </div>
+            </div>
+            <div id="cirQuizSvgBox" style="margin-bottom:8px;"></div>
+            <div style="font-size:13px; margin-bottom:8px;" id="cirQuizPromptBox"></div>
+            <div class="grid-3" id="cirQuizInputs" style="gap:8px; margin-bottom:10px;"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+              <button class="btn btn-primary btn-sm" onclick="gradeCirQuiz()">✅ 채점하기</button>
+              <button class="btn btn-green btn-sm" onclick="revealCirQuiz()">👀 정답 · 풀이 보기</button>
+              <button class="btn btn-sm" onclick="newCirQuiz('random')">다음 문제 →</button>
+            </div>
+            <div id="cirQuizFeedback"></div>
+          </div>
+        </div>
         <div id="cirBasicView-deep" style="display:none;"></div>
       </div>
 
@@ -2331,77 +2393,9 @@ function buildWebHtml(d) {
           </table>
         </div>
       </div>
-      <div class="card searchable">
-        <h2>
-          <span>🧮 3-3. 직렬(전압분배) · 병렬(전류분배) 계산기 &amp; 빈칸 퀴즈</span>
-          <span class="badge blue">공식 · 3저항 자동풀이 · 빈칸 연습</span>
-        </h2>
-        <div class="sub-tabs" id="cirCalcTabs">
-          <button class="sub-tab active" data-ccview="series" onclick="setCirCalcView('series')">① 직렬 · 전압분배 계산기</button>
-          <button class="sub-tab" data-ccview="parallel" onclick="setCirCalcView('parallel')">② 병렬 · 전류분배 계산기</button>
-          <button class="sub-tab" data-ccview="quiz" onclick="setCirCalcView('quiz')">③ 🎯 빈칸 채우기 연습</button>
-        </div>
-
-        <!-- 1) Series Voltage Divider Calculator -->
-        <div id="ccView-series">
-          <div class="law-box" style="border-left-color:var(--blue); font-size:12.5px; margin-bottom:10px;">
-            <strong>📐 직렬 회로 · 전압분배법칙 핵심 공식:</strong>
-            <span class="formula-pill">R총 = R₁ + R₂ + R₃</span>
-            <span class="formula-pill">I총 = I₁ = I₂ = I₃ = V / R총</span>
-            <span class="formula-pill">Vₙ = V × (Rₙ / R총)</span>
-            <span style="color:var(--text-muted);">(전류는 모두 같고, 전압은 각 저항 크기에 비례해 분배됨)</span>
-          </div>
-          <div id="seriesSvgBox" style="margin-bottom:10px;"></div>
-          <div class="grid-4" style="margin-bottom:10px;">
-            <div><label class="field-label">전원 전압 V (V)</label><input type="number" id="serV" value="12" step="any" oninput="calcSeriesDivider()" /></div>
-            <div><label class="field-label">저항 R₁ (Ω)</label><input type="number" id="serR1" value="2" step="any" oninput="calcSeriesDivider()" /></div>
-            <div><label class="field-label">저항 R₂ (Ω)</label><input type="number" id="serR2" value="4" step="any" oninput="calcSeriesDivider()" /></div>
-            <div><label class="field-label">저항 R₃ (Ω · 0/빈칸=2직렬)</label><input type="number" id="serR3" value="6" step="any" oninput="calcSeriesDivider()" /></div>
-          </div>
-          <div id="seriesCalcOut"></div>
-        </div>
-
-        <!-- 2) Parallel Current Divider Calculator -->
-        <div id="ccView-parallel" style="display:none;">
-          <div class="law-box" style="border-left-color:var(--green); font-size:12.5px; margin-bottom:10px;">
-            <strong>📐 병렬 회로 · 전류분배법칙 핵심 공식:</strong>
-            <span class="formula-pill">1/R총 = 1/R₁ + 1/R₂ + 1/R₃</span>
-            <span class="formula-pill">V₁ = V₂ = V₃ = V</span>
-            <span class="formula-pill">Iₙ = V / Rₙ = I총 × (R총 / Rₙ)</span>
-            <span style="color:var(--text-muted);">(전압은 모두 같고, 전류는 저항이 작을수록 더 많이 흐름 · 2병렬 시 I₁ = I총 × R₂/(R₁+R₂))</span>
-          </div>
-          <div id="parallelSvgBox" style="margin-bottom:10px;"></div>
-          <div class="grid-4" style="margin-bottom:10px;">
-            <div><label class="field-label">전원 전압 V (V)</label><input type="number" id="parV" value="12" step="any" oninput="calcParallelDivider()" /></div>
-            <div><label class="field-label">저항 R₁ (Ω)</label><input type="number" id="parR1" value="4" step="any" oninput="calcParallelDivider()" /></div>
-            <div><label class="field-label">저항 R₂ (Ω)</label><input type="number" id="parR2" value="6" step="any" oninput="calcParallelDivider()" /></div>
-            <div><label class="field-label">저항 R₃ (Ω · 0/빈칸=2병렬)</label><input type="number" id="parR3" value="12" step="any" oninput="calcParallelDivider()" /></div>
-          </div>
-          <div id="parallelCalcOut"></div>
-        </div>
-
-        <!-- 3) Fill-in-the-blank Quiz Mode -->
-        <div id="ccView-quiz" style="display:none;">
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-            <button class="btn btn-primary btn-sm" onclick="newCirQuiz('random')">🎲 랜덤 문제 출제</button>
-            <button class="btn btn-sm" onclick="newCirQuiz('series')">📏 직렬(전압분배) 문제</button>
-            <button class="btn btn-sm" onclick="newCirQuiz('parallel')">🔀 병렬(전류분배) 문제</button>
-            <span class="badge blue" id="cirQuizModeBadge">준비</span>
-          </div>
-          <div id="cirQuizSvgBox" style="margin-bottom:10px;"></div>
-          <div class="law-box" id="cirQuizPromptBox" style="border-left-color:var(--accent); margin-bottom:10px;"></div>
-          <div class="grid-3" id="cirQuizInputs" style="margin-bottom:10px;"></div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-            <button class="btn btn-primary" onclick="gradeCirQuiz()">✅ 채점하기</button>
-            <button class="btn btn-green" onclick="revealCirQuiz()">👀 정답 · 풀이 보기</button>
-            <button class="btn" onclick="newCirQuiz('random')">다음 문제 →</button>
-          </div>
-          <div id="cirQuizFeedback"></div>
-        </div>
-      </div>
 
       <div class="card searchable">
-        <h2><span>🔌 3-4. 일반 전자 회로 구성요소</span><span class="badge">스위치 · 정류소자 · 트랜지스터 등</span></h2>
+        <h2><span>🔌 3-3. 일반 전자 회로 구성요소</span><span class="badge">스위치 · 정류소자 · 트랜지스터 등</span></h2>
         <div class="grid-2" id="circuitCompGrid"></div>
       </div>
     </section>
@@ -2859,17 +2853,11 @@ function buildWebHtml(d) {
         const el = document.getElementById("cirBasicView-" + k);
         if (el) el.style.display = (showAll || view === k) ? "block" : "none";
       });
-    }
-
-    function setCirCalcView(view) {
-      document.querySelectorAll("#cirCalcTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.ccview === view));
-      ["series", "parallel", "quiz"].forEach(k => {
-        const el = document.getElementById("ccView-" + k);
-        if (el) el.style.display = (view === k) ? "block" : "none";
-      });
-      if (view === "series") calcSeriesDivider();
-      if (view === "parallel") calcParallelDivider();
-      if (view === "quiz" && !currentCirQuiz) newCirQuiz("random");
+      if (showAll || view === "concepts") {
+        calcSeriesDivider();
+        calcParallelDivider();
+        if (!currentCirQuiz) newCirQuiz("random");
+      }
     }
 
     function applyTheme() {
@@ -3419,7 +3407,7 @@ function buildWebHtml(d) {
             '</tbody></table></div>' +
             '<div class="law-box"><strong>⚠️ 단골 꼬리질문 대비 (전류/전자 방향 · 전선 저항 3요소)</strong><ul class="clean" style="font-size:13px; margin-top:4px;">' + (cb.followUpBasics || []).map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>';
         }
-        const conEl = document.getElementById("cirBasicView-concepts");
+        const conEl = document.getElementById("cirConceptsContent");
         if (conEl) {
           conEl.innerHTML =
             '<div class="grid-2" style="margin-bottom:10px;">' +
@@ -3558,13 +3546,13 @@ function buildWebHtml(d) {
       const Itot = V / Rtot;
       const vList = rVals.map(r => V * (r / Rtot));
       outEl.innerHTML =
-        '<div class="grid-3" style="margin-bottom:8px;">' +
-          '<div class="law-box" style="border-left-color:var(--accent);"><strong>① 총 합성저항 (R총)</strong><div style="font-size:18px; font-weight:900; color:var(--accent); margin-top:3px;">' + fmtNum(Rtot) + ' Ω</div><div style="font-size:11.5px; color:var(--text-muted);">' + rVals.map(fmtNum).join(" + ") + ' = ' + fmtNum(Rtot) + '</div></div>' +
-          '<div class="law-box" style="border-left-color:var(--blue);"><strong>② 회로 전체 전류 (I총)</strong><div style="font-size:18px; font-weight:900; color:var(--blue); margin-top:3px;">' + fmtNum(Itot) + ' A</div><div style="font-size:11.5px; color:var(--text-muted);">I = V / R총 = ' + fmtNum(V) + ' / ' + fmtNum(Rtot) + ' (모든 저항 동일)</div></div>' +
-          '<div class="law-box" style="border-left-color:var(--green);"><strong>③ KVL 검산 (전압 합)</strong><div style="font-size:15px; font-weight:800; color:var(--green); margin-top:5px;">' + vList.map(fmtNum).join(" + ") + ' = ' + fmtNum(V) + ' V ✅</div><div style="font-size:11.5px; color:var(--text-muted);">각 저항 분배 전압 합 = 전원 전압</div></div>' +
+        '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; font-size:12.5px;">' +
+          '<span class="badge">R총 = <strong>' + fmtNum(Rtot) + ' Ω</strong></span>' +
+          '<span class="badge blue">I총 = <strong>' + fmtNum(Itot) + ' A</strong> (동일)</span>' +
+          '<span class="badge green">검산: ' + vList.map(fmtNum).join("+") + '=' + fmtNum(V) + 'V ✅</span>' +
         '</div>' +
-        '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center">구분</th><th class="center">저항값</th><th class="center">전압분배법칙 풀이</th><th class="center">분배 전압 (Vₙ)</th><th class="center">흐르는 전류 (Iₙ)</th></tr></thead><tbody>' +
-          rVals.map((r, i) => '<tr><td class="center tb-head"><strong>R' + (i + 1) + '</strong></td><td class="center">' + fmtNum(r) + ' Ω</td><td>' + fmtNum(V) + ' × (' + fmtNum(r) + ' / ' + fmtNum(Rtot) + ')</td><td class="center"><strong style="color:var(--accent);">' + fmtNum(vList[i]) + ' V</strong></td><td class="center">' + fmtNum(Itot) + ' A</td></tr>').join("") +
+        '<div class="table-wrap"><table class="tb-table" style="font-size:12px;"><thead><tr><th class="center">저항</th><th class="center">전압분배 풀이</th><th class="center">전압(Vₙ)</th><th class="center">전류(I)</th></tr></thead><tbody>' +
+          rVals.map((r, i) => '<tr><td class="center tb-head"><strong>R' + (i + 1) + '(' + fmtNum(r) + 'Ω)</strong></td><td>' + fmtNum(V) + '×' + fmtNum(r) + '/' + fmtNum(Rtot) + '</td><td class="center"><strong style="color:var(--accent);">' + fmtNum(vList[i]) + ' V</strong></td><td class="center">' + fmtNum(Itot) + ' A</td></tr>').join("") +
         '</tbody></table></div>';
     }
 
@@ -3588,13 +3576,13 @@ function buildWebHtml(d) {
       const iList = rVals.map(r => V / r);
       const Itot = iList.reduce((a, b) => a + b, 0);
       outEl.innerHTML =
-        '<div class="grid-3" style="margin-bottom:8px;">' +
-          '<div class="law-box" style="border-left-color:var(--accent);"><strong>① 총 합성저항 (R총)</strong><div style="font-size:18px; font-weight:900; color:var(--accent); margin-top:3px;">' + fmtNum(Rtot) + ' Ω</div><div style="font-size:11.5px; color:var(--text-muted);">1/R총 = ' + rVals.map(r => "1/" + fmtNum(r)).join(" + ") + '</div></div>' +
-          '<div class="law-box" style="border-left-color:var(--blue);"><strong>② 회로 총 전류 (I총)</strong><div style="font-size:18px; font-weight:900; color:var(--blue); margin-top:3px;">' + fmtNum(Itot) + ' A</div><div style="font-size:11.5px; color:var(--text-muted);">I총 = V / R총 = ' + fmtNum(V) + ' / ' + fmtNum(Rtot) + '</div></div>' +
-          '<div class="law-box" style="border-left-color:var(--green);"><strong>③ KCL 검산 (전류 합)</strong><div style="font-size:15px; font-weight:800; color:var(--green); margin-top:5px;">' + iList.map(fmtNum).join(" + ") + ' = ' + fmtNum(Itot) + ' A ✅</div><div style="font-size:11.5px; color:var(--text-muted);">각 가지 전류 합 = 전체 전류</div></div>' +
+        '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; font-size:12.5px;">' +
+          '<span class="badge">R총 = <strong>' + fmtNum(Rtot) + ' Ω</strong></span>' +
+          '<span class="badge blue">I총 = <strong>' + fmtNum(Itot) + ' A</strong></span>' +
+          '<span class="badge green">검산: ' + iList.map(fmtNum).join("+") + '=' + fmtNum(Itot) + 'A ✅</span>' +
         '</div>' +
-        '<div class="table-wrap"><table class="tb-table"><thead><tr><th class="center">구분</th><th class="center">저항값</th><th class="center">전류 풀이 (Iₙ = V / Rₙ)</th><th class="center">가지 전류 (Iₙ)</th><th class="center">걸리는 전압 (Vₙ)</th></tr></thead><tbody>' +
-          rVals.map((r, i) => '<tr><td class="center tb-head"><strong>R' + (i + 1) + '</strong></td><td class="center">' + fmtNum(r) + ' Ω</td><td>' + fmtNum(V) + ' / ' + fmtNum(r) + (rVals.length === 2 ? '  (= ' + fmtNum(Itot) + ' × ' + fmtNum(rVals[1 - i]) + '/' + fmtNum(rVals[0] + rVals[1]) + ')' : '') + '</td><td class="center"><strong style="color:var(--green);">' + fmtNum(iList[i]) + ' A</strong></td><td class="center">' + fmtNum(V) + ' V</td></tr>').join("") +
+        '<div class="table-wrap"><table class="tb-table" style="font-size:12px;"><thead><tr><th class="center">저항</th><th class="center">전류 풀이</th><th class="center">전류(Iₙ)</th><th class="center">전압(V)</th></tr></thead><tbody>' +
+          rVals.map((r, i) => '<tr><td class="center tb-head"><strong>R' + (i + 1) + '(' + fmtNum(r) + 'Ω)</strong></td><td>' + fmtNum(V) + ' / ' + fmtNum(r) + '</td><td class="center"><strong style="color:var(--green);">' + fmtNum(iList[i]) + ' A</strong></td><td class="center">' + fmtNum(V) + ' V</td></tr>').join("") +
         '</tbody></table></div>';
     }
 
