@@ -3723,6 +3723,17 @@
   ],
   "customMaterials": [
     {
+      "id": "m_1797941177733",
+      "category": "나만의 노트",
+      "title": "RE계수",
+      "summary": "Relative Effectiveness",
+      "points": [
+        "RE는 Relative Effectiveness의 약자로, 보통 RE Factor(Relative Effectiveness Factor), 우리말로는 상대효과계수(또는 TNT 등가계수·TNT 환산계수)를 뜻합니다.",
+        "TNT를 1.00으로 기준 삼아, 다른 폭약이 같은 질량일 때 TNT 대비 몇 배의 폭발 위력을 내는지 비교하는 계수입니다."
+      ],
+      "source": "2026-12-22"
+    },
+    {
       "id": "m_1797940477109",
       "category": "나만의 노트",
       "title": "ANFO의 전폭약",
