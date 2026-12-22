@@ -3729,7 +3729,9 @@
       "summary": "Relative Effectiveness",
       "points": [
         "RE는 Relative Effectiveness의 약자로, 보통 RE Factor(Relative Effectiveness Factor), 우리말로는 상대효과계수(또는 TNT 등가계수·TNT 환산계수)를 뜻합니다.",
-        "TNT를 1.00으로 기준 삼아, 다른 폭약이 같은 질량일 때 TNT 대비 몇 배의 폭발 위력을 내는지 비교하는 계수입니다."
+        "TNT를 1.00으로 기준 삼아, 다른 폭약이 같은 질량일 때 TNT 대비 몇 배의 폭발 위력을 내는지 비교하는 계수입니다.",
+        "RE 계수가 약 1.34인 C-4 1kg은 TNT 약 1.34kg과 비슷한 위력으로 환산합니다.",
+        "* 중량으로 총에너지와 폭풍(일효과)는 비례하지만 폭속과 폭압은 양을 늘린다고 변하는 것은 아니다"
       ],
       "source": "2026-12-22"
     },
