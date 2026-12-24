@@ -947,16 +947,19 @@ function buildMarkdown(d) {
   }
   lines.push("---");
   lines.push("");
-  lines.push("## 4. 제2과정 실습·구술 안전 수칙 및 평가 전략 (50점 / 10분)");
+  lines.push("## 4. 제2과정 실습·구술 평가 목차 및 구술 전략 (50점 / 10분)");
   lines.push("");
-  lines.push("### 4-1. 10분 타임라인 전략");
+  lines.push("### 4-1. 10분 타임라인 구성");
   d.part2Practical.timeline.forEach(t => {
     lines.push(`- **${t.slot} [${t.badge}]:** ${t.desc}`);
   });
   lines.push("");
-  lines.push("### 4-2. 공통 안전·감점 방지 체크리스트");
-  d.part2Practical.checklist.forEach(c => lines.push(`- [ ] ${c}`));
-  lines.push("");
+  lines.push("### 4-2. 제2과정 단계별 평가 목차 (제목 정리)");
+  (d.part2Practical.stageOutline || []).forEach(sec => {
+    lines.push(`#### ${sec.title}`);
+    (sec.items || []).forEach(it => lines.push(`- ${it}`));
+    lines.push("");
+  });
   lines.push("### 4-3. 처리 절차 구술 모범 답변 (1분 / 5점)");
   lines.push(`1. **기본 원칙·사전 조치:** ${d.part2Practical.disposalSpeech.step1}`);
   lines.push("2. **처리(무력화) 방법 제시 (최소 2가지 이상):**");
@@ -1762,10 +1765,10 @@ function buildPrintHtml(d) {
   </section>
 
   <section>
-    <h2>4. 제2과정 실습·구술 안전 수칙 및 평가 전략 (50점 / 10분)</h2>
+    <h2>4. 제2과정 실습·구술 평가 목차 및 구술 전략 (50점 / 10분)</h2>
     <div class="grid-2">
       <div class="box">
-        <strong>10분 타임라인 전략</strong>
+        <strong>10분 타임라인 구성</strong>
         <ul>
           ${d.part2Practical.timeline
             .map(t => `<li><strong>${esc(t.slot)} [${esc(t.badge)}]:</strong> ${esc(t.desc)}</li>`)
@@ -1773,10 +1776,10 @@ function buildPrintHtml(d) {
         </ul>
       </div>
       <div class="box blue">
-        <strong>공통 안전·감점 방지 체크리스트</strong>
-        <ul>
-          ${d.part2Practical.checklist.map(c => `<li>☐ ${esc(c)}</li>`).join("")}
-        </ul>
+        <strong>제2과정 단계별 평가 목차 (제목 정리)</strong>
+        ${(d.part2Practical.stageOutline || [])
+          .map(sec => `<div style="margin-top:4px;"><strong>${esc(sec.title)}</strong><ul>${(sec.items || []).map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`)
+          .join("")}
       </div>
     </div>
     <h3>4-2. 제2과정 ④ 처리 절차 구술 모범 스크립트 (1분 / 5점)</h3>
@@ -2719,14 +2722,20 @@ function buildWebHtml(d) {
       </div>
       <div class="grid-2">
         <div class="card searchable">
-          <h2><span>✅ 제2과정 안전수칙 체크리스트</span><span class="badge green" id="checkProgressBadge">0 / 0</span></h2>
-          <div id="checklistContainer"></div>
-          <button class="btn btn-sm" style="margin-top:6px;" onclick="resetChecklist()">체크 초기화</button>
+          <h2><span>📋 제2과정 단계별 평가 목차</span><span class="badge blue">제목 · 흐름 정리</span></h2>
+          <div id="part2OutlineBox"></div>
         </div>
         <div class="card searchable">
           <h2><span>🗣️ 제2과정 ④ 처리 절차 구술 (1분 / 5점)</span><span class="badge">최소 2가지 이상</span></h2>
           <div id="disposalSpeechBox"></div>
         </div>
+      </div>
+      <div class="card searchable">
+        <h2>
+          <span>📝 내 2과정 노트 모아보기</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openPart2NoteEditor()">➕ 2과정 노트 작성하기</button>
+        </h2>
+        <div id="part2MyNotesBox"></div>
       </div>
       <div class="card">
         <h2><span>📌 제2과정 10분 구성 참고</span><span class="badge blue">준비1 · 회로4 · 약포4 · 구술1</span></h2>
@@ -3796,7 +3805,8 @@ function buildWebHtml(d) {
       }
 
       // Tab 4: Part 2 Practical
-      renderChecklist();
+      renderPart2Outline();
+      renderPart2MyNotes();
       const ds = appData.part2Practical.disposalSpeech;
       document.getElementById("disposalSpeechBox").innerHTML =
         '<div class="law-box" style="border-left-color:var(--green);"><strong>1단계 · 기본 원칙 및 사전 조치</strong><br/><span style="font-size:13px;">' + esc(ds.step1) + '</span></div>' +
@@ -4089,24 +4099,55 @@ function buildWebHtml(d) {
       }
     }
 
-    /* ==================== CHECKLIST ==================== */
-    function renderChecklist() {
-      const items = appData.part2Practical.checklist;
-      const container = document.getElementById("checklistContainer");
-      container.innerHTML = "";
-      let doneCount = 0;
-      items.forEach((text, idx) => {
-        const checked = !!uiState.checklist[idx];
-        if (checked) doneCount++;
-        const label = document.createElement("label");
-        label.className = "check-item " + (checked ? "done" : "");
-        label.innerHTML = '<input type="checkbox" ' + (checked ? "checked" : "") + ' onchange="toggleCheck(' + idx + ')" /><span class="check-text" style="font-size:13px;">' + esc(text) + '</span>';
-        container.appendChild(label);
-      });
-      document.getElementById("checkProgressBadge").textContent = doneCount + " / " + items.length;
+    /* ==================== PART 2 OUTLINE & MY PART 2 NOTES ==================== */
+    function renderPart2Outline() {
+      const box = document.getElementById("part2OutlineBox");
+      if (!box) return;
+      const list = (appData.part2Practical && appData.part2Practical.stageOutline) || [];
+      box.innerHTML = list.map((sec, idx) =>
+        '<div class="law-box" style="border-left-color:' + (idx === 2 ? "var(--accent)" : idx === 1 ? "var(--blue)" : "var(--green)") + ';">' +
+          '<strong>' + esc(sec.title) + '</strong>' +
+          '<ul class="clean" style="font-size:13px; margin-top:4px;">' + (sec.items || []).map(it => '<li>' + esc(it) + '</li>').join("") + '</ul>' +
+        '</div>'
+      ).join("");
     }
-    function toggleCheck(idx) { uiState.checklist[idx] = !uiState.checklist[idx]; saveUiState(); renderChecklist(); }
-    function resetChecklist() { uiState.checklist = {}; saveUiState(); renderChecklist(); }
+
+    function openPart2NoteEditor() {
+      openEditorForm("material");
+      const catEl = document.getElementById("matCat");
+      if (catEl) catEl.value = "2과정 실습·안전";
+      const titleEl = document.getElementById("matTitle");
+      if (titleEl) setTimeout(() => titleEl.focus(), 80);
+    }
+
+    function renderPart2MyNotes() {
+      const box = document.getElementById("part2MyNotesBox");
+      if (!box) return;
+      const isPart2Cat = cat => cat === "2과정 실습·안전" || cat === "처리절차 구술";
+      const combined = [
+        ...(uiState.localMaterials || []).map((m, idx) => ({ ...m, _origin: "local", _idx: idx })),
+        ...(appData.customMaterials || []).map((m, idx) => ({ ...m, _origin: "remote", _idx: idx }))
+      ].filter(m => isPart2Cat(m.category));
+
+      if (!combined.length) {
+        box.innerHTML =
+          '<div class="law-box" style="border-left-color:var(--border); color:var(--text-muted); font-size:13px;">' +
+            '아직 등록된 2과정 개인 노트가 없습니다. 우측 상단 <strong>[➕ 2과정 노트 작성하기]</strong> 버튼을 눌러 교재 정리나 개인 암기 메모를 추가하시면 이곳과 휴대폰에서 바로 확인할 수 있습니다.' +
+          '</div>';
+        return;
+      }
+
+      box.innerHTML = combined.map(m =>
+        '<div class="law-box" style="border-left-color:' + (m._origin === "local" ? "var(--green)" : "var(--accent)") + ';">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+            '<div><span class="badge blue" style="margin-right:6px;">' + esc(m.category) + '</span><strong>' + esc(m.title) + '</strong></div>' +
+            '<button type="button" class="btn btn-sm" style="padding:2px 8px; font-size:11.5px;" onclick="openTab(\\'sync-tab\\', \\'editorAnchor\\'); editCustomMaterial(\\'' + m._origin + '\\',' + m._idx + ')">✏️ 수정</button>' +
+          '</div>' +
+          (m.summary ? '<div style="font-size:13px; margin-top:5px; line-height:1.55;">' + esc(m.summary) + '</div>' : '') +
+          ((m.points && m.points.length) ? '<ul class="clean" style="font-size:13px; margin-top:5px;">' + m.points.map(pt => '<li>' + esc(pt) + '</li>').join("") + '</ul>' : '') +
+        '</div>'
+      ).join("");
+    }
 
     /* ==================== FLASHCARDS ==================== */
     let fcOrder = [];
