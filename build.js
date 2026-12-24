@@ -580,7 +580,7 @@ function renderDisruptionDiagramHtml(isPdf) {
         <text x="182" y="74" text-anchor="middle" fill="${stroke}" font-size="10.5" font-weight="800">표적 (가방·케이스)</text>
         <text x="182" y="90" text-anchor="middle" fill="${accent}" font-size="9" font-weight="700">◀ 지퍼·입구·경첩 겨냥</text>
         <text x="125" y="130" text-anchor="middle" fill="${stroke}" font-size="9.3" font-weight="700">360° 워터제트 (표적에 에너지 50%)</text>
-        <text x="125" y="143" text-anchor="middle" fill="${muted}" font-size="8.7">취약 부위 앞 배치 · 일반 해체</text>
+        <text x="125" y="143" text-anchor="middle" fill="${muted}" font-size="8.7">취약 부위 앞 배치 · 다방향성(Omni) 해체</text>
 
         <!-- Panel 2: Mach-Stem (Dual convergence concept) -->
         <rect x="258" y="4" width="244" height="148" rx="8" fill="${panelBg}" stroke="${accent}" stroke-width="1.4"/>
@@ -2849,7 +2849,7 @@ function buildWebHtml(d) {
         </div>
       </div>
       <div class="card searchable">
-        <h2><span>💧 IED 급조처리 · 물포총 해체 분류 및 배치 원리</span><span class="badge blue">General · Point · Mach-Stem</span></h2>
+        <h2><span>💧 IED 급조처리 · 물포총 해체 분류 및 배치 원리</span><span class="badge blue">다방향성(Omni) · 포인트 · Mach-Stem</span></h2>
         ${renderDisruptionDiagramHtml(false)}
         <div id="part2DisruptionBox"></div>
       </div>
