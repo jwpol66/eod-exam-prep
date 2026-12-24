@@ -548,6 +548,84 @@ function renderRelayDiagramHtml(isPdf) {
   </div>`;
 }
 
+function renderDisruptionDiagramHtml(isPdf) {
+  const stroke = isPdf ? "#1e293b" : "currentColor";
+  const muted = isPdf ? "#475569" : "#94a3b8";
+  const panelBg = isPdf ? "#f8fafc" : "rgba(148,163,184,0.08)";
+  const panelBd = isPdf ? "#cbd5e1" : "rgba(148,163,184,0.32)";
+  const accent = isPdf ? "#b45309" : "#f59e0b";
+  const blue = isPdf ? "#0369a1" : "#38bdf8";
+  const green = isPdf ? "#15803d" : "#22c55e";
+  const red = isPdf ? "#b91c1c" : "#ef4444";
+  const cardCls = isPdf ? "box blue" : "law-box";
+  return `<div class="${cardCls}" style="border-left-color:${blue}; margin-bottom:${isPdf ? "7px" : "10px"};">
+    <strong>📐 IED 무력화(수압 해체 · 물포총) 배치 및 충격파 원리 개념도 (교재 p.192–196 요약)</strong>
+    <div style="overflow-x:auto; margin-top:6px;">
+      <svg viewBox="0 0 760 156" width="100%" style="max-width:760px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+        <!-- Panel 1: Single Omni (Water Bottle concept) -->
+        <rect x="4" y="4" width="242" height="148" rx="8" fill="${panelBg}" stroke="${panelBd}" stroke-width="1.2"/>
+        <text x="125" y="21" text-anchor="middle" fill="${blue}" font-size="10.8" font-weight="800">① 단일 다방향성 (Omni 개념)</text>
+        <!-- Water source -->
+        <circle cx="62" cy="78" r="14" fill="rgba(56,189,248,0.28)" stroke="${blue}" stroke-width="2"/>
+        <text x="62" y="82" text-anchor="middle" fill="${blue}" font-size="9.5" font-weight="800">물</text>
+        <!-- 360 rings -->
+        <circle cx="62" cy="78" r="24" fill="none" stroke="${blue}" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <circle cx="62" cy="78" r="34" fill="none" stroke="${blue}" stroke-width="1" stroke-dasharray="3,3" opacity="0.7"/>
+        <!-- Arrow to weak spot -->
+        <line x1="78" y1="78" x2="128" y2="78" stroke="${accent}" stroke-width="2.4"/>
+        <polygon points="131,78 122,73 122,83" fill="${accent}"/>
+        <!-- Target bag/case -->
+        <rect x="134" y="46" width="96" height="64" rx="8" fill="rgba(239,68,68,0.12)" stroke="${red}" stroke-width="1.8"/>
+        <line x1="134" y1="62" x2="134" y2="94" stroke="${accent}" stroke-width="4"/>
+        <text x="182" y="74" text-anchor="middle" fill="${stroke}" font-size="10.5" font-weight="800">표적 (가방·케이스)</text>
+        <text x="182" y="90" text-anchor="middle" fill="${accent}" font-size="9" font-weight="700">◀ 지퍼·입구·경첩 겨냥</text>
+        <text x="125" y="130" text-anchor="middle" fill="${stroke}" font-size="9.3" font-weight="700">360° 워터제트 (표적에 에너지 50%)</text>
+        <text x="125" y="143" text-anchor="middle" fill="${muted}" font-size="8.7">취약 부위 앞 배치 · 일반 해체</text>
+
+        <!-- Panel 2: Mach-Stem (Dual convergence concept) -->
+        <rect x="258" y="4" width="244" height="148" rx="8" fill="${panelBg}" stroke="${accent}" stroke-width="1.4"/>
+        <text x="380" y="21" text-anchor="middle" fill="${accent}" font-size="10.8" font-weight="800">② 마하 스템 (Mach-Stem 융합)</text>
+        <!-- Two water sources -->
+        <circle cx="304" cy="56" r="12" fill="rgba(56,189,248,0.28)" stroke="${blue}" stroke-width="2"/>
+        <text x="304" y="60" text-anchor="middle" fill="${blue}" font-size="9" font-weight="800">물1</text>
+        <circle cx="304" cy="100" r="12" fill="rgba(56,189,248,0.28)" stroke="${blue}" stroke-width="2"/>
+        <text x="304" y="104" text-anchor="middle" fill="${blue}" font-size="9" font-weight="800">물2</text>
+        <!-- Expanding shock arcs meeting in middle -->
+        <circle cx="304" cy="56" r="22" fill="none" stroke="${blue}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <circle cx="304" cy="100" r="22" fill="none" stroke="${blue}" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <!-- Combined Mach-Stem jet -->
+        <line x1="322" y1="78" x2="392" y2="78" stroke="${red}" stroke-width="3.6"/>
+        <polygon points="396,78 384,72 384,84" fill="${red}"/>
+        <text x="355" y="71" text-anchor="middle" fill="${red}" font-size="8.8" font-weight="800">충격파 융합 제트</text>
+        <!-- Thick metal target -->
+        <rect x="400" y="44" width="88" height="68" rx="6" fill="rgba(100,116,139,0.22)" stroke="${stroke}" stroke-width="2.2"/>
+        <text x="444" y="74" text-anchor="middle" fill="${stroke}" font-size="10" font-weight="800">두꺼운 가방</text>
+        <text x="444" y="89" text-anchor="middle" fill="${muted}" font-size="9">· 금속 컨테이너</text>
+        <text x="380" y="130" text-anchor="middle" fill="${stroke}" font-size="9.3" font-weight="700">2개 동시 작동 → 고속·고압 제트 형성</text>
+        <text x="380" y="143" text-anchor="middle" fill="${muted}" font-size="8.7">단일 충격파보다 강한 관통·해체력</text>
+
+        <!-- Panel 3: Point Disruption / Water Disruptor & Surface Close -->
+        <rect x="514" y="4" width="242" height="148" rx="8" fill="${panelBg}" stroke="${green}" stroke-width="1.4"/>
+        <text x="635" y="21" text-anchor="middle" fill="${green}" font-size="10.8" font-weight="800">③ 포인트 해체 (물포총 · 밀착)</text>
+        <!-- Water cannon barrel -->
+        <rect x="526" y="68" width="54" height="20" rx="4" fill="rgba(34,197,94,0.22)" stroke="${green}" stroke-width="1.8"/>
+        <text x="553" y="81" text-anchor="middle" fill="${green}" font-size="9.2" font-weight="800">물포총</text>
+        <!-- Focused water stream -->
+        <line x1="582" y1="78" x2="644" y2="78" stroke="${blue}" stroke-width="3.2"/>
+        <polygon points="648,78 637,73 637,83" fill="${blue}"/>
+        <text x="614" y="68" text-anchor="middle" fill="${blue}" font-size="8.8" font-weight="800">정밀 수류</text>
+        <!-- Target with X-ray identified point -->
+        <rect x="652" y="46" width="90" height="64" rx="6" fill="rgba(56,189,248,0.10)" stroke="${stroke}" stroke-width="1.8"/>
+        <circle cx="696" cy="78" r="10" fill="rgba(245,158,11,0.32)" stroke="${accent}" stroke-width="1.8" stroke-dasharray="2,2"/>
+        <text x="696" y="81" text-anchor="middle" fill="${accent}" font-size="8.5" font-weight="800">표적점</text>
+        <text x="696" y="60" text-anchor="middle" fill="${muted}" font-size="8.5">X-ray 식별</text>
+        <text x="635" y="130" text-anchor="middle" fill="${stroke}" font-size="9.3" font-weight="700">핵심 부위 정밀 타격 (부수피해 최소)</text>
+        <text x="635" y="143" text-anchor="middle" fill="${muted}" font-size="8.7">시간 여유 · 차량 내부 · 강성 케이스</text>
+      </svg>
+    </div>
+  </div>`;
+}
+
 /* ==================== 1. GENERATE MARKDOWN ==================== */
 function buildMarkdown(d) {
   const lines = [];
@@ -966,6 +1044,19 @@ function buildMarkdown(d) {
   d.part2Practical.disposalSpeech.methods.forEach(m => lines.push(`   - ${m}`));
   lines.push(`3. **사후 조치·보고:** ${d.part2Practical.disposalSpeech.step3}`);
   lines.push("");
+  if (d.part2Practical.disruptionGuide) {
+    const dg = d.part2Practical.disruptionGuide;
+    lines.push("### 4-4. IED 급조처리 · 물포총 해체 원리 (교재 p.192–196)");
+    (dg.classification || []).forEach(cl => {
+      lines.push(`#### ${cl.type}`);
+      (cl.when || []).forEach(w => lines.push(`- ${w}`));
+    });
+    lines.push("#### 다방향성(Omni) · 마하 스템(Mach-Stem) 원리 및 배치 개념");
+    (dg.omniAndMachStem || []).forEach(x => lines.push(`- ${x}`));
+    lines.push("#### 다방향성 운용 3대 고려사항");
+    (dg.considerations || []).forEach(x => lines.push(`- ${x}`));
+    lines.push("");
+  }
   lines.push("---");
   lines.push("");
   lines.push("## 5. 구술 예상문제 핵심 Q&A");
@@ -1789,6 +1880,28 @@ function buildPrintHtml(d) {
       <ul>${d.part2Practical.disposalSpeech.methods.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
       <p style="margin:4px 0 0;"><strong>[3단계 · 사후 조치 및 보고]</strong> ${esc(d.part2Practical.disposalSpeech.step3)}</p>
     </div>
+    ${
+      d.part2Practical.disruptionGuide
+        ? (() => {
+            const dg = d.part2Practical.disruptionGuide;
+            return `
+    <h3>4-3. IED 급조처리 · 물포총 해체 분류 및 배치 원리 (교재 p.192–196)</h3>
+    ${renderDisruptionDiagramHtml(true)}
+    <div class="grid-2">
+      ${(dg.classification || [])
+        .map(cl => `<div class="box blue" style="font-size:7.6pt;"><strong>${esc(cl.type)}</strong><ul>${(cl.when || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>`)
+        .join("")}
+    </div>
+    <div class="box" style="font-size:7.6pt;">
+      <strong>다방향성(Omni) · 마하 스템(Mach-Stem) 원리 및 3대 고려사항</strong>
+      <ul>
+        ${(dg.omniAndMachStem || []).map(x => `<li>${esc(x)}</li>`).join("")}
+        ${(dg.considerations || []).map(x => `<li>${esc(x)}</li>`).join("")}
+      </ul>
+    </div>`;
+          })()
+        : ""
+    }
   </section>
 
   <div class="page-break"></div>
@@ -2729,6 +2842,11 @@ function buildWebHtml(d) {
           <h2><span>🗣️ 제2과정 ④ 처리 절차 구술 (1분 / 5점)</span><span class="badge">최소 2가지 이상</span></h2>
           <div id="disposalSpeechBox"></div>
         </div>
+      </div>
+      <div class="card searchable">
+        <h2><span>💧 IED 급조처리 · 물포총 해체 분류 및 배치 원리</span><span class="badge blue">General · Point · Mach-Stem</span></h2>
+        ${renderDisruptionDiagramHtml(false)}
+        <div id="part2DisruptionBox"></div>
       </div>
       <div class="card searchable">
         <h2>
@@ -3806,6 +3924,7 @@ function buildWebHtml(d) {
 
       // Tab 4: Part 2 Practical
       renderPart2Outline();
+      renderPart2Disruption();
       renderPart2MyNotes();
       const ds = appData.part2Practical.disposalSpeech;
       document.getElementById("disposalSpeechBox").innerHTML =
@@ -4110,6 +4229,32 @@ function buildWebHtml(d) {
           '<ul class="clean" style="font-size:13px; margin-top:4px;">' + (sec.items || []).map(it => '<li>' + esc(it) + '</li>').join("") + '</ul>' +
         '</div>'
       ).join("");
+    }
+
+    function renderPart2Disruption() {
+      const box = document.getElementById("part2DisruptionBox");
+      if (!box) return;
+      const dg = appData.part2Practical && appData.part2Practical.disruptionGuide;
+      if (!dg) return;
+      box.innerHTML =
+        '<div class="grid-2" style="margin-bottom:10px;">' +
+          (dg.classification || []).map((cl, idx) =>
+            '<div class="law-box" style="margin-bottom:0; border-left-color:' + (idx === 0 ? "var(--accent)" : "var(--green)") + ';">' +
+              '<strong>' + (idx === 0 ? "⚡ " : "🎯 ") + esc(cl.type) + '</strong>' +
+              '<ul class="clean" style="font-size:13px; margin-top:5px;">' + (cl.when || []).map(w => '<li>' + esc(w) + '</li>').join("") + '</ul>' +
+            '</div>'
+          ).join("") +
+        '</div>' +
+        '<div class="grid-2">' +
+          '<div class="law-box" style="margin-bottom:0; border-left-color:var(--blue);">' +
+            '<strong>🌊 다방향성(Omni) · 마하 스템(Mach-Stem) 원리 및 배치 개념</strong>' +
+            '<ul class="clean" style="font-size:13px; margin-top:5px;">' + (dg.omniAndMachStem || []).map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' +
+          '</div>' +
+          '<div class="law-box" style="margin-bottom:0; border-left-color:var(--red);">' +
+            '<strong>⚠️ 다방향성 운용 시 3대 고려사항</strong>' +
+            '<ul class="clean" style="font-size:13px; margin-top:5px;">' + (dg.considerations || []).map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' +
+          '</div>' +
+        '</div>';
     }
 
     function openPart2NoteEditor() {
