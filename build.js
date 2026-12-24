@@ -366,6 +366,29 @@ function renderResistorColorLegendHtml(isPdf) {
   </div>`;
 }
 
+function renderResistorExamplePdfHtml() {
+  return `<div style="display:flex; align-items:center; gap:12px; margin-top:5px; padding-top:5px; border-top:1px dashed #cbd5e1;">
+    <svg viewBox="0 0 248 64" width="196" height="50" style="flex:0 0 auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+      <line x1="4" y1="24" x2="36" y2="24" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="212" y1="24" x2="244" y2="24" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+      <rect x="34" y="7" width="180" height="34" rx="13" fill="#e2c799" stroke="#a16207" stroke-width="1.8"/>
+      <rect x="52" y="8" width="12" height="32" fill="#78350f"/>
+      <rect x="86" y="8" width="12" height="32" fill="#111827"/>
+      <rect x="122" y="8" width="12" height="32" fill="#dc2626"/>
+      <rect x="174" y="8" width="11" height="32" fill="#d97706"/>
+      <text x="58" y="55" text-anchor="middle" fill="#78350f" font-size="9" font-weight="800">갈(1)</text>
+      <text x="92" y="55" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="800">검(0)</text>
+      <text x="128" y="55" text-anchor="middle" fill="#b91c1c" font-size="9" font-weight="800">빨(×10²)</text>
+      <text x="180" y="55" text-anchor="middle" fill="#b45309" font-size="9" font-weight="800">금(±5%)</text>
+    </svg>
+    <div style="flex:1; font-size:7.5pt; line-height:1.48;">
+      <div><strong>📌 읽기 예시 ① (왼쪽 그림):</strong> <span style="color:#78350f; font-weight:800;">갈(1)</span>·<span style="color:#0f172a; font-weight:800;">검(0)</span>·<span style="color:#dc2626; font-weight:800;">빨(×10²)</span>·<span style="color:#b45309; font-weight:800;">금</span> → 10 × 100 = <strong>1,000 Ω (1 kΩ) ±5%</strong></div>
+      <div><strong>📌 읽기 예시 ② (LED 보호저항):</strong> 빨(2)·빨(2)·갈(×10¹)·금 → 22 × 10 = <strong>220 Ω ±5%</strong></div>
+      <div><strong>📌 읽기 예시 ③ (자주 출제):</strong> 노(4)·보(7)·빨(×10²)·금 → 47 × 100 = <strong>4,700 Ω (4.7 kΩ) ±5%</strong></div>
+    </div>
+  </div>`;
+}
+
 function renderSemiSymbolsStripHtml(isPdf) {
   const stroke = isPdf ? "#1e293b" : "currentColor";
   const muted = isPdf ? "#475569" : "#94a3b8";
@@ -492,7 +515,7 @@ function renderRelayDiagramHtml(isPdf) {
   return `<div class="${cardCls}" style="border-left-color:${accent}; margin-bottom:${isPdf ? "7px" : "10px"};">
     <strong>📐 릴레이 (Relay · 전자계전기) 절연 제어 및 COM / NO / NC 접점 구조</strong>
     <div style="overflow-x:auto; margin-top:6px;">
-      <svg viewBox="0 0 740 154" width="100%" style="max-width:740px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 740 154" width="100%" style="max-width:${isPdf ? "560px" : "740px"}; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
         <!-- Left Control Side -->
         <rect x="8" y="12" width="246" height="130" rx="8" fill="${panelBg}" stroke="${blue}" stroke-width="1.4"/>
         <text x="131" y="30" text-anchor="middle" fill="${blue}" font-size="11.5" font-weight="800">① 제어 회로 (소전류 입력)</text>
@@ -1167,9 +1190,9 @@ function buildPrintHtml(d) {
     body {
       font-family: "Noto Sans CJK KR", "NanumGothic", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
       color: #0f172a;
-      font-size: 9.1pt;
-      line-height: 1.48;
-      letter-spacing: -0.025em;
+      font-size: 9.2pt;
+      line-height: 1.56;
+      letter-spacing: -0.02em;
       word-break: keep-all;
       overflow-wrap: break-word;
       margin: 0;
@@ -1239,16 +1262,17 @@ function buildPrintHtml(d) {
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 8px;
-      font-size: 8.3pt;
+      font-size: 8.4pt;
     }
     th, td {
       border: 1px solid #94a3b8;
-      padding: 4.5px 6px;
+      padding: 5px 6.5px;
       vertical-align: top;
       text-align: left;
+      line-height: 1.48;
       word-break: keep-all;
       overflow-wrap: break-word;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
     thead { display: table-header-group; }
     tr { break-inside: avoid; page-break-inside: avoid; }
@@ -1270,8 +1294,8 @@ function buildPrintHtml(d) {
     .compact-tbl td, .compact-tbl th { padding: 3px 4.8px; line-height: 1.36; }
     .compact-box { padding: 5px 8px; margin-bottom: 5px; line-height: 1.38; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    ul { margin: 3.5px 0 4px; padding-left: 16px; }
-    li { margin-bottom: 2.5px; }
+    ul { margin: 4px 0 5px; padding-left: 16px; }
+    li { margin-bottom: 3.2px; }
     .formula {
       font-family: Consolas, monospace;
       font-weight: 700;
@@ -1312,7 +1336,7 @@ function buildPrintHtml(d) {
       d.part1Background.iedClassifications
         ? `
     <h3>1-1-②. 급조폭발물(IED) 유형별 분류 (운반 · 작동방식 · 연관 위협)</h3>
-    <table style="font-size:8pt;">
+    <table style="font-size:8.3pt;">
       <thead><tr><th style="width:28%;">유형 (약어 · 한글 · 영문)</th><th>설명 및 대응 포인트 (운반·배치 수단별)</th></tr></thead>
       <tbody>
         ${(d.part1Background.iedClassifications.delivery || [])
@@ -1320,7 +1344,7 @@ function buildPrintHtml(d) {
           .join("")}
       </tbody>
     </table>
-    <table style="font-size:8pt;">
+    <table style="font-size:8.3pt;">
       <thead><tr><th style="width:28%;">방식 (약어 · 한글 · 영문)</th><th>설명 및 대응 포인트 (작동·기폭 방식별)</th></tr></thead>
       <tbody>
         ${(d.part1Background.iedClassifications.initiation || [])
@@ -1328,7 +1352,7 @@ function buildPrintHtml(d) {
           .join("")}
       </tbody>
     </table>
-    <div class="box blue" style="font-size:8.1pt;">
+    <div class="box blue" style="font-size:8.4pt;">
       <strong>실기 구술 연관 위협 개념 (설명 및 대응 포인트):</strong>
       <ul>
         ${(d.part1Background.iedClassifications.related || [])
@@ -1390,7 +1414,7 @@ function buildPrintHtml(d) {
         ? `
     <div class="page-break"></div>
     <h3>2-2(부록). 주요 화약·폭약 핵심 물성 및 특성 비교표 (주성분·분자식·형상 · 폭속·RE·발화/융점·연기 · 용도·특성)</h3>
-    <table class="compact-tbl" style="font-size:7.15pt;">
+    <table class="compact-tbl" style="font-size:7.65pt;">
       <thead>
         <tr>
           <th style="width:23%;">명칭 · 주성분/분자식 · 형상</th>
@@ -1403,9 +1427,9 @@ function buildPrintHtml(d) {
           .map(
             sp => `
           <tr>
-            <td class="tb-head"><strong>${esc(sp.name)}</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">${esc(sp.formula)}</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> ${esc(sp.form)}</span></td>
-            <td><strong>폭속:</strong> ${esc(sp.vod)}${sp.re ? `<br/><strong style="color:#b45309;">RE(TNT=1):</strong> ${esc(sp.re)}` : ""}<br/><strong>발화/응고:</strong> ${esc(sp.ignition)} · ${esc(sp.freezing)}<br/><strong>폭발 연기:</strong> ${esc(sp.smoke || "-")}</td>
-            <td>${sp.usage ? `<div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: ${esc(sp.usage)}</div>` : ""}<ul style="margin:0; padding-left:12px;">${(sp.traits || []).map(tr => `<li style="margin-bottom:1px;">${esc(tr)}</li>`).join("")}</ul></td>
+            <td class="tb-head" style="line-height:1.44;"><strong>${esc(sp.name)}</strong><br/><span class="formula" style="font-size:6.9pt; margin-top:2px;">${esc(sp.formula)}</span><br/><span class="tb-note" style="font-size:7.1pt;"><strong>형상:</strong> ${esc(sp.form)}</span></td>
+            <td style="line-height:1.44;"><strong>폭속:</strong> ${esc(sp.vod)}${sp.re ? `<br/><strong style="color:#b45309;">RE(TNT=1):</strong> ${esc(sp.re)}` : ""}<br/><strong>발화/응고:</strong> ${esc(sp.ignition)} · ${esc(sp.freezing)}<br/><strong>폭발 연기:</strong> ${esc(sp.smoke || "-")}</td>
+            <td style="line-height:1.44;">${sp.usage ? `<div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:2.5px; font-weight:800; color:#0369a1;">🎯 용도: ${esc(sp.usage)}</div>` : ""}<ul style="margin:0; padding-left:13px;">${(sp.traits || []).map(tr => `<li style="margin-bottom:1.5px;">${esc(tr)}</li>`).join("")}</ul></td>
           </tr>
         `
           )
@@ -1540,20 +1564,20 @@ function buildPrintHtml(d) {
     <div class="keep-block" style="margin-bottom:10px;">
       <div class="sub-head">${esc(item.tabLabel)} — ${esc(item.title)}</div>
       ${item.diagramKey && diagMap[item.diagramKey] ? diagMap[item.diagramKey] : ""}
-      <div class="box blue" style="font-size:8pt;">
+      <div class="box blue" style="font-size:8.4pt; line-height:1.55;">
         <strong>작동 에너지:</strong> ${esc(item.energy)}<br/>
         <strong>내부 구조:</strong> ${esc(item.structure)}
-        <ul style="margin-top:3px;">${(item.features || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+        <ul style="margin-top:4px;">${(item.features || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
       </div>
-      <table class="tb-table" style="font-size:7.7pt;">
+      <table class="tb-table" style="font-size:8.1pt;">
         <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
         <tbody>
-          ${(item.tests || []).map(t => `<tr><td class="tb-head"><strong>${esc(t.name)}</strong></td><td>${esc(t.criteria)}</td></tr>`).join("")}
+          ${(item.tests || []).map(t => `<tr><td class="tb-head"><strong>${esc(t.name)}</strong></td><td style="line-height:1.52;">${esc(t.criteria)}</td></tr>`).join("")}
         </tbody>
       </table>
-      <div class="box" style="font-size:7.9pt;">
+      <div class="box" style="font-size:8.3pt; line-height:1.55;">
         <strong>⚠️ 취급 주의사항:</strong>
-        <ul style="margin-top:2px;">${(item.safety || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+        <ul style="margin-top:3px;">${(item.safety || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
       </div>
     </div>`
       )
@@ -1570,7 +1594,7 @@ function buildPrintHtml(d) {
             return `
     <div class="page-break"></div>
     <h3>2-1-5. 화약·폭약 공통 6대 성능시험</h3>
-    <table class="tb-table" style="font-size:7.8pt;">
+    <table class="tb-table" style="font-size:8.6pt;">
       <thead>
         <tr>
           <th style="width:16%;">구분</th>
@@ -1584,10 +1608,10 @@ function buildPrintHtml(d) {
           .map(
             t => `
           <tr>
-            <td class="tb-head"><strong>${esc(t.category)}</strong></td>
-            <td><strong>${esc(t.testName)}</strong></td>
-            <td>${esc(t.methodAndMetric)}</td>
-            <td>${esc(t.keyPoint)}</td>
+            <td class="tb-head" style="padding:7px 6px;"><strong>${esc(t.category)}</strong></td>
+            <td style="padding:7px 6px; line-height:1.58;"><strong>${esc(t.testName)}</strong></td>
+            <td style="padding:7px 6px; line-height:1.58;">${esc(t.methodAndMetric)}</td>
+            <td style="padding:7px 6px; line-height:1.58;">${esc(t.keyPoint)}</td>
           </tr>
         `
           )
@@ -1815,7 +1839,7 @@ function buildPrintHtml(d) {
     }
     <div class="keep-head">
       <h3>3-2. 전기전자 기본 법칙 (핵심 7대 법칙)</h3>
-      <table class="tb-table" style="font-size:8pt;">
+      <table class="tb-table" style="font-size:8.4pt;">
         <thead>
           <tr><th style="width:31%;">법칙 및 공식</th><th style="width:69%;">구술 핵심 설명 및 EOD 현장 연결</th></tr>
         </thead>
@@ -1827,8 +1851,8 @@ function buildPrintHtml(d) {
                 .replace(/(※)/g, '<br/><strong style="color:#b45309;">$1</strong>');
               return `
             <tr>
-              <td class="tb-head"><strong>${esc(l.name)}</strong><br/><span class="formula" style="font-size:7.3pt; margin-top:2px;">${esc(l.formula)}</span></td>
-              <td style="line-height:1.5;">${formatted}</td>
+              <td class="tb-head" style="padding:6px 6px;"><strong>${esc(l.name)}</strong><br/><span class="formula" style="font-size:7.5pt; margin-top:3px;">${esc(l.formula)}</span></td>
+              <td style="padding:6px 7px; line-height:1.58;">${formatted}</td>
             </tr>`;
             })
             .join("")}
@@ -1852,9 +1876,10 @@ function buildPrintHtml(d) {
           ${(cg.passive || []).map(p => `<tr><td class="tb-head"><strong>${esc(p.name)}</strong><br/><span class="formula" style="font-size:7pt; margin-top:2px;">${esc(p.sym)}</span></td><td>${esc(p.oral)}${p.conn ? `<div style="margin-top:2px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> ${esc(p.conn)}</div>` : ""}</td><td>${esc(p.detail)}</td></tr>`).join("")}
         </tbody>
       </table>
-      <div class="box compact-box" style="font-size:7.5pt; margin-bottom:5px;">
+      <div class="box compact-box" style="font-size:7.7pt; margin-bottom:6px;">
         <strong>🎨 4색띠 저항 판독:</strong> ${esc(cg.resistorColorTip)}
         ${renderResistorColorLegendHtml(true)}
+        ${renderResistorExamplePdfHtml()}
       </div>
     </div>
 
@@ -1873,19 +1898,19 @@ function buildPrintHtml(d) {
       <div class="sub-head" style="margin-top:4px;">3) 릴레이(COM / NO / NC) · 각종 스위치 · 전자 센서 · 타이머 IC</div>
       ${renderRelayDiagramHtml(true)}
     </div>
-    <div class="box blue compact-box" style="font-size:7.45pt; margin-bottom:5px;">
+    <div class="box blue compact-box" style="font-size:7.3pt; margin-bottom:4px;">
       <strong>⚡ 접점 기본 용어 (COM / NO / NC):</strong>
-      <ul style="margin:2px 0;">${(cg.switchContacts || []).map(sc => `<li style="margin-bottom:1px;"><strong>${esc(sc.term)}:</strong> ${esc(sc.desc)}</li>`).join("")}</ul>
+      <ul style="margin:1.5px 0;">${(cg.switchContacts || []).map(sc => `<li style="margin-bottom:0.8px;"><strong>${esc(sc.term)}:</strong> ${esc(sc.desc)}</li>`).join("")}</ul>
     </div>
-    <table class="tb-table compact-tbl" style="font-size:7.4pt; margin-bottom:5px;">
+    <table class="tb-table compact-tbl" style="font-size:7.25pt; margin-bottom:4px;">
       <thead><tr><th style="width:27%;">구분 · 주요 소자 종류</th><th style="width:73%;">작동 원리 · 연결법</th></tr></thead>
       <tbody>
-        ${(cg.switchesAndSensors || []).map(sw => `<tr><td class="tb-head"><strong>${esc(sw.category)}</strong><br/><span class="tb-note" style="font-size:6.9pt;">${esc(sw.types)}</span></td><td>${esc(sw.principle)}${sw.conn ? `<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> ${esc(sw.conn)}</div>` : ""}</td></tr>`).join("")}
+        ${(cg.switchesAndSensors || []).map(sw => `<tr><td class="tb-head"><strong>${esc(sw.category)}</strong><br/><span class="tb-note" style="font-size:6.8pt;">${esc(sw.types)}</span></td><td>${esc(sw.principle)}${sw.conn ? `<div style="margin-top:1.5px; color:#15803d; font-size:7pt;"><strong>🔌 연결법:</strong> ${esc(sw.conn)}</div>` : ""}</td></tr>`).join("")}
       </tbody>
     </table>
-    <div class="box compact-box" style="font-size:7.4pt; margin-bottom:0;">
+    <div class="box compact-box" style="font-size:7.25pt; margin-bottom:0;">
       <strong>💡 EOD 현장 실물 · X-ray 식별 포인트</strong>
-      <ul style="margin:2px 0;">${(cg.eodIdentificationTips || []).map(t => `<li style="margin-bottom:1px;">${esc(t)}</li>`).join("")}</ul>
+      <ul style="margin:1.5px 0;">${(cg.eodIdentificationTips || []).map(t => `<li style="margin-bottom:0.8px;">${esc(t)}</li>`).join("")}</ul>
     </div>`;
           })()
         : `<div class="grid-2">${d.part1Circuit.components.map(comp => `<div class="box blue"><strong>${esc(comp.title)}</strong><ul>${comp.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`).join("")}</div>`
