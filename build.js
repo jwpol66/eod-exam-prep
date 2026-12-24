@@ -559,7 +559,7 @@ function renderDisruptionDiagramHtml(isPdf) {
   const red = isPdf ? "#b91c1c" : "#ef4444";
   const cardCls = isPdf ? "box blue" : "law-box";
   return `<div class="${cardCls}" style="border-left-color:${blue}; margin-bottom:${isPdf ? "7px" : "10px"};">
-    <strong>📐 IED 무력화(수압 해체 · 물포총) 배치 및 충격파 원리 개념도 (교재 p.192–196 요약)</strong>
+    <strong>📐 IED 무력화(수압 해체 · 물사출분쇄기) 배치 및 충격파 원리 개념도 (교재 p.192–196 요약)</strong>
     <div style="overflow-x:auto; margin-top:6px;">
       <svg viewBox="0 0 760 156" width="100%" style="max-width:760px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
         <!-- Panel 1: Single Omni (Water Bottle concept) -->
@@ -606,14 +606,14 @@ function renderDisruptionDiagramHtml(isPdf) {
 
         <!-- Panel 3: Point Disruption / Water Disruptor & Surface Close -->
         <rect x="514" y="4" width="242" height="148" rx="8" fill="${panelBg}" stroke="${green}" stroke-width="1.4"/>
-        <text x="635" y="21" text-anchor="middle" fill="${green}" font-size="10.8" font-weight="800">③ 포인트 해체 (물포총 · 밀착)</text>
-        <!-- Water cannon barrel -->
-        <rect x="526" y="68" width="54" height="20" rx="4" fill="rgba(34,197,94,0.22)" stroke="${green}" stroke-width="1.8"/>
-        <text x="553" y="81" text-anchor="middle" fill="${green}" font-size="9.2" font-weight="800">물포총</text>
+        <text x="635" y="21" text-anchor="middle" fill="${green}" font-size="10.8" font-weight="800">③ 포인트 해체 (물사출분쇄기 · 밀착)</text>
+        <!-- Water disruptor barrel -->
+        <rect x="522" y="67" width="66" height="22" rx="4" fill="rgba(34,197,94,0.22)" stroke="${green}" stroke-width="1.8"/>
+        <text x="555" y="81" text-anchor="middle" fill="${green}" font-size="8.6" font-weight="800">물사출분쇄기</text>
         <!-- Focused water stream -->
-        <line x1="582" y1="78" x2="644" y2="78" stroke="${blue}" stroke-width="3.2"/>
+        <line x1="590" y1="78" x2="644" y2="78" stroke="${blue}" stroke-width="3.2"/>
         <polygon points="648,78 637,73 637,83" fill="${blue}"/>
-        <text x="614" y="68" text-anchor="middle" fill="${blue}" font-size="8.8" font-weight="800">정밀 수류</text>
+        <text x="617" y="68" text-anchor="middle" fill="${blue}" font-size="8.6" font-weight="800">정밀 수류</text>
         <!-- Target with X-ray identified point -->
         <rect x="652" y="46" width="90" height="64" rx="6" fill="rgba(56,189,248,0.10)" stroke="${stroke}" stroke-width="1.8"/>
         <circle cx="696" cy="78" r="10" fill="rgba(245,158,11,0.32)" stroke="${accent}" stroke-width="1.8" stroke-dasharray="2,2"/>
@@ -1035,9 +1035,19 @@ function buildMarkdown(d) {
     (bp.steps || []).forEach(s => lines.push(`- **${s.step}:** ${s.text}`));
     lines.push("");
   }
+  if (d.part2Practical.primerAndSafetyGuide) {
+    const ps = d.part2Practical.primerAndSafetyGuide;
+    lines.push("### 4-2. 전폭약포 제작 · 도폭선 · 전기뇌관 점검 및 안전수칙");
+    [ps.primerOutline, ps.detcordOutline, ps.detonatorResistance, ps.safetyRules].forEach(sec => {
+      if (!sec) return;
+      lines.push(`#### ${sec.title}`);
+      (sec.items || []).forEach(it => lines.push(`- ${it}`));
+      lines.push("");
+    });
+  }
   if (d.part2Practical.disposalMethods) {
     const dm = d.part2Practical.disposalMethods;
-    lines.push("### 4-2. 급조폭발물(IED) 처리 방법 및 고려사항");
+    lines.push("### 4-3. 급조폭발물(IED) 처리 방법 및 고려사항");
     lines.push(`> ${dm.intro}`);
     lines.push("");
     (dm.methods || []).forEach(m => {
@@ -1052,7 +1062,7 @@ function buildMarkdown(d) {
   }
   if (d.part2Practical.disruptionGuide) {
     const dg = d.part2Practical.disruptionGuide;
-    lines.push("### 4-3. IED 급조처리 · 물포총 해체 분류 및 원리 (교재 p.192–196)");
+    lines.push("### 4-4. IED 급조처리 · 물사출분쇄기 해체 분류 및 원리 (교재 p.192–196)");
     (dg.classification || []).forEach(cl => {
       lines.push(`#### ${cl.type}`);
       (cl.when || []).forEach(w => lines.push(`- ${w}`));
@@ -1874,23 +1884,39 @@ function buildPrintHtml(d) {
         }
       </div>
       <div class="box blue">
-        <strong>4-2. 급조폭발물(IED) 처리 방법 및 고려사항</strong>
+        <strong>4-2. 전폭약포 제작 · 도폭선 · 전기뇌관 저항 및 안전수칙</strong>
         ${
-          d.part2Practical.disposalMethods
-            ? `<p style="margin:3px 0 5px; font-size:7.6pt;">${esc(d.part2Practical.disposalMethods.intro)}</p>
-               <ul style="font-size:7.5pt;">${(d.part2Practical.disposalMethods.methods || []).map(m => `<li><strong>${esc(m.name)}</strong><br/>• 요건: ${esc(m.when)}<br/>• 내용: ${esc(m.desc)}</li>`).join("")}</ul>
-               <p style="margin:5px 0 2px; font-size:7.5pt;"><strong>[현장 처리 vs 이동 처리 · 고려사항]</strong></p>
-               <ul style="font-size:7.4pt;">${(d.part2Practical.disposalMethods.considerations || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>`
+          d.part2Practical.primerAndSafetyGuide
+            ? [
+                d.part2Practical.primerAndSafetyGuide.primerOutline,
+                d.part2Practical.primerAndSafetyGuide.detcordOutline,
+                d.part2Practical.primerAndSafetyGuide.detonatorResistance,
+                d.part2Practical.primerAndSafetyGuide.safetyRules
+              ]
+                .filter(Boolean)
+                .map(sec => `<div style="margin-top:4px; font-size:7.4pt;"><strong>${esc(sec.title)}</strong><ul>${(sec.items || []).map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`)
+                .join("")
             : ""
         }
       </div>
     </div>
+    <h3>4-3. 급조폭발물(IED) 처리 방법 및 고려사항</h3>
+    ${
+      d.part2Practical.disposalMethods
+        ? `<div class="box blue" style="font-size:7.6pt;">
+            <p style="margin:0 0 4px;">${esc(d.part2Practical.disposalMethods.intro)}</p>
+            <ul>${(d.part2Practical.disposalMethods.methods || []).map(m => `<li><strong>${esc(m.name)}</strong> — <em>요건:</em> ${esc(m.when)} / ${esc(m.desc)}</li>`).join("")}</ul>
+            <p style="margin:4px 0 2px;"><strong>[현장 처리 vs 이동 처리 · 핵심 고려사항]</strong></p>
+            <ul>${(d.part2Practical.disposalMethods.considerations || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+          </div>`
+        : ""
+    }
     ${
       d.part2Practical.disruptionGuide
         ? (() => {
             const dg = d.part2Practical.disruptionGuide;
             return `
-    <h3>4-3. IED 급조처리 · 물포총 해체 분류 및 배치 원리 (교재 p.192–196)</h3>
+    <h3>4-4. IED 급조처리 · 물사출분쇄기 해체 분류 및 배치 원리 (교재 p.192–196)</h3>
     ${renderDisruptionDiagramHtml(true)}
     <div class="grid-2">
       ${(dg.classification || [])
@@ -2844,12 +2870,16 @@ function buildWebHtml(d) {
           <div id="part2BlastingBox"></div>
         </div>
         <div class="card searchable">
-          <h2><span>🛡️ 급조폭발물(IED) 처리 방법</span><span class="badge">물포 · 급조도구 · 수처리 · 로봇</span></h2>
-          <div id="part2DisposalBox"></div>
+          <h2><span>🧩 전폭약포 제작 · 도폭선 · 전기뇌관 점검 및 안전수칙</span><span class="badge">목차 · 저항 · 접지/미주전류</span></h2>
+          <div id="part2PrimerSafetyBox"></div>
         </div>
       </div>
       <div class="card searchable">
-        <h2><span>💧 IED 급조처리 · 물포총 해체 분류 및 배치 원리</span><span class="badge blue">다방향성(Omni) · 포인트 · Mach-Stem</span></h2>
+        <h2><span>🛡️ 급조폭발물(IED) 처리 방법</span><span class="badge">물사출분쇄기 · 급조도구 · 수처리 · 로봇</span></h2>
+        <div id="part2DisposalBox"></div>
+      </div>
+      <div class="card searchable">
+        <h2><span>💧 IED 급조처리 · 물사출분쇄기 해체 분류 및 배치 원리</span><span class="badge blue">다방향성(Omni) · 포인트 · Mach-Stem</span></h2>
         ${renderDisruptionDiagramHtml(false)}
         <div id="part2DisruptionBox"></div>
       </div>
@@ -3925,6 +3955,7 @@ function buildWebHtml(d) {
 
       // Tab 4: Part 2 Practical
       renderPart2Blasting();
+      renderPart2PrimerSafety();
       renderPart2Disposal();
       renderPart2Disruption();
       renderPart2MyNotes();
@@ -4231,6 +4262,27 @@ function buildWebHtml(d) {
         ).join("");
     }
 
+    function renderPart2PrimerSafety() {
+      const box = document.getElementById("part2PrimerSafetyBox");
+      if (!box) return;
+      const ps = appData.part2Practical && appData.part2Practical.primerAndSafetyGuide;
+      if (!ps) return;
+      const sections = [
+        { sec: ps.primerOutline, color: "var(--accent)" },
+        { sec: ps.detcordOutline, color: "var(--blue)" },
+        { sec: ps.detonatorResistance, color: "var(--green)" },
+        { sec: ps.safetyRules, color: "var(--red)" }
+      ].filter(x => x.sec);
+      box.innerHTML = sections.map(x =>
+        '<div class="law-box" style="border-left-color:' + x.color + '; margin-bottom:8px;">' +
+          '<strong style="font-size:13.5px;">' + esc(x.sec.title) + '</strong>' +
+          '<ul class="clean" style="font-size:12.8px; margin-top:5px; line-height:1.58;">' +
+            (x.sec.items || []).map(it => '<li>' + esc(it) + '</li>').join("") +
+          '</ul>' +
+        '</div>'
+      ).join("");
+    }
+
     function renderPart2Disposal() {
       const box = document.getElementById("part2DisposalBox");
       if (!box) return;
@@ -4241,13 +4293,15 @@ function buildWebHtml(d) {
         '<div class="law-box" style="border-left-color:var(--border); margin-bottom:10px; font-size:13px; line-height:1.55;">' +
           esc(dm.intro) +
         '</div>' +
-        (dm.methods || []).map((m, idx) =>
-          '<div class="law-box" style="border-left-color:' + (colors[idx] || "var(--blue)") + '; margin-bottom:8px;">' +
-            '<strong style="font-size:13.5px;">' + esc(m.name) + '</strong>' +
-            '<div style="font-size:12.5px; margin-top:4px; color:var(--blue); font-weight:700; line-height:1.5;">📌 적용 요건: ' + esc(m.when) + '</div>' +
-            '<div style="font-size:12.8px; margin-top:4px; line-height:1.55;">' + esc(m.desc) + '</div>' +
-          '</div>'
-        ).join("") +
+        '<div class="grid-2" style="margin-bottom:10px;">' +
+          (dm.methods || []).map((m, idx) =>
+            '<div class="law-box" style="border-left-color:' + (colors[idx] || "var(--blue)") + '; margin-bottom:0;">' +
+              '<strong style="font-size:13.5px;">' + esc(m.name) + '</strong>' +
+              '<div style="font-size:12.5px; margin-top:4px; color:var(--blue); font-weight:700; line-height:1.5;">📌 적용 요건: ' + esc(m.when) + '</div>' +
+              '<div style="font-size:12.8px; margin-top:4px; line-height:1.55;">' + esc(m.desc) + '</div>' +
+            '</div>'
+          ).join("") +
+        '</div>' +
         '<div class="law-box" style="border-left-color:var(--accent); margin-bottom:0;">' +
           '<strong>⚠️ 처리 시 핵심 고려사항 (현장 처리 vs 이동 처리)</strong>' +
           '<ul class="clean" style="font-size:12.8px; margin-top:5px;">' + (dm.considerations || []).map(c => '<li>' + esc(c) + '</li>').join("") + '</ul>' +
