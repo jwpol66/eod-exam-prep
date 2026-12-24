@@ -1207,7 +1207,8 @@ function buildPrintHtml(d) {
       color: #ffffff;
       padding: 6px 10px;
       border-radius: 5px;
-      margin: 14px 0 9px;
+      margin: 12px 0 8px;
+      break-after: avoid;
       page-break-after: avoid;
     }
     h3 {
@@ -1215,40 +1216,61 @@ function buildPrintHtml(d) {
       font-weight: 800;
       color: #b45309;
       margin: 9px 0 5px;
+      break-after: avoid;
       page-break-after: avoid;
+    }
+    h4, .sub-head {
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 8px 0 4px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .sub-head {
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 2px;
+    }
+    .keep-block, .keep-head {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 8px;
-      font-size: 8.4pt;
+      font-size: 8.3pt;
     }
     th, td {
       border: 1px solid #94a3b8;
-      padding: 4.5px 5.5px;
+      padding: 4.5px 6px;
       vertical-align: top;
       text-align: left;
       word-break: keep-all;
       overflow-wrap: break-word;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.025em;
     }
-    tr { break-inside: avoid; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
     th { background: #e2e8f0; font-weight: 800; text-align: center; }
     td.center { text-align: center; }
     .tb-table td.tb-group { background: #cbd5e1; vertical-align: middle; font-weight: 800; }
     .tb-table td.tb-head { background: #f1f5f9; vertical-align: middle; }
-    .tb-note { font-size: 7.6pt; color: #475569; font-weight: 400; }
+    .tb-note { font-size: 7.5pt; color: #475569; font-weight: 400; }
     .box {
       border: 1px solid #cbd5e1;
       border-left: 3.5px solid #d97706;
       background: #fffbeb;
-      padding: 7px 9px;
+      padding: 6.5px 9px;
       margin-bottom: 7px;
       break-inside: avoid;
+      page-break-inside: avoid;
     }
     .box.blue { border-left-color: #0284c7; background: #f0f9ff; }
+    .compact-tbl td, .compact-tbl th { padding: 3px 4.8px; line-height: 1.36; }
+    .compact-box { padding: 5px 8px; margin-bottom: 5px; line-height: 1.38; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    ul { margin: 4px 0 5px; padding-left: 16px; }
+    ul { margin: 3.5px 0 4px; padding-left: 16px; }
     li { margin-bottom: 2.5px; }
     .formula {
       font-family: Consolas, monospace;
@@ -1257,12 +1279,14 @@ function buildPrintHtml(d) {
       background: #e0f2fe;
       padding: 1px 5px;
       border-radius: 3px;
+      white-space: normal;
+      display: inline-block;
     }
-    .qa-item { border-bottom: 1px dashed #cbd5e1; padding: 5.5px 0; break-inside: avoid; }
+    .qa-item { border-bottom: 1px dashed #cbd5e1; padding: 5px 0; break-inside: avoid; page-break-inside: avoid; }
     .qa-q { font-weight: 800; color: #0f172a; margin-bottom: 2px; }
-    .qa-a { font-size: 8.8pt; color: #334155; }
-    .muted { color: #64748b; font-size: 8.3pt; }
-    .page-break { page-break-before: always; }
+    .qa-a { font-size: 8.6pt; color: #334155; }
+    .muted { color: #64748b; font-size: 8.1pt; }
+    .page-break { page-break-before: always; break-before: page; }
   </style>
 </head>
 <body>
@@ -1289,23 +1313,23 @@ function buildPrintHtml(d) {
         ? `
     <h3>1-1-②. 급조폭발물(IED) 유형별 분류 (운반 · 작동방식 · 연관 위협)</h3>
     <table style="font-size:8pt;">
-      <thead><tr><th style="width:14%;">약어</th><th style="width:24%;">영문 명칭</th><th style="width:17%;">한글 의미</th><th>EOD 대응 포인트 (운반·배치 수단별)</th></tr></thead>
+      <thead><tr><th style="width:28%;">유형 (약어 · 한글 · 영문)</th><th>설명 및 대응 포인트 (운반·배치 수단별)</th></tr></thead>
       <tbody>
         ${(d.part1Background.iedClassifications.delivery || [])
-          .map(r => `<tr><td class="center"><strong>${esc(r.code)}</strong></td><td>${esc(r.eng)}</td><td><strong>${esc(r.kor)}</strong></td><td>${esc(r.point)}</td></tr>`)
+          .map(r => `<tr><td class="tb-head"><strong>${esc(r.code)}</strong> · ${esc(r.kor)}<br/><span class="tb-note">${esc(r.eng)}</span></td><td>${esc(r.point)}</td></tr>`)
           .join("")}
       </tbody>
     </table>
     <table style="font-size:8pt;">
-      <thead><tr><th style="width:14%;">약어</th><th style="width:24%;">영문 명칭</th><th style="width:17%;">한글 의미</th><th>EOD 현장 대응 핵심 (작동·기폭 방식별)</th></tr></thead>
+      <thead><tr><th style="width:28%;">방식 (약어 · 한글 · 영문)</th><th>설명 및 대응 포인트 (작동·기폭 방식별)</th></tr></thead>
       <tbody>
         ${(d.part1Background.iedClassifications.initiation || [])
-          .map(r => `<tr><td class="center"><strong>${esc(r.code)}</strong></td><td>${esc(r.eng)}</td><td><strong>${esc(r.kor)}</strong></td><td>${esc(r.point)}</td></tr>`)
+          .map(r => `<tr><td class="tb-head"><strong>${esc(r.code)}</strong> · ${esc(r.kor)}<br/><span class="tb-note">${esc(r.eng)}</span></td><td>${esc(r.point)}</td></tr>`)
           .join("")}
       </tbody>
     </table>
-    <div class="box blue" style="font-size:8.2pt;">
-      <strong>실기 구술 연관 위협 개념:</strong>
+    <div class="box blue" style="font-size:8.1pt;">
+      <strong>실기 구술 연관 위협 개념 (설명 및 대응 포인트):</strong>
       <ul>
         ${(d.part1Background.iedClassifications.related || [])
           .map(r => `<li><strong>${esc(r.code)} (${esc(r.kor)}):</strong> ${esc(r.point)}</li>`)
@@ -1315,34 +1339,28 @@ function buildPrintHtml(d) {
     `
         : ""
     }
-    <h3>1-2. 국내외 주요 폭발물 사건 사례 목록 (총 ${d.part1Background.cases.length}건 · 제목 요약)</h3>
-    <div class="grid-2">
-      <div>
-        <table style="font-size:7.8pt;">
-          <thead><tr><th style="width:10%;">No</th><th>🇰🇷 국내 주요 사건 (${d.part1Background.cases.filter(c => c.region === "국내").length}건)</th><th style="width:30%;">연도 / 지역</th></tr></thead>
-          <tbody>
-            ${d.part1Background.cases
-              .filter(c => c.region === "국내")
-              .map((c, i) => `<tr><td class="center">${i + 1}</td><td><strong>${esc(c.title)}</strong></td><td class="muted">${esc(c.meta)}</td></tr>`)
-              .join("")}
-          </tbody>
-        </table>
-      </div>
-      <div>
-        <table style="font-size:7.8pt;">
-          <thead><tr><th style="width:10%;">No</th><th>🌍 국외 주요 사건 (${d.part1Background.cases.filter(c => c.region !== "국내").length}건)</th><th style="width:30%;">연도 / 국가</th></tr></thead>
-          <tbody>
-            ${d.part1Background.cases
-              .filter(c => c.region !== "국내")
-              .map((c, i) => `<tr><td class="center">${i + 1}</td><td><strong>${esc(c.title)}</strong></td><td class="muted">${esc(c.meta)}</td></tr>`)
-              .join("")}
-          </tbody>
-        </table>
-        <div class="box blue" style="font-size:7.8pt; margin-top:4px;">
-          <strong>※ 사건별 상세 안내:</strong> 각 사건의 개요·주요 특성·사용 폭약·기폭방식·피해·시사점은 웹페이지(<code>① 배경지식 → 국내외 사건 사례</code> 탭)에서 클릭해 확인하거나 추후 별도 부록 PDF로 출력할 수 있습니다.
-        </div>
-      </div>
-    </div>
+    <div class="page-break"></div>
+    <h3>1-2. 국내외 주요 폭발물 사건 사례 핵심 정리 (총 ${d.part1Background.cases.length}건)</h3>
+    <div class="sub-head" style="margin-top:4px;">🇰🇷 국내 주요 사건 (${d.part1Background.cases.filter(c => c.region === "국내").length}건)</div>
+    <table class="compact-tbl" style="font-size:7.05pt; margin-bottom:5px;">
+      <thead><tr><th style="width:21%;">사건명 (연도·지역)</th><th style="width:45%;">개요 · 폭발물 및 작동방식</th><th style="width:34%;">핵심 시사점 · EOD 교훈</th></tr></thead>
+      <tbody>
+        ${d.part1Background.cases
+          .filter(c => c.region === "국내")
+          .map((c, i) => `<tr><td class="tb-head"><strong>${i + 1}. ${esc(c.title)}</strong><br/><span class="tb-note" style="font-size:6.8pt;">${esc(c.meta)}</span></td><td>${esc(c.overview)}<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> ${esc(c.explosive)} · ${esc(c.initiation)}</span></td><td>${esc(c.lessons)}</td></tr>`)
+          .join("")}
+      </tbody>
+    </table>
+    <div class="sub-head" style="margin-top:5px;">🌍 국외 주요 사건 (${d.part1Background.cases.filter(c => c.region !== "국내").length}건)</div>
+    <table class="compact-tbl" style="font-size:7.05pt; margin-bottom:0;">
+      <thead><tr><th style="width:21%;">사건명 (연도·국가)</th><th style="width:45%;">개요 · 폭발물 및 작동방식</th><th style="width:34%;">핵심 시사점 · EOD 교훈</th></tr></thead>
+      <tbody>
+        ${d.part1Background.cases
+          .filter(c => c.region !== "국내")
+          .map((c, i) => `<tr><td class="tb-head"><strong>${i + 1}. ${esc(c.title)}</strong><br/><span class="tb-note" style="font-size:6.8pt;">${esc(c.meta)}</span></td><td>${esc(c.overview)}<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> ${esc(c.explosive)} · ${esc(c.initiation)}</span></td><td>${esc(c.lessons)}</td></tr>`)
+          .join("")}
+      </tbody>
+    </table>
   </section>
 
   <div class="page-break"></div>
@@ -1371,16 +1389,13 @@ function buildPrintHtml(d) {
       d.part1Explosives.explosiveSpecs && d.part1Explosives.explosiveSpecs.length > 0
         ? `
     <div class="page-break"></div>
-    <h3>2-2(부록). 주요 화약·폭약 핵심 물성 및 특성 비교표 (주성분·분자식·폭속·위력계수 RE·발화점·응고/융점·폭발연기·용도)</h3>
-    <table style="font-size:7.4pt;">
+    <h3>2-2(부록). 주요 화약·폭약 핵심 물성 및 특성 비교표 (주성분·분자식·형상 · 폭속·RE·발화/융점·연기 · 용도·특성)</h3>
+    <table class="compact-tbl" style="font-size:7.15pt;">
       <thead>
         <tr>
-          <th style="width:16%;">명칭 / 주성분·분자식</th>
-          <th style="width:11%;">형상</th>
-          <th style="width:15%;">폭속 / 위력계수(RE)</th>
-          <th style="width:15%;">발화점 / 응고·융점</th>
-          <th style="width:13%;">폭발 시 연기</th>
-          <th>🎯 주요 용도 및 특성 (흡습성·내수성·감도·취급 특성)</th>
+          <th style="width:23%;">명칭 · 주성분/분자식 · 형상</th>
+          <th style="width:26%;">폭속 · 위력계수(RE) · 발화/응고 · 연기</th>
+          <th style="width:51%;">🎯 주요 용도 및 특성 (흡습성·내수성·감도·취급 특성)</th>
         </tr>
       </thead>
       <tbody>
@@ -1388,12 +1403,9 @@ function buildPrintHtml(d) {
           .map(
             sp => `
           <tr>
-            <td><strong>${esc(sp.name)}</strong><br/><span class="formula" style="font-size:6.8pt;">${esc(sp.formula)}</span></td>
-            <td>${esc(sp.form)}</td>
-            <td>${esc(sp.vod)}${sp.re ? `<br/><strong style="color:#b45309;">RE(TNT=1):</strong> ${esc(sp.re)}` : ""}</td>
-            <td><strong>발화:</strong> ${esc(sp.ignition)}<br/><strong>응고/융점:</strong> ${esc(sp.freezing)}</td>
-            <td>${esc(sp.smoke || "-")}</td>
-            <td>${sp.usage ? `<div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: ${esc(sp.usage)}</div>` : ""}<ul style="margin:0; padding-left:12px;">${(sp.traits || []).map(tr => `<li>${esc(tr)}</li>`).join("")}</ul></td>
+            <td class="tb-head"><strong>${esc(sp.name)}</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">${esc(sp.formula)}</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> ${esc(sp.form)}</span></td>
+            <td><strong>폭속:</strong> ${esc(sp.vod)}${sp.re ? `<br/><strong style="color:#b45309;">RE(TNT=1):</strong> ${esc(sp.re)}` : ""}<br/><strong>발화/응고:</strong> ${esc(sp.ignition)} · ${esc(sp.freezing)}<br/><strong>폭발 연기:</strong> ${esc(sp.smoke || "-")}</td>
+            <td>${sp.usage ? `<div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: ${esc(sp.usage)}</div>` : ""}<ul style="margin:0; padding-left:12px;">${(sp.traits || []).map(tr => `<li style="margin-bottom:1px;">${esc(tr)}</li>`).join("")}</ul></td>
           </tr>
         `
           )
@@ -1451,61 +1463,66 @@ function buildPrintHtml(d) {
           .join("")}
       </tbody>
     </table>
-    <div class="grid-2">
-      <div class="box">
-        <strong>폭발의 물리적 효과</strong>
-        <ul>${d.part1Explosives.effects.map(e => `<li>${esc(e)}</li>`).join("")}</ul>
-      </div>
-      <div class="box blue">
-        <strong>EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)</strong>
-        <ul>
-          ${(d.part1Explosives.safetyProcedures || []).map(s => `<li>${esc(s)}</li>`).join("")}
-        </ul>
-      </div>
+    <div class="box">
+      <strong>폭발의 물리적 효과</strong>
+      <ul>${d.part1Explosives.effects.map(e => `<li>${esc(e)}</li>`).join("")}</ul>
+    </div>
+    <div class="box blue">
+      <strong>EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)</strong>
+      <ul>
+        ${(d.part1Explosives.safetyProcedures || []).map(s => `<li>${esc(s)}</li>`).join("")}
+      </ul>
     </div>
     ${
       d.part1Explosives.explosionEffectsDetail
         ? (() => {
             const eed = d.part1Explosives.explosionEffectsDetail;
             return `
-    <div style="margin:8px 0 4px; font-weight:800; font-size:9pt; color:#0f172a;">■ 폭발의 3대 효과 상세 (${esc(eed.source)})</div>
-    ${(eed.threeEffects || [])
+    <div class="keep-head">
+      <div class="sub-head" style="margin-top:4px;">■ 폭발의 3대 효과 상세 (${esc(eed.source)})</div>
+      ${(eed.threeEffects || []).slice(0, 1).map(ef => `
+      <div class="${ef.accent === "blue" ? "box blue compact-box" : "box compact-box"}" style="font-size:7.45pt;">
+        <strong>${esc(ef.title)}</strong>
+        <ul style="margin:2px 0;">${(ef.points || []).map(p => `<li style="margin-bottom:1.2px;">${esc(p)}</li>`).join("")}</ul>
+      </div>`).join("")}
+    </div>
+    ${(eed.threeEffects || []).slice(1)
       .map(
         ef => `
-    <div class="${ef.accent === "blue" ? "box blue" : "box"}" style="font-size:8pt;">
+    <div class="${ef.accent === "blue" ? "box blue compact-box" : "box compact-box"}" style="font-size:7.45pt;">
       <strong>${esc(ef.title)}</strong>
-      <ul style="margin-top:3px;">${(ef.points || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+      <ul style="margin:2px 0;">${(ef.points || []).map(p => `<li style="margin-bottom:1.2px;">${esc(p)}</li>`).join("")}</ul>
     </div>`
       )
       .join("")}
-    <div style="margin:7px 0 4px; font-weight:800; font-size:9pt; color:#0f172a;">■ 기상폭발 · 응상폭발 · 분진폭발</div>
-    <div class="grid-2">
-      <div class="box blue" style="font-size:7.9pt;">
+    <div class="keep-head">
+      <div class="sub-head" style="margin-top:4px;">■ 기상폭발 · 응상폭발 · 분진폭발</div>
+      <div class="box blue compact-box" style="font-size:7.4pt;">
         <strong>기상폭발 vs 응상폭발</strong>
-        <ul style="margin-top:3px;">
-          <li>${esc(eed.phaseExplosions.gasPhase)}</li>
-          <li>${esc(eed.phaseExplosions.condensedPhase)}</li>
+        <ul style="margin:2px 0;">
+          <li style="margin-bottom:1px;">${esc(eed.phaseExplosions.gasPhase)}</li>
+          <li style="margin-bottom:1px;">${esc(eed.phaseExplosions.condensedPhase)}</li>
         </ul>
-        <table class="tb-table" style="font-size:7.3pt; margin-top:4px; margin-bottom:0;">
-          <thead><tr><th style="width:36%;">비중 구분 (공기=1.0)</th><th>가스 · 유증기 비중</th></tr></thead>
+        <table class="tb-table compact-tbl" style="font-size:7.1pt; margin-top:3px; margin-bottom:0;">
+          <thead><tr><th style="width:27%;">비중 구분 (공기=1.0)</th><th>가스 · 유증기 비중</th></tr></thead>
           <tbody>
             ${(eed.phaseExplosions.gasGravityTable || []).map(r => `<tr><td class="tb-head"><strong>${esc(r.group)}</strong></td><td>${esc(r.items)}</td></tr>`).join("")}
           </tbody>
         </table>
       </div>
-      <div class="box" style="font-size:7.9pt;">
-        <strong>분진폭발 (연쇄 3단계 · 3대 연소 원리)</strong>
-        <ul style="margin-top:3px;">
-          <li>${esc(eed.dustExplosion.mechanism)}</li>
-          <li>${esc(eed.dustExplosion.chainSteps)}</li>
-        </ul>
-        <table class="tb-table" style="font-size:7.3pt; margin-top:4px; margin-bottom:0;">
-          <thead><tr><th style="width:28%;">연소단계</th><th>내용</th></tr></thead>
-          <tbody>
-            ${(eed.dustExplosion.combustionTypes || []).map(r => `<tr><td class="tb-head"><strong>${esc(r.stage)}</strong></td><td>${esc(r.desc)}</td></tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
+    </div>
+    <div class="box compact-box" style="font-size:7.4pt;">
+      <strong>분진폭발 (연쇄 3단계 · 3대 연소 원리)</strong>
+      <ul style="margin:2px 0;">
+        <li style="margin-bottom:1px;">${esc(eed.dustExplosion.mechanism)}</li>
+        <li style="margin-bottom:1px;">${esc(eed.dustExplosion.chainSteps)}</li>
+      </ul>
+      <table class="tb-table compact-tbl" style="font-size:7.1pt; margin-top:3px; margin-bottom:0;">
+        <thead><tr><th style="width:20%;">연소단계</th><th>내용</th></tr></thead>
+        <tbody>
+          ${(eed.dustExplosion.combustionTypes || []).map(r => `<tr><td class="tb-head"><strong>${esc(r.stage)}</strong></td><td>${esc(r.desc)}</td></tr>`).join("")}
+        </tbody>
+      </table>
     </div>`;
           })()
         : ""
@@ -1520,22 +1537,24 @@ function buildPrintHtml(d) {
     ${d.part1Explosives.pyrotechnicsByItem
       .map(
         item => `
-    <div style="margin:8px 0 4px; font-weight:800; font-size:9.4pt; color:#0f172a; border-bottom:1.5px solid #cbd5e1; padding-bottom:2px;">${esc(item.tabLabel)} — ${esc(item.title)}</div>
-    ${item.diagramKey && diagMap[item.diagramKey] ? diagMap[item.diagramKey] : ""}
-    <div class="box blue" style="font-size:8pt;">
-      <strong>작동 에너지:</strong> ${esc(item.energy)}<br/>
-      <strong>내부 구조:</strong> ${esc(item.structure)}
-      <ul style="margin-top:3px;">${(item.features || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-    </div>
-    <table class="tb-table" style="font-size:7.6pt;">
-      <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
-      <tbody>
-        ${(item.tests || []).map(t => `<tr><td class="tb-head"><strong>${esc(t.name)}</strong></td><td>${esc(t.criteria)}</td></tr>`).join("")}
-      </tbody>
-    </table>
-    <div class="box" style="font-size:7.9pt;">
-      <strong>⚠️ 취급 주의사항:</strong>
-      <ul style="margin-top:2px;">${(item.safety || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+    <div class="keep-block" style="margin-bottom:10px;">
+      <div class="sub-head">${esc(item.tabLabel)} — ${esc(item.title)}</div>
+      ${item.diagramKey && diagMap[item.diagramKey] ? diagMap[item.diagramKey] : ""}
+      <div class="box blue" style="font-size:8pt;">
+        <strong>작동 에너지:</strong> ${esc(item.energy)}<br/>
+        <strong>내부 구조:</strong> ${esc(item.structure)}
+        <ul style="margin-top:3px;">${(item.features || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      </div>
+      <table class="tb-table" style="font-size:7.7pt;">
+        <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
+        <tbody>
+          ${(item.tests || []).map(t => `<tr><td class="tb-head"><strong>${esc(t.name)}</strong></td><td>${esc(t.criteria)}</td></tr>`).join("")}
+        </tbody>
+      </table>
+      <div class="box" style="font-size:7.9pt;">
+        <strong>⚠️ 취급 주의사항:</strong>
+        <ul style="margin-top:2px;">${(item.safety || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+      </div>
     </div>`
       )
       .join("")}
@@ -1592,18 +1611,22 @@ function buildPrintHtml(d) {
       d.part1Explosives.firearmsLaw
         ? (() => {
             const fl = d.part1Explosives.firearmsLaw;
-            const renderGroup = (label, arr, cls) => `
-      <div style="margin:6px 0 3px; font-weight:800; font-size:8.8pt; color:#0f172a;">${label}</div>
-      ${(arr || [])
-        .map(
-          art => `
+            const renderGroup = (label, arr, cls) => {
+              const list = arr || [];
+              if (!list.length) return "";
+              const renderArt = art => `
       <div class="${cls}">
         <strong>${esc(art.article)}</strong>
         ${art.intro ? `<div class="muted" style="margin:2px 0 4px;">${esc(art.intro)}</div>` : ""}
         <ul style="list-style:none; padding-left:4px;">${(art.clauses || []).map(cl => `<li>${esc(cl)}</li>`).join("")}</ul>
-      </div>`
-        )
-        .join("")}`;
+      </div>`;
+              return `
+      <div class="keep-head">
+        <div class="sub-head">${label}</div>
+        ${renderArt(list[0])}
+      </div>
+      ${list.slice(1).map(renderArt).join("")}`;
+            };
             return (
               renderGroup("1) 화약류 사용 · 취급", fl.use, "box") +
               renderGroup("2) 화약류 저장", fl.store, "box blue") +
@@ -1635,39 +1658,35 @@ function buildPrintHtml(d) {
       </ul>
     </div>
 
-    <div class="grid-2">
-      <div class="box">
-        <strong>장전·장약 &amp; 폭약 선정 기준</strong>
-        <ul>
-          ${bg.charging.prepAndCheck.map(x => `<li>${esc(x)}</li>`).join("")}
-          ${bg.charging.densityAndSafety.map(x => `<li>${esc(x)}</li>`).join("")}
-          <li><strong>폭약 선정:</strong> ${esc(bg.charging.explosiveSelection.join(" · "))}</li>
-        </ul>
-      </div>
-      <div class="box blue">
-        <strong>ANFO 장전 안전기준(발파 표준안전 작업지침) &amp; 기폭점 분류</strong>
-        <ul>
-          ${bg.charging.anfoRules.map(x => `<li>${esc(x)}</li>`).join("")}
-          ${bg.charging.initiationTypes.map(x => `<li><strong>${esc(x.type)}:</strong> ${esc(x.desc)}</li>`).join("")}
-        </ul>
-      </div>
+    <div class="box">
+      <strong>장전·장약 &amp; 폭약 선정 기준</strong>
+      <ul>
+        ${bg.charging.prepAndCheck.map(x => `<li>${esc(x)}</li>`).join("")}
+        ${bg.charging.densityAndSafety.map(x => `<li>${esc(x)}</li>`).join("")}
+        <li><strong>폭약 선정:</strong> ${esc(bg.charging.explosiveSelection.join(" · "))}</li>
+      </ul>
+    </div>
+    <div class="box blue">
+      <strong>ANFO 장전 안전기준(발파 표준안전 작업지침) &amp; 기폭점 분류</strong>
+      <ul>
+        ${bg.charging.anfoRules.map(x => `<li>${esc(x)}</li>`).join("")}
+        ${bg.charging.initiationTypes.map(x => `<li><strong>${esc(x.type)}:</strong> ${esc(x.desc)}</li>`).join("")}
+      </ul>
     </div>
 
-    <div class="grid-2">
-      <div class="box">
-        <strong>전색 효과 · 대피장소 3조건</strong>
-        <ul>
-          ${bg.stemmingAndGuard.stemming.map(x => `<li>${esc(x)}</li>`).join("")}
-          <li><strong>대피장소 3조건:</strong> ${esc(bg.stemmingAndGuard.shelterConditions.join(" / "))}</li>
-        </ul>
-      </div>
-      <div class="box blue">
-        <strong>경계원 확인사항 · 대발파 사전 검토</strong>
-        <ul>
-          <li><strong>경계원 4확인:</strong> ${esc(bg.stemmingAndGuard.guardChecks.join(" / "))}</li>
-          <li><strong>대발파 사전 검토:</strong> ${esc(bg.stemmingAndGuard.largeBlastReview.join(" / "))}</li>
-        </ul>
-      </div>
+    <div class="box">
+      <strong>전색 효과 · 대피장소 3조건</strong>
+      <ul>
+        ${bg.stemmingAndGuard.stemming.map(x => `<li>${esc(x)}</li>`).join("")}
+        <li><strong>대피장소 3조건:</strong> ${esc(bg.stemmingAndGuard.shelterConditions.join(" / "))}</li>
+      </ul>
+    </div>
+    <div class="box blue">
+      <strong>경계원 확인사항 · 대발파 사전 검토</strong>
+      <ul>
+        <li><strong>경계원 4확인:</strong> ${esc(bg.stemmingAndGuard.guardChecks.join(" / "))}</li>
+        <li><strong>대발파 사전 검토:</strong> ${esc(bg.stemmingAndGuard.largeBlastReview.join(" / "))}</li>
+      </ul>
     </div>
 
     <div class="page-break"></div>
@@ -1694,64 +1713,58 @@ function buildPrintHtml(d) {
         ? (() => {
             const rc = bg.wiringAndFiring.resistanceCalc;
             return `
-    <div class="grid-2" style="margin-bottom:6px;">
-      <div class="box blue">
-        <strong>전기뇌관 직렬·병렬 저항 계산 &amp; 각선 길이별 저항</strong>
-        <ul>
-          <li><span class="formula">${esc(rc.seriesFormula)}</span></li>
-          <li><span class="formula">${esc(rc.parallelFormula)}</span></li>
-          ${rc.basicRules.map(x => `<li>${esc(x)}</li>`).join("")}
-          <li><strong>각선 길이별 저항:</strong> ${esc(rc.wireLengthRef.join(" / "))}</li>
-        </ul>
-      </div>
-      <div class="box">
-        <strong>도폭선 5대 용도 · PS/SB 공법 · 분기 안전 원리</strong>
-        <ul>
-          ${rc.detCordUses.map(x => `<li>${esc(x)}</li>`).join("")}
-        </ul>
-      </div>
+    <div class="box blue">
+      <strong>전기뇌관 직렬·병렬 저항 계산 &amp; 각선 길이별 저항</strong>
+      <ul>
+        <li><span class="formula">${esc(rc.seriesFormula)}</span></li>
+        <li><span class="formula">${esc(rc.parallelFormula)}</span></li>
+        ${rc.basicRules.map(x => `<li>${esc(x)}</li>`).join("")}
+        <li><strong>각선 길이별 저항:</strong> ${esc(rc.wireLengthRef.join(" / "))}</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>도폭선 5대 용도 · PS/SB 공법 · 분기 안전 원리</strong>
+      <ul>
+        ${rc.detCordUses.map(x => `<li>${esc(x)}</li>`).join("")}
+      </ul>
     </div>`;
           })()
         : ""
     }
 
-    <div class="grid-2">
-      <div class="box">
-        <strong>전기발파 안전 · 미주전류 · 소요전압 공식</strong>
-        <ul>
-          <li><strong>미주전류 기준:</strong> ${esc(bg.wiringAndFiring.strayCurrent)}</li>
-          <li><strong>위험 환경:</strong> ${esc(bg.wiringAndFiring.dangerEnv.join(" / "))}</li>
-          ${bg.wiringAndFiring.postElectricBlast.map(x => `<li>${esc(x)}</li>`).join("")}
-          ${bg.wiringAndFiring.voltageFormulas.map(v => `<li><strong>${esc(v.type)}:</strong> <span class="formula">${esc(v.formula)}</span></li>`).join("")}
-          <li class="muted">${esc(bg.wiringAndFiring.voltageLegend)}</li>
-        </ul>
-      </div>
-      <div class="box blue">
-        <strong>비전기식 뇌관 · 발파모선 · 전자뇌관</strong>
-        <ul>
-          ${bg.wiringAndFiring.nonElectric.map(x => `<li>${esc(x)}</li>`).join("")}
-          <li><strong>모선 배선:</strong> ${esc(bg.wiringAndFiring.leadWireRules.join(" / "))}</li>
-          <li><strong>전자뇌관:</strong> ${esc(bg.wiringAndFiring.electronicDetonator.join(" / "))}</li>
-        </ul>
-      </div>
+    <div class="box">
+      <strong>전기발파 안전 · 미주전류 · 소요전압 공식</strong>
+      <ul>
+        <li><strong>미주전류 기준:</strong> ${esc(bg.wiringAndFiring.strayCurrent)}</li>
+        <li><strong>위험 환경:</strong> ${esc(bg.wiringAndFiring.dangerEnv.join(" / "))}</li>
+        ${bg.wiringAndFiring.postElectricBlast.map(x => `<li>${esc(x)}</li>`).join("")}
+        ${bg.wiringAndFiring.voltageFormulas.map(v => `<li><strong>${esc(v.type)}:</strong> <span class="formula">${esc(v.formula)}</span></li>`).join("")}
+        <li class="muted">${esc(bg.wiringAndFiring.voltageLegend)}</li>
+      </ul>
+    </div>
+    <div class="box blue">
+      <strong>비전기식 뇌관 · 발파모선 · 전자뇌관</strong>
+      <ul>
+        ${bg.wiringAndFiring.nonElectric.map(x => `<li>${esc(x)}</li>`).join("")}
+        <li><strong>모선 배선:</strong> ${esc(bg.wiringAndFiring.leadWireRules.join(" / "))}</li>
+        <li><strong>전자뇌관:</strong> ${esc(bg.wiringAndFiring.electronicDetonator.join(" / "))}</li>
+      </ul>
     </div>
 
-    <div class="grid-2">
-      <div class="box">
-        <strong>발파 확인 — 불발·잔류약·불폭 원인</strong>
-        <ul>
-          <li><strong>불발 원인:</strong> ${esc(bg.checkAndMisfire.misfireCauses.join(" / "))}</li>
-          ${bg.checkAndMisfire.residualCauses.map(x => `<li>${esc(x)}</li>`).join("")}
-          <li><strong>여기저기 불폭 원인:</strong> ${esc(bg.checkAndMisfire.scatteredMisfireCauses.join(" / "))}</li>
-          <li><strong>직렬 결선 불발 원인:</strong> ${esc(bg.checkAndMisfire.seriesMisfireCauses.join(" / "))}</li>
-        </ul>
-      </div>
-      <div class="box blue">
-        <strong>불발 시 처리 방법 4가지 (총포화약법·교재)</strong>
-        <ul>
-          ${bg.checkAndMisfire.misfireHandling.map(x => `<li>${esc(x)}</li>`).join("")}
-        </ul>
-      </div>
+    <div class="box">
+      <strong>발파 확인 — 불발·잔류약·불폭 원인</strong>
+      <ul>
+        <li><strong>불발 원인:</strong> ${esc(bg.checkAndMisfire.misfireCauses.join(" / "))}</li>
+        ${bg.checkAndMisfire.residualCauses.map(x => `<li>${esc(x)}</li>`).join("")}
+        <li><strong>여기저기 불폭 원인:</strong> ${esc(bg.checkAndMisfire.scatteredMisfireCauses.join(" / "))}</li>
+        <li><strong>직렬 결선 불발 원인:</strong> ${esc(bg.checkAndMisfire.seriesMisfireCauses.join(" / "))}</li>
+      </ul>
+    </div>
+    <div class="box blue">
+      <strong>불발 시 처리 방법 4가지 (총포화약법·교재)</strong>
+      <ul>
+        ${bg.checkAndMisfire.misfireHandling.map(x => `<li>${esc(x)}</li>`).join("")}
+      </ul>
     </div>
     `;
           })()
@@ -1776,158 +1789,170 @@ function buildPrintHtml(d) {
         ${(cb.threeElements || []).map(e => `<tr><td class="tb-head"><strong>${esc(e.name)}</strong></td><td class="center"><span class="formula">${esc(e.sym)}</span></td><td>${esc(e.oral)}</td><td>${esc(e.eod)}</td></tr>`).join("")}
       </tbody>
     </table>
-    <div class="grid-2">
-      <div class="box" style="font-size:7.9pt;">
-        <strong>전력 · 직류(DC)/교류(AC) · 꼬리질문 대비</strong>
-        <ul>
-          ${(cb.followUpBasics || []).map(x => `<li>${esc(x)}</li>`).join("")}
-          ${(cb.powerAndAcDc || []).map(x => `<li>${esc(x)}</li>`).join("")}
-        </ul>
-      </div>
-      <div class="box blue" style="font-size:7.9pt;">
-        <strong>도체·부도체·반도체 &amp; 단선·단락·접지 (EOD 3대 용어)</strong>
-        <ul>
-          ${(cb.materialsAndStates || []).map(x => `<li>${esc(x)}</li>`).join("")}
-        </ul>
-        <table class="tb-table" style="font-size:7.2pt; margin-top:4px; margin-bottom:0;">
-          <thead><tr><th style="width:18%;">구분</th><th style="width:41%;">직렬 연결</th><th style="width:41%;">병렬 연결</th></tr></thead>
-          <tbody>
-            ${(cb.seriesParallel || []).map(r => `<tr><td class="center tb-head"><strong>${esc(r.item)}</strong></td><td>${esc(r.series)}</td><td>${esc(r.parallel)}</td></tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
+    <div class="box" style="font-size:8.1pt;">
+      <strong>전력 · 직류(DC)/교류(AC) · 꼬리질문 대비</strong>
+      <ul>
+        ${(cb.followUpBasics || []).map(x => `<li>${esc(x)}</li>`).join("")}
+        ${(cb.powerAndAcDc || []).map(x => `<li>${esc(x)}</li>`).join("")}
+      </ul>
     </div>
-    ${(cb.eodDeepDives || []).map(dd => `<div class="box" style="font-size:7.9pt;"><strong>💡 ${esc(dd.title)}</strong><ul>${(dd.points || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}
+    <div class="box blue" style="font-size:8.1pt;">
+      <strong>도체·부도체·반도체 &amp; 단선·단락·접지 (EOD 3대 용어)</strong>
+      <ul>
+        ${(cb.materialsAndStates || []).map(x => `<li>${esc(x)}</li>`).join("")}
+      </ul>
+      <table class="tb-table" style="font-size:7.6pt; margin-top:4px; margin-bottom:0;">
+        <thead><tr><th style="width:16%;">구분</th><th style="width:42%;">직렬 연결</th><th style="width:42%;">병렬 연결</th></tr></thead>
+        <tbody>
+          ${(cb.seriesParallel || []).map(r => `<tr><td class="center tb-head"><strong>${esc(r.item)}</strong></td><td>${esc(r.series)}</td><td>${esc(r.parallel)}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    ${(cb.eodDeepDives || []).map(dd => `<div class="box" style="font-size:8pt;"><strong>💡 ${esc(dd.title)}</strong><ul>${(dd.points || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}
     `;
           })()
         : ""
     }
-    <h3>3-2. 전기전자 기본 법칙</h3>
-    <table>
-      <thead>
-        <tr><th style="width:18%;">법칙</th><th style="width:22%;">공식</th><th>핵심 구술 설명</th></tr>
-      </thead>
-      <tbody>
-        ${d.part1Circuit.laws
-          .map(
-            l => `
-          <tr>
-            <td class="center"><strong>${esc(l.name)}</strong></td>
-            <td class="center"><span class="formula">${esc(l.formula)}</span></td>
-            <td>${esc(l.desc)}</td>
-          </tr>
-        `
-          )
-          .join("")}
-      </tbody>
-    </table>
+    <div class="keep-head">
+      <h3>3-2. 전기전자 기본 법칙 (핵심 7대 법칙)</h3>
+      <table class="tb-table" style="font-size:8pt;">
+        <thead>
+          <tr><th style="width:31%;">법칙 및 공식</th><th style="width:69%;">구술 핵심 설명 및 EOD 현장 연결</th></tr>
+        </thead>
+        <tbody>
+          ${d.part1Circuit.laws
+            .map(l => {
+              const formatted = esc(l.desc)
+                .replace(/(\[EOD[^\]]*\])/g, '<br/><strong style="color:#0369a1;">💡 $1</strong>')
+                .replace(/(※)/g, '<br/><strong style="color:#b45309;">$1</strong>');
+              return `
+            <tr>
+              <td class="tb-head"><strong>${esc(l.name)}</strong><br/><span class="formula" style="font-size:7.3pt; margin-top:2px;">${esc(l.formula)}</span></td>
+              <td style="line-height:1.5;">${formatted}</td>
+            </tr>`;
+            })
+            .join("")}
+        </tbody>
+      </table>
+    </div>
 
-    <h3>3-3. 일반 전자 회로 구성요소 (스위치 · 정류소자 · 트랜지스터 등)</h3>
+    <div class="page-break"></div>
+    <h3>3-3. 일반 전자 회로 구성요소 (스위치 · 정류소자 · 트랜지스터 · 모스펫 · 릴레이)</h3>
     ${
       d.part1Circuit.componentGuide
         ? (() => {
             const cg = d.part1Circuit.componentGuide;
             return `
-    <div class="box blue" style="font-size:8pt;"><strong>🗣️ 구성요소 전체 요약:</strong> ${esc(cg.oralOverview)}</div>
-    <h4 style="margin:6px 0 3px; font-size:9pt;">1) 수동소자 3대장 (저항 · 콘덴서 · 코일) 및 4색띠 판독</h4>
-    <table class="tb-table" style="font-size:7.5pt;">
-      <thead><tr><th style="width:16%;">소자</th><th style="width:12%;">기호 / 단위</th><th style="width:27%;">구술 1문장 정의</th><th style="width:15%;">DC / AC 특성</th><th>극성 · 실물 구분 &amp; EOD 포인트</th></tr></thead>
-      <tbody>
-        ${(cg.passive || []).map(p => `<tr><td class="tb-head"><strong>${esc(p.name)}</strong></td><td class="center"><span class="formula">${esc(p.sym)}</span></td><td>${esc(p.oral)}${p.conn ? `<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> ${esc(p.conn)}</div>` : ""}</td><td>${esc(p.dcAc)}</td><td>${esc(p.detail)}</td></tr>`).join("")}
-      </tbody>
-    </table>
-    <div class="box" style="font-size:7.6pt; margin-bottom:6px;">
-      <strong>🎨 4색띠 저항 판독:</strong> ${esc(cg.resistorColorTip)}
-      ${renderResistorColorLegendHtml(true)}
+    <div class="box blue compact-box" style="font-size:7.9pt;"><strong>🗣️ 구성요소 전체 요약:</strong> ${esc(cg.oralOverview)}</div>
+    <div class="keep-block">
+      <div class="sub-head" style="margin-top:4px;">1) 수동소자 3대장 (저항 · 콘덴서 · 코일) 및 4색띠 판독</div>
+      <table class="tb-table compact-tbl" style="font-size:7.6pt;">
+        <thead><tr><th style="width:21%;">소자 (기호 · 단위)</th><th style="width:44%;">구술 1문장 정의 · 연결법</th><th style="width:35%;">극성 · 실물 구분 &amp; EOD 포인트</th></tr></thead>
+        <tbody>
+          ${(cg.passive || []).map(p => `<tr><td class="tb-head"><strong>${esc(p.name)}</strong><br/><span class="formula" style="font-size:7pt; margin-top:2px;">${esc(p.sym)}</span></td><td>${esc(p.oral)}${p.conn ? `<div style="margin-top:2px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> ${esc(p.conn)}</div>` : ""}</td><td>${esc(p.detail)}</td></tr>`).join("")}
+        </tbody>
+      </table>
+      <div class="box compact-box" style="font-size:7.5pt; margin-bottom:5px;">
+        <strong>🎨 4색띠 저항 판독:</strong> ${esc(cg.resistorColorTip)}
+        ${renderResistorColorLegendHtml(true)}
+      </div>
     </div>
 
-    <h4 style="margin:6px 0 3px; font-size:9pt;">2) 반도체 · 정류소자 · 트랜지스터(BJT) · 모스펫(MOSFET) · SCR</h4>
-    ${renderSemiSymbolsStripHtml(true)}
-    <table class="tb-table" style="font-size:7.4pt;">
-      <thead><tr><th style="width:16%;">소자</th><th style="width:15%;">단자 / 극성</th><th style="width:27%;">구술 1문장 정의</th><th style="width:20%;">주요 역할</th><th>실물 구분 · 구술 포인트</th></tr></thead>
+    <div class="keep-head">
+      <div class="sub-head" style="margin-top:4px;">2) 반도체 · 정류소자 · 트랜지스터(BJT) · 모스펫(MOSFET) · SCR</div>
+      ${renderSemiSymbolsStripHtml(true)}
+    </div>
+    <table class="tb-table compact-tbl" style="font-size:7.4pt;">
+      <thead><tr><th style="width:23%;">소자 · 단자/극성</th><th style="width:41%;">구술 1문장 정의 · 연결법</th><th style="width:36%;">주요 역할 · 실물 구분 포인트</th></tr></thead>
       <tbody>
-        ${(cg.semiconductors || []).map(s => `<tr><td class="tb-head"><strong>${esc(s.name)}</strong></td><td>${esc(s.pins)}</td><td>${esc(s.oral)}${s.conn ? `<div style="margin-top:3px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> ${esc(s.conn)}</div>` : ""}</td><td>${esc(s.roles)}</td><td>${esc(s.check)}</td></tr>`).join("")}
+        ${(cg.semiconductors || []).map(s => `<tr><td class="tb-head"><strong>${esc(s.name)}</strong><br/><span class="tb-note" style="font-size:7pt;">${esc(s.pins)}</span></td><td>${esc(s.oral)}${s.conn ? `<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> ${esc(s.conn)}</div>` : ""}</td><td>${esc(s.roles)}<div style="margin-top:2px; color:#334155;"><strong>※ 구분/핵심:</strong> ${esc(s.check)}</div></td></tr>`).join("")}
       </tbody>
     </table>
 
-    <h4 style="margin:6px 0 3px; font-size:9pt;">3) 릴레이(COM / NO / NC) · 각종 스위치 · 전자 센서 · 타이머 IC</h4>
-    ${renderRelayDiagramHtml(true)}
-    <div class="box blue" style="font-size:7.6pt; margin-bottom:6px;">
+    <div class="keep-head">
+      <div class="sub-head" style="margin-top:4px;">3) 릴레이(COM / NO / NC) · 각종 스위치 · 전자 센서 · 타이머 IC</div>
+      ${renderRelayDiagramHtml(true)}
+    </div>
+    <div class="box blue compact-box" style="font-size:7.45pt; margin-bottom:5px;">
       <strong>⚡ 접점 기본 용어 (COM / NO / NC):</strong>
-      <ul>${(cg.switchContacts || []).map(sc => `<li><strong>${esc(sc.term)}:</strong> ${esc(sc.desc)}</li>`).join("")}</ul>
+      <ul style="margin:2px 0;">${(cg.switchContacts || []).map(sc => `<li style="margin-bottom:1px;"><strong>${esc(sc.term)}:</strong> ${esc(sc.desc)}</li>`).join("")}</ul>
     </div>
-    <table class="tb-table" style="font-size:7.5pt;">
-      <thead><tr><th style="width:19%;">구분</th><th style="width:25%;">주요 소자 종류</th><th>작동 원리 및 핵심 특성</th></tr></thead>
+    <table class="tb-table compact-tbl" style="font-size:7.4pt; margin-bottom:5px;">
+      <thead><tr><th style="width:27%;">구분 · 주요 소자 종류</th><th style="width:73%;">작동 원리 · 연결법</th></tr></thead>
       <tbody>
-        ${(cg.switchesAndSensors || []).map(sw => `<tr><td class="tb-head"><strong>${esc(sw.category)}</strong></td><td><strong>${esc(sw.types)}</strong></td><td>${esc(sw.principle)}${sw.conn ? `<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> ${esc(sw.conn)}</div>` : ""}</td></tr>`).join("")}
+        ${(cg.switchesAndSensors || []).map(sw => `<tr><td class="tb-head"><strong>${esc(sw.category)}</strong><br/><span class="tb-note" style="font-size:6.9pt;">${esc(sw.types)}</span></td><td>${esc(sw.principle)}${sw.conn ? `<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> ${esc(sw.conn)}</div>` : ""}</td></tr>`).join("")}
       </tbody>
     </table>
-    <div class="box" style="font-size:7.6pt;">
+    <div class="box compact-box" style="font-size:7.4pt; margin-bottom:0;">
       <strong>💡 EOD 현장 실물 · X-ray 식별 포인트</strong>
-      <ul>${(cg.eodIdentificationTips || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <ul style="margin:2px 0;">${(cg.eodIdentificationTips || []).map(t => `<li style="margin-bottom:1px;">${esc(t)}</li>`).join("")}</ul>
     </div>`;
           })()
         : `<div class="grid-2">${d.part1Circuit.components.map(comp => `<div class="box blue"><strong>${esc(comp.title)}</strong><ul>${comp.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`).join("")}</div>`
     }
   </section>
 
+  <div class="page-break"></div>
+
   <section>
-    <h2>4. 제2과정 실습·구술 (발파 절차 · 급조폭발물 처리 방법)</h2>
-    <div class="grid-2">
-      <div class="box">
-        <strong>4-1. 발파 절차 (구술 요약)</strong>
-        ${
-          d.part2Practical.blastingProcedure
-            ? `<p style="margin:3px 0 5px; font-size:7.6pt; color:#0369a1;"><strong>전체 순서:</strong> ${esc(d.part2Practical.blastingProcedure.summaryOrder)}</p>
-               <ul style="font-size:7.5pt;">${(d.part2Practical.blastingProcedure.steps || []).map(s => `<li><strong>${esc(s.step)}:</strong> ${esc(s.text)}</li>`).join("")}</ul>`
-            : ""
-        }
-      </div>
-      <div class="box blue">
-        <strong>4-2. 전폭약포 제작 · 도폭선 · 전기뇌관 저항 및 안전수칙</strong>
-        ${
-          d.part2Practical.primerAndSafetyGuide
-            ? [
-                d.part2Practical.primerAndSafetyGuide.primerOutline,
-                d.part2Practical.primerAndSafetyGuide.detcordOutline,
-                d.part2Practical.primerAndSafetyGuide.detonatorResistance,
-                d.part2Practical.primerAndSafetyGuide.safetyRules
-              ]
-                .filter(Boolean)
-                .map(sec => `<div style="margin-top:4px; font-size:7.4pt;"><strong>${esc(sec.title)}</strong><ul>${(sec.items || []).map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`)
-                .join("")
-            : ""
-        }
-      </div>
+    <h2>4. 제2과정 실습·구술 (발파 절차 · 전폭약포/안전수칙 · 급조폭발물 처리 방법)</h2>
+    <div class="box">
+      <strong>4-1. 발파 절차 (구술 요약)</strong>
+      ${
+        d.part2Practical.blastingProcedure
+          ? `<p style="margin:3px 0 5px; font-size:8pt; color:#0369a1;"><strong>전체 순서:</strong> ${esc(d.part2Practical.blastingProcedure.summaryOrder)}</p>
+             <ul style="font-size:7.9pt;">${(d.part2Practical.blastingProcedure.steps || []).map(s => `<li><strong>${esc(s.step)}:</strong> ${esc(s.text)}</li>`).join("")}</ul>`
+          : ""
+      }
     </div>
-    <h3>4-3. 급조폭발물(IED) 처리 방법 및 고려사항</h3>
-    ${
-      d.part2Practical.disposalMethods
-        ? `<div class="box blue" style="font-size:7.6pt;">
-            <p style="margin:0 0 4px;">${esc(d.part2Practical.disposalMethods.intro)}</p>
-            <ul>${(d.part2Practical.disposalMethods.methods || []).map(m => `<li><strong>${esc(m.name)}</strong> — <em>요건:</em> ${esc(m.when)} / ${esc(m.desc)}</li>`).join("")}</ul>
-            <p style="margin:4px 0 2px;"><strong>[현장 처리 vs 이동 처리 · 핵심 고려사항]</strong></p>
-            <ul>${(d.part2Practical.disposalMethods.considerations || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>
-          </div>`
-        : ""
-    }
+    <div class="box blue">
+      <strong>4-2. 전폭약포 제작 · 도폭선 · 전기뇌관 저항 및 안전수칙</strong>
+      ${
+        d.part2Practical.primerAndSafetyGuide
+          ? [
+              d.part2Practical.primerAndSafetyGuide.primerOutline,
+              d.part2Practical.primerAndSafetyGuide.detcordOutline,
+              d.part2Practical.primerAndSafetyGuide.detonatorResistance,
+              d.part2Practical.primerAndSafetyGuide.safetyRules
+            ]
+              .filter(Boolean)
+              .map(sec => `<div style="margin-top:4px; font-size:7.8pt;"><strong>${esc(sec.title)}</strong><ul>${(sec.items || []).map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`)
+              .join("")
+          : ""
+      }
+    </div>
+    <div class="keep-head">
+      <h3 style="margin:6px 0 4px;">4-3. 급조폭발물(IED) 처리 방법 및 고려사항</h3>
+      ${
+        d.part2Practical.disposalMethods
+          ? `<div class="box blue compact-box" style="font-size:7.45pt;">
+              <p style="margin:0 0 3px;">${esc(d.part2Practical.disposalMethods.intro)}</p>
+              <ul style="margin:2px 0;">${(d.part2Practical.disposalMethods.methods || []).map(m => `<li style="margin-bottom:2px;"><strong>${esc(m.name)}</strong> — <em>요건:</em> ${esc(m.when)} ${esc(m.desc)}</li>`).join("")}</ul>
+              <p style="margin:3px 0 1px;"><strong>[현장 처리 vs 이동 처리 · 핵심 고려사항]</strong></p>
+              <ul style="margin:1px 0;">${(d.part2Practical.disposalMethods.considerations || []).map(c => `<li style="margin-bottom:1px;">${esc(c)}</li>`).join("")}</ul>
+            </div>`
+          : ""
+      }
+    </div>
     ${
       d.part2Practical.disruptionGuide
         ? (() => {
             const dg = d.part2Practical.disruptionGuide;
             return `
-    <h3>4-4. IED 급조처리 · 물사출분쇄기 해체 분류 및 배치 원리 (교재 p.192–196)</h3>
-    ${renderDisruptionDiagramHtml(true)}
-    <div class="grid-2">
+    <div class="keep-head">
+      <h3 style="margin:6px 0 4px;">4-4. IED 급조처리 · 물사출분쇄기 해체 분류 및 배치 원리 (교재 p.192–196)</h3>
+      ${renderDisruptionDiagramHtml(true)}
+    </div>
+    <div class="grid-2" style="gap:6px;">
       ${(dg.classification || [])
-        .map(cl => `<div class="box blue" style="font-size:7.6pt;"><strong>${esc(cl.type)}</strong><ul>${(cl.when || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>`)
+        .map(cl => `<div class="box blue compact-box" style="font-size:7.35pt;"><strong>${esc(cl.type)}</strong><ul style="margin:2px 0;">${(cl.when || []).map(w => `<li style="margin-bottom:1px;">${esc(w)}</li>`).join("")}</ul></div>`)
         .join("")}
     </div>
-    <div class="box" style="font-size:7.6pt;">
+    <div class="box compact-box" style="font-size:7.35pt; margin-bottom:0;">
       <strong>다방향성(Omni) · 마하 스템(Mach-Stem) 원리 및 3대 고려사항</strong>
-      <ul>
-        ${(dg.omniAndMachStem || []).map(x => `<li>${esc(x)}</li>`).join("")}
-        ${(dg.considerations || []).map(x => `<li>${esc(x)}</li>`).join("")}
+      <ul style="margin:2px 0;">
+        ${(dg.omniAndMachStem || []).map(x => `<li style="margin-bottom:1px;">${esc(x)}</li>`).join("")}
+        ${(dg.considerations || []).map(x => `<li style="margin-bottom:1px;">${esc(x)}</li>`).join("")}
       </ul>
     </div>`;
           })()

@@ -52,7 +52,8 @@
       color: #ffffff;
       padding: 6px 10px;
       border-radius: 5px;
-      margin: 14px 0 9px;
+      margin: 12px 0 8px;
+      break-after: avoid;
       page-break-after: avoid;
     }
     h3 {
@@ -60,40 +61,61 @@
       font-weight: 800;
       color: #b45309;
       margin: 9px 0 5px;
+      break-after: avoid;
       page-break-after: avoid;
+    }
+    h4, .sub-head {
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 8px 0 4px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .sub-head {
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 2px;
+    }
+    .keep-block, .keep-head {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 8px;
-      font-size: 8.4pt;
+      font-size: 8.3pt;
     }
     th, td {
       border: 1px solid #94a3b8;
-      padding: 4.5px 5.5px;
+      padding: 4.5px 6px;
       vertical-align: top;
       text-align: left;
       word-break: keep-all;
       overflow-wrap: break-word;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.025em;
     }
-    tr { break-inside: avoid; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
     th { background: #e2e8f0; font-weight: 800; text-align: center; }
     td.center { text-align: center; }
     .tb-table td.tb-group { background: #cbd5e1; vertical-align: middle; font-weight: 800; }
     .tb-table td.tb-head { background: #f1f5f9; vertical-align: middle; }
-    .tb-note { font-size: 7.6pt; color: #475569; font-weight: 400; }
+    .tb-note { font-size: 7.5pt; color: #475569; font-weight: 400; }
     .box {
       border: 1px solid #cbd5e1;
       border-left: 3.5px solid #d97706;
       background: #fffbeb;
-      padding: 7px 9px;
+      padding: 6.5px 9px;
       margin-bottom: 7px;
       break-inside: avoid;
+      page-break-inside: avoid;
     }
     .box.blue { border-left-color: #0284c7; background: #f0f9ff; }
+    .compact-tbl td, .compact-tbl th { padding: 3px 4.8px; line-height: 1.36; }
+    .compact-box { padding: 5px 8px; margin-bottom: 5px; line-height: 1.38; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    ul { margin: 4px 0 5px; padding-left: 16px; }
+    ul { margin: 3.5px 0 4px; padding-left: 16px; }
     li { margin-bottom: 2.5px; }
     .formula {
       font-family: Consolas, monospace;
@@ -102,12 +124,14 @@
       background: #e0f2fe;
       padding: 1px 5px;
       border-radius: 3px;
+      white-space: normal;
+      display: inline-block;
     }
-    .qa-item { border-bottom: 1px dashed #cbd5e1; padding: 5.5px 0; break-inside: avoid; }
+    .qa-item { border-bottom: 1px dashed #cbd5e1; padding: 5px 0; break-inside: avoid; page-break-inside: avoid; }
     .qa-q { font-weight: 800; color: #0f172a; margin-bottom: 2px; }
-    .qa-a { font-size: 8.8pt; color: #334155; }
-    .muted { color: #64748b; font-size: 8.3pt; }
-    .page-break { page-break-before: always; }
+    .qa-a { font-size: 8.6pt; color: #334155; }
+    .muted { color: #64748b; font-size: 8.1pt; }
+    .page-break { page-break-before: always; break-before: page; }
   </style>
 </head>
 <body>
@@ -130,46 +154,40 @@
     
     <h3>1-1-②. 급조폭발물(IED) 유형별 분류 (운반 · 작동방식 · 연관 위협)</h3>
     <table style="font-size:8pt;">
-      <thead><tr><th style="width:14%;">약어</th><th style="width:24%;">영문 명칭</th><th style="width:17%;">한글 의미</th><th>EOD 대응 포인트 (운반·배치 수단별)</th></tr></thead>
+      <thead><tr><th style="width:28%;">유형 (약어 · 한글 · 영문)</th><th>설명 및 대응 포인트 (운반·배치 수단별)</th></tr></thead>
       <tbody>
-        <tr><td class="center"><strong>PBIED</strong></td><td>Person-Borne IED</td><td><strong>인체 휴대·부착형</strong></td><td>조끼·벨트·배낭 등에 폭발물을 숨겨 휴대·부착하는 형태(자살형 S-PBIED)입니다. 인파 밀집지 피해가 크므로 원거리 저지와 접근 통제가 핵심 대응입니다.</td></tr><tr><td class="center"><strong>VBIED</strong></td><td>Vehicle-Borne IED</td><td><strong>차량 탑재형</strong></td><td>승용차·트럭 등에 대량 폭약을 싣는 형태(자살형 SVBIED, 대형차량 LVBIED)입니다. 폭발 위력이 크므로 안전거리 대폭 확대와 차량 접근 차단이 필수입니다.</td></tr><tr><td class="center"><strong>UVIED</strong></td><td>Under-Vehicle IED</td><td><strong>차량 하부 부착형</strong></td><td>요인(VIP)이나 표적 차량의 하부에 폭발물을 숨겨 부착하는 형태입니다. 차량 검색 시 하부 반사경과 스캐너로 정밀 확인하는 것이 핵심 대응입니다.</td></tr><tr><td class="center"><strong>DBIED</strong></td><td>Drone-Borne IED (UAS-IED)</td><td><strong>드론·무인기 탑재형</strong></td><td>상용·개조 드론에 폭발물을 탑재해 투하하거나 충돌시키는 형태입니다. 최근 대테러 핵심 위협이므로 상공 경계와 안티드론(탐지·재밍) 대응이 필수입니다.</td></tr><tr><td class="center"><strong>WBIED</strong></td><td>Water-Borne IED</td><td><strong>선박·수상 탑재형</strong></td><td>소형 보트나 수상오토바이 등에 폭발물을 실어 항만·함정을 노리는 형태입니다. 해상 경계 강화와 접근 선박 사전 검문·차단이 핵심 대응입니다.</td></tr><tr><td class="center"><strong>BBIED</strong></td><td>Bicycle/Bike-Borne IED</td><td><strong>자전거·오토바이 탑재형</strong></td><td>자전거·오토바이에 폭발물을 실어 도심 골목이나 혼잡 구역에 접근·방치하는 형태입니다. 일상 위장이 쉬우므로 다중이용시설 주변 방치 이륜차 통제와 사전 수색이 중요합니다.</td></tr><tr><td class="center"><strong>MBIED / LBIED</strong></td><td>Mail / Letter-Borne IED</td><td><strong>우편물·소포형</strong></td><td>택배·서류봉투·선물상자 등으로 위장해 배달하는 형태입니다. 의심 우편물은 절대 개봉하거나 충격을 주지 말고 X-ray 검색으로 내부를 확인해야 합니다.</td></tr><tr><td class="center"><strong>ABIED</strong></td><td>Animal-Borne IED</td><td><strong>동물 탑재형</strong></td><td>가축이나 반려동물 등에 폭발물을 부착·은닉해 표적에 접근시키는 형태입니다. 접근 동물의 이상 부착물을 원거리에서 감시하고 안전거리 밖에서 격리·통제해야 합니다.</td></tr><tr><td class="center"><strong>HBIED</strong></td><td>House-Borne IED</td><td><strong>건물·가옥 설치형</strong></td><td>건물 내부·출입구·천장 등에 폭발물을 매설·은닉하는 형태입니다. 진입 전 EOD 사전 검측과 내부 구조물 원격 정찰로 부비트랩 피해를 막는 것이 핵심입니다.</td></tr>
+        <tr><td class="tb-head"><strong>PBIED</strong> · 인체 휴대·부착형<br/><span class="tb-note">Person-Borne IED</span></td><td>조끼·벨트·배낭 등에 폭발물을 숨겨 휴대·부착하는 형태(자살형 S-PBIED)입니다. 인파 밀집지 피해가 크므로 원거리 저지와 접근 통제가 핵심 대응입니다.</td></tr><tr><td class="tb-head"><strong>VBIED</strong> · 차량 탑재형<br/><span class="tb-note">Vehicle-Borne IED</span></td><td>승용차·트럭 등에 대량 폭약을 싣는 형태(자살형 SVBIED, 대형차량 LVBIED)입니다. 폭발 위력이 크므로 안전거리 대폭 확대와 차량 접근 차단이 필수입니다.</td></tr><tr><td class="tb-head"><strong>UVIED</strong> · 차량 하부 부착형<br/><span class="tb-note">Under-Vehicle IED</span></td><td>요인(VIP)이나 표적 차량의 하부에 폭발물을 숨겨 부착하는 형태입니다. 차량 검색 시 하부 반사경과 스캐너로 정밀 확인하는 것이 핵심 대응입니다.</td></tr><tr><td class="tb-head"><strong>DBIED</strong> · 드론·무인기 탑재형<br/><span class="tb-note">Drone-Borne IED (UAS-IED)</span></td><td>상용·개조 드론에 폭발물을 탑재해 투하하거나 충돌시키는 형태입니다. 최근 대테러 핵심 위협이므로 상공 경계와 안티드론(탐지·재밍) 대응이 필수입니다.</td></tr><tr><td class="tb-head"><strong>WBIED</strong> · 선박·수상 탑재형<br/><span class="tb-note">Water-Borne IED</span></td><td>소형 보트나 수상오토바이 등에 폭발물을 실어 항만·함정을 노리는 형태입니다. 해상 경계 강화와 접근 선박 사전 검문·차단이 핵심 대응입니다.</td></tr><tr><td class="tb-head"><strong>BBIED</strong> · 자전거·오토바이 탑재형<br/><span class="tb-note">Bicycle/Bike-Borne IED</span></td><td>자전거·오토바이에 폭발물을 실어 도심 골목이나 혼잡 구역에 접근·방치하는 형태입니다. 일상 위장이 쉬우므로 다중이용시설 주변 방치 이륜차 통제와 사전 수색이 중요합니다.</td></tr><tr><td class="tb-head"><strong>MBIED / LBIED</strong> · 우편물·소포형<br/><span class="tb-note">Mail / Letter-Borne IED</span></td><td>택배·서류봉투·선물상자 등으로 위장해 배달하는 형태입니다. 의심 우편물은 절대 개봉하거나 충격을 주지 말고 X-ray 검색으로 내부를 확인해야 합니다.</td></tr><tr><td class="tb-head"><strong>ABIED</strong> · 동물 탑재형<br/><span class="tb-note">Animal-Borne IED</span></td><td>가축이나 반려동물 등에 폭발물을 부착·은닉해 표적에 접근시키는 형태입니다. 접근 동물의 이상 부착물을 원거리에서 감시하고 안전거리 밖에서 격리·통제해야 합니다.</td></tr><tr><td class="tb-head"><strong>HBIED</strong> · 건물·가옥 설치형<br/><span class="tb-note">House-Borne IED</span></td><td>건물 내부·출입구·천장 등에 폭발물을 매설·은닉하는 형태입니다. 진입 전 EOD 사전 검측과 내부 구조물 원격 정찰로 부비트랩 피해를 막는 것이 핵심입니다.</td></tr>
       </tbody>
     </table>
     <table style="font-size:8pt;">
-      <thead><tr><th style="width:14%;">약어</th><th style="width:24%;">영문 명칭</th><th style="width:17%;">한글 의미</th><th>EOD 현장 대응 핵심 (작동·기폭 방식별)</th></tr></thead>
+      <thead><tr><th style="width:28%;">방식 (약어 · 한글 · 영문)</th><th>설명 및 대응 포인트 (작동·기폭 방식별)</th></tr></thead>
       <tbody>
-        <tr><td class="center"><strong>RCIED</strong></td><td>Radio-Controlled IED</td><td><strong>무선 조종식</strong></td><td>휴대전화·무전기·리모컨 등 무선전파(RF) 신호로 원격 작동시키는 방식입니다. 전파차단기(재머)를 가동하고 현장 무전기·휴대전화 사용을 전면 통제해야 합니다.</td></tr><tr><td class="center"><strong>CWIED</strong></td><td>Command-Wire IED</td><td><strong>유선 지령식</strong></td><td>전선을 원거리까지 연결해 조작자가 직접 작동시키는 방식입니다. 주변에 매설·은닉된 전선을 추적하고 인근 감시자(테러범)를 수색·차단하는 것이 핵심입니다.</td></tr><tr><td class="center"><strong>VOIED</strong></td><td>Victim-Operated IED</td><td><strong>피해자 작동식</strong></td><td>밟기·열기·당기기·기울이기 등 피해자의 접촉이나 이동으로 작동하는 방식입니다. 절대 직접 만지거나 옮기지 말고 원격 로프나 EOD 로봇으로 대응해야 합니다.</td></tr><tr><td class="center"><strong>TDIED</strong></td><td>Time-Delayed IED</td><td><strong>시한식</strong></td><td>기계식·전자식 타이머로 일정 시간 후 작동하는 방식입니다. 작동 시점을 알 수 없으므로 대원 노출 시간을 최소화하고 원격 장비와 방폭복을 우선 투입해야 합니다.</td></tr>
+        <tr><td class="tb-head"><strong>RCIED</strong> · 무선 조종식<br/><span class="tb-note">Radio-Controlled IED</span></td><td>휴대전화·무전기·리모컨 등 무선전파(RF) 신호로 원격 작동시키는 방식입니다. 전파차단기(재머)를 가동하고 현장 무전기·휴대전화 사용을 전면 통제해야 합니다.</td></tr><tr><td class="tb-head"><strong>CWIED</strong> · 유선 지령식<br/><span class="tb-note">Command-Wire IED</span></td><td>전선을 원거리까지 연결해 조작자가 직접 작동시키는 방식입니다. 주변에 매설·은닉된 전선을 추적하고 인근 감시자(테러범)를 수색·차단하는 것이 핵심입니다.</td></tr><tr><td class="tb-head"><strong>VOIED</strong> · 피해자 작동식<br/><span class="tb-note">Victim-Operated IED</span></td><td>밟기·열기·당기기·기울이기 등 피해자의 접촉이나 이동으로 작동하는 방식입니다. 절대 직접 만지거나 옮기지 말고 원격 로프나 EOD 로봇으로 대응해야 합니다.</td></tr><tr><td class="tb-head"><strong>TDIED</strong> · 시한식<br/><span class="tb-note">Time-Delayed IED</span></td><td>기계식·전자식 타이머로 일정 시간 후 작동하는 방식입니다. 작동 시점을 알 수 없으므로 대원 노출 시간을 최소화하고 원격 장비와 방폭복을 우선 투입해야 합니다.</td></tr>
       </tbody>
     </table>
-    <div class="box blue" style="font-size:8.2pt;">
-      <strong>실기 구술 연관 위협 개념:</strong>
+    <div class="box blue" style="font-size:8.1pt;">
+      <strong>실기 구술 연관 위협 개념 (설명 및 대응 포인트):</strong>
       <ul>
         <li><strong>Secondary IED (2차 폭발물):</strong> 1차 폭발 후 출동한 경찰·소방·EOD 요원과 인파를 노려 인근에 추가 설치하는 폭발물입니다. 현장 진입 시 5m·25m 주변 2차 수색을 반드시 병행해야 합니다.</li><li><strong>CBRN-IED / RDD (화생방 결합형 / 방사능 살포장치(Dirty Bomb)):</strong> 폭발물에 화학·생물·방사성 물질을 결합해 확산시키는 형태입니다. 화생방 탐지장비·보호복(PPE)을 투입하고 제독과 오염 구역 통제를 병행해야 합니다.</li><li><strong>EFP (폭발성형관통자 (Explosively Formed Penetrator)):</strong> 성형폭약 원리를 응용해 원거리에서도 장갑차량 등을 관통하는 고위협 형태입니다. 일반 방호물·차량으로 막기 어려우므로 충분한 이격거리 확보와 사선 방향 회피가 필수입니다.</li>
       </ul>
     </div>
     
-    <h3>1-2. 국내외 주요 폭발물 사건 사례 목록 (총 27건 · 제목 요약)</h3>
-    <div class="grid-2">
-      <div>
-        <table style="font-size:7.8pt;">
-          <thead><tr><th style="width:10%;">No</th><th>🇰🇷 국내 주요 사건 (17건)</th><th style="width:30%;">연도 / 지역</th></tr></thead>
-          <tbody>
-            <tr><td class="center">1</td><td><strong>국립묘지 현충문 폭파 미수 사건</strong></td><td class="muted">1970 / 국내 (서울)</td></tr><tr><td class="center">2</td><td><strong>이리역 화약열차 폭발 사고</strong></td><td class="muted">1977 / 국내 (전북 이리)</td></tr><tr><td class="center">3</td><td><strong>대구 미국문화원 폭발 사건</strong></td><td class="muted">1983 / 국내 (대구)</td></tr><tr><td class="center">4</td><td><strong>아웅산 묘소 폭탄 테러 (한국 정부 사절단 대상)</strong></td><td class="muted">1983 / 국내 관련 (미얀마)</td></tr><tr><td class="center">5</td><td><strong>김포국제공항 폭탄 테러</strong></td><td class="muted">1986 / 국내 (서울)</td></tr><tr><td class="center">6</td><td><strong>대한항공(KAL) 858편 공중 폭파 사건</strong></td><td class="muted">1987 / 국내 관련 (안다만 해역)</td></tr><tr><td class="center">7</td><td><strong>서울역·강남고속버스터미널 연쇄 폭발 사건</strong></td><td class="muted">2011 / 국내 (서울)</td></tr><tr><td class="center">8</td><td><strong>익산 토크콘서트 인화물질 투척 사건</strong></td><td class="muted">2014 / 국내 (전북 익산)</td></tr><tr><td class="center">9</td><td><strong>서울 월촌중학교 교실 부탄가스 폭발 사건</strong></td><td class="muted">2015 / 국내 (서울)</td></tr><tr><td class="center">10</td><td><strong>인천국제공항 화장실 의심물체 발견 사건</strong></td><td class="muted">2016 / 국내 (인천)</td></tr><tr><td class="center">11</td><td><strong>연세대학교 연구실 텀블러 폭발 사건</strong></td><td class="muted">2017 / 국내 (서울)</td></tr><tr><td class="center">12</td><td><strong>신촌세브란스병원 폭발물 설치 허위 협박 사건</strong></td><td class="muted">2018 / 국내 (서울)</td></tr><tr><td class="center">13</td><td><strong>전주 만성동 아파트 TATP 사제폭발물 사건</strong></td><td class="muted">2020 / 국내 (전북 전주)</td></tr><tr><td class="center">14</td><td><strong>부산 도심 주택가 라바콘 원격 사제폭탄 사건</strong></td><td class="muted">2022 / 국내 (부산)</td></tr><tr><td class="center">15</td><td><strong>일본발 전국 다중이용시설 연쇄 폭발물 협박 사태</strong></td><td class="muted">2023~2024 / 국내 (전국)</td></tr><tr><td class="center">16</td><td><strong>광주 치과병원 사제폭발물 투척 사건</strong></td><td class="muted">2024 / 국내 (광주)</td></tr><tr><td class="center">17</td><td><strong>서울 도봉구 아파트 타이머 연동 사제폭발물 해체 사건</strong></td><td class="muted">2025 / 국내 (서울)</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div>
-        <table style="font-size:7.8pt;">
-          <thead><tr><th style="width:10%;">No</th><th>🌍 국외 주요 사건 (10건)</th><th style="width:30%;">연도 / 국가</th></tr></thead>
-          <tbody>
-            <tr><td class="center">1</td><td><strong>오클라호마시티 연방청사 차량 폭탄 테러</strong></td><td class="muted">1995 / 미국</td></tr><tr><td class="center">2</td><td><strong>발리 나이트클럽 연쇄 폭탄 테러</strong></td><td class="muted">2002 / 인도네시아</td></tr><tr><td class="center">3</td><td><strong>마드리드 통근열차 연쇄 폭탄 테러</strong></td><td class="muted">2004 / 스페인</td></tr><tr><td class="center">4</td><td><strong>런던 7·7 지하철·버스 연쇄 테러</strong></td><td class="muted">2005 / 영국</td></tr><tr><td class="center">5</td><td><strong>오슬로 정부청사 차량 폭탄 테러</strong></td><td class="muted">2011 / 노르웨이</td></tr><tr><td class="center">6</td><td><strong>보스턴 마라톤 폭탄 테러</strong></td><td class="muted">2013 / 미국</td></tr><tr><td class="center">7</td><td><strong>파리 동시다발 연쇄 테러</strong></td><td class="muted">2015 / 프랑스</td></tr><tr><td class="center">8</td><td><strong>브뤼셀 공항·지하철 연쇄 폭탄 테러</strong></td><td class="muted">2016 / 벨기에</td></tr><tr><td class="center">9</td><td><strong>맨체스터 아레나 콘서트장 폭탄 테러</strong></td><td class="muted">2017 / 영국</td></tr><tr><td class="center">10</td><td><strong>일본 와카야마 총리 유세장 투척 폭발물 사건</strong></td><td class="muted">2023 / 일본</td></tr>
-          </tbody>
-        </table>
-        <div class="box blue" style="font-size:7.8pt; margin-top:4px;">
-          <strong>※ 사건별 상세 안내:</strong> 각 사건의 개요·주요 특성·사용 폭약·기폭방식·피해·시사점은 웹페이지(<code>① 배경지식 → 국내외 사건 사례</code> 탭)에서 클릭해 확인하거나 추후 별도 부록 PDF로 출력할 수 있습니다.
-        </div>
-      </div>
-    </div>
+    <div class="page-break"></div>
+    <h3>1-2. 국내외 주요 폭발물 사건 사례 핵심 정리 (총 27건)</h3>
+    <div class="sub-head" style="margin-top:4px;">🇰🇷 국내 주요 사건 (17건)</div>
+    <table class="compact-tbl" style="font-size:7.05pt; margin-bottom:5px;">
+      <thead><tr><th style="width:21%;">사건명 (연도·지역)</th><th style="width:45%;">개요 · 폭발물 및 작동방식</th><th style="width:34%;">핵심 시사점 · EOD 교훈</th></tr></thead>
+      <tbody>
+        <tr><td class="tb-head"><strong>1. 국립묘지 현충문 폭파 미수 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">1970 / 국내 (서울)</span></td><td>6·25 20주년 정부 요인 참배를 노리고 남파 공작원이 현충문 지붕에 폭발물을 설치하던 중 계획 시각 전 조기 폭발<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 군용 고성능 폭약(콤포지션 계열 추정, 북한 공작 폭약) · 원격(지령식) / 시한식 설치 과정 중 오작동·조기 폭발 추정</span></td><td>국가 주요 행사 전 행사장 지붕·사각지대 사전 EOD 안전검측(Sweep) 및 야간 경계 강화 필요성</td></tr><tr><td class="tb-head"><strong>2. 이리역 화약열차 폭발 사고</strong><br/><span class="tb-note" style="font-size:6.8pt;">1977 / 국내 (전북 이리)</span></td><td>화약류 약 40톤을 적재한 화물열차가 역 구내에 장기 대기하던 중 호송원의 촛불 취급 부주의로 대폭발<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 상용 다이너마이트·뇌관 등 화약류 약 40톤 · 화기(촛불) 인화에 의한 우발적 점화·순폭 (안전수칙 위반 사고)</span></td><td>총포화약법상 화약류 운반 시 화기 엄금, 장기 정차 금지, 호송 안전관리 의무 준수의 대표적 교훈</td></tr><tr><td class="tb-head"><strong>3. 대구 미국문화원 폭발 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">1983 / 국내 (대구)</span></td><td>외교·공공시설인 대구 미국문화원 정문 앞에 방치된 가방형 폭발물이 폭발<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 고성능 폭약(가방 은닉형 폭발물) · 시한식(타이머) 또는 지연 작동 추정</span></td><td>외교·공공시설 주변 방치물(가방 등) 조기 식별·통제 및 과학적 잔해 감식과 적법 수사 원칙 확립</td></tr><tr><td class="tb-head"><strong>4. 아웅산 묘소 폭탄 테러 (한국 정부 사절단 대상)</strong><br/><span class="tb-note" style="font-size:6.8pt;">1983 / 국내 관련 (미얀마)</span></td><td>버마(미얀마) 공식 방문 중인 대한민국 대통령 및 정부 각료를 표적으로 묘소 천장에 사전 매설된 폭발물 폭파<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 군용 고성능 폭약(C-4 등 군용 폭약 + 크레모아 지향성 파편 효과) · 지령식(원격 무선 조종 기폭)</span></td><td>국외·국내 요인 행사 시 천장·내부 구조물까지 포함한 정밀 EOD 사전 검측과 원격 전파(RF) 통제의 중요성</td></tr><tr><td class="tb-head"><strong>5. 김포국제공항 폭탄 테러</strong><br/><span class="tb-note" style="font-size:6.8pt;">1986 / 국내 (서울)</span></td><td>1986 서울 아시안게임 개막 직전 김포국제공항 국제선 청사 1층 외곽 쓰레기통에서 폭발 발생<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 군용 고성능 폭약(콤포지션 C-4 계열로 보도·분석) · 시한식(타이머 작동형 시한폭탄)</span></td><td>국제행사 앞두고 공항 등 국가 관문 보안검색 강화, 쓰레기통 등 은닉 취약지점 투명화·관리 계기</td></tr><tr><td class="tb-head"><strong>6. 대한항공(KAL) 858편 공중 폭파 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">1987 / 국내 관련 (안다만 해역)</span></td><td>서울올림픽 방해 목적으로 북한 공작원이 여객기 기내 선반에 위장 폭발물을 두고 하기 후 공중 폭파<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 고성능 고체폭약(C-4) 및 액체폭약(PLX) 병용(보도·수사 발표) · 시한식(사전 설정 타이머 작동)</span></td><td>전자기기·액체류 위장 폭발물에 대한 항공보안 검색 강화, 승객-수하물 일치 원칙 및 국제 대테러 공조</td></tr><tr><td class="tb-head"><strong>7. 서울역·강남고속버스터미널 연쇄 폭발 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2011 / 국내 (서울)</span></td><td>주가 하락으로 경제적 이득을 노린 범인이 대낮에 서울역과 강남고속버스터미널 물품보관함에 사제폭발물 연쇄 설치<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 부탄가스통 및 인화성·화약 혼합물(사제 연소·폭발 형태) · 시한식(타이머 연동 전기 점화 방식 보도)</span></td><td>다중이용 교통시설 물품보관함 보안·CCTV 관리 강화, 인터넷 사제폭발물 정보 유통 차단 및 경찰특공대 신속 수색</td></tr><tr><td class="tb-head"><strong>8. 익산 토크콘서트 인화물질 투척 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2014 / 국내 (전북 익산)</span></td><td>공개 행사장 내부로 관객으로 위장 입장한 고교생이 가방 속 인화물질 용기에 불을 붙여 연단으로 투척<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 인화성 액체·고체 연료류(번개탄·황 등 인화 혼합물, 폭연·화염형) · 직접 점화 후 투척(화염 점화식)</span></td><td>갈등·집회 성격 행사장 반입물 사전 검색, 온라인 범행 예고글 사전 모니터링 및 초동 제지 중요성</td></tr><tr><td class="tb-head"><strong>9. 서울 월촌중학교 교실 부탄가스 폭발 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2015 / 국내 (서울)</span></td><td>학생이 학교 교실 내부에 부탄가스 기반 사제폭발물을 설치·작동시키고 도주<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 휴대용 부탄가스통 및 인화성 물질(가스 폭발·화염형) · 직접 점화 / 지연 점화 방식(연소 후 가스통 파열)</span></td><td>청소년의 온라인 폭발물 모방 범죄 위험성 대두, 학교 출입 통제 및 교내 이상물체 즉시 신고 교육 필요</td></tr><tr><td class="tb-head"><strong>10. 인천국제공항 화장실 의심물체 발견 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2016 / 국내 (인천)</span></td><td>국제공항 출국장 화장실에서 부탄가스통과 협박 메모가 결합된 급조·모의 형태 의심 물체 발견<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 부탄가스통·라이터용 가스·생수병 등 생활용품 결합(실제 기폭 능력 없는 모의·조악 형태 판명) · 미작동(실제 기폭장치 부재로 확인, 경찰특공대 EOD 원칙적 처리)</span></td><td>국가중요시설 화장실 등 취약구역 순찰 강화, 모의물체라도 실폭발물로 간주하는 원칙적 EOD 초동조치(2016 테러방지법 시행)</td></tr><tr><td class="tb-head"><strong>11. 연세대학교 연구실 텀블러 폭발 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2017 / 국내 (서울)</span></td><td>지도교수에게 불만을 품은 대학원생이 연구실 문 앞에 쇼핑백 속 텀블러로 위장한 사제폭발물을 배치, 개봉 시 폭발<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 화약류(성냥/화약 분말 계열 보도) + 다수의 나사못(파편 추가) · 피해자 작동식(개봉·당김 시 전기 회로 연결 작동 보도)</span></td><td>일상용품·선물 위장 피해자 작동식(개봉 작동) 위험성 부각, 의심물체 임의 개봉 금지·즉시 112 신고 홍보</td></tr><tr><td class="tb-head"><strong>12. 신촌세브란스병원 폭발물 설치 허위 협박 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2018 / 국내 (서울)</span></td><td>대형 종합병원에 사제폭발물을 설치했고 10분 후 폭발한다는 112 협박 전화 접수<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 실제 폭발물 미발견(허위 신고 판명) · 해당 없음(허위 협박 — 경찰특공대 EOD·탐지견 전면 수색)</span></td><td>병원 등 거동불편자 밀집 시설의 단계적 대피 프로토콜 정립 및 공권력 낭비 허위 협박 엄정 대응</td></tr><tr><td class="tb-head"><strong>13. 전주 만성동 아파트 TATP 사제폭발물 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2020 / 국내 (전북 전주)</span></td><td>교제를 거부한 동창을 스토킹하던 20대 남성이 사제폭발물 3개 중 1개를 전주시 만성동 아파트 3층 계단에서 점화하던 중 조기 폭발(자택에서 예비 2개·화학물질 추가 적발)<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 과산화물계 고감도 사제폭약(TATP 계열로 알려진 고성능 사제폭발물) · 직접 점화식(심지 점화 과정 중 손에서 조기 폭발)</span></td><td>과산화물계(TATP 등) 고감도 사제폭발물은 절대 접촉 금지·원격 정찰/처리 원칙 준수, 피의자 주거지 예비 폭발물·화학물질 추가 수색 필수</td></tr><tr><td class="tb-head"><strong>14. 부산 도심 주택가 라바콘 원격 사제폭탄 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2022 / 국내 (부산)</span></td><td>인터넷 정보로 제작한 페트병 크기 사제폭발물을 도심 주택가 도로변 라바콘(교통안전콘) 내부에 숨긴 뒤 수십 m 밖에서 원격 폭파<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 사제 화약·화학 혼합물(페트병 용기 수납) · 지령식(무선 원격 조종 기폭)</span></td><td>도로 위 일상 시설물 위장 및 원격(지령식) 작동 위험성 확인, 경찰·군 EOD 합동 감식 공조</td></tr><tr><td class="tb-head"><strong>15. 일본발 전국 다중이용시설 연쇄 폭발물 협박 사태</strong><br/><span class="tb-note" style="font-size:6.8pt;">2023~2024 / 국내 (전국)</span></td><td>시청·법원·대학·대기업 사옥·공공시설 등을 겨냥해 해외 IP 경유 '사제폭탄 설치' 협박 메일·팩스 동시다발 유포<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 실제 폭발물 미발견(고성능 폭탄 설치 허위 협박 반복) · 해당 없음(허위 협박 — 전국 EOD·탐지견 출동 수색)</span></td><td>신고 접수 시 신속한 위험도 평가 체계 고도화, 유관기관 합동 수색 효율화 및 국제 사이버 공조 강화</td></tr><tr><td class="tb-head"><strong>16. 광주 치과병원 사제폭발물 투척 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2024 / 국내 (광주)</span></td><td>진료에 불만을 품은 고령 환자가 부탄가스 4개와 인화물질을 결속한 상자를 치과 출입구에 투척하고 도주<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 부탄가스 4개 + 시너(인화성 액체) 결속(연쇄 가스·화염 폭발형) · 직접 점화 후 투척(화염 점화식)</span></td><td>생활 불만·원한형 사제폭발물(고령층 포함) 위험성 확인, 복합 상가·병원 상층부 신속 대피 및 경찰특공대 안전통제</td></tr><tr><td class="tb-head"><strong>17. 서울 도봉구 아파트 타이머 연동 사제폭발물 해체 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2025 / 국내 (서울)</span></td><td>피의자가 도주 직전 자택 아파트 내부에 다량의 시너 용기(14개, 약 34L)와 타이머·기폭장치를 연결해 정오 폭발을 노리고 설치<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 시너 등 대량 인화성 액체(14개 용기, 약 34L) + 점화·기폭 장치 결합 · 시한식(타이머 연동 자동 작동 설정)</span></td><td>주거 밀집 아파트 내 시한식 대규모 인화·폭발 장치에 대한 신속한 주민 대피와 경찰특공대 EOD 실전 무력화의 모범 사례</td></tr>
+      </tbody>
+    </table>
+    <div class="sub-head" style="margin-top:5px;">🌍 국외 주요 사건 (10건)</div>
+    <table class="compact-tbl" style="font-size:7.05pt; margin-bottom:0;">
+      <thead><tr><th style="width:21%;">사건명 (연도·국가)</th><th style="width:45%;">개요 · 폭발물 및 작동방식</th><th style="width:34%;">핵심 시사점 · EOD 교훈</th></tr></thead>
+      <tbody>
+        <tr><td class="tb-head"><strong>1. 오클라호마시티 연방청사 차량 폭탄 테러</strong><br/><span class="tb-note" style="font-size:6.8pt;">1995 / 미국</span></td><td>대형 임대 트럭에 대량 폭약을 적재해 연방청사 정면에 주차한 뒤 폭파한 대형 차량 테러<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 질산암모늄·연료유 계열 혼합 폭약(ANFO 계열, 약 2톤 이상 추정) · 시한식(도화선·지연 점화 방식)</span></td><td>국가중요시설 주변 차량 접근 통제(볼라드·이격거리 확보) 및 비료 등 전구물질 대량 유통 관리 강화</td></tr><tr><td class="tb-head"><strong>2. 발리 나이트클럽 연쇄 폭탄 테러</strong><br/><span class="tb-note" style="font-size:6.8pt;">2002 / 인도네시아</span></td><td>관광객 밀집 구역(쿠타) 나이트클럽 내부 소형 폭발 직후 대피 인파를 노려 외부 차량 폭탄 연쇄 폭발<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 염소산염·혼합 사제폭약 계열(소형 배낭 + 대형 차량 VBIED) · 자살폭탄(직접 작동) + 지령식(원격/차량 폭파)</span></td><td>1차 폭발 후 대피 인파 및 출동 대원을 노리는 2차 폭발물(Secondary Device) 위험 대비 및 대피 동선 안전 확인 필수</td></tr><tr><td class="tb-head"><strong>3. 마드리드 통근열차 연쇄 폭탄 테러</strong><br/><span class="tb-note" style="font-size:6.8pt;">2004 / 스페인</span></td><td>출근 시간대 마드리드 시내 통근열차 4곳에 은닉된 10개의 배낭형 폭발물이 동시·연쇄 폭발<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 광산용 상용 다이너마이트(고마-2 에코 등 상용 폭약 탈취·유용) · 지령식 / 시한식(휴대전화 알람 연동 작동 보도)</span></td><td>상용 화약류 저장소 보안·탈취 방지 중요성, 교통시설 방치 수하물 조기 신고 및 동시다발 현장 통제</td></tr><tr><td class="tb-head"><strong>4. 런던 7·7 지하철·버스 연쇄 테러</strong><br/><span class="tb-note" style="font-size:6.8pt;">2005 / 영국</span></td><td>출근 시간대 런던 지하철 3개 노선과 2층 버스에서 자생적 테러범들이 배낭형 자살폭탄 동시 폭발<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 과산화물계 사제폭약(과산화수소 기반 사제폭발물 보도) · 자살폭탄(착용자 직접 스위치 작동)</span></td><td>지하 밀폐 공간의 폭풍압 반사·통신 두절 대비, 경찰·소방·의료 합동 대응 체계 및 자생적 테러(Home-grown) 예방</td></tr><tr><td class="tb-head"><strong>5. 오슬로 정부청사 차량 폭탄 테러</strong><br/><span class="tb-note" style="font-size:6.8pt;">2011 / 노르웨이</span></td><td>단독 극우 테러범이 정부청사 앞에 차량형 폭발물(VBIED)을 폭파시킨 직후 우토야섬 총기 난사로 연계<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 질산암모늄·연료유 계열 혼합 폭약(ANFO 계열 약 950kg 추정) · 시한식(지연 점화 후 현장이탈)</span></td><td>단독범(외로운 늑대)의 대량 비료 구매 징후 감시, 폭발 직후 2차 연계 테러 가능성 대비 지휘 분산 주의</td></tr><tr><td class="tb-head"><strong>6. 보스턴 마라톤 폭탄 테러</strong><br/><span class="tb-note" style="font-size:6.8pt;">2013 / 미국</span></td><td>국제 마라톤 결승선 인근 관중 밀집 구역에 압력솥으로 제작해 배낭에 위장한 2개의 장치가 시차를 두고 폭발<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 흑색화약(연화류 추출 분말 보도) + 압력솥 밀폐 용기 + 쇠구슬·못(파편) · 지령식(원격 무선 송수신기 작동 보도)</span></td><td>대규모 야외 행사 사전 안전검측(Sweep)·CCTV 감시·유기물 통제, 2차 폭발 대비 응급·EOD 공조</td></tr><tr><td class="tb-head"><strong>7. 파리 동시다발 연쇄 테러</strong><br/><span class="tb-note" style="font-size:6.8pt;">2015 / 프랑스</span></td><td>스타드 드 프랑스 축구경기장 외곽 자살폭탄을 시작으로 공연장·카페 등 도심 6곳에서 총기 난사 및 폭발물 동시 테러<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 과산화물계 사제폭약(TATP 계열 + 볼트·나사 파편 결합 보도) · 자살폭탄(착용자 직접 작동)</span></td><td>경기장 입장 보안검색이 내부 대형 참사를 차단한 사례, 동시다발 복합 테러 대응 합동 대테러 작전 체계</td></tr><tr><td class="tb-head"><strong>8. 브뤼셀 공항·지하철 연쇄 폭탄 테러</strong><br/><span class="tb-note" style="font-size:6.8pt;">2016 / 벨기에</span></td><td>브뤼셀 국제공항 출국장(보안검색대 이전 일반구역)과 시내 멜벡 지하철역에서 연쇄 자살폭탄 테러 발생<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 과산화물계 사제폭약(TATP 계열 + 못·파편 결합, 여행가방 은닉 보도) · 자살폭탄(직접 작동, 1기 미작동으로 EOD가 안전 통제 처리)</span></td><td>공항 보안검색대 이전 구역(Landside) 취약성 부각, 추가 미폭발 수하물(Secondary IED) 신속 식별 및 EOD 처리</td></tr><tr><td class="tb-head"><strong>9. 맨체스터 아레나 콘서트장 폭탄 테러</strong><br/><span class="tb-note" style="font-size:6.8pt;">2017 / 영국</span></td><td>대형 팝 콘서트 종료 직후 관람객이 한꺼번에 빠져나오는 공연장 로비 출구에서 자살폭탄 테러 감행<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 과산화물계 사제폭약(TATP 계열 + 너트·볼트 다량 파편 결합 보도) · 자살폭탄(착용자 직접 작동)</span></td><td>행사 입장 시뿐 아니라 종료·퇴장 시 병목 구역(로비·외곽)에 대한 경비·EOD 공백 차단 중요성</td></tr><tr><td class="tb-head"><strong>10. 일본 와카야마 총리 유세장 투척 폭발물 사건</strong><br/><span class="tb-note" style="font-size:6.8pt;">2023 / 일본</span></td><td>총리 연설 직전 청중 속에 섞여 있던 용의자가 금속 원통형 사제 장치를 요인 인근으로 투척해 수십 초 뒤 폭발<br/><span class="tb-note" style="font-size:6.8pt;"><strong>폭발물/작동:</strong> 흑색화약 계열 사제 화약(금속 파이프형 밀폐 용기 보도) · 지연 점화식(점화 후 투척, 수십 초 뒤 폭발)</span></td><td>요인 근접 야외 행사 시 군중 속 투척형 사제장치 위험성, 즉각 방호·대피 및 폭발물 의심 물체 신속 격리</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <div class="page-break"></div>
@@ -362,243 +380,165 @@
 
     
     <div class="page-break"></div>
-    <h3>2-2(부록). 주요 화약·폭약 핵심 물성 및 특성 비교표 (주성분·분자식·폭속·위력계수 RE·발화점·응고/융점·폭발연기·용도)</h3>
-    <table style="font-size:7.4pt;">
+    <h3>2-2(부록). 주요 화약·폭약 핵심 물성 및 특성 비교표 (주성분·분자식·형상 · 폭속·RE·발화/융점·연기 · 용도·특성)</h3>
+    <table class="compact-tbl" style="font-size:7.15pt;">
       <thead>
         <tr>
-          <th style="width:16%;">명칭 / 주성분·분자식</th>
-          <th style="width:11%;">형상</th>
-          <th style="width:15%;">폭속 / 위력계수(RE)</th>
-          <th style="width:15%;">발화점 / 응고·융점</th>
-          <th style="width:13%;">폭발 시 연기</th>
-          <th>🎯 주요 용도 및 특성 (흡습성·내수성·감도·취급 특성)</th>
+          <th style="width:23%;">명칭 · 주성분/분자식 · 형상</th>
+          <th style="width:26%;">폭속 · 위력계수(RE) · 발화/응고 · 연기</th>
+          <th style="width:51%;">🎯 주요 용도 및 특성 (흡습성·내수성·감도·취급 특성)</th>
         </tr>
       </thead>
       <tbody>
         
           <tr>
-            <td><strong>흑색화약</strong><br/><span class="formula" style="font-size:6.8pt;">질산칼륨·유황·목탄 계열 혼합물 (KNO₃ + S + C)</span></td>
-            <td>흑색 광택 입상·분말</td>
-            <td>약 400 ~ 500 m/s (폭연)<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.50 ~ 0.55 (폭연·추진제)</td>
-            <td><strong>발화:</strong> 약 300 °C<br/><strong>응고/융점:</strong> 고체 (해당 없음)</td>
-            <td>짙은 백색 ~ 회백색 (다량의 자욱한 연기·유황 냄새)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 도화선 심약 · 석재 채석(원석 훼손 최소화) · 꽃불류(연화) · 신호용 화공품 · 옛 화포 발사약</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 있어 습기에 약하며, 물에 젖으면 질산칼륨이 녹아 효력을 상실함</li><li>불꽃·마찰·정전기·충격에 매우 민감해 착화가 쉬움</li><li>연소 시 연기와 잔사가 많으며 도화선 심약·채석·꽃불류에 사용</li></ul></td>
+            <td class="tb-head"><strong>흑색화약</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">질산칼륨·유황·목탄 계열 혼합물 (KNO₃ + S + C)</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 흑색 광택 입상·분말</span></td>
+            <td><strong>폭속:</strong> 약 400 ~ 500 m/s (폭연)<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.50 ~ 0.55 (폭연·추진제)<br/><strong>발화/응고:</strong> 약 300 °C · 고체 (해당 없음)<br/><strong>폭발 연기:</strong> 짙은 백색 ~ 회백색 (다량의 자욱한 연기·유황 냄새)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 도화선 심약 · 석재 채석(원석 훼손 최소화) · 꽃불류(연화) · 신호용 화공품 · 옛 화포 발사약</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 있어 습기에 약하며, 물에 젖으면 질산칼륨이 녹아 효력을 상실함</li><li style="margin-bottom:1px;">불꽃·마찰·정전기·충격에 매우 민감해 착화가 쉬움</li><li style="margin-bottom:1px;">연소 시 연기와 잔사가 많으며 도화선 심약·채석·꽃불류에 사용</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>무연화약</strong><br/><span class="formula" style="font-size:6.8pt;">니트로셀룰로오스(NC) 단독 / + 니트로글리세린(NG) 혼합</span></td>
-            <td>황갈색~회흑색 관상·구상·편상 고체</td>
-            <td>폭연 (수백 m/s, 연소 속도 제어)<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.60 ~ 1.00 (폭연·밀폐도별 상이)</td>
-            <td><strong>발화:</strong> 약 170 ~ 190 °C<br/><strong>응고/융점:</strong> 고체 (해당 없음)</td>
-            <td>거의 무연 (극히 옅은 회백색 연기)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 소총·화포 탄약의 발사약 · 로켓 추진약 (단기·복기·삼기 무연화약)</div><ul style="margin:0; padding-left:12px;"><li>물에 녹지 않고 흡습성이 적으며 연소 시 연기가 거의 발생하지 않음</li><li>장기 저장 시 자연분해 위험이 있어 안정제(디페닐아민 등)를 첨가</li><li>표면적·형상에 따라 연소 속도를 조절해 탄약 발사약·추진약으로 사용</li></ul></td>
+            <td class="tb-head"><strong>무연화약</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">니트로셀룰로오스(NC) 단독 / + 니트로글리세린(NG) 혼합</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 황갈색~회흑색 관상·구상·편상 고체</span></td>
+            <td><strong>폭속:</strong> 폭연 (수백 m/s, 연소 속도 제어)<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.60 ~ 1.00 (폭연·밀폐도별 상이)<br/><strong>발화/응고:</strong> 약 170 ~ 190 °C · 고체 (해당 없음)<br/><strong>폭발 연기:</strong> 거의 무연 (극히 옅은 회백색 연기)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 소총·화포 탄약의 발사약 · 로켓 추진약 (단기·복기·삼기 무연화약)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">물에 녹지 않고 흡습성이 적으며 연소 시 연기가 거의 발생하지 않음</li><li style="margin-bottom:1px;">장기 저장 시 자연분해 위험이 있어 안정제(디페닐아민 등)를 첨가</li><li style="margin-bottom:1px;">표면적·형상에 따라 연소 속도를 조절해 탄약 발사약·추진약으로 사용</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>콤포지트 추진제</strong><br/><span class="formula" style="font-size:6.8pt;">과염소산암모늄(NH₄ClO₄) + 합성고무 바인더 계열</span></td>
-            <td>고무상 탄성 고체</td>
-            <td>폭연 (로켓 연소 추진)<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 추진제 (표준 폭굉 RE 비적용 · 환산 약 0.7~1.0)</td>
-            <td><strong>발화:</strong> 약 250 ~ 300 °C<br/><strong>응고/융점:</strong> 고체 (해당 없음)</td>
-            <td>짙은 백색 연기 (염화수소·금속산화물 백연)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 고체 로켓 모터 · 유도탄(미사일) · 우주발사체 추진약</div><ul style="margin:0; padding-left:12px;"><li>충격·마찰에 비교적 둔감하고 기계적 강도·탄성이 우수함</li><li>대형 주조·성형이 가능하여 고체 로켓 추진약으로 널리 사용</li><li>산화제(과염소산암모늄) 특성상 습기 관리 필요</li></ul></td>
+            <td class="tb-head"><strong>콤포지트 추진제</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">과염소산암모늄(NH₄ClO₄) + 합성고무 바인더 계열</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 고무상 탄성 고체</span></td>
+            <td><strong>폭속:</strong> 폭연 (로켓 연소 추진)<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 추진제 (표준 폭굉 RE 비적용 · 환산 약 0.7~1.0)<br/><strong>발화/응고:</strong> 약 250 ~ 300 °C · 고체 (해당 없음)<br/><strong>폭발 연기:</strong> 짙은 백색 연기 (염화수소·금속산화물 백연)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 고체 로켓 모터 · 유도탄(미사일) · 우주발사체 추진약</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">충격·마찰에 비교적 둔감하고 기계적 강도·탄성이 우수함</li><li style="margin-bottom:1px;">대형 주조·성형이 가능하여 고체 로켓 추진약으로 널리 사용</li><li style="margin-bottom:1px;">산화제(과염소산암모늄) 특성상 습기 관리 필요</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>니트로글리세린 (NG)</strong><br/><span class="formula" style="font-size:6.8pt;">니트로글리세린 (NG) · C₃H₅(ONO₂)₃</span></td>
-            <td>무색~담황색 유상 액체</td>
-            <td>약 7,500 ~ 8,000 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.50 ~ 1.54</td>
-            <td><strong>발화:</strong> 약 180 ~ 200 °C<br/><strong>응고/융점:</strong> 응고점 13.2 °C (공업 약 8 °C)</td>
-            <td>무색 ~ 옅은 백색·회백색 (산소과잉 +3.5%, 비교적 맑음)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 다이너마이트의 주 기제 · 복기(Double-base) 무연화약 원료 (단독 사용 불가)</div><ul style="margin:0; padding-left:12px;"><li>물에 거의 녹지 않으며, 마찰·충격·열에 극도로 민감함</li><li>겨울철(13.2 °C 이하) 쉽게 동결되며 동결·해동 과정에서 취급 위험성 증가</li><li>혈관 확장 작용으로 두통을 유발하며 다이너마이트의 주성분(니트로글리콜로 부동화)</li></ul></td>
+            <td class="tb-head"><strong>니트로글리세린 (NG)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">니트로글리세린 (NG) · C₃H₅(ONO₂)₃</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 무색~담황색 유상 액체</span></td>
+            <td><strong>폭속:</strong> 약 7,500 ~ 8,000 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.50 ~ 1.54<br/><strong>발화/응고:</strong> 약 180 ~ 200 °C · 응고점 13.2 °C (공업 약 8 °C)<br/><strong>폭발 연기:</strong> 무색 ~ 옅은 백색·회백색 (산소과잉 +3.5%, 비교적 맑음)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 다이너마이트의 주 기제 · 복기(Double-base) 무연화약 원료 (단독 사용 불가)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">물에 거의 녹지 않으며, 마찰·충격·열에 극도로 민감함</li><li style="margin-bottom:1px;">겨울철(13.2 °C 이하) 쉽게 동결되며 동결·해동 과정에서 취급 위험성 증가</li><li style="margin-bottom:1px;">혈관 확장 작용으로 두통을 유발하며 다이너마이트의 주성분(니트로글리콜로 부동화)</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>니트로글리콜 (EGDN)</strong><br/><span class="formula" style="font-size:6.8pt;">니트로글리콜 (EGDN) · C₂H₄(ONO₂)₂</span></td>
-            <td>무색 투명 액체 (휘발성 큼)</td>
-            <td>약 7,300 ~ 8,000 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.60 ~ 1.66</td>
-            <td><strong>발화:</strong> 약 195 ~ 215 °C<br/><strong>응고/융점:</strong> 응고점 -22.3 °C (약 -22.8 °C)</td>
-            <td>무색 ~ 옅은 백색 (산소평형 0%, 완전산화로 연기 매우 적음)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 다이너마이트 동결방지제(부동화) · 면약 교화 보조 용도</div><ul style="margin:0; padding-left:12px;"><li>니트로글리세린(NG)보다 휘발성이 크고 응고점이 매우 낮음(-22.3 °C)</li><li>물에 거의 녹지 않으며 충격 감도는 NG보다 약간 둔감한 편</li><li>다이너마이트의 동결 방지제(부동화) 및 면약 교화 촉진 목적으로 혼합 사용</li></ul></td>
+            <td class="tb-head"><strong>니트로글리콜 (EGDN)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">니트로글리콜 (EGDN) · C₂H₄(ONO₂)₂</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 무색 투명 액체 (휘발성 큼)</span></td>
+            <td><strong>폭속:</strong> 약 7,300 ~ 8,000 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.60 ~ 1.66<br/><strong>발화/응고:</strong> 약 195 ~ 215 °C · 응고점 -22.3 °C (약 -22.8 °C)<br/><strong>폭발 연기:</strong> 무색 ~ 옅은 백색 (산소평형 0%, 완전산화로 연기 매우 적음)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 다이너마이트 동결방지제(부동화) · 면약 교화 보조 용도</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">니트로글리세린(NG)보다 휘발성이 크고 응고점이 매우 낮음(-22.3 °C)</li><li style="margin-bottom:1px;">물에 거의 녹지 않으며 충격 감도는 NG보다 약간 둔감한 편</li><li style="margin-bottom:1px;">다이너마이트의 동결 방지제(부동화) 및 면약 교화 촉진 목적으로 혼합 사용</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>니트로셀룰로오스 (면약, NC)</strong><br/><span class="formula" style="font-size:6.8pt;">니트로셀룰로오스 (면약, NC) · [C₆H₇O₂(OH)₃₋ₓ(ONO₂)ₓ]ₙ</span></td>
-            <td>백색 면상·섬유상 고체</td>
-            <td>약 6,300 ~ 7,300 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.10 (강면약 폭굉 기준)</td>
-            <td><strong>발화:</strong> 약 180 ~ 186 °C<br/><strong>응고/융점:</strong> 고체 (열분해, 명확한 융점 없음)</td>
-            <td>옅은 회백색 ~ 황갈색 (연소 조건에 따라 옅은 연기)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 강면약: 무연화약·폭약 원료 / 약면약: 교질 다이너마이트 젤라틴화(교화제)</div><ul style="margin:0; padding-left:12px;"><li>물에 녹지 않으나 건조 상태에서는 마찰·충격·정전기에 매우 민감함(습윤 저장)</li><li>알코올·에테르·아세톤 등 유기용매에 녹아 교질화됨</li><li>질소 함량에 따라 강면약(폭약·무연화약)과 약면약(다이너마이트 교화제)으로 구분</li></ul></td>
+            <td class="tb-head"><strong>니트로셀룰로오스 (면약, NC)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">니트로셀룰로오스 (면약, NC) · [C₆H₇O₂(OH)₃₋ₓ(ONO₂)ₓ]ₙ</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 백색 면상·섬유상 고체</span></td>
+            <td><strong>폭속:</strong> 약 6,300 ~ 7,300 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.10 (강면약 폭굉 기준)<br/><strong>발화/응고:</strong> 약 180 ~ 186 °C · 고체 (열분해, 명확한 융점 없음)<br/><strong>폭발 연기:</strong> 옅은 회백색 ~ 황갈색 (연소 조건에 따라 옅은 연기)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 강면약: 무연화약·폭약 원료 / 약면약: 교질 다이너마이트 젤라틴화(교화제)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">물에 녹지 않으나 건조 상태에서는 마찰·충격·정전기에 매우 민감함(습윤 저장)</li><li style="margin-bottom:1px;">알코올·에테르·아세톤 등 유기용매에 녹아 교질화됨</li><li style="margin-bottom:1px;">질소 함량에 따라 강면약(폭약·무연화약)과 약면약(다이너마이트 교화제)으로 구분</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>PETN (펜트리트)</strong><br/><span class="formula" style="font-size:6.8pt;">펜트리트 (PETN) · C(CH₂ONO₂)₄</span></td>
-            <td>백색 결정성 분말</td>
-            <td>약 8,300 ~ 8,400 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.66 (1.40 ~ 1.66)</td>
-            <td><strong>발화:</strong> 약 190 ~ 215 °C<br/><strong>응고/융점:</strong> 융점 141.3 °C</td>
-            <td>백색 ~ 옅은 회색 (산소평형 -10.1%, 연기 적음)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 전폭약(부스터) · P도폭선(제2종) 심약 · 뇌관 첨장약 · 성형폭약</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 없고 물에 녹지 않으며 화학적 안정성이 우수함</li><li>질산에스테르 중 가장 안정하나 TNT·RDX에 비해 충격·마찰 감도가 예민한 편</li><li>폭속과 위력이 매우 높아 도폭선 심약, 전폭약, 뇌관 첨장약으로 사용</li></ul></td>
+            <td class="tb-head"><strong>PETN (펜트리트)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">펜트리트 (PETN) · C(CH₂ONO₂)₄</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 백색 결정성 분말</span></td>
+            <td><strong>폭속:</strong> 약 8,300 ~ 8,400 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.66 (1.40 ~ 1.66)<br/><strong>발화/응고:</strong> 약 190 ~ 215 °C · 융점 141.3 °C<br/><strong>폭발 연기:</strong> 백색 ~ 옅은 회색 (산소평형 -10.1%, 연기 적음)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 전폭약(부스터) · P도폭선(제2종) 심약 · 뇌관 첨장약 · 성형폭약</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 없고 물에 녹지 않으며 화학적 안정성이 우수함</li><li style="margin-bottom:1px;">질산에스테르 중 가장 안정하나 TNT·RDX에 비해 충격·마찰 감도가 예민한 편</li><li style="margin-bottom:1px;">폭속과 위력이 매우 높아 도폭선 심약, 전폭약, 뇌관 첨장약으로 사용</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>TNT (트리니트로톨루엔)</strong><br/><span class="formula" style="font-size:6.8pt;">트리니트로톨루엔 (TNT) · C₆H₂(NO₂)₃CH₃</span></td>
-            <td>담황색 침상 결정 (고체)</td>
-            <td>약 6,900 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 1.00 (표준 기준 폭약)</td>
-            <td><strong>발화:</strong> 약 300 °C 이상<br/><strong>응고/융점:</strong> 융점 80.8 °C (응고점 약 80.5 °C)</td>
-            <td>짙은 흑색 (검은색 연기 · 산소평형 -74%로 다량의 유리 탄소/그을음)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 군용 작약(포탄·폭탄·지뢰 용융충전) · 폭발위력 기준폭약(RE=1.0) · 제1종 도폭선 심약 · 둔성폭약시험 기준재</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 없으며 물에 거의 녹지 않아 내수성과 장기 저장 안정성이 매우 우수함</li><li>마찰·충격·열에 비교적 둔감하고 금속과 반응하지 않아 취급 안전성이 높음(알칼리 반응 주의)</li><li>융점(80.8 °C)이 낮아 용융 충전이 용이하며, 폭발 위력 환산 기준(RE=1.0) 폭약</li></ul></td>
+            <td class="tb-head"><strong>TNT (트리니트로톨루엔)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">트리니트로톨루엔 (TNT) · C₆H₂(NO₂)₃CH₃</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 담황색 침상 결정 (고체)</span></td>
+            <td><strong>폭속:</strong> 약 6,900 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 1.00 (표준 기준 폭약)<br/><strong>발화/응고:</strong> 약 300 °C 이상 · 융점 80.8 °C (응고점 약 80.5 °C)<br/><strong>폭발 연기:</strong> 짙은 흑색 (검은색 연기 · 산소평형 -74%로 다량의 유리 탄소/그을음)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 군용 작약(포탄·폭탄·지뢰 용융충전) · 폭발위력 기준폭약(RE=1.0) · 제1종 도폭선 심약 · 둔성폭약시험 기준재</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 없으며 물에 거의 녹지 않아 내수성과 장기 저장 안정성이 매우 우수함</li><li style="margin-bottom:1px;">마찰·충격·열에 비교적 둔감하고 금속과 반응하지 않아 취급 안전성이 높음(알칼리 반응 주의)</li><li style="margin-bottom:1px;">융점(80.8 °C)이 낮아 용융 충전이 용이하며, 폭발 위력 환산 기준(RE=1.0) 폭약</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>피크린산 (TNP)</strong><br/><span class="formula" style="font-size:6.8pt;">트리니트로페놀 (피크린산, TNP) · C₆H₂(NO₂)₃OH</span></td>
-            <td>황색 결정 (강한 쓴맛)</td>
-            <td>약 7,350 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.17 ~ 1.20</td>
-            <td><strong>발화:</strong> 약 300 ~ 320 °C<br/><strong>응고/융점:</strong> 융점 122.5 °C</td>
-            <td>짙은 흑색 ~ 암회색 (산소평형 -45.4%, 유리 탄소 그을음)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 과거 군용 포탄 작약 · 제1종 도폭선 심약 (금속 부식성으로 현재는 TNT에 대체)</div><ul style="margin:0; padding-left:12px;"><li>흡습성은 없으나 물에 소량 녹고 산성(강한 쓴맛)을 띰</li><li>납·철·구리 등 금속과 반응해 극도로 민감한 피크린산염을 생성하므로 금속 접촉 엄금</li><li>폭속과 위력은 TNT보다 높으나 금속 부식성·감도 문제로 TNT에 대체됨</li></ul></td>
+            <td class="tb-head"><strong>피크린산 (TNP)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">트리니트로페놀 (피크린산, TNP) · C₆H₂(NO₂)₃OH</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 황색 결정 (강한 쓴맛)</span></td>
+            <td><strong>폭속:</strong> 약 7,350 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.17 ~ 1.20<br/><strong>발화/응고:</strong> 약 300 ~ 320 °C · 융점 122.5 °C<br/><strong>폭발 연기:</strong> 짙은 흑색 ~ 암회색 (산소평형 -45.4%, 유리 탄소 그을음)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 과거 군용 포탄 작약 · 제1종 도폭선 심약 (금속 부식성으로 현재는 TNT에 대체)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성은 없으나 물에 소량 녹고 산성(강한 쓴맛)을 띰</li><li style="margin-bottom:1px;">납·철·구리 등 금속과 반응해 극도로 민감한 피크린산염을 생성하므로 금속 접촉 엄금</li><li style="margin-bottom:1px;">폭속과 위력은 TNT보다 높으나 금속 부식성·감도 문제로 TNT에 대체됨</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>DNT (디니트로톨루엔)</strong><br/><span class="formula" style="font-size:6.8pt;">디니트로톨루엔 (DNT) · C₆H₃(NO₂)₂CH₃</span></td>
-            <td>담황색 침상 결정</td>
-            <td>단독 폭굉 어려움 (매우 둔감)<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 단독 폭굉 불가 (배합 첨가제)</td>
-            <td><strong>발화:</strong> 약 300 °C 이상<br/><strong>응고/융점:</strong> 융점 약 70 °C</td>
-            <td>짙은 흑색 연기 (산소 부족으로 다량의 탄소 그을음)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 단독 폭약 사용 불가 → 다이너마이트·무연화약의 안정제·냉각제·내수성 향상 첨가제</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 없고 물에 거의 녹지 않음</li><li>충격·마찰에 매우 둔감하여 단독 폭약보다는 배합 첨가제로 사용</li><li>다이너마이트·무연화약의 안정제, 냉각제, 내수성 향상 및 가연제 역할</li></ul></td>
+            <td class="tb-head"><strong>DNT (디니트로톨루엔)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">디니트로톨루엔 (DNT) · C₆H₃(NO₂)₂CH₃</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 담황색 침상 결정</span></td>
+            <td><strong>폭속:</strong> 단독 폭굉 어려움 (매우 둔감)<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 단독 폭굉 불가 (배합 첨가제)<br/><strong>발화/응고:</strong> 약 300 °C 이상 · 융점 약 70 °C<br/><strong>폭발 연기:</strong> 짙은 흑색 연기 (산소 부족으로 다량의 탄소 그을음)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 단독 폭약 사용 불가 → 다이너마이트·무연화약의 안정제·냉각제·내수성 향상 첨가제</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 없고 물에 거의 녹지 않음</li><li style="margin-bottom:1px;">충격·마찰에 매우 둔감하여 단독 폭약보다는 배합 첨가제로 사용</li><li style="margin-bottom:1px;">다이너마이트·무연화약의 안정제, 냉각제, 내수성 향상 및 가연제 역할</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>RDX (헥소겐)</strong><br/><span class="formula" style="font-size:6.8pt;">헥소겐 (RDX) · (CH₂NNO₂)₃</span></td>
-            <td>백색 결정성 분말</td>
-            <td>약 8,350 ~ 8,750 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.60 (1.35 ~ 1.60)</td>
-            <td><strong>발화:</strong> 약 213 ~ 230 °C<br/><strong>응고/융점:</strong> 융점 약 204 °C</td>
-            <td>백색 ~ 연한 회색 (산소평형 -21.6%, TNT보다 훨씬 밝고 연기 적음)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 군용 폭약(C-4 · Comp B) 주성분 · 전폭약(부스터) · H도폭선(제2종) 심약 · 뇌관 첨장약 · 성형폭약</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 없고 물에 녹지 않으며, 금속과 반응하지 않아 저장 안정성이 매우 높음</li><li>TNT보다 마찰·충격 감도는 약간 예민하나 기폭 안정성과 폭속·맹도가 월등히 우수함</li><li>콤포지션(C-4, Comp B 등) 주성분 및 고성능 전폭약으로 널리 사용</li></ul></td>
+            <td class="tb-head"><strong>RDX (헥소겐)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">헥소겐 (RDX) · (CH₂NNO₂)₃</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 백색 결정성 분말</span></td>
+            <td><strong>폭속:</strong> 약 8,350 ~ 8,750 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.60 (1.35 ~ 1.60)<br/><strong>발화/응고:</strong> 약 213 ~ 230 °C · 융점 약 204 °C<br/><strong>폭발 연기:</strong> 백색 ~ 연한 회색 (산소평형 -21.6%, TNT보다 훨씬 밝고 연기 적음)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 군용 폭약(C-4 · Comp B) 주성분 · 전폭약(부스터) · H도폭선(제2종) 심약 · 뇌관 첨장약 · 성형폭약</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 없고 물에 녹지 않으며, 금속과 반응하지 않아 저장 안정성이 매우 높음</li><li style="margin-bottom:1px;">TNT보다 마찰·충격 감도는 약간 예민하나 기폭 안정성과 폭속·맹도가 월등히 우수함</li><li style="margin-bottom:1px;">콤포지션(C-4, Comp B 등) 주성분 및 고성능 전폭약으로 널리 사용</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>HMX (옥토겐)</strong><br/><span class="formula" style="font-size:6.8pt;">옥토겐 (HMX) · (CH₂NNO₂)₄</span></td>
-            <td>백색 결정</td>
-            <td>약 9,100 m/s (실용 최고 수준)<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.70 (1.60 ~ 1.70 · 실용 최고급)</td>
-            <td><strong>발화:</strong> 약 280 ~ 335 °C<br/><strong>응고/융점:</strong> 융점 약 276 ~ 286 °C</td>
-            <td>백색 ~ 연한 회색 (RDX와 동일한 산소평형 -21.6%)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 고성능 성형작약(대전차탄두) · 옥톨 원료 · 비전기뇌관 시그널튜브 내벽 도포 · 특수 우주·군용 추진제</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 없고 물에 녹지 않으며, 화학적·열적 안정성이 RDX보다 더욱 뛰어남</li><li>실용 폭약 중 밀도·폭속(9,100 m/s)·위력이 최고 수준</li><li>제조 비용이 높아 옥톨, 고성능 성형작약, 우주·군용 추진제 등 특수 용도에 사용</li></ul></td>
+            <td class="tb-head"><strong>HMX (옥토겐)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">옥토겐 (HMX) · (CH₂NNO₂)₄</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 백색 결정</span></td>
+            <td><strong>폭속:</strong> 약 9,100 m/s (실용 최고 수준)<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.70 (1.60 ~ 1.70 · 실용 최고급)<br/><strong>발화/응고:</strong> 약 280 ~ 335 °C · 융점 약 276 ~ 286 °C<br/><strong>폭발 연기:</strong> 백색 ~ 연한 회색 (RDX와 동일한 산소평형 -21.6%)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 고성능 성형작약(대전차탄두) · 옥톨 원료 · 비전기뇌관 시그널튜브 내벽 도포 · 특수 우주·군용 추진제</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 없고 물에 녹지 않으며, 화학적·열적 안정성이 RDX보다 더욱 뛰어남</li><li style="margin-bottom:1px;">실용 폭약 중 밀도·폭속(9,100 m/s)·위력이 최고 수준</li><li style="margin-bottom:1px;">제조 비용이 높아 옥톨, 고성능 성형작약, 우주·군용 추진제 등 특수 용도에 사용</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>테트릴 (Tetryl)</strong><br/><span class="formula" style="font-size:6.8pt;">테트릴 (Tetryl) · (NO₂)₃C₆H₂N(NO₂)CH₃</span></td>
-            <td>담황색 결정성 분말</td>
-            <td>약 7,500 ~ 7,800 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.25</td>
-            <td><strong>발화:</strong> 약 190 ~ 195 °C<br/><strong>응고/융점:</strong> 융점 129.5 °C</td>
-            <td>흑색 ~ 암회색 연기 (산소평형 -47.4%, 검은 그을음 발생)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 전통적 전폭약(부스터) · 뇌관 첨장약 (독성 문제로 RDX·PETN에 점차 대체)</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 없고 물에 거의 녹지 않으며 화학적 안정성이 양호함</li><li>TNT보다 충격·마찰에 예민하고 위력·기폭 감도가 우수함</li><li>피부 접촉 시 황색 착색·피부염 유발 주의. 전통적 전폭약·뇌관 첨장약으로 사용</li></ul></td>
+            <td class="tb-head"><strong>테트릴 (Tetryl)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">테트릴 (Tetryl) · (NO₂)₃C₆H₂N(NO₂)CH₃</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 담황색 결정성 분말</span></td>
+            <td><strong>폭속:</strong> 약 7,500 ~ 7,800 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 1.25<br/><strong>발화/응고:</strong> 약 190 ~ 195 °C · 융점 129.5 °C<br/><strong>폭발 연기:</strong> 흑색 ~ 암회색 연기 (산소평형 -47.4%, 검은 그을음 발생)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 전통적 전폭약(부스터) · 뇌관 첨장약 (독성 문제로 RDX·PETN에 점차 대체)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 없고 물에 거의 녹지 않으며 화학적 안정성이 양호함</li><li style="margin-bottom:1px;">TNT보다 충격·마찰에 예민하고 위력·기폭 감도가 우수함</li><li style="margin-bottom:1px;">피부 접촉 시 황색 착색·피부염 유발 주의. 전통적 전폭약·뇌관 첨장약으로 사용</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>니트로구아니딘 (NGd)</strong><br/><span class="formula" style="font-size:6.8pt;">니트로구아니딘 (NGd) · CH₄N₄O₂</span></td>
-            <td>백색 침상 결정</td>
-            <td>약 7,650 ~ 8,200 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.95 ~ 1.00</td>
-            <td><strong>발화:</strong> 약 275 °C<br/><strong>응고/융점:</strong> 융점 약 232 °C (분해)</td>
-            <td>옅은 백색 ~ 회백색 (폭발 온도 낮고 화염·연기 적음)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 삼기(Triple-base) 무연화약 핵심 성분 (화포 발사 시 화염 억제 · 포신 마모 방지)</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 거의 없고 냉수에는 잘 녹지 않으나 열수에는 녹음</li><li>마찰·충격에 매우 둔감하고 폭발 온도가 낮아 소염(화염 억제) 효과가 큼</li><li>화포 포신 마모를 줄이는 삼기(Triple-base) 무연화약의 핵심 성분</li></ul></td>
+            <td class="tb-head"><strong>니트로구아니딘 (NGd)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">니트로구아니딘 (NGd) · CH₄N₄O₂</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 백색 침상 결정</span></td>
+            <td><strong>폭속:</strong> 약 7,650 ~ 8,200 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.95 ~ 1.00<br/><strong>발화/응고:</strong> 약 275 °C · 융점 약 232 °C (분해)<br/><strong>폭발 연기:</strong> 옅은 백색 ~ 회백색 (폭발 온도 낮고 화염·연기 적음)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 삼기(Triple-base) 무연화약 핵심 성분 (화포 발사 시 화염 억제 · 포신 마모 방지)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 거의 없고 냉수에는 잘 녹지 않으나 열수에는 녹음</li><li style="margin-bottom:1px;">마찰·충격에 매우 둔감하고 폭발 온도가 낮아 소염(화염 억제) 효과가 큼</li><li style="margin-bottom:1px;">화포 포신 마모를 줄이는 삼기(Triple-base) 무연화약의 핵심 성분</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>뇌홍 (Fulminate of Mercury)</strong><br/><span class="formula" style="font-size:6.8pt;">뇌홍 (수은 풀미네이트) · Hg(ONC)₂</span></td>
-            <td>백색~회백색 능형 결정</td>
-            <td>약 3,800 ~ 4,500 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.50 ~ 0.55 (기폭약)</td>
-            <td><strong>발화:</strong> 약 165 ~ 180 °C<br/><strong>응고/융점:</strong> 고체 (융해 전 발화·분해)</td>
-            <td>암회색 ~ 흑색 소량 연기 (수은 증기·CO 동반)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 구리 관체 사용 뇌관의 기폭약 (탄광·금속광산 등 구리관 뇌홍뇌관)</div><ul style="margin:0; padding-left:12px;"><li>물에 거의 녹지 않아 안전상 수중 저장하며, 젖으면 폭발성이 크게 떨어짐</li><li>충격·마찰·열·불꽃에 극도로 민감하고 과압(사압) 시 기폭력이 저하됨</li><li>알루미늄과 격렬히 반응하므로 반드시 구리 관체를 사용 (장시간 가열 시 변질)</li></ul></td>
+            <td class="tb-head"><strong>뇌홍 (Fulminate of Mercury)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">뇌홍 (수은 풀미네이트) · Hg(ONC)₂</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 백색~회백색 능형 결정</span></td>
+            <td><strong>폭속:</strong> 약 3,800 ~ 4,500 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.50 ~ 0.55 (기폭약)<br/><strong>발화/응고:</strong> 약 165 ~ 180 °C · 고체 (융해 전 발화·분해)<br/><strong>폭발 연기:</strong> 암회색 ~ 흑색 소량 연기 (수은 증기·CO 동반)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 구리 관체 사용 뇌관의 기폭약 (탄광·금속광산 등 구리관 뇌홍뇌관)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">물에 거의 녹지 않아 안전상 수중 저장하며, 젖으면 폭발성이 크게 떨어짐</li><li style="margin-bottom:1px;">충격·마찰·열·불꽃에 극도로 민감하고 과압(사압) 시 기폭력이 저하됨</li><li style="margin-bottom:1px;">알루미늄과 격렬히 반응하므로 반드시 구리 관체를 사용 (장시간 가열 시 변질)</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>아지화연 (질화납)</strong><br/><span class="formula" style="font-size:6.8pt;">아지화연 (질화납) · Pb(N₃)₂</span></td>
-            <td>백색~담황색 침상 결정</td>
-            <td>약 4,500 ~ 5,180 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.40 ~ 0.45 (기폭약)</td>
-            <td><strong>발화:</strong> 약 320 ~ 350 °C (기폭약 중 최고)<br/><strong>응고/융점:</strong> 고체 (융해 전 발화)</td>
-            <td>백색 ~ 회백색 소량 연기 (질소 가스 + 미세 납 입자)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 알루미늄 관체 사용 뇌관의 기폭약 (사압현상 없어 군용·공업용 뇌관 기폭약으로 활용)</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 없고 물에 녹지 않으며, 습윤 상태에서도 폭발성을 유지함(사압현상 없음)</li><li>기폭약 중 발화점이 가장 높아 내열성이 우수하나, 단독 착화 감도는 뇌홍보다 낮음</li><li>구리와 반응해 극민감한 아지화동을 생성하므로 반드시 알루미늄 관체 사용</li></ul></td>
+            <td class="tb-head"><strong>아지화연 (질화납)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">아지화연 (질화납) · Pb(N₃)₂</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 백색~담황색 침상 결정</span></td>
+            <td><strong>폭속:</strong> 약 4,500 ~ 5,180 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.40 ~ 0.45 (기폭약)<br/><strong>발화/응고:</strong> 약 320 ~ 350 °C (기폭약 중 최고) · 고체 (융해 전 발화)<br/><strong>폭발 연기:</strong> 백색 ~ 회백색 소량 연기 (질소 가스 + 미세 납 입자)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 알루미늄 관체 사용 뇌관의 기폭약 (사압현상 없어 군용·공업용 뇌관 기폭약으로 활용)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 없고 물에 녹지 않으며, 습윤 상태에서도 폭발성을 유지함(사압현상 없음)</li><li style="margin-bottom:1px;">기폭약 중 발화점이 가장 높아 내열성이 우수하나, 단독 착화 감도는 뇌홍보다 낮음</li><li style="margin-bottom:1px;">구리와 반응해 극민감한 아지화동을 생성하므로 반드시 알루미늄 관체 사용</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>DDNP (디아조디니트로페놀)</strong><br/><span class="formula" style="font-size:6.8pt;">디아조디니트로페놀 (DDNP) · C₆H₂(NO₂)₂ON₂</span></td>
-            <td>황색~황갈색 침상·입상 결정</td>
-            <td>약 6,600 ~ 6,900 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.85 ~ 0.95 (기폭약 중 위력 우수)</td>
-            <td><strong>발화:</strong> 약 170 ~ 180 °C<br/><strong>응고/융점:</strong> 융점 약 157 °C (분해)</td>
-            <td>암회색 ~ 흑색 소량 연기</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 산업용 공업뇌관·전기뇌관·비전기뇌관의 대표 기폭약 (금속 부식성 적음)</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 없고 물에 거의 녹지 않으며(수중에서는 폭발성 상실), 기폭약 중 폭속이 매우 빠름</li><li>충격·마찰 감도가 뇌홍보다 둔감하고 금속 부식성이 적어 산업용 뇌관에 광범위 사용</li><li>직사광선에 변색·성능 저하되며 수산화나트륨(알칼리) 용액에서 쉽게 분해됨</li></ul></td>
+            <td class="tb-head"><strong>DDNP (디아조디니트로페놀)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">디아조디니트로페놀 (DDNP) · C₆H₂(NO₂)₂ON₂</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 황색~황갈색 침상·입상 결정</span></td>
+            <td><strong>폭속:</strong> 약 6,600 ~ 6,900 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.85 ~ 0.95 (기폭약 중 위력 우수)<br/><strong>발화/응고:</strong> 약 170 ~ 180 °C · 융점 약 157 °C (분해)<br/><strong>폭발 연기:</strong> 암회색 ~ 흑색 소량 연기</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 산업용 공업뇌관·전기뇌관·비전기뇌관의 대표 기폭약 (금속 부식성 적음)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 없고 물에 거의 녹지 않으며(수중에서는 폭발성 상실), 기폭약 중 폭속이 매우 빠름</li><li style="margin-bottom:1px;">충격·마찰 감도가 뇌홍보다 둔감하고 금속 부식성이 적어 산업용 뇌관에 광범위 사용</li><li style="margin-bottom:1px;">직사광선에 변색·성능 저하되며 수산화나트륨(알칼리) 용액에서 쉽게 분해됨</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>테트라센 (Tetracene)</strong><br/><span class="formula" style="font-size:6.8pt;">테트라센 (Tetracene) · C₂H₈N₁₀O</span></td>
-            <td>담황색·황백색 결정성 분말</td>
-            <td>약 5,000 ~ 5,300 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.40 ~ 0.50 (예감제·단독 위력 약함)</td>
-            <td><strong>발화:</strong> 약 130 ~ 160 °C (매우 낮음)<br/><strong>응고/융점:</strong> 고체 (저온 발화)</td>
-            <td>옅은 회백색 소량 연기</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 아지화연 등 타 기폭약 · 총용 뇌관의 착화 감도를 높이는 예감제(보조 기폭약)</div><ul style="margin:0; padding-left:12px;"><li>흡습성이 없고 물에 녹지 않으며, 발화점이 매우 낮아 착화성이 극히 우수함</li><li>단독 기폭력은 약하지만 마찰·충격 감도가 매우 예민함</li><li>아지화연 등 타 기폭약이나 총용 뇌관의 착화 감도를 높이는 예감제로 소량 배합</li></ul></td>
+            <td class="tb-head"><strong>테트라센 (Tetracene)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">테트라센 (Tetracene) · C₂H₈N₁₀O</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 담황색·황백색 결정성 분말</span></td>
+            <td><strong>폭속:</strong> 약 5,000 ~ 5,300 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.40 ~ 0.50 (예감제·단독 위력 약함)<br/><strong>발화/응고:</strong> 약 130 ~ 160 °C (매우 낮음) · 고체 (저온 발화)<br/><strong>폭발 연기:</strong> 옅은 회백색 소량 연기</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 아지화연 등 타 기폭약 · 총용 뇌관의 착화 감도를 높이는 예감제(보조 기폭약)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">흡습성이 없고 물에 녹지 않으며, 발화점이 매우 낮아 착화성이 극히 우수함</li><li style="margin-bottom:1px;">단독 기폭력은 약하지만 마찰·충격 감도가 매우 예민함</li><li style="margin-bottom:1px;">아지화연 등 타 기폭약이나 총용 뇌관의 착화 감도를 높이는 예감제로 소량 배합</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>다이너마이트</strong><br/><span class="formula" style="font-size:6.8pt;">니트로글리세린(NG)·니트로글리콜(EGDN)·면약 등 혼합물</span></td>
-            <td>교질(젤라틴상) 또는 분상 고체</td>
-            <td>약 5,500 ~ 7,000 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.90 ~ 1.25 (종류·NG 함량별 상이)</td>
-            <td><strong>발화:</strong> 약 180 ~ 200 °C<br/><strong>응고/융점:</strong> 부동화 처리(니트로글리콜 배합 시 -20 °C 이하)</td>
-            <td>회색 ~ 암회색 (불완전 폭발·연소 시 적갈색 NO₂ 연기)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 산업용 경암·터널·수중 암석 발파약 (교질·분말 등 현장 조건별 사용)</div><ul style="margin:0; padding-left:12px;"><li>교질 다이너마이트는 내수성·가소성·파괴력이 매우 우수해 암반·수중 발파에 적합</li><li>장기 저장 시 니트로글리세린이 스며 나오는 삼출(스웨팅) 및 노화·경화 주의</li><li>타 폭약(ANFO·함수) 대비 충격·마찰 감도가 상대적으로 예민함</li></ul></td>
+            <td class="tb-head"><strong>다이너마이트</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">니트로글리세린(NG)·니트로글리콜(EGDN)·면약 등 혼합물</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 교질(젤라틴상) 또는 분상 고체</span></td>
+            <td><strong>폭속:</strong> 약 5,500 ~ 7,000 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.90 ~ 1.25 (종류·NG 함량별 상이)<br/><strong>발화/응고:</strong> 약 180 ~ 200 °C · 부동화 처리(니트로글리콜 배합 시 -20 °C 이하)<br/><strong>폭발 연기:</strong> 회색 ~ 암회색 (불완전 폭발·연소 시 적갈색 NO₂ 연기)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 산업용 경암·터널·수중 암석 발파약 (교질·분말 등 현장 조건별 사용)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">교질 다이너마이트는 내수성·가소성·파괴력이 매우 우수해 암반·수중 발파에 적합</li><li style="margin-bottom:1px;">장기 저장 시 니트로글리세린이 스며 나오는 삼출(스웨팅) 및 노화·경화 주의</li><li style="margin-bottom:1px;">타 폭약(ANFO·함수) 대비 충격·마찰 감도가 상대적으로 예민함</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>초안폭약 (질산암모늄폭약)</strong><br/><span class="formula" style="font-size:6.8pt;">질산암모늄(NH₄NO₃) 주성분 + 가연제·예감제 혼합물</span></td>
-            <td>백색~담황색 분상·입상 고체</td>
-            <td>약 3,500 ~ 4,500 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.70 ~ 0.85</td>
-            <td><strong>발화:</strong> 약 250 ~ 300 °C<br/><strong>응고/융점:</strong> 고체 (주성분 질산암모늄 융점 169.6 °C)</td>
-            <td>백색 ~ 회백색 (불완전 폭발 시 적갈색·주황색 NO₂ 연기)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 건조한 채석장·토목 현장의 일반 암석 발파약 · 탄광용 허가폭약 계열</div><ul style="margin:0; padding-left:12px;"><li>주성분 질산암모늄의 강한 흡습성으로 습기에 약하고 쉽게 굳어짐(고결 현상)</li><li>마찰·충격에 비교적 둔감해 취급 안전성이 높고 경제적임</li><li>내수성이 부족해 건조한 발파 현장에 적합하며 방습 포장 필수</li></ul></td>
+            <td class="tb-head"><strong>초안폭약 (질산암모늄폭약)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">질산암모늄(NH₄NO₃) 주성분 + 가연제·예감제 혼합물</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 백색~담황색 분상·입상 고체</span></td>
+            <td><strong>폭속:</strong> 약 3,500 ~ 4,500 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.70 ~ 0.85<br/><strong>발화/응고:</strong> 약 250 ~ 300 °C · 고체 (주성분 질산암모늄 융점 169.6 °C)<br/><strong>폭발 연기:</strong> 백색 ~ 회백색 (불완전 폭발 시 적갈색·주황색 NO₂ 연기)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 건조한 채석장·토목 현장의 일반 암석 발파약 · 탄광용 허가폭약 계열</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">주성분 질산암모늄의 강한 흡습성으로 습기에 약하고 쉽게 굳어짐(고결 현상)</li><li style="margin-bottom:1px;">마찰·충격에 비교적 둔감해 취급 안전성이 높고 경제적임</li><li style="margin-bottom:1px;">내수성이 부족해 건조한 발파 현장에 적합하며 방습 포장 필수</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>ANFO (초유폭약)</strong><br/><span class="formula" style="font-size:6.8pt;">다공질 질산암모늄(NH₄NO₃) + 연료유(경유) 혼합물</span></td>
-            <td>백색~담갈색 다공질 입상(프릴)</td>
-            <td>약 2,500 ~ 3,500 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.74 ~ 0.82</td>
-            <td><strong>발화:</strong> 약 260 ~ 300 °C<br/><strong>응고/융점:</strong> 입상 고체 (저온 유동성 주의)</td>
-            <td>백색 ~ 회백색 (불완전 폭발 시 짙은 적갈색·주황색 NO₂ 연기)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 대규모 노천 채석장·광산의 건조 발파공용 경제적 발파약 (전폭약 병용 필수)</div><ul style="margin:0; padding-left:12px;"><li>충격·마찰·열에 매우 둔감하여 안전성이 뛰어나고 비용이 저렴함</li><li>흡습성이 강하고 물에 취약해 수중·습윤 공에서는 사용 불가(내수성 없음)</li><li>뇌관 단독 기폭이 어려워 반드시 전폭약(부스터)을 병용해 기폭</li></ul></td>
+            <td class="tb-head"><strong>ANFO (초유폭약)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">다공질 질산암모늄(NH₄NO₃) + 연료유(경유) 혼합물</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 백색~담갈색 다공질 입상(프릴)</span></td>
+            <td><strong>폭속:</strong> 약 2,500 ~ 3,500 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.74 ~ 0.82<br/><strong>발화/응고:</strong> 약 260 ~ 300 °C · 입상 고체 (저온 유동성 주의)<br/><strong>폭발 연기:</strong> 백색 ~ 회백색 (불완전 폭발 시 짙은 적갈색·주황색 NO₂ 연기)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 대규모 노천 채석장·광산의 건조 발파공용 경제적 발파약 (전폭약 병용 필수)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">충격·마찰·열에 매우 둔감하여 안전성이 뛰어나고 비용이 저렴함</li><li style="margin-bottom:1px;">흡습성이 강하고 물에 취약해 수중·습윤 공에서는 사용 불가(내수성 없음)</li><li style="margin-bottom:1px;">뇌관 단독 기폭이 어려워 반드시 전폭약(부스터)을 병용해 기폭</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>함수(에멀전)폭약</strong><br/><span class="formula" style="font-size:6.8pt;">질산암모늄(NH₄NO₃) 수용액 + 유화제·연료유 혼합물</span></td>
-            <td>유백색 겔·크림상 반고체</td>
-            <td>약 4,500 ~ 5,500 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.75 ~ 0.90</td>
-            <td><strong>발화:</strong> 약 230 ~ 280 °C<br/><strong>응고/융점:</strong> 유화 안정 (저온 경화·감도 저하 주의)</td>
-            <td>백색 ~ 회백색 수증기성 연기 (유해가스 적음)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 수중·습윤 공 발파 및 갱내·터널 암반 발파약 (유해가스 적고 안전성 우수)</div><ul style="margin:0; padding-left:12px;"><li>수분을 포함하고 있어 마찰·충격·화염에 극히 둔감하며 취급 안전성이 탁월함</li><li>유화 구조 덕분에 내수성이 매우 우수해 수중·습윤 발파에 널리 활용</li><li>폭발 후 유해가스 발생이 적고 두통 유발(NG 성분)이 없어 갱내 발파에 유리</li></ul></td>
+            <td class="tb-head"><strong>함수(에멀전)폭약</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">질산암모늄(NH₄NO₃) 수용액 + 유화제·연료유 혼합물</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 유백색 겔·크림상 반고체</span></td>
+            <td><strong>폭속:</strong> 약 4,500 ~ 5,500 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.75 ~ 0.90<br/><strong>발화/응고:</strong> 약 230 ~ 280 °C · 유화 안정 (저온 경화·감도 저하 주의)<br/><strong>폭발 연기:</strong> 백색 ~ 회백색 수증기성 연기 (유해가스 적음)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 수중·습윤 공 발파 및 갱내·터널 암반 발파약 (유해가스 적고 안전성 우수)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">수분을 포함하고 있어 마찰·충격·화염에 극히 둔감하며 취급 안전성이 탁월함</li><li style="margin-bottom:1px;">유화 구조 덕분에 내수성이 매우 우수해 수중·습윤 발파에 널리 활용</li><li style="margin-bottom:1px;">폭발 후 유해가스 발생이 적고 두통 유발(NG 성분)이 없어 갱내 발파에 유리</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>카알릿 (카리트)</strong><br/><span class="formula" style="font-size:6.8pt;">과염소산암모늄(NH₄ClO₄) + 페로실리콘·목분 등 혼합물</span></td>
-            <td>회색~암회색 분상 고체</td>
-            <td>약 4,000 ~ 5,000 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.85 ~ 1.00</td>
-            <td><strong>발화:</strong> 약 250 ~ 300 °C<br/><strong>응고/융점:</strong> 고체 (해당 없음)</td>
-            <td>백색 ~ 회백색 연기 (염화수소·금속산화물 포함 백연)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 일반 토목·채석 암석 발파약 (겨울철 한랭지 부동성 활용 · 탄광 사용 주의)</div><ul style="margin:0; padding-left:12px;"><li>초안폭약에 비해 흡습성이 적고 고결 현상이 적어 저장성이 양호함</li><li>동결되지 않으며 파괴력과 맹도가 우수하나 마찰 감도가 비교적 예민한 편</li><li>폭발 시 염화수소(HCl) 가스가 발생할 수 있어 통풍이 제한된 탄광 등에서는 사용 주의</li></ul></td>
+            <td class="tb-head"><strong>카알릿 (카리트)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">과염소산암모늄(NH₄ClO₄) + 페로실리콘·목분 등 혼합물</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 회색~암회색 분상 고체</span></td>
+            <td><strong>폭속:</strong> 약 4,000 ~ 5,000 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 약 0.85 ~ 1.00<br/><strong>발화/응고:</strong> 약 250 ~ 300 °C · 고체 (해당 없음)<br/><strong>폭발 연기:</strong> 백색 ~ 회백색 연기 (염화수소·금속산화물 포함 백연)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 일반 토목·채석 암석 발파약 (겨울철 한랭지 부동성 활용 · 탄광 사용 주의)</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">초안폭약에 비해 흡습성이 적고 고결 현상이 적어 저장성이 양호함</li><li style="margin-bottom:1px;">동결되지 않으며 파괴력과 맹도가 우수하나 마찰 감도가 비교적 예민한 편</li><li style="margin-bottom:1px;">폭발 시 염화수소(HCl) 가스가 발생할 수 있어 통풍이 제한된 탄광 등에서는 사용 주의</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>콤포지션 계열 폭약 (C-4 / Comp B)</strong><br/><span class="formula" style="font-size:6.8pt;">헥소겐(RDX)+가소제(C-4) / 헥소겐(RDX)+TNT(Comp B)</span></td>
-            <td>백색 점토상(C-4) 또는 담황색 주조 고체(Comp B)</td>
-            <td>약 7,800 ~ 8,090 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> C-4: 1.34 / Comp B: 1.35</td>
-            <td><strong>발화:</strong> 약 200 ~ 230 °C<br/><strong>응고/융점:</strong> 광범위 온도 안정 (C-4: -50 ~ +75 °C)</td>
-            <td>C-4: 백색~연회색 / Comp B: 짙은 흑색~암회색(TNT 혼합)</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: C-4: 군용 시설물·장애물 파괴약(자유 성형) / Comp B: 포탄·폭탄·지뢰용 군용 작약</div><ul style="margin:0; padding-left:12px;"><li>물에 녹지 않고 흡습성이 없으며 내수성과 장기 저장 안정성이 매우 우수함</li><li>C-4는 충격·총탄·화염에도 극히 둔감하며 손으로 자유롭게 성형 가능한 가소성 보유</li><li>높은 폭속과 맹도로 군용 파괴작업·포탄 작약 등에 광범위하게 활용</li></ul></td>
+            <td class="tb-head"><strong>콤포지션 계열 폭약 (C-4 / Comp B)</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">헥소겐(RDX)+가소제(C-4) / 헥소겐(RDX)+TNT(Comp B)</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 백색 점토상(C-4) 또는 담황색 주조 고체(Comp B)</span></td>
+            <td><strong>폭속:</strong> 약 7,800 ~ 8,090 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> C-4: 1.34 / Comp B: 1.35<br/><strong>발화/응고:</strong> 약 200 ~ 230 °C · 광범위 온도 안정 (C-4: -50 ~ +75 °C)<br/><strong>폭발 연기:</strong> C-4: 백색~연회색 / Comp B: 짙은 흑색~암회색(TNT 혼합)</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: C-4: 군용 시설물·장애물 파괴약(자유 성형) / Comp B: 포탄·폭탄·지뢰용 군용 작약</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">물에 녹지 않고 흡습성이 없으며 내수성과 장기 저장 안정성이 매우 우수함</li><li style="margin-bottom:1px;">C-4는 충격·총탄·화염에도 극히 둔감하며 손으로 자유롭게 성형 가능한 가소성 보유</li><li style="margin-bottom:1px;">높은 폭속과 맹도로 군용 파괴작업·포탄 작약 등에 광범위하게 활용</li></ul></td>
           </tr>
         
           <tr>
-            <td><strong>아마톨 / 옥톨 / LOX</strong><br/><span class="formula" style="font-size:6.8pt;">아마톨(질산암모늄+TNT) / 옥톨(옥토겐+TNT) / LOX(액체산소+탄소)</span></td>
-            <td>주조 고체(아마톨·옥톨) / 극저온 액체 함침(LOX)</td>
-            <td>아마톨 ~6,500 / 옥톨 ~8,480 / LOX ~5,000 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 아마톨 0.91~1.10 / 옥톨 1.40~1.54 / LOX ~1.0</td>
-            <td><strong>발화:</strong> 약 250 ~ 300 °C<br/><strong>응고/융점:</strong> LOX 끓는점 -183 °C (극저온)</td>
-            <td>아마톨: 회색~암회색 / 옥톨: 암회색~흑색 / LOX: 백색 수증기</td>
-            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:2px 5px; margin-bottom:3px; font-weight:800; color:#0369a1;">🎯 용도: 아마톨·옥톨: 군용 포탄·탄두 작약 / LOX: 과거 대규모 노천 광산용 특수 발파약</div><ul style="margin:0; padding-left:12px;"><li>아마톨: TNT에 질산암모늄을 혼합해 경제성을 높였으나 흡습성이 생김</li><li>옥톨: 옥토겐(HMX)+TNT 주조 폭약으로 폭속·위력이 매우 높고 안정성 우수</li><li>LOX: 액체산소가 기화하면 비폭발성으로 전환되나 극저온 취급 및 시간 제한 있음</li></ul></td>
+            <td class="tb-head"><strong>아마톨 / 옥톨 / LOX</strong><br/><span class="formula" style="font-size:6.6pt; margin-top:1px;">아마톨(질산암모늄+TNT) / 옥톨(옥토겐+TNT) / LOX(액체산소+탄소)</span><br/><span class="tb-note" style="font-size:6.9pt;"><strong>형상:</strong> 주조 고체(아마톨·옥톨) / 극저온 액체 함침(LOX)</span></td>
+            <td><strong>폭속:</strong> 아마톨 ~6,500 / 옥톨 ~8,480 / LOX ~5,000 m/s<br/><strong style="color:#b45309;">RE(TNT=1):</strong> 아마톨 0.91~1.10 / 옥톨 1.40~1.54 / LOX ~1.0<br/><strong>발화/응고:</strong> 약 250 ~ 300 °C · LOX 끓는점 -183 °C (극저온)<br/><strong>폭발 연기:</strong> 아마톨: 회색~암회색 / 옥톨: 암회색~흑색 / LOX: 백색 수증기</td>
+            <td><div style="background:#e0f2fe; border-left:2.5px solid #0284c7; padding:1.5px 5px; margin-bottom:2px; font-weight:800; color:#0369a1;">🎯 용도: 아마톨·옥톨: 군용 포탄·탄두 작약 / LOX: 과거 대규모 노천 광산용 특수 발파약</div><ul style="margin:0; padding-left:12px;"><li style="margin-bottom:1px;">아마톨: TNT에 질산암모늄을 혼합해 경제성을 높였으나 흡습성이 생김</li><li style="margin-bottom:1px;">옥톨: 옥토겐(HMX)+TNT 주조 폭약으로 폭속·위력이 매우 높고 안정성 우수</li><li style="margin-bottom:1px;">LOX: 액체산소가 기화하면 비폭발성으로 전환되나 극저온 취급 및 시간 제한 있음</li></ul></td>
           </tr>
         
       </tbody>
@@ -654,68 +594,70 @@
         
       </tbody>
     </table>
-    <div class="grid-2">
-      <div class="box">
-        <strong>폭발의 물리적 효과</strong>
-        <ul><li>폭풍압(Blast): 초고압 정압파 직후 부압(흡입파) 발생 → 구조물 붕괴 및 인체 장기 손상</li><li>파편(Fragmentation): 1차 파편(용기 자체) + 2차 파편(유리·콘크리트 등 주변물) 고속 비산</li><li>열·화염(Thermal): 순간 고온 화염에 의한 화상 및 2차 화재 유발</li><li>지반 진동·소음: 주변 구조물 균열 및 청각 손상</li></ul>
-      </div>
-      <div class="box blue">
-        <strong>EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)</strong>
-        <ul>
-          <li>현장 통제·안전거리 확보: 통제선 설정, 대피 유도, 방호물 활용</li><li>외부 자극 차단: 충격·마찰·화기·정전기(접지)·무선전파(RF) 차단, 화약·폭약과 뇌관류 분리 보관·운반</li><li>최소 노출 원칙: 원격 장비(로봇·X-ray) 및 방폭복 우선 활용, 2차 폭발물 경계</li>
-        </ul>
+    <div class="box">
+      <strong>폭발의 물리적 효과</strong>
+      <ul><li>폭풍압(Blast): 초고압 정압파 직후 부압(흡입파) 발생 → 구조물 붕괴 및 인체 장기 손상</li><li>파편(Fragmentation): 1차 파편(용기 자체) + 2차 파편(유리·콘크리트 등 주변물) 고속 비산</li><li>열·화염(Thermal): 순간 고온 화염에 의한 화상 및 2차 화재 유발</li><li>지반 진동·소음: 주변 구조물 균열 및 청각 손상</li></ul>
+    </div>
+    <div class="box blue">
+      <strong>EOD 현장 폭발물 대응 안전절차 (폭발 효과로부터 보호)</strong>
+      <ul>
+        <li>현장 통제·안전거리 확보: 통제선 설정, 대피 유도, 방호물 활용</li><li>외부 자극 차단: 충격·마찰·화기·정전기(접지)·무선전파(RF) 차단, 화약·폭약과 뇌관류 분리 보관·운반</li><li>최소 노출 원칙: 원격 장비(로봇·X-ray) 및 방폭복 우선 활용, 2차 폭발물 경계</li>
+      </ul>
+    </div>
+    
+    <div class="keep-head">
+      <div class="sub-head" style="margin-top:4px;">■ 폭발의 3대 효과 상세 (「폭발물대응실무」 제4장 대응 · 1. 폭발물대응관련이론 (p.105~121))</div>
+      
+      <div class="box compact-box" style="font-size:7.45pt;">
+        <strong>가. 압력에 의한 효과 (양압기 · 음압기 &amp; 먼로-노이만 효과)</strong>
+        <ul style="margin:2px 0;"><li style="margin-bottom:1.2px;">양압기(Positive Phase): 폭발원점(Ground Zero)에서 발생한 고압의 폭발압력이 사방으로 방사되는 단계 — 폭발 피해의 대부분이 이 단계에서 발생 (구조물 붕괴·균열, 파편 비산)</li><li style="margin-bottom:1.2px;">양압기 부수 3효과:<br/>① 화구형성효과(지면이 폭발파 위력만큼 패이는 현상)<br/>② 균열효과(파동 전달로 지진처럼 물리적 균열 발생 = 지진효과)<br/>③ 파괴효과(압력을 이기지 못해 파괴 · 파편·비산효과 동반)</li><li style="margin-bottom:1.2px;">음압기(Negative Phase): 양압 방사 직후 폭발원점 중심으로 낮아진 압력 균형을 이루려 대기가 몰려드는 단계. 양압보다 위력은 약하나, 화구형성효과를 제외한 균열·파괴효과가 추가 발생해 양압기에 약해진 구조물 피해를 가중</li><li style="margin-bottom:1.2px;">압력의 응용 — 먼로-노이만 효과(Munroe-Neumann Effect): 원뿔(Cone) 형태로 성형된 폭발물 폭발 시 열·압력이 원뿔 중심에 집중되어 직진하는 화학에너지 원리 (미국: 먼로 효과 / 독일: 노이만 효과 → 먼로-노이만 효과가 정확한 표기)</li><li style="margin-bottom:1.2px;">라이너 효과 &amp; 응용 체계: 진행방향 면에 연질 금속 라이너(가성비 최고: 구리)를 부착해 관통력 극대화 → HEAT탄(대전차고폭탄 · 원뿔형 라이너) vs EFP(장갑관통폭발형관통자 · 깊은 접시/돔형 라이너, HEAT탄 대비 원거리 비행 관통 특징)</li></ul>
       </div>
     </div>
     
-    <div style="margin:8px 0 4px; font-weight:800; font-size:9pt; color:#0f172a;">■ 폭발의 3대 효과 상세 (「폭발물대응실무」 제4장 대응 · 1. 폭발물대응관련이론 (p.105~121))</div>
-    
-    <div class="box" style="font-size:8pt;">
-      <strong>가. 압력에 의한 효과 (양압기 · 음압기 &amp; 먼로-노이만 효과)</strong>
-      <ul style="margin-top:3px;"><li>양압기(Positive Phase): 폭발원점(Ground Zero)에서 발생한 고압의 폭발압력이 사방으로 방사되는 단계 — 폭발 피해의 대부분이 이 단계에서 발생 (구조물 붕괴·균열, 파편 비산)</li><li>양압기 부수 3효과:<br/>① 화구형성효과(지면이 폭발파 위력만큼 패이는 현상)<br/>② 균열효과(파동 전달로 지진처럼 물리적 균열 발생 = 지진효과)<br/>③ 파괴효과(압력을 이기지 못해 파괴 · 파편·비산효과 동반)</li><li>음압기(Negative Phase): 양압 방사 직후 폭발원점 중심으로 낮아진 압력 균형을 이루려 대기가 몰려드는 단계. 양압보다 위력은 약하나, 화구형성효과를 제외한 균열·파괴효과가 추가 발생해 양압기에 약해진 구조물 피해를 가중</li><li>압력의 응용 — 먼로-노이만 효과(Munroe-Neumann Effect): 원뿔(Cone) 형태로 성형된 폭발물 폭발 시 열·압력이 원뿔 중심에 집중되어 직진하는 화학에너지 원리 (미국: 먼로 효과 / 독일: 노이만 효과 → 먼로-노이만 효과가 정확한 표기)</li><li>라이너 효과 &amp; 응용 체계: 진행방향 면에 연질 금속 라이너(가성비 최고: 구리)를 부착해 관통력 극대화 → HEAT탄(대전차고폭탄 · 원뿔형 라이너) vs EFP(장갑관통폭발형관통자 · 깊은 접시/돔형 라이너, HEAT탄 대비 원거리 비행 관통 특징)</li></ul>
-    </div>
-    <div class="box blue" style="font-size:8pt;">
+    <div class="box blue compact-box" style="font-size:7.45pt;">
       <strong>나. 파동에 의한 효과 (유체 · 고체 파동 전달 · 운동량 보존)</strong>
-      <ul style="margin-top:3px;"><li>기본 개념: 압력이 물리적으로 밀어내고 끌어당기는 힘이라면, 파동은 폭발파의 진동을 매질(유체·고체)에 전달해 물리력을 행사 (수면 물결처럼 매질은 제자리에서 출렁이며 에너지 전파 · 지면 전달 시 지진효과)</li><li>액체(수중) 파동 전달: 고체 대비 훨씬 많은 에너지가 파동으로 전달되며, 수심·수압이 강할수록 파동이 응축되어 강한 충격(어류 겉은 멀쩡해도 부레·내장기관 손상). 일반 폭발은 수압이 파동 전파를 억제하는 '수압에 의한 전색효과'(진흙·모래·마대·수압 등으로 감싸 충격파를 한쪽으로 집중·억제) 발생</li><li>기체(공기) 파동 전달 — 차폐 공간:<br/>① 완전 차폐 실내는 고체 내벽 흡수 비율이 적어 파동이 메아리처럼 수없이 반사·중첩되어 내부 생명체에 지속 피해<br/>② 부분 차폐 공간은 개방 통로를 따라 1차 에너지(직접 파동) → 2차 에너지(반사 파동) → 3차 에너지(재반사·중첩 파동) 집중 전파</li><li>고체 파동 전달 (운동량 보존의 법칙 · EOD 방호 핵심): 폭발 압력(폭풍압)은 벽에 막히지만, 파동은 기체 → 고체(건물 벽) → 기체로 투과·전달됨. 따라서 차폐벽 뒤나 헬멧 등 안전장구 착용으로 외상이 없더라도 파동에 의한 뇌·장기 내상(특히 뇌손상이 가장 치명적) 주의!</li></ul>
+      <ul style="margin:2px 0;"><li style="margin-bottom:1.2px;">기본 개념: 압력이 물리적으로 밀어내고 끌어당기는 힘이라면, 파동은 폭발파의 진동을 매질(유체·고체)에 전달해 물리력을 행사 (수면 물결처럼 매질은 제자리에서 출렁이며 에너지 전파 · 지면 전달 시 지진효과)</li><li style="margin-bottom:1.2px;">액체(수중) 파동 전달: 고체 대비 훨씬 많은 에너지가 파동으로 전달되며, 수심·수압이 강할수록 파동이 응축되어 강한 충격(어류 겉은 멀쩡해도 부레·내장기관 손상). 일반 폭발은 수압이 파동 전파를 억제하는 '수압에 의한 전색효과'(진흙·모래·마대·수압 등으로 감싸 충격파를 한쪽으로 집중·억제) 발생</li><li style="margin-bottom:1.2px;">기체(공기) 파동 전달 — 차폐 공간:<br/>① 완전 차폐 실내는 고체 내벽 흡수 비율이 적어 파동이 메아리처럼 수없이 반사·중첩되어 내부 생명체에 지속 피해<br/>② 부분 차폐 공간은 개방 통로를 따라 1차 에너지(직접 파동) → 2차 에너지(반사 파동) → 3차 에너지(재반사·중첩 파동) 집중 전파</li><li style="margin-bottom:1.2px;">고체 파동 전달 (운동량 보존의 법칙 · EOD 방호 핵심): 폭발 압력(폭풍압)은 벽에 막히지만, 파동은 기체 → 고체(건물 벽) → 기체로 투과·전달됨. 따라서 차폐벽 뒤나 헬멧 등 안전장구 착용으로 외상이 없더라도 파동에 의한 뇌·장기 내상(특히 뇌손상이 가장 치명적) 주의!</li></ul>
     </div>
-    <div class="box" style="font-size:8pt;">
+    <div class="box compact-box" style="font-size:7.45pt;">
       <strong>다. 열에 의한 효과 (폭발 종류별 열 현상 · 화학적 폭발 열 방사)</strong>
-      <ul style="margin-top:3px;"><li>물리적 폭발 (압력용기 파열 등): 외부와 열교환 없이 부피가 팽창하며 내부에너지를 소모하는 단열팽창효과로 주변을 냉각시키는 냉폭발(Cold Explosion) 발생</li><li>전기적 폭발: 전극 접촉저항 과열로 전극이 증발해 금속 증기를 통해 방전되는 아크(Arc) 현상 발생</li><li>화학적 폭발 (화약류 · 분진 · 유증기 · 가스): 폭발과 동시에 고온의 열이 방사되어 빛 굴절(사물 왜곡) 및 접촉 물질 열손상 유발</li><li>인체 열 피해: 피부 화상뿐 아니라 흡입열에 의한 내부화상(기도·폐) 및 순간적인 산소 소모로 인한 질식 발생 가능</li></ul>
+      <ul style="margin:2px 0;"><li style="margin-bottom:1.2px;">물리적 폭발 (압력용기 파열 등): 외부와 열교환 없이 부피가 팽창하며 내부에너지를 소모하는 단열팽창효과로 주변을 냉각시키는 냉폭발(Cold Explosion) 발생</li><li style="margin-bottom:1.2px;">전기적 폭발: 전극 접촉저항 과열로 전극이 증발해 금속 증기를 통해 방전되는 아크(Arc) 현상 발생</li><li style="margin-bottom:1.2px;">화학적 폭발 (화약류 · 분진 · 유증기 · 가스): 폭발과 동시에 고온의 열이 방사되어 빛 굴절(사물 왜곡) 및 접촉 물질 열손상 유발</li><li style="margin-bottom:1.2px;">인체 열 피해: 피부 화상뿐 아니라 흡입열에 의한 내부화상(기도·폐) 및 순간적인 산소 소모로 인한 질식 발생 가능</li></ul>
     </div>
-    <div style="margin:7px 0 4px; font-weight:800; font-size:9pt; color:#0f172a;">■ 기상폭발 · 응상폭발 · 분진폭발</div>
-    <div class="grid-2">
-      <div class="box blue" style="font-size:7.9pt;">
+    <div class="keep-head">
+      <div class="sub-head" style="margin-top:4px;">■ 기상폭발 · 응상폭발 · 분진폭발</div>
+      <div class="box blue compact-box" style="font-size:7.4pt;">
         <strong>기상폭발 vs 응상폭발</strong>
-        <ul style="margin-top:3px;">
-          <li>기상폭발: 기체 상태(LPG, LNG, 메탄, 유증기 등)에서 폭발하는 현상. 액체 물질(산화에틸렌·산화프로필렌 등)이 공기 중에 안개처럼 분사·기화되어 폭발하는 경우도 기상폭발에 해당 → 이를 응용한 것이 기화폭탄(FAE, Fuel Air Explosive)</li>
-          <li>응상폭발: 고체 상태(화약류, 분진폭발 등) 또는 액체 상태(니트로메탄 등 니트로계열 폭발성 액체)에서 일어나는 폭발</li>
+        <ul style="margin:2px 0;">
+          <li style="margin-bottom:1px;">기상폭발: 기체 상태(LPG, LNG, 메탄, 유증기 등)에서 폭발하는 현상. 액체 물질(산화에틸렌·산화프로필렌 등)이 공기 중에 안개처럼 분사·기화되어 폭발하는 경우도 기상폭발에 해당 → 이를 응용한 것이 기화폭탄(FAE, Fuel Air Explosive)</li>
+          <li style="margin-bottom:1px;">응상폭발: 고체 상태(화약류, 분진폭발 등) 또는 액체 상태(니트로메탄 등 니트로계열 폭발성 액체)에서 일어나는 폭발</li>
         </ul>
-        <table class="tb-table" style="font-size:7.3pt; margin-top:4px; margin-bottom:0;">
-          <thead><tr><th style="width:36%;">비중 구분 (공기=1.0)</th><th>가스 · 유증기 비중</th></tr></thead>
+        <table class="tb-table compact-tbl" style="font-size:7.1pt; margin-top:3px; margin-bottom:0;">
+          <thead><tr><th style="width:27%;">비중 구분 (공기=1.0)</th><th>가스 · 유증기 비중</th></tr></thead>
           <tbody>
             <tr><td class="tb-head"><strong>공기보다 가벼움 (비중 &lt; 1.0 · 상부 체류)</strong></td><td>수소(H₂) 0.07 · 메탄(CH₄) 0.55 · 아세틸렌(C₂H₂) 0.90 · 일산화탄소(CO) 0.97</td></tr><tr><td class="tb-head"><strong>공기보다 무거움 (비중 &gt; 1.0 · 바닥 체류 위험)</strong></td><td>에탄(C₂H₆) 1.03 · 프로판(C₃H₈) 1.15 · 부탄(C₄H₁₀) 1.93 · 아세톤(C₃H₆O) 2.00 · 펜탄(C₅H₁₂) 2.50 · 헥산(C₆H₁₄) 3.00</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="box" style="font-size:7.9pt;">
-        <strong>분진폭발 (연쇄 3단계 · 3대 연소 원리)</strong>
-        <ul style="margin-top:3px;">
-          <li>밀폐 공간에 마이크로미터 단위 미세 분진(밀가루·탄가루 등 유기물 및 철·알루미늄·탄소 등 금속/무기물 분말)이 공기 중 살포되면 작은 불꽃에도 급속 연소·폭발</li>
-          <li>연쇄 3단계 (약 1초 내외): 공기 중 부유 분진 최초 점화 → 1차 분진폭발 → 폭발 충격으로 벽면 퇴적분진 비산 → 2차 분진폭발 → 바닥 저장 분말 비산 → 3차 분진폭발 (예: 제분공장 밀가루 탱크, 탄광 탄진 폭발)</li>
-        </ul>
-        <table class="tb-table" style="font-size:7.3pt; margin-top:4px; margin-bottom:0;">
-          <thead><tr><th style="width:28%;">연소단계</th><th>내용</th></tr></thead>
-          <tbody>
-            <tr><td class="tb-head"><strong>분해연소</strong></td><td>일반 가연성 유기화합물 분진이 열에 의해 분해되고 가연성 가스로 기화되면서 주변 산소와 혼합해 확산 연소 (열분해 → 기화 → 연소/폭발)</td></tr><tr><td class="tb-head"><strong>표면연소</strong></td><td>열분해되지 않는 금속류(철·알루미늄)나 숯(C) 같은 무기물의 고체 표면에서 일어나는 연소 반응</td></tr><tr><td class="tb-head"><strong>증발연소 (기화연소)</strong></td><td>고체 자체로 연소되지 않고 액상으로 변형·증발하거나 액체 상태에서 증발해 유증기 상태로 점화되는 물질 (수지, 휘발성 유류)</td></tr>
-          </tbody>
-        </table>
-      </div>
+    </div>
+    <div class="box compact-box" style="font-size:7.4pt;">
+      <strong>분진폭발 (연쇄 3단계 · 3대 연소 원리)</strong>
+      <ul style="margin:2px 0;">
+        <li style="margin-bottom:1px;">밀폐 공간에 마이크로미터 단위 미세 분진(밀가루·탄가루 등 유기물 및 철·알루미늄·탄소 등 금속/무기물 분말)이 공기 중 살포되면 작은 불꽃에도 급속 연소·폭발</li>
+        <li style="margin-bottom:1px;">연쇄 3단계 (약 1초 내외): 공기 중 부유 분진 최초 점화 → 1차 분진폭발 → 폭발 충격으로 벽면 퇴적분진 비산 → 2차 분진폭발 → 바닥 저장 분말 비산 → 3차 분진폭발 (예: 제분공장 밀가루 탱크, 탄광 탄진 폭발)</li>
+      </ul>
+      <table class="tb-table compact-tbl" style="font-size:7.1pt; margin-top:3px; margin-bottom:0;">
+        <thead><tr><th style="width:20%;">연소단계</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td class="tb-head"><strong>분해연소</strong></td><td>일반 가연성 유기화합물 분진이 열에 의해 분해되고 가연성 가스로 기화되면서 주변 산소와 혼합해 확산 연소 (열분해 → 기화 → 연소/폭발)</td></tr><tr><td class="tb-head"><strong>표면연소</strong></td><td>열분해되지 않는 금속류(철·알루미늄)나 숯(C) 같은 무기물의 고체 표면에서 일어나는 연소 반응</td></tr><tr><td class="tb-head"><strong>증발연소 (기화연소)</strong></td><td>고체 자체로 연소되지 않고 액상으로 변형·증발하거나 액체 상태에서 증발해 유증기 상태로 점화되는 물질 (수지, 휘발성 유류)</td></tr>
+        </tbody>
+      </table>
     </div>
     
     <div class="page-break"></div>
     <h3>2-1-4. 화공품류(뇌관 · 도폭선 등) 품목별 구조 · 특성 · 성능시험</h3>
     
-    <div style="margin:8px 0 4px; font-weight:800; font-size:9.4pt; color:#0f172a; border-bottom:1.5px solid #cbd5e1; padding-bottom:2px;">1) 전기뇌관 — 전기뇌관 (순발 · 지발 MS/LP · 주로 8호)</div>
-    <div class="box" style="border-left-color:#b45309; margin-bottom:8px;">
+    <div class="keep-block" style="margin-bottom:10px;">
+      <div class="sub-head">1) 전기뇌관 — 전기뇌관 (순발 · 지발 MS/LP · 주로 8호)</div>
+      <div class="box" style="border-left-color:#b45309; margin-bottom:8px;">
         <strong>📐 전기뇌관(지발·순발) 구조 개략도 (점화약 → 연시약 → 기폭약 → 첨장약 → 폭파약)</strong>
         <div style="overflow-x:auto; margin-top:6px;">
           <svg viewBox="0 0 760 155" width="100%" style="max-width:760px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
@@ -756,23 +698,25 @@
         </div>
         <div style="margin-top:6px; font-size:8.2pt; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전기뇌관은 각선에 전류가 흐르면 다리선 저항열로 점화옥이 발화하고 연시약(순발은 생략) → 기폭약 → 첨장약 순으로 연쇄 기폭하여 본체 폭약을 폭굉시키는 뇌관입니다.</div>
       </div>
-    <div class="box blue" style="font-size:8pt;">
-      <strong>작동 에너지:</strong> 전류 발열 (+ 연시약)<br/>
-      <strong>내부 구조:</strong> 각선(Ø0.4mm↑) — 색전(방수) — 다리선(전교·백금선)·점화옥 — 연시약(지발·연단+규소+삼황화안티몬) — 내관(밀폐도↑·유출방지)·기폭약(DDNP·뇌홍·아지화연) — 첨장약(RDX·PETN·테트릴·TNT) — 관체(구리·알루미늄)
-      <ul style="margin-top:3px;"><li>공업뇌관에 전기 점화장치를 결합한 가장 보편적인 뇌관 (기폭 순서: 점화약 → 연시약 → 기폭약 → 첨장약 → 폭파약)</li><li>순발 전기뇌관(통전 즉시 기폭) · 지발 전기뇌관(MS: 초시차 100ms 미만·진동/파쇄 우수, LP: 초시차 100ms 이상, HS: 1/2초)</li><li>참고 특수용: 내정전기·내열·내압·저압(0.5~2.0V)·지진탐광용(전교 절단~첨장약 기폭 &lt; 0.1msec)</li></ul>
+      <div class="box blue" style="font-size:8pt;">
+        <strong>작동 에너지:</strong> 전류 발열 (+ 연시약)<br/>
+        <strong>내부 구조:</strong> 각선(Ø0.4mm↑) — 색전(방수) — 다리선(전교·백금선)·점화옥 — 연시약(지발·연단+규소+삼황화안티몬) — 내관(밀폐도↑·유출방지)·기폭약(DDNP·뇌홍·아지화연) — 첨장약(RDX·PETN·테트릴·TNT) — 관체(구리·알루미늄)
+        <ul style="margin-top:3px;"><li>공업뇌관에 전기 점화장치를 결합한 가장 보편적인 뇌관 (기폭 순서: 점화약 → 연시약 → 기폭약 → 첨장약 → 폭파약)</li><li>순발 전기뇌관(통전 즉시 기폭) · 지발 전기뇌관(MS: 초시차 100ms 미만·진동/파쇄 우수, LP: 초시차 100ms 이상, HS: 1/2초)</li><li>참고 특수용: 내정전기·내열·내압·저압(0.5~2.0V)·지진탐광용(전교 절단~첨장약 기폭 &lt; 0.1msec)</li></ul>
+      </div>
+      <table class="tb-table" style="font-size:7.7pt;">
+        <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
+        <tbody>
+          <tr><td class="tb-head"><strong>점화전류시험 (+ 도통·저항)</strong></td><td>안전전류와 점화 성능을 확인하는 시험으로, 0.25A 이하를 30초간 통전해도 기폭되지 않고 1.0A 이상에서는 10msec(0.01초) 이내에 기폭해야 합격입니다. (현장 도통시험은 0.01A 이하 전용 시험기 사용, 미주전류 100mA 이상이면 작업 중지)</td></tr><tr><td class="tb-head"><strong>내수성 시험</strong></td><td>뇌관의 방수 성능을 확인하는 시험으로, 수심 10m에 해당하는 수압(98.1kPa)에서 1시간 이상 침수시킨 뒤 꺼내어 납판시험에 합격해야 합니다.</td></tr><tr><td class="tb-head"><strong>납(연)판시험 (대표 기폭력)</strong></td><td>뇌관의 기폭력을 대표적으로 판정하는 시험으로, 두께 4mm 납판 위에 뇌관을 수직으로 세워 기폭했을 때 납판을 완전히 관통하고 원형 흔적이 남아야 합격입니다.</td></tr><tr><td class="tb-head"><strong>내정전기시험</strong></td><td>정전기에 의한 오폭 안전성을 확인하는 시험으로, 각선과 관체 사이에 2,000pF · 8kV의 정전기를 가했을 때 기폭되지 않아야 합격입니다.</td></tr><tr><td class="tb-head"><strong>둔성폭약시험 (하이드시험)</strong></td><td>TNT에 활석(불활성 가루)을 섞어 둔감하게 만든 폭약을 납판(70×30mm) 위에서 기폭시켜, 둔감한 폭약까지 완전 폭굉시키는지로 뇌관의 기폭력을 판정하는 시험입니다. (6호는 TNT 70%+활석 30%, 위력이 더 센 8호는 TNT 60%+활석 40%를 완전 기폭해야 합격)</td></tr><tr><td class="tb-head"><strong>단발발화시험</strong></td><td>지발뇌관의 시차 정확성을 확인하는 시험으로, 단수가 낮은 뇌관부터 겹치거나 역전되지 않고 순서대로 정확히 기폭하는지 검사합니다.</td></tr><tr><td class="tb-head"><strong>못시험 · 모래시험</strong></td><td>① 못시험은 길이 10cm 못 중간에 뇌관을 결속해 기폭한 뒤 못의 굴곡 각도로 측면 위력(맹도)을 판정하고,<br/>② 모래시험은 표준 규사(모래) 속에서 뇌관을 기폭시켜 분쇄된 모래의 중량(g)으로 기폭력을 측정하는 시험입니다.</td></tr>
+        </tbody>
+      </table>
+      <div class="box" style="font-size:7.9pt;">
+        <strong>⚠️ 취급 주의사항:</strong>
+        <ul style="margin-top:2px;"><li>점검 3원칙:<br/>① 외관·각선 손상 확인<br/>② 도통시험(0.01A 이하, 막장 금지)<br/>③ 저항 측정(오차 ±0.1Ω) — 모선 연결 전까지 각선 상시 단락</li><li>관체 금속 주의: 뇌홍은 알루미늄과 격렬 반응 → 구리관 사용 / 아지화연은 구리와 반응해 극민감 아지화동 생성 → 알루미늄관 사용</li><li>정전기·RF·낙뢰 통제: 취급 전 인체 접지, 무전기·휴대전화·송전선 접근 금지, 천둥·번개 시 즉시 작업 중지, 타사 뇌관 혼용 금지</li></ul>
+      </div>
     </div>
-    <table class="tb-table" style="font-size:7.6pt;">
-      <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
-      <tbody>
-        <tr><td class="tb-head"><strong>점화전류시험 (+ 도통·저항)</strong></td><td>안전전류와 점화 성능을 확인하는 시험으로, 0.25A 이하를 30초간 통전해도 기폭되지 않고 1.0A 이상에서는 10msec(0.01초) 이내에 기폭해야 합격입니다. (현장 도통시험은 0.01A 이하 전용 시험기 사용, 미주전류 100mA 이상이면 작업 중지)</td></tr><tr><td class="tb-head"><strong>내수성 시험</strong></td><td>뇌관의 방수 성능을 확인하는 시험으로, 수심 10m에 해당하는 수압(98.1kPa)에서 1시간 이상 침수시킨 뒤 꺼내어 납판시험에 합격해야 합니다.</td></tr><tr><td class="tb-head"><strong>납(연)판시험 (대표 기폭력)</strong></td><td>뇌관의 기폭력을 대표적으로 판정하는 시험으로, 두께 4mm 납판 위에 뇌관을 수직으로 세워 기폭했을 때 납판을 완전히 관통하고 원형 흔적이 남아야 합격입니다.</td></tr><tr><td class="tb-head"><strong>내정전기시험</strong></td><td>정전기에 의한 오폭 안전성을 확인하는 시험으로, 각선과 관체 사이에 2,000pF · 8kV의 정전기를 가했을 때 기폭되지 않아야 합격입니다.</td></tr><tr><td class="tb-head"><strong>둔성폭약시험 (하이드시험)</strong></td><td>TNT에 활석(불활성 가루)을 섞어 둔감하게 만든 폭약을 납판(70×30mm) 위에서 기폭시켜, 둔감한 폭약까지 완전 폭굉시키는지로 뇌관의 기폭력을 판정하는 시험입니다. (6호는 TNT 70%+활석 30%, 위력이 더 센 8호는 TNT 60%+활석 40%를 완전 기폭해야 합격)</td></tr><tr><td class="tb-head"><strong>단발발화시험</strong></td><td>지발뇌관의 시차 정확성을 확인하는 시험으로, 단수가 낮은 뇌관부터 겹치거나 역전되지 않고 순서대로 정확히 기폭하는지 검사합니다.</td></tr><tr><td class="tb-head"><strong>못시험 · 모래시험</strong></td><td>① 못시험은 길이 10cm 못 중간에 뇌관을 결속해 기폭한 뒤 못의 굴곡 각도로 측면 위력(맹도)을 판정하고,<br/>② 모래시험은 표준 규사(모래) 속에서 뇌관을 기폭시켜 분쇄된 모래의 중량(g)으로 기폭력을 측정하는 시험입니다.</td></tr>
-      </tbody>
-    </table>
-    <div class="box" style="font-size:7.9pt;">
-      <strong>⚠️ 취급 주의사항:</strong>
-      <ul style="margin-top:2px;"><li>점검 3원칙:<br/>① 외관·각선 손상 확인<br/>② 도통시험(0.01A 이하, 막장 금지)<br/>③ 저항 측정(오차 ±0.1Ω) — 모선 연결 전까지 각선 상시 단락</li><li>관체 금속 주의: 뇌홍은 알루미늄과 격렬 반응 → 구리관 사용 / 아지화연은 구리와 반응해 극민감 아지화동 생성 → 알루미늄관 사용</li><li>정전기·RF·낙뢰 통제: 취급 전 인체 접지, 무전기·휴대전화·송전선 접근 금지, 천둥·번개 시 즉시 작업 중지, 타사 뇌관 혼용 금지</li></ul>
-    </div>
-    <div style="margin:8px 0 4px; font-weight:800; font-size:9.4pt; color:#0f172a; border-bottom:1.5px solid #cbd5e1; padding-bottom:2px;">2) 비전기식 뇌관 — 비전기식 뇌관 (Nonel · 도폭관)</div>
-    <div class="box" style="border-left-color:#15803d; margin-bottom:8px;">
+    <div class="keep-block" style="margin-bottom:10px;">
+      <div class="sub-head">2) 비전기식 뇌관 — 비전기식 뇌관 (Nonel · 도폭관)</div>
+      <div class="box" style="border-left-color:#15803d; margin-bottom:8px;">
         <strong>📐 비전기식 뇌관 (시그널튜브 · Shock Tube) 구조 개략도</strong>
         <svg viewBox="0 0 380 120" width="100%" style="max-width:520px; display:block; margin:6px auto 0;" xmlns="http://www.w3.org/2000/svg">
           <rect x="12" y="48" width="105" height="16" fill="rgba(56,189,248,0.22)" stroke="#0369a1" stroke-width="1.8"/>
@@ -792,23 +736,25 @@
         </svg>
         <div style="margin-top:5px; font-size:8pt; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 전선 대신 내벽에 미량 폭약(HMX+Al)을 코팅한 플라스틱 시그널튜브로 초속 약 2,000m의 충격파를 전달해 기폭하므로, 정전기·미주전류·무선전파에 매우 안전합니다.</div>
       </div>
-    <div class="box blue" style="font-size:8pt;">
-      <strong>작동 에너지:</strong> 시그널튜브(Shock Tube) 충격파<br/>
-      <strong>내부 구조:</strong> 직경 약 3mm 플라스틱 튜브(시그널튜브) 내벽에 HMX + 알루미늄(Al) 분말을 얇게 코팅 → 연시소자 → 기폭약·첨장약 (표면연결뇌관·번치커넥터·전용 스타터로 기폭)
-      <ul style="margin-top:3px;"><li>튜브 내 폭속 약 2,000 m/sec로 충격파·불꽃을 전달해 기폭 (튜브 자체는 파열되지 않아 안전)</li><li>전기를 전혀 사용하지 않아 정전기·미주전류·누설전류·낙뢰·무선전파(RF)에 극도로 안전</li><li>표면연결뇌관(5개 내외) · 번치커넥터(20개 내외)로 다양한 다단 발파 패턴 설계 가능</li></ul>
+      <div class="box blue" style="font-size:8pt;">
+        <strong>작동 에너지:</strong> 시그널튜브(Shock Tube) 충격파<br/>
+        <strong>내부 구조:</strong> 직경 약 3mm 플라스틱 튜브(시그널튜브) 내벽에 HMX + 알루미늄(Al) 분말을 얇게 코팅 → 연시소자 → 기폭약·첨장약 (표면연결뇌관·번치커넥터·전용 스타터로 기폭)
+        <ul style="margin-top:3px;"><li>튜브 내 폭속 약 2,000 m/sec로 충격파·불꽃을 전달해 기폭 (튜브 자체는 파열되지 않아 안전)</li><li>전기를 전혀 사용하지 않아 정전기·미주전류·누설전류·낙뢰·무선전파(RF)에 극도로 안전</li><li>표면연결뇌관(5개 내외) · 번치커넥터(20개 내외)로 다양한 다단 발파 패턴 설계 가능</li></ul>
+      </div>
+      <table class="tb-table" style="font-size:7.7pt;">
+        <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
+        <tbody>
+          <tr><td class="tb-head"><strong>현장 점검 (육안)</strong></td><td>전선이 없어 도통·저항시험기 측정이 불가능하므로, 시그널튜브의 상처·꺾임·변형, 뇌관 관체 손상 및 커넥터 결합 상태를 육안으로 직접 점검합니다.</td></tr><tr><td class="tb-head"><strong>기폭력 · 초시 · 내수성 시험</strong></td><td>전기뇌관과 동일하게 납판시험(두께 4mm 관통), 단발발화시험(순차 기폭), 내수성 시험(수심 10m·98.1kPa·1시간 침수) 기준으로 성능을 검증합니다.</td></tr>
+        </tbody>
+      </table>
+      <div class="box" style="font-size:7.9pt;">
+        <strong>⚠️ 취급 주의사항:</strong>
+        <ul style="margin-top:2px;"><li>흡습 불발 방지를 위해 스타터 연결 시 외에는 시그널튜브 밀봉 끝단 절단 금지</li><li>장시간 햇볕·고온 노출 시 튜브 변형 우려 → 취급소 보관 또는 차열 덮개 조치</li><li>튜브 밟힘·차량 통과·매듭·꺾임 금지, 지발 발파 시 선행 커넥터 파편에 의한 인접 튜브 절단(Cut-off) 방지(헝겊·비닐·복토)</li></ul>
+      </div>
     </div>
-    <table class="tb-table" style="font-size:7.6pt;">
-      <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
-      <tbody>
-        <tr><td class="tb-head"><strong>현장 점검 (육안)</strong></td><td>전선이 없어 도통·저항시험기 측정이 불가능하므로, 시그널튜브의 상처·꺾임·변형, 뇌관 관체 손상 및 커넥터 결합 상태를 육안으로 직접 점검합니다.</td></tr><tr><td class="tb-head"><strong>기폭력 · 초시 · 내수성 시험</strong></td><td>전기뇌관과 동일하게 납판시험(두께 4mm 관통), 단발발화시험(순차 기폭), 내수성 시험(수심 10m·98.1kPa·1시간 침수) 기준으로 성능을 검증합니다.</td></tr>
-      </tbody>
-    </table>
-    <div class="box" style="font-size:7.9pt;">
-      <strong>⚠️ 취급 주의사항:</strong>
-      <ul style="margin-top:2px;"><li>흡습 불발 방지를 위해 스타터 연결 시 외에는 시그널튜브 밀봉 끝단 절단 금지</li><li>장시간 햇볕·고온 노출 시 튜브 변형 우려 → 취급소 보관 또는 차열 덮개 조치</li><li>튜브 밟힘·차량 통과·매듭·꺾임 금지, 지발 발파 시 선행 커넥터 파편에 의한 인접 튜브 절단(Cut-off) 방지(헝겊·비닐·복토)</li></ul>
-    </div>
-    <div style="margin:8px 0 4px; font-weight:800; font-size:9.4pt; color:#0f172a; border-bottom:1.5px solid #cbd5e1; padding-bottom:2px;">3) 전자뇌관 (IC) — 전자뇌관 (IC 뇌관)</div>
-    <div class="box" style="border-left-color:#0369a1; margin-bottom:8px;">
+    <div class="keep-block" style="margin-bottom:10px;">
+      <div class="sub-head">3) 전자뇌관 (IC) — 전자뇌관 (IC 뇌관)</div>
+      <div class="box" style="border-left-color:#0369a1; margin-bottom:8px;">
         <strong>📐 전자뇌관 (IC 뇌관 · 1ms 정밀 초시) 구조 개략도</strong>
         <svg viewBox="0 0 380 120" width="100%" style="max-width:520px; display:block; margin:6px auto 0;" xmlns="http://www.w3.org/2000/svg">
           <path d="M10 48 Q28 44 48 50" fill="none" stroke="#0369a1" stroke-width="2.2"/>
@@ -830,23 +776,25 @@
         </svg>
         <div style="margin-top:5px; font-size:8pt; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 화약식 연시약 대신 내장 반도체 IC 칩으로 1ms 단위 초시를 정밀 제어하고 양방향 통신으로 회로 이상을 사전 진단하는 가장 안전한 뇌관입니다.</div>
       </div>
-    <div class="box blue" style="font-size:8pt;">
-      <strong>작동 에너지:</strong> 전류 + 반도체 집적회로(IC 칩)<br/>
-      <strong>내부 구조:</strong> 화약식 연시장치 대신 전자식 연시장치(반도체 집적회로 IC 칩 · 커패시터) + 점화소자 + 기폭약 + 첨장약
-      <ul style="margin-top:3px;"><li>1msec 단위로 지연초시를 초정밀 조절 → 단 몇 초 만에 수십~수백 단 다단발파 가능</li><li>발파 전 전용 회로점검기로 개별 뇌관 ID·통신 상태·단선/단락 양방향 자가진단 가능</li><li>소음·진동 제어와 암석 분쇄도 향상에 탁월하며 정밀 도심지 발파에 최적</li></ul>
+      <div class="box blue" style="font-size:8pt;">
+        <strong>작동 에너지:</strong> 전류 + 반도체 집적회로(IC 칩)<br/>
+        <strong>내부 구조:</strong> 화약식 연시장치 대신 전자식 연시장치(반도체 집적회로 IC 칩 · 커패시터) + 점화소자 + 기폭약 + 첨장약
+        <ul style="margin-top:3px;"><li>1msec 단위로 지연초시를 초정밀 조절 → 단 몇 초 만에 수십~수백 단 다단발파 가능</li><li>발파 전 전용 회로점검기로 개별 뇌관 ID·통신 상태·단선/단락 양방향 자가진단 가능</li><li>소음·진동 제어와 암석 분쇄도 향상에 탁월하며 정밀 도심지 발파에 최적</li></ul>
+      </div>
+      <table class="tb-table" style="font-size:7.7pt;">
+        <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
+        <tbody>
+          <tr><td class="tb-head"><strong>양방향 통신 · ID · 초시 점검</strong></td><td>전용 회로점검기를 연결해 각 뇌관의 고유 ID와 양방향 통신 상태, 단선·단락·누설 여부 및 입력된 초시·수량 일치 여부를 사전 자가진단합니다.</td></tr><tr><td class="tb-head"><strong>기폭력 · 내수성 · 초시 정밀도</strong></td><td>납판시험(4mm 관통)과 내수성 시험(수심 10m·98.1kPa·1시간) 외에, 내장 IC 칩의 1msec 단위 초시 오차 정밀도를 검증합니다.</td></tr>
+        </tbody>
+      </table>
+      <div class="box" style="font-size:7.9pt;">
+        <strong>⚠️ 취급 주의사항:</strong>
+        <ul style="margin-top:2px;"><li>반드시 제조사 전용 발파기·초시입력장치·보조모선 사용 및 병렬 결선 회로 구성</li><li>타사 제품 혼용 금지, 발파 전 발파기 충전 상태·비밀번호(발파작업책임자 전담) 철저 관리</li><li>고성능인 반면 상대적으로 고가이므로 사전 발파설계·수량 확인 철저</li></ul>
+      </div>
     </div>
-    <table class="tb-table" style="font-size:7.6pt;">
-      <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
-      <tbody>
-        <tr><td class="tb-head"><strong>양방향 통신 · ID · 초시 점검</strong></td><td>전용 회로점검기를 연결해 각 뇌관의 고유 ID와 양방향 통신 상태, 단선·단락·누설 여부 및 입력된 초시·수량 일치 여부를 사전 자가진단합니다.</td></tr><tr><td class="tb-head"><strong>기폭력 · 내수성 · 초시 정밀도</strong></td><td>납판시험(4mm 관통)과 내수성 시험(수심 10m·98.1kPa·1시간) 외에, 내장 IC 칩의 1msec 단위 초시 오차 정밀도를 검증합니다.</td></tr>
-      </tbody>
-    </table>
-    <div class="box" style="font-size:7.9pt;">
-      <strong>⚠️ 취급 주의사항:</strong>
-      <ul style="margin-top:2px;"><li>반드시 제조사 전용 발파기·초시입력장치·보조모선 사용 및 병렬 결선 회로 구성</li><li>타사 제품 혼용 금지, 발파 전 발파기 충전 상태·비밀번호(발파작업책임자 전담) 철저 관리</li><li>고성능인 반면 상대적으로 고가이므로 사전 발파설계·수량 확인 철저</li></ul>
-    </div>
-    <div style="margin:8px 0 4px; font-weight:800; font-size:9.4pt; color:#0f172a; border-bottom:1.5px solid #cbd5e1; padding-bottom:2px;">4) 도폭선 — 도폭선 (제1종 · 제2종 H/P 도폭선)</div>
-    <div class="box" style="border-left-color:#b45309; margin-bottom:8px;">
+    <div class="keep-block" style="margin-bottom:10px;">
+      <div class="sub-head">4) 도폭선 — 도폭선 (제1종 · 제2종 H/P 도폭선)</div>
+      <div class="box" style="border-left-color:#b45309; margin-bottom:8px;">
         <strong>📐 도폭선 단면 구조 (제1·2종 · 기준 폭속 5,500 m/s 이상)</strong>
         <svg viewBox="0 0 380 115" width="100%" style="max-width:520px; display:block; margin:6px auto 0;" xmlns="http://www.w3.org/2000/svg">
           <circle cx="54" cy="48" r="24" fill="rgba(56,189,248,0.22)" stroke="#0369a1" stroke-width="2"/>
@@ -860,40 +808,44 @@
         </svg>
         <div style="margin-top:5px; font-size:8pt; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 도폭선은 PETN(P도폭선)·RDX(H도폭선) 심약이 초속 5,500m 이상으로 폭굉파를 전달하는 기폭용 화공품으로, 동시발파·PS/SB 공법·누설전류 위험 지역에 사용됩니다.</div>
       </div>
-    <div class="box blue" style="font-size:8pt;">
-      <strong>작동 에너지:</strong> 심약 폭굉 전달 (뇌관으로 기폭)<br/>
-      <strong>내부 구조:</strong> 폭약을 심약으로 하여 섬유·합성수지 또는 금속관으로 피복한 선형 화공품 — 제1종(주석·납관 + 용융 피크린산/TNT) / 제2종(면사·마사·종이테이프+PVC + RDX[H도폭선]·PETN[P도폭선])
-      <ul style="margin-top:3px;"><li>기준 폭속: 제1·2종 모두 5,500 m/sec 이상 (5,500~7,000 m/s)</li><li>제1종 도폭선: 전폭용 및 폭속 측정(도트리쉬법) 시 기준화약으로 사용</li><li>제2종 도폭선: 뇌관 대신 폭약 기폭(한쪽 끝에 뇌관 결속). 갱도식 대량발파·석재 채취·PS/SB 제어발파·누설전류/전기 위험 장소·동시 해체·절단에 활용</li></ul>
+      <div class="box blue" style="font-size:8pt;">
+        <strong>작동 에너지:</strong> 심약 폭굉 전달 (뇌관으로 기폭)<br/>
+        <strong>내부 구조:</strong> 폭약을 심약으로 하여 섬유·합성수지 또는 금속관으로 피복한 선형 화공품 — 제1종(주석·납관 + 용융 피크린산/TNT) / 제2종(면사·마사·종이테이프+PVC + RDX[H도폭선]·PETN[P도폭선])
+        <ul style="margin-top:3px;"><li>기준 폭속: 제1·2종 모두 5,500 m/sec 이상 (5,500~7,000 m/s)</li><li>제1종 도폭선: 전폭용 및 폭속 측정(도트리쉬법) 시 기준화약으로 사용</li><li>제2종 도폭선: 뇌관 대신 폭약 기폭(한쪽 끝에 뇌관 결속). 갱도식 대량발파·석재 채취·PS/SB 제어발파·누설전류/전기 위험 장소·동시 해체·절단에 활용</li></ul>
+      </div>
+      <table class="tb-table" style="font-size:7.7pt;">
+        <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
+        <tbody>
+          <tr><td class="tb-head"><strong>폭속 시험</strong></td><td>기준 폭속 5,500 m/sec 이상 충족 여부 확인</td></tr><tr><td class="tb-head"><strong>내수성 · 인장강도 · 순폭 시험</strong></td><td>수중 침수 후 폭굉 전달(내수성), 피복 인장강도, 인접 도폭선 간 순폭 신뢰성 검증</td></tr><tr><td class="tb-head"><strong>현장 외관 검사</strong></td><td>흡습, 피복 상처, 헐거움 여부 사전 확인</td></tr>
+        </tbody>
+      </table>
+      <div class="box" style="font-size:7.9pt;">
+        <strong>⚠️ 취급 주의사항:</strong>
+        <ul style="margin-top:2px;"><li>흡습을 고려해 끝단에서 5cm 이상 이격하여 접속·결선 (뇌관은 후두부가 폭파 방향을 향하도록 결속)</li><li>분기 방향은 반드시 폭파 진행 방향과 일치(진행 방향 불명확 시 직각 90° 결선) — 반대 방향 예각 결선 시 간선 폭파에 의해 절단(Cut-off) 위험</li><li>꺾임·매듭·충격·마찰 금지, 수중 사용 시 끝단 방수 밀봉</li></ul>
+      </div>
     </div>
-    <table class="tb-table" style="font-size:7.6pt;">
-      <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
-      <tbody>
-        <tr><td class="tb-head"><strong>폭속 시험</strong></td><td>기준 폭속 5,500 m/sec 이상 충족 여부 확인</td></tr><tr><td class="tb-head"><strong>내수성 · 인장강도 · 순폭 시험</strong></td><td>수중 침수 후 폭굉 전달(내수성), 피복 인장강도, 인접 도폭선 간 순폭 신뢰성 검증</td></tr><tr><td class="tb-head"><strong>현장 외관 검사</strong></td><td>흡습, 피복 상처, 헐거움 여부 사전 확인</td></tr>
-      </tbody>
-    </table>
-    <div class="box" style="font-size:7.9pt;">
-      <strong>⚠️ 취급 주의사항:</strong>
-      <ul style="margin-top:2px;"><li>흡습을 고려해 끝단에서 5cm 이상 이격하여 접속·결선 (뇌관은 후두부가 폭파 방향을 향하도록 결속)</li><li>분기 방향은 반드시 폭파 진행 방향과 일치(진행 방향 불명확 시 직각 90° 결선) — 반대 방향 예각 결선 시 간선 폭파에 의해 절단(Cut-off) 위험</li><li>꺾임·매듭·충격·마찰 금지, 수중 사용 시 끝단 방수 밀봉</li></ul>
+    <div class="keep-block" style="margin-bottom:10px;">
+      <div class="sub-head">5) 도화선 · 공업뇌관 (참고) — 도화선 (제2종 완연) · 공업뇌관 (6호·8호) — 참고</div>
+      
+      <div class="box blue" style="font-size:8pt;">
+        <strong>작동 에너지:</strong> 흑색화약 연소 불꽃 (열)<br/>
+        <strong>내부 구조:</strong> 도화선: 분상 흑색화약 심약 + 실·백색 방수피복(Ø4.6~4.8mm) / 공업뇌관: 관체(뇌홍=구리관, 아지화연=Al관) + 내관 + 기폭약 + 첨장약(RDX·PETN·테트릴·TNT)
+        <ul style="margin-top:3px;"><li>현행 「발파 표준안전 작업지침」(2023 전부개정)에서는 도화선·공업뇌관 발파가 삭제되었으나, 총포화약법·연화(불꽃놀이)·IED 지연점화 및 전기뇌관 기본 구조 이해를 위해 필수 참고</li><li>도화선은 제1~3종 중 국내에서는 제2종(완연) 도화선만 사용 (외관 백색, 지름 약 4.6~4.8mm)</li><li>공업뇌관은 전기뇌관의 기본 뼈대이며 습기가 많은 곳에 방치하면 흡습해 불발 원인</li></ul>
+      </div>
+      <table class="tb-table" style="font-size:7.7pt;">
+        <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
+        <tbody>
+          <tr><td class="tb-head"><strong>제2종 도화선 ① 연소초시시험</strong></td><td>도화선 5개의 평균 연소초시 100~140초/m, 편차 ±7% 이내 (※ 발화점 시험은 해당 없음)</td></tr><tr><td class="tb-head"><strong>제2종 도화선 ② 내수성 시험</strong></td><td>수심 1m에서 2시간 견딜 수 있어야 함</td></tr><tr><td class="tb-head"><strong>제2종 도화선 ③ 점화력 시험</strong></td><td>유리관 양쪽에서 5cm 떨어지게 도화선 2개를 마주보게 넣고 한쪽 점화 시 화염으로 반대쪽이 점화되는지 측정</td></tr><tr><td class="tb-head"><strong>공업뇌관 기폭력 시험</strong></td><td>전기뇌관과 동일하게 납판시험(4mm 관통·원형 흔적), 둔성폭약시험(TNT+활석 둔감 폭약 기폭 — 6호 70:30 / 8호 60:40), 못시험(10cm 못 굴곡도), 모래시험(규사 분쇄량)으로 기폭력을 판정합니다.</td></tr>
+        </tbody>
+      </table>
+      <div class="box" style="font-size:7.9pt;">
+        <strong>⚠️ 취급 주의사항:</strong>
+        <ul style="margin-top:2px;"><li>도화선은 흡습하면 연소초시가 변하므로 방습 철저, 전용 절단기구로 충분한 길이 절단</li><li>공업뇌관에 도화선 결합 시 치아·철물 압착 엄금, 반드시 전용 뇌관집게 사용</li><li>폐기 시 도화선은 연소 또는 물에 적셔 분해처리, 공업뇌관은 소량 땅속 매설 후 폭발처리</li></ul>
+      </div>
     </div>
-    <div style="margin:8px 0 4px; font-weight:800; font-size:9.4pt; color:#0f172a; border-bottom:1.5px solid #cbd5e1; padding-bottom:2px;">5) 도화선 · 공업뇌관 (참고) — 도화선 (제2종 완연) · 공업뇌관 (6호·8호) — 참고</div>
-    
-    <div class="box blue" style="font-size:8pt;">
-      <strong>작동 에너지:</strong> 흑색화약 연소 불꽃 (열)<br/>
-      <strong>내부 구조:</strong> 도화선: 분상 흑색화약 심약 + 실·백색 방수피복(Ø4.6~4.8mm) / 공업뇌관: 관체(뇌홍=구리관, 아지화연=Al관) + 내관 + 기폭약 + 첨장약(RDX·PETN·테트릴·TNT)
-      <ul style="margin-top:3px;"><li>현행 「발파 표준안전 작업지침」(2023 전부개정)에서는 도화선·공업뇌관 발파가 삭제되었으나, 총포화약법·연화(불꽃놀이)·IED 지연점화 및 전기뇌관 기본 구조 이해를 위해 필수 참고</li><li>도화선은 제1~3종 중 국내에서는 제2종(완연) 도화선만 사용 (외관 백색, 지름 약 4.6~4.8mm)</li><li>공업뇌관은 전기뇌관의 기본 뼈대이며 습기가 많은 곳에 방치하면 흡습해 불발 원인</li></ul>
-    </div>
-    <table class="tb-table" style="font-size:7.6pt;">
-      <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
-      <tbody>
-        <tr><td class="tb-head"><strong>제2종 도화선 ① 연소초시시험</strong></td><td>도화선 5개의 평균 연소초시 100~140초/m, 편차 ±7% 이내 (※ 발화점 시험은 해당 없음)</td></tr><tr><td class="tb-head"><strong>제2종 도화선 ② 내수성 시험</strong></td><td>수심 1m에서 2시간 견딜 수 있어야 함</td></tr><tr><td class="tb-head"><strong>제2종 도화선 ③ 점화력 시험</strong></td><td>유리관 양쪽에서 5cm 떨어지게 도화선 2개를 마주보게 넣고 한쪽 점화 시 화염으로 반대쪽이 점화되는지 측정</td></tr><tr><td class="tb-head"><strong>공업뇌관 기폭력 시험</strong></td><td>전기뇌관과 동일하게 납판시험(4mm 관통·원형 흔적), 둔성폭약시험(TNT+활석 둔감 폭약 기폭 — 6호 70:30 / 8호 60:40), 못시험(10cm 못 굴곡도), 모래시험(규사 분쇄량)으로 기폭력을 판정합니다.</td></tr>
-      </tbody>
-    </table>
-    <div class="box" style="font-size:7.9pt;">
-      <strong>⚠️ 취급 주의사항:</strong>
-      <ul style="margin-top:2px;"><li>도화선은 흡습하면 연소초시가 변하므로 방습 철저, 전용 절단기구로 충분한 길이 절단</li><li>공업뇌관에 도화선 결합 시 치아·철물 압착 엄금, 반드시 전용 뇌관집게 사용</li><li>폐기 시 도화선은 연소 또는 물에 적셔 분해처리, 공업뇌관은 소량 땅속 매설 후 폭발처리</li></ul>
-    </div>
-    <div style="margin:8px 0 4px; font-weight:800; font-size:9.4pt; color:#0f172a; border-bottom:1.5px solid #cbd5e1; padding-bottom:2px;">6) 성형폭약 · 기타 화공품 — 성형폭약 · 폭발가공법 · 신호용 · 미진동파쇄기 · 기타</div>
-    <div class="box" style="border-left-color:#b91c1c; margin-bottom:8px;">
+    <div class="keep-block" style="margin-bottom:10px;">
+      <div class="sub-head">6) 성형폭약 · 기타 화공품 — 성형폭약 · 폭발가공법 · 신호용 · 미진동파쇄기 · 기타</div>
+      <div class="box" style="border-left-color:#b91c1c; margin-bottom:8px;">
         <strong>📐 성형폭약 (노이만 / 먼로 효과) 원리 개략도</strong>
         <svg viewBox="0 0 380 125" width="100%" style="max-width:520px; display:block; margin:6px auto 0;" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="54" r="7" fill="#b45309" stroke="#1e293b" stroke-width="1.4"/>
@@ -912,20 +864,21 @@
         </svg>
         <div style="margin-top:5px; font-size:8pt; line-height:1.5;"><strong>🗣️ 구술 설명:</strong> 고폭속 폭약 앞면에 내각 45° 이상의 원추형 금속 라이너를 두어 폭발 에너지를 중앙의 초고속 금속 제트로 집중시키는 노이만(먼로) 효과로 강재·철판을 절단합니다.</div>
       </div>
-    <div class="box blue" style="font-size:8pt;">
-      <strong>작동 에너지:</strong> 노이만(먼로) 제트 집중 / 가스팽창 / 신호연소<br/>
-      <strong>내부 구조:</strong> 성형폭약: 원추·쐐기형 금속 라이너(납·Al·구리, 내각 45°↑) + 고폭속 폭약(HMX·RDX·PETN) / 신호용: 발음·발연·발염·조명·발열제 / 미진동파쇄기: 산화납·과산화바륨·크롬산염(혼합화약)
-      <ul style="margin-top:3px;"><li>성형폭약(노이만·먼로 효과): 폭발 에너지를 중앙의 초고속 금속 제트로 집중 → 다리 파괴·철판/강재 절단 (절단깊이 영향인자: 라이너 밀도·재질·두께·폭약 종류, 라이너 내각 45° 이상)</li><li>폭발가공법 4종:<br/>① 폭발성형(금속판 성형)<br/>② 폭발접합·압접(2개 금속판 접합·알루미늄 효율 최고)<br/>③ 폭발확관(파이프 체결)<br/>④ 폭발경화(충격 표면경화)</li><li>신호용 화공품 4종:<br/>① 신호염관(불꽃·연기, 적색 불꽃)<br/>② 신호화전(소형 로켓, 선박 간 신호·긴급구조)<br/>③ 신호홍염(선박 조난, 불꽃 신호류 분류)<br/>④ 신호뇌관(철도 안전신호, 발음제 분류)</li><li>미진동 파쇄기(저폭속 가스 팽창압으로 도심지 저진동 파쇄) · 꽃불류(타상/장치연화) · 군사용(탄약·포탄 신관/화관)</li></ul>
-    </div>
-    <table class="tb-table" style="font-size:7.6pt;">
-      <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
-      <tbody>
-        <tr><td class="tb-head"><strong>성형폭약 관통·절단 시험</strong></td><td>표준 강재·철판 대상 이격거리(Stand-off)별 절단깊이 및 제트 집중도 평가</td></tr><tr><td class="tb-head"><strong>신호용 · 꽃불류 기능시험</strong></td><td>발염·발연·발음·조명 지속시간, 불발·이상연소 여부 및 방수성 점검</td></tr>
-      </tbody>
-    </table>
-    <div class="box" style="font-size:7.9pt;">
-      <strong>⚠️ 취급 주의사항:</strong>
-      <ul style="margin-top:2px;"><li>성형폭약은 라이너 내각(45°↑)·재질·이격거리(Stand-off) 관리가 핵심이며 관통 후면 2차 피해 경계</li><li>불발 연화(꽃불류) 및 군용 불발탄(UXO·신관 작동 상태) 발견 시 접촉·이동 절대 금지 → 즉시 현장 통제 및 EOD 처리</li></ul>
+      <div class="box blue" style="font-size:8pt;">
+        <strong>작동 에너지:</strong> 노이만(먼로) 제트 집중 / 가스팽창 / 신호연소<br/>
+        <strong>내부 구조:</strong> 성형폭약: 원추·쐐기형 금속 라이너(납·Al·구리, 내각 45°↑) + 고폭속 폭약(HMX·RDX·PETN) / 신호용: 발음·발연·발염·조명·발열제 / 미진동파쇄기: 산화납·과산화바륨·크롬산염(혼합화약)
+        <ul style="margin-top:3px;"><li>성형폭약(노이만·먼로 효과): 폭발 에너지를 중앙의 초고속 금속 제트로 집중 → 다리 파괴·철판/강재 절단 (절단깊이 영향인자: 라이너 밀도·재질·두께·폭약 종류, 라이너 내각 45° 이상)</li><li>폭발가공법 4종:<br/>① 폭발성형(금속판 성형)<br/>② 폭발접합·압접(2개 금속판 접합·알루미늄 효율 최고)<br/>③ 폭발확관(파이프 체결)<br/>④ 폭발경화(충격 표면경화)</li><li>신호용 화공품 4종:<br/>① 신호염관(불꽃·연기, 적색 불꽃)<br/>② 신호화전(소형 로켓, 선박 간 신호·긴급구조)<br/>③ 신호홍염(선박 조난, 불꽃 신호류 분류)<br/>④ 신호뇌관(철도 안전신호, 발음제 분류)</li><li>미진동 파쇄기(저폭속 가스 팽창압으로 도심지 저진동 파쇄) · 꽃불류(타상/장치연화) · 군사용(탄약·포탄 신관/화관)</li></ul>
+      </div>
+      <table class="tb-table" style="font-size:7.7pt;">
+        <thead><tr><th style="width:24%;">전용 성능시험 · 점검</th><th>시험 방법 및 판정 기준</th></tr></thead>
+        <tbody>
+          <tr><td class="tb-head"><strong>성형폭약 관통·절단 시험</strong></td><td>표준 강재·철판 대상 이격거리(Stand-off)별 절단깊이 및 제트 집중도 평가</td></tr><tr><td class="tb-head"><strong>신호용 · 꽃불류 기능시험</strong></td><td>발염·발연·발음·조명 지속시간, 불발·이상연소 여부 및 방수성 점검</td></tr>
+        </tbody>
+      </table>
+      <div class="box" style="font-size:7.9pt;">
+        <strong>⚠️ 취급 주의사항:</strong>
+        <ul style="margin-top:2px;"><li>성형폭약은 라이너 내각(45°↑)·재질·이격거리(Stand-off) 관리가 핵심이며 관통 후면 2차 피해 경계</li><li>불발 연화(꽃불류) 및 군용 불발탄(UXO·신관 작동 상태) 발견 시 접촉·이동 절대 금지 → 즉시 현장 통제 및 EOD 처리</li></ul>
+      </div>
     </div>
     
 
@@ -998,73 +951,91 @@
     <div class="notice" style="margin-bottom:8px;"><strong>📘 안내:</strong> PDF 교안 분량 최적화를 위해 본 단원에는 <strong>총포화약법(사용·저장·운반·발파·폐기 기술기준)</strong>과 <strong>교재 발파 핵심</strong>만 수록했습니다. <strong>「발파 표준안전 작업지침」(고용노동부고시 제2023-34호 제1~35조 · 별표 1~3) 전문 원문</strong>은 웹 학습허브(②-2 탭)에서 열람할 수 있습니다.</div>
     <h3>2-2-1. 화약류 사용·저장·운반 방법 및 발파·폐기 시 기술상의 기준 (「총포·도검·화약류 등의 안전관리에 관한 법률」)</h3>
     
-      <div style="margin:6px 0 3px; font-weight:800; font-size:8.8pt; color:#0f172a;">1) 화약류 사용 · 취급</div>
-      
+      <div class="keep-head">
+        <div class="sub-head">1) 화약류 사용 · 취급</div>
+        
       <div class="box">
         <strong>시행규칙 제29조(화약류의 사용허가신청) · 시행령 제17조(화약류취급소)</strong>
         <div class="muted" style="margin:2px 0 4px;">화약류 사용허가 절차 및 화약류취급소 설치 원칙·예외 · 1일 최대 정체량 법정 기준</div>
         <ul style="list-style:none; padding-left:4px;"><li>1. [시행규칙 제29조] 화약류 사용허가신청서(별지 제14호서식)를 사용지 관할 경찰서장에 제출 (2개 이상 사용지는 주된 사용지 관할 경찰서장에 제출 → 종된 사용지 경찰서장 협의 후 허가·통보)</li><li>2. [시행령 제17조 제1항 원칙] 화약류 사용자는 사용장소 부근에 화약류 관리 및 발파 준비 전용 건물인 '화약류취급소'를 설치하여야 한다. (단, 약포에 공업용·전기뇌관을 끼우거나 끼워진 약포를 취급하는 작업은 제외)</li><li>3. [시행령 제17조 제1항 예외] 1일 사용량 화약·폭약 25kg 이하, 공업용·전기뇌관 50개 이하, 도폭선 250m 이하를 3일 이내 사용하는 장소로서 경찰서장이 불필요하다고 인정 시 취급소 설치 제외 가능</li><li>4. [시행령 제17조 제2·3항 설치기준 및 최대 정체량] 통로·동력선·화기·저장소로부터 안전한 단층 견고 구조로 설치 / 최대 정체량은 1일 사용예정량 이하로서<br/>① 화약·폭약(초유폭약 제외) 300kg 이하<br/>② 공업용·전기뇌관 3,000개 이하<br/>③ 도폭선 6km 이하</li></ul>
       </div>
+      </div>
+      
       <div class="box">
         <strong>시행령 제16조(화약류의 취급)</strong>
         <div class="muted" style="margin:2px 0 4px;">화약류 취급 시 용기·분리·검사·동결 다이너마이트 해동(50°C/30°C)·반납·도통·낙뢰 기준 (제1~11호 전문)</div>
         <ul style="list-style:none; padding-left:4px;"><li>1. 화약류를 취급하는 용기는 목재 그 밖의 전기가 통하지 아니하는 것으로 하고 견고한 구조로 할 것</li><li>2. 화약·폭약과 화공품은 각각 다른 용기에 넣어 취급할 것</li><li>3. 사용하기 전에 굳어지거나 습기에 찬 여부 그 밖의 이상 유무를 검사할 것</li><li>4. 얼어서 굳어진 다이너마이트는 섭씨 50도 이하의 온탕을 바깥통으로 사용한 융해기 또는 섭씨 30도 이하의 온도를 유지하는 실내에서 누그러뜨려야 하며 직접 난로·증기관 그 밖의 높은 열원에 접근시키지 아니하도록 할 것</li><li>5. 굳어진 다이너마이트는 손으로 주물러서 부드럽게 할 것</li><li>6. 사용하다가 남은 화약류 또는 사용에 적합하지 아니한 화약류는 화약류 저장소에 반납할 것</li><li>7. 도화선을 자를 때에는 정해진 기구를 사용하여 안전상 충분한 길이로 자르고, 공업용 뇌관에 도화선을 끼울 때에는 뇌관집게를 사용할 것</li><li>8. 전기뇌관 도통·저항시험은 미리 시험전류를 측정하여 0.01암페어를 초과하지 아니하는 것을 사용할 것</li><li>9. 낙뢰의 위험이 있는 때에는 전기뇌관 및 전기도화선에 관계되는 작업을 하지 아니할 것</li><li>10. 화약류를 사용하는 작업을 끝낸 때에는 부득이한 경우를 제외하고는 사용장소에 화약류를 남겨두지 아니하도록 할 것</li><li>11. 화약류를 취급함에 있어서 항상 도난방지에 유의할 것</li></ul>
       </div>
-      <div style="margin:6px 0 3px; font-weight:800; font-size:8.8pt; color:#0f172a;">2) 화약류 저장</div>
-      
+      <div class="keep-head">
+        <div class="sub-head">2) 화약류 저장</div>
+        
       <div class="box blue">
         <strong>시행규칙 제34조(화약류저장소의 설치허가신청)</strong>
         <div class="muted" style="margin:2px 0 4px;">법 제25조제1항에 따른 화약류저장소 설치·변경 허가 관할 및 요건</div>
         <ul style="list-style:none; padding-left:4px;"><li>1. 일반 저장소(1·2급, 수중, 실탄, 꽃불류 저장소 등): 시·도경찰청장에게 화약류저장소설치(변경) 허가신청서(별지 제19호서식) 제출</li><li>2. 3급 저장소 및 간이 저장소: 관할 경찰서장에게 허가신청서 제출</li><li>3. 첨부·설비 요건: 설계도·명세서, 4방 500m 이내 부근 약도, 안전점검·위해예방계획서 / 제1~4종 보안물건 보안거리 확보 및 피뢰·방폭벽(흙둑)·울타리·경보·소화설비 설치</li></ul>
       </div>
+      </div>
+      
       <div class="box blue">
         <strong>시행령 제46조(화약류저장소에서의 저장방법 및 취급방법)</strong>
         <div class="muted" style="margin:2px 0 4px;">화약류저장소 저장·취급방법 원문 (9cm/30cm/1.8m · 선입선출 · 1년 경과 · NG 분해액 등 제1~11호 전문)</div>
         <ul style="list-style:none; padding-left:4px;"><li>1. 저장소의 경계울타리 안에는 필요 없는 사람의 출입을 금지할 것</li><li>2. 저장소의 경계울타리 안에는 폭발·발화 또는 연소하기 쉬운 물건을 두지 아니할 것</li><li>3. 저장소 안에는 저장하는 화약류 외의 물건을 넣어 두지 아니할 것 (화약·폭약과 뇌관류 분리 저장 원칙)</li><li>4. 저장소 안에서는 그 저장소 안에서만 사용하는 실내화 등 안전성 있는 신을 신도록 할 것</li><li>5. 저장소 안에 들어갈 때에는 철물류 또는 철물류로 만들어진 기구와 휴대용 건전지나 전등 외의 등불을 가지고 들어가지 아니할 것</li><li>6. 저장소 안에서는 물건을 포장하거나 상자의 뚜껑을 여는 등의 작업을 하지 아니할 것</li><li>7. 저장소의 내부는 환기에 유의하고 여름과 겨울철의 계절적 영향과 온도의 변화를 최소한도로 하게 하며, 무연화약 또는 다이나마이트를 저장하는 경우에는 온도계를 비치할 것</li><li>8. 화약류를 넣은 상자(3급저장소는 제외한다)는 저장소 안쪽 바닥에 높이 9센티미터 이상의 각재로 된 받침목 또는 내정전성 플라스틱 받침대를 깔고 평행하게 쌓아 올리되, 저장소 안쪽 벽으로부터 30센티미터를 띄우고 높이는 1.8미터 이하로 할 것</li><li>9. 저장소에서 화약류를 출고하고자 하는 때에는 저장기간이 오래된 것부터 먼저 출고할 것</li><li>10. 저장소에 제조일로부터 1년 이상 경과한 화약류가 남아있는 경우에는 그 이상 유무에 특히 유의할 것</li><li>11. 다이나마이트 등에서 니트로글리세린이 스며 나와 상자 표면이나 마루바닥이 오염된 경우에는 분해액(물 150밀리리터 + 수산화나트륨 100그램 + 알코올 1리터)으로 분해하고 마른 걸레로 닦아내며, 스며 나온 화약류는 지체 없이 검사 후 사용 또는 폐기 등의 안전조치를 할 것</li></ul>
       </div>
-      <div style="margin:6px 0 3px; font-weight:800; font-size:8.8pt; color:#0f172a;">3) 화약류 운반 · 적재 · 표지</div>
-      
+      <div class="keep-head">
+        <div class="sub-head">3) 화약류 운반 · 적재 · 표지</div>
+        
       <div class="box">
         <strong>시행규칙 제38조(운반신고) · 제40조(신고증명서의 반납)</strong>
         <div class="muted" style="margin:2px 0 4px;">운반개시 1시간 전 발송지 경찰서장 신고 및 운반완료 시 도착지 경찰서장 반납 기준</div>
         <ul style="list-style:none; padding-left:4px;"><li>1. [제38조 운반신고] 화약류를 운반하려는 사람은 화약류운반신고서(별지 제20호서식)를 특별한 사정이 없는 한 운반개시 1시간 전까지 발송지를 관할하는 경찰서장에게 제출하여야 한다.</li><li>2. [제40조 반납] 화약류운반신고증명서(별지 제21호서식)를 교부받은 사람은<br/>① 운반하지 않게 된 때<br/>② 운반기간이 경과한 때(발송지 관할 경찰서장)<br/>③ 운반을 완료한 때(도착지 관할 경찰서장 → 최초 교부 경찰서장 통지) 지체 없이 반납하여야 한다.</li></ul>
       </div>
+      </div>
+      
       <div class="box">
         <strong>시행규칙 제40조의2(적재방법) · 제40조의3(운반방법·경로) · 제40조의4(운반표지)</strong>
         <div class="muted" style="margin:2px 0 4px;">적재정량 80% · 200km 예비운전자 · 주행 100m/주차 50m/야간 15m · 주간 35cm '화'/야간 150m 적색등</div>
         <ul style="list-style:none; padding-left:4px;"><li>1. [제40조의2 적재방법] 마찰·동요·낙하 방지 단단히 적재 / 방수·내화성 덮개 / 차량 적재정량의 80% 이하(초유폭약·실탄·공포탄·포탄 제외) / 발화·인화성·철강재·기계류·유해물질 혼재 금지 및 이종 화약류 혼적 금지([별표 10의2] 예외)</li><li>2. [제40조의3 차량·인원] 자동차 이용(2륜자동차·택시 제외) / 200km 이상 운반 시 예비운전자 1명 이상 동승 / 경계요원 동승 의무(1대·1일 1장소 또는 실시간 위치전송 차량 등은 운반책임자 겸임 가능)</li><li>3. [제40조의3 차간거리·주차·상하차] 차량 간 주행 100m 이상·주차 50m 이상 유지 / 야간·시야불량 주차 시 전·후방 15m 지점에 붉은색 등불 설치 / 화기·갈고리·철물신발 금지 / 상하차 시 원동기 정지·제동장치 작동 / 민감 화약류(뇌홍·면약 등) 수분·알코올분(15~25%) 유지</li><li>4. [제40조의4 운반표지] 주간: 가로·세로 35cm 이상 붉은색 바탕 흰색 '화'(앞·뒤·양옆) / 야간: 반사체 표지 + 150m 이상 식별 광도의 붉은색 등(앞·뒤) / 표지 생략 소량: 화약 10kg·폭약 5kg·실탄/공포탄 1,000개·도폭선 100m 이하 등</li></ul>
       </div><div class="page-break"></div>
-      <div style="margin:6px 0 3px; font-weight:800; font-size:8.8pt; color:#0f172a;">4) 화약류 발파 · 초유폭약 기술상의 기준</div>
-      
+      <div class="keep-head">
+        <div class="sub-head">4) 화약류 발파 · 초유폭약 기술상의 기준</div>
+        
       <div class="box blue">
         <strong>시행규칙 제29조의2 제1항(화약류 발파 또는 연소의 기술상의 기준)</strong>
         <div class="muted" style="margin:2px 0 4px;">발파 일반 기술기준 — 운반·휴대, 작업지시, 재장전 금지, 수중 방수, 100°C↑ 온천공, 누전 금지, 메지·경고·확인</div>
         <ul style="list-style:none; padding-left:4px;"><li>1. 운반·휴대: 배낭 등 전용 용기, 화약·폭약과 뇌관 동일인 동시 운반 금지(별개 용기 예외), 발파 예정량 초과 휴대 금지</li><li>2. 작업지시·사전검사: 화약류관리보안책임자가 작업보조자 지정 및 출납량·잔량·천공·장전 지시, 장전 전 천공·약실·암반 검사, 비산물 방지조치</li><li>3. 재장전·화기·잔량: 한 번 발파해 천공된 곳 재장전 금지, 장전 부근 흡연·화기 금지, 발파준비 후 남은 화약류 지체 없이 저장소 반납</li><li>4. 수중·고온공·누전: 물속 천공구멍 발파 시 방수조치 / 온천공 그 밖의 섭씨 100도 이상 고온공 발파 시 이상 분해 방지조치 / 누전 장소에서는 전기발파 금지</li><li>5. 메지·경고·점화확인: 발화·인화성 없는 메지(모래·진흙) 및 안전 장전구·공기장전기 접지 / 위험구역 감시원 배치·출입금지·발파 경고 후 점화 / 연속점화 시 충분한 대피시간 확보 / 점화 후 발파공 수와 폭발음 수 대조해 불발 여부 확인</li></ul>
       </div>
+      </div>
+      
       <div class="box blue">
         <strong>시행규칙 제29조의2 제2항(초유폭약에 의한 발파의 기술상의 기준)</strong>
         <div class="muted" style="margin:2px 0 4px;">초유폭약(ANFO) 발파 법정 16대 기준 (가연성 가스 0.5%↑ 금지 · 비닐도화선 · 불발 압축공기 금지 등 제1~16호 전문)</div>
         <ul style="list-style:none; padding-left:4px;"><li>1. 초유폭약의 취급이나 장전작업 중에는 습기가 차거나 불순물이 섞여 들어가지 않도록 할 것</li><li>2. 기폭량에 적합한 전폭약을 같이 사용할 것</li><li>3. 금이 가고 틈이 벌어지거나 공동(空洞)이 있는 천공된 곳에는 지나치게 장약을 하는 일이 없도록 할 것</li><li>4. 장전기는 사용 전후에 반드시 점검하고 청소를 할 것</li><li>5. 장전기는 장전작업 중에 발생하는 정전기가 소산(분산)될 수 있도록 땅에 닿게 할 것</li><li>6. 철관류·궤도 또는 상설의 전기접지계통은 접지용으로 사용하지 않을 것</li><li>7. 뇌관류는 장전기에 의한 장전작업 중에는 정전기의 영향을 받지 않는 장소에 둘 것</li><li>8. 전기뇌관류를 취급하거나 전기회로의 연결작업을 하는 사람은 미리 몸에서 정전기를 일으키는 물건을 제거할 것</li><li>9. 이상 건조 시 등 정전기가 발생하기 쉬운 조건에서 장전기를 사용할 때에는 뇌관이 달린 폭약을 천공된 곳의 입구에 장전할 것</li><li>10. 뇌관이 달린 폭약은 장전용 호스로 장전하지 않을 것</li><li>11. 도화선발파를 할 때에는 연료유가 스며들지 않도록 비닐도화선을 사용할 것</li><li>12. 장전작업이 끝난 후 남은 초유폭약은 지체 없이 화약류 저장소에 반납할 것</li><li>13. 초유폭약은 가연성 가스가 0.5퍼센트 이상이 되는 장소에서는 발파하지 않을 것</li><li>14. 장전 후에는 가급적 신속히 점화할 것</li><li>15. 발파장소에서는 발파가 끝난 후 발생하는 가스에 주의할 것</li><li>16. 불발된 천공된 곳으로부터 초유폭약 또는 메움재 등을 제거할 때에는 압축공기를 사용하지 않을 것</li></ul>
       </div>
-      <div style="margin:6px 0 3px; font-weight:800; font-size:8.8pt; color:#0f172a;">5) 전기발파 · 대발파(300kg↑) 기술상의 기준</div>
-      
+      <div class="keep-head">
+        <div class="sub-head">5) 전기발파 · 대발파(300kg↑) 기술상의 기준</div>
+        
       <div class="box">
         <strong>시행규칙 제29조의3(전기발파의 기술상의 기준)</strong>
         <div class="muted" style="margin:2px 0 4px;">전기발파 법정 10대 기준 (발파모선 30m↑ · 동력선 1A↑ · 손잡이 관리 · 30m↑ 도통시험 등 제1~10호 전문)</div>
         <ul style="list-style:none; padding-left:4px;"><li>1. 전기뇌관을 운반할 때에는 각선이 노출되지 않는 용기에 넣어야 하며, 건전지·전선 노출 전기기구 휴대 금지 및 전등선·동력선·누전 우려 물건 접근 금지</li><li>2. 전기발파기 및 건전지는 습기가 없는 장소에 놓고 사용 전에 전력을 일으킬 수 있는지 확인할 것</li><li>3. 발파모선은 고무 등으로 절연된 전선 30미터 이상의 것을 사용하되, 사용 전에 단선 여부를 검사할 것</li><li>4. 발파모선 한쪽 끝은 점화할 때까지 점화기에서 떼어 놓고, 각선 연결 쪽 심선은 합선되지 않도록 서로 떨어뜨려 놓을 것</li><li>5. 발파모선 부설 시 전선·충전부 등 정전기 발생 우려 물체로부터 거리를 띄워 부설할 것</li><li>6. 공기장전기를 사용하여 화약·폭약을 장전할 때에는 전기뇌관을 반드시 천공된 곳 입구에 둘 것</li><li>7. 여러 개의 전기뇌관을 한꺼번에 발파할 때에는 전압·전원·발파모선·전기도화선·전기뇌관 전체 저항을 고려해 필요 전류를 흐르게 할 것</li><li>8. 동력선 또는 전등선을 전원으로 할 때에는 작업자 외 취급 금지, 전선에 1암페어 이상의 적당한 전류가 흐르도록 할 것</li><li>9. 전기발파기의 손잡이는 점화할 때를 제외하고는 고정식은 자물쇠로 잠그고, 이탈식은 작업자가 직접 지닐 것</li><li>10. 전선은 점화하기 전에 화약류를 장전한 장소로부터 30미터 이상 떨어진 안전한 장소에서 도통시험 및 저항시험을 할 것</li></ul>
       </div>
+      </div>
+      
       <div class="box">
         <strong>시행규칙 제29조의4(대발파의 기술상의 기준)</strong>
         <div class="muted" style="margin:2px 0 4px;">300kg 이상 대발파(동시·단계적 합계 300kg↑) 법정 8대 기준 (1급 화약류관리보안책임자 직접 계획·지휘 등 제1~8호 전문)</div>
         <ul style="list-style:none; padding-left:4px;"><li>1. 위해 예방에 필요한 주의사항을 보기 쉬운 곳에 게시하여 작업자가 이에 따라 작업하도록 할 것</li><li>2. 발파의 계획과 작업은 1급 화약류관리보안책임자로 하여금 직접 하게 할 것</li><li>3. 발파 장소 및 그 부근의 지형·암층·암질, 사용하려는 폭약의 종류 등을 검토하여 약실의 위치, 폭약의 양, 갱도의 폐쇄, 대피장소, 그 밖에 필요한 사항을 미리 정하여 실시할 것</li><li>4. 갱도의 굴진(굴 파기)작업을 할 때에는 그 작업에 필요한 최소량의 화약류만 가지고 들어갈 것</li><li>5. 갱 안에서 화약류를 운반 또는 장전하거나 갱도의 폐쇄작업을 할 때에는 화기를 사용하지 않을 것</li><li>6. 갱 안에서 폭약을 운반할 때에는 포장지가 파손되어 폭약이 흐트러지는 일이 없도록 할 것</li><li>7. 약포(藥包)는 약실에 밀접하게 장전하고 습기가 차지 않도록 할 것</li><li>8. 갱 안의 도폭선과 전선은 간단하게 배선하여 갱도폐쇄작업을 할 때에 그 선이 전단되거나 그 밖의 장애를 일으키지 않도록 할 것</li></ul>
       </div>
-      <div style="margin:6px 0 3px; font-weight:800; font-size:8.8pt; color:#0f172a;">6) 불발 조치 · 발파 후 조치 · 화약류 폐기 기술상의 기준</div>
-      
+      <div class="keep-head">
+        <div class="sub-head">6) 불발 조치 · 발파 후 조치 · 화약류 폐기 기술상의 기준</div>
+        
       <div class="box blue">
         <strong>시행규칙 제29조의5(불발된 장약에 대한 조치)</strong>
         <div class="muted" style="margin:2px 0 4px;">출입·접근 금지 대기시간(일반 15분↑ · 전기발파 5분↑) 및 불발 장약 4대 처리 방법 전문</div>
         <ul style="list-style:none; padding-left:4px;"><li>[제29조의5 ① 출입·접근 금지 대기시간] 장전된 화약류를 점화해도 폭발되지 않거나 폭발 여부를 확인하기 곤란할 때에는 다음 시간 경과 전까지 출입·접근 금지:</li><li>  1. 일반적인 경우: 점화 후 15분 이상 경과</li><li>  2. 전기발파의 경우(발파모선을 점화기로부터 떼어 재점화 방지 조치 시): 점화 후 5분 이상 경과</li><li>[제29조의5 ② 불발된 장약 처리 방법 4호]</li><li>  1. 불발된 천공된 곳으로부터 60센티미터 이상(손으로 뚫은 구멍은 30센티미터 이상)의 간격을 두고 평행으로 천공하여 다시 발파하고 불발한 화약류를 회수할 것</li><li>  2. 불발된 천공된 곳에 고무 호스로 물을 주입하고 그 물의 힘으로 메움재와 화약류를 흘러나오게 하여 불발된 화약류를 회수할 것</li><li>  3. 불발된 발파공에 압축공기를 넣어 메움재를 뽑아내거나 뇌관에 영향을 미치지 않게 하면서 조금씩 장전하고 다시 점화할 것</li><li>  4. 제1호부터 제3호까지의 방법으로 회수할 수 없을 때에는 그 장소에 적당한 표시를 한 후 화약류관리보안책임자의 지시를 받을 것</li></ul>
       </div>
+      </div>
+      
       <div class="box blue">
         <strong>시행규칙 제29조의6(발파 후의 조치)</strong>
         <div class="muted" style="margin:2px 0 4px;">유해가스 완전 제거 · 천반/암반 안전 확인 및 대발파 후 30분 이상 대기 기준 전문</div>
@@ -1090,39 +1061,35 @@
       </ul>
     </div>
 
-    <div class="grid-2">
-      <div class="box">
-        <strong>장전·장약 &amp; 폭약 선정 기준</strong>
-        <ul>
-          <li>전폭약포 제작 안전 기준: 뇌관 결합 전 뇌관의 이상 유무 확인 필수, 도폭선은 흡습을 고려해 끝으로부터 5cm 이상 지점에서 취급</li><li>천공 점검: 장전하기 전 반드시 발파공에 남아 있는 암석 가루 등을 청소해야 함</li>
-          <li>장전밀도: 발파효과(폭굉압)를 높이기 위해 공 지름과 약포 지름 차이를 작게 해 장전밀도를 크게 함</li><li>사압현상 주의: 장전밀도가 너무 크면 오히려 폭굉이 일어나지 않는 사압현상 발생 우려</li><li>누설·미주전류 점검: 장약작업 전 작업장 내 물이 고여 있을 경우 누설전류 및 미주전류 측정 실시</li><li>삽입봉(다짐봉): 마디가 없는 나무 종류 사용, 주변 전기용접 작업이나 화기 주의</li>
-          <li><strong>폭약 선정:</strong> 강도가 큰 암석 → 에너지가 큰 폭약 사용 · 굳은 암석 → 동적 효과가 큰 폭약 사용 (※ 정적효과 X) · 장공발파 → 비중이 작은 폭약 사용 · 심빼기 발파 → 순폭도가 좋은 폭약 사용 · 수중발파 → 흡습 및 충격에 둔감한 폭약 사용</li>
-        </ul>
-      </div>
-      <div class="box blue">
-        <strong>ANFO 장전 안전기준(발파 표준안전 작업지침) &amp; 기폭점 분류</strong>
-        <ul>
-          <li>장전호스는 발파공의 길이보다 60cm 이상 긴 것을 사용</li><li>장전할 때는 장전기를 충분히 접지</li><li>장약 중 발파공에서 ANFO 분출이 없도록 함</li><li>장전작업 중에는 화기를 사용하지 말아야 함</li><li>금이 가고 틈이 벌어지거나 공동이 있는 천공 구멍에는 지나치게 장약 금지</li><li>뇌관이 달린 폭약(전폭약)은 장전기용 호스로 장전 금지</li>
-          <li><strong>정기폭 (Top-initiation):</strong> 자유면 방향(구멍 입구 쪽)에 기폭점을 둠. 충격파가 자유면에 도달하는 시간이 빠르고 자유면 반사파 세기가 큼</li><li><strong>역기폭 (Bottom-initiation):</strong> 기폭약포를 공저(안쪽)에 둠. 발파 위력이 내부에 크게 작용해 잔류공이 거의 없으나 폭약 다짐 시 주의 필요</li><li><strong>중기폭 (Middle-initiation):</strong> 기폭점을 공 입구와 공저 중간 부분에 둠. 장약 길이가 긴 경우 주로 사용</li>
-        </ul>
-      </div>
+    <div class="box">
+      <strong>장전·장약 &amp; 폭약 선정 기준</strong>
+      <ul>
+        <li>전폭약포 제작 안전 기준: 뇌관 결합 전 뇌관의 이상 유무 확인 필수, 도폭선은 흡습을 고려해 끝으로부터 5cm 이상 지점에서 취급</li><li>천공 점검: 장전하기 전 반드시 발파공에 남아 있는 암석 가루 등을 청소해야 함</li>
+        <li>장전밀도: 발파효과(폭굉압)를 높이기 위해 공 지름과 약포 지름 차이를 작게 해 장전밀도를 크게 함</li><li>사압현상 주의: 장전밀도가 너무 크면 오히려 폭굉이 일어나지 않는 사압현상 발생 우려</li><li>누설·미주전류 점검: 장약작업 전 작업장 내 물이 고여 있을 경우 누설전류 및 미주전류 측정 실시</li><li>삽입봉(다짐봉): 마디가 없는 나무 종류 사용, 주변 전기용접 작업이나 화기 주의</li>
+        <li><strong>폭약 선정:</strong> 강도가 큰 암석 → 에너지가 큰 폭약 사용 · 굳은 암석 → 동적 효과가 큰 폭약 사용 (※ 정적효과 X) · 장공발파 → 비중이 작은 폭약 사용 · 심빼기 발파 → 순폭도가 좋은 폭약 사용 · 수중발파 → 흡습 및 충격에 둔감한 폭약 사용</li>
+      </ul>
+    </div>
+    <div class="box blue">
+      <strong>ANFO 장전 안전기준(발파 표준안전 작업지침) &amp; 기폭점 분류</strong>
+      <ul>
+        <li>장전호스는 발파공의 길이보다 60cm 이상 긴 것을 사용</li><li>장전할 때는 장전기를 충분히 접지</li><li>장약 중 발파공에서 ANFO 분출이 없도록 함</li><li>장전작업 중에는 화기를 사용하지 말아야 함</li><li>금이 가고 틈이 벌어지거나 공동이 있는 천공 구멍에는 지나치게 장약 금지</li><li>뇌관이 달린 폭약(전폭약)은 장전기용 호스로 장전 금지</li>
+        <li><strong>정기폭 (Top-initiation):</strong> 자유면 방향(구멍 입구 쪽)에 기폭점을 둠. 충격파가 자유면에 도달하는 시간이 빠르고 자유면 반사파 세기가 큼</li><li><strong>역기폭 (Bottom-initiation):</strong> 기폭약포를 공저(안쪽)에 둠. 발파 위력이 내부에 크게 작용해 잔류공이 거의 없으나 폭약 다짐 시 주의 필요</li><li><strong>중기폭 (Middle-initiation):</strong> 기폭점을 공 입구와 공저 중간 부분에 둠. 장약 길이가 긴 경우 주로 사용</li>
+      </ul>
     </div>
 
-    <div class="grid-2">
-      <div class="box">
-        <strong>전색 효과 · 대피장소 3조건</strong>
-        <ul>
-          <li>전색의 효과: 발파위력 증대, 폭풍압 발생 억제, 갱내 가스·석탄가루 인화 위험 감소(안전성 향상), 발파 후 발생 가스 감소</li><li>공발 방지 및 발파효과 향상을 위해 특수한 경우를 제외하고 충분히 전색 실시</li>
-          <li><strong>대피장소 3조건:</strong> 발파의 진동으로 지반이나 측벽이 무너지지 않는 곳 / 발파로 인한 파쇄석이 날아오지 않는 곳 / 경계원으로부터 연락을 받을 수 있는 곳</li>
-        </ul>
-      </div>
-      <div class="box blue">
-        <strong>경계원 확인사항 · 대발파 사전 검토</strong>
-        <ul>
-          <li><strong>경계원 4확인:</strong> 경계하는 구역 / 경계하는 위치 / 발파 횟수 / 발파 완료 후의 연락방법</li>
-          <li><strong>대발파 사전 검토:</strong> 당해 지역의 지형 및 암질 / 사용하고자 하는 폭약의 종류 / 약실의 위치 / 대피장소</li>
-        </ul>
-      </div>
+    <div class="box">
+      <strong>전색 효과 · 대피장소 3조건</strong>
+      <ul>
+        <li>전색의 효과: 발파위력 증대, 폭풍압 발생 억제, 갱내 가스·석탄가루 인화 위험 감소(안전성 향상), 발파 후 발생 가스 감소</li><li>공발 방지 및 발파효과 향상을 위해 특수한 경우를 제외하고 충분히 전색 실시</li>
+        <li><strong>대피장소 3조건:</strong> 발파의 진동으로 지반이나 측벽이 무너지지 않는 곳 / 발파로 인한 파쇄석이 날아오지 않는 곳 / 경계원으로부터 연락을 받을 수 있는 곳</li>
+      </ul>
+    </div>
+    <div class="box blue">
+      <strong>경계원 확인사항 · 대발파 사전 검토</strong>
+      <ul>
+        <li><strong>경계원 4확인:</strong> 경계하는 구역 / 경계하는 위치 / 발파 횟수 / 발파 완료 후의 연락방법</li>
+        <li><strong>대발파 사전 검토:</strong> 당해 지역의 지형 및 암질 / 사용하고자 하는 폭약의 종류 / 약실의 위치 / 대피장소</li>
+      </ul>
     </div>
 
     <div class="page-break"></div>
@@ -1153,61 +1120,55 @@
     </table>
 
     
-    <div class="grid-2" style="margin-bottom:6px;">
-      <div class="box blue">
-        <strong>전기뇌관 직렬·병렬 저항 계산 &amp; 각선 길이별 저항</strong>
-        <ul>
-          <li><span class="formula">직렬 뇌관 합성저항: R = n × r  (예: 1Ω 뇌관 3개 → 3Ω)</span></li>
-          <li><span class="formula">병렬 뇌관 합성저항: 1/R = n / r → R = r / n  (예: 1Ω 3개 → 1/3 Ω, 2Ω 6개 → 2/6 = 1/3 Ω)</span></li>
-          <li>저항의 직렬: 각 저항에 흐르는 전류의 세기가 같다 / 병렬: 각 저항에 걸리는 전압의 크기가 같다</li><li>배터리의 직렬: 전압이 세진다 (수명이 짧다) / 병렬: 오래 쓸 수 있다 (전류 용량 증가)</li><li>Cut-off (컷오프): 발파 시 인접 화약류가 불폭되어 잔류하는 현상</li>
-          <li><strong>각선 길이별 저항:</strong> 각선 길이 2.0m → 약 0.83 ~ 1.23 Ω / 각선 길이 2.5m → 약 0.93 ~ 1.33 Ω / 각선 길이 3.5m → 약 1.12 ~ 1.52 Ω</li>
-        </ul>
-      </div>
-      <div class="box">
-        <strong>도폭선 5대 용도 · PS/SB 공법 · 분기 안전 원리</strong>
-        <ul>
-          <li>도폭선 5대 용도:<br/>① 동시발파<br/>② PS(프리스플리팅) · SB(스무스블라스팅)<br/>③ 동시 해체발파<br/>④ 누설전류 우려 지역(전기발파 위험 대체)<br/>⑤ 절단</li><li>PS (Pre-Splitting · 프리스플리팅): 본 발파 전 선균열을 형성하여 인위적 파단면을 만드는 공법</li><li>SB (Smooth Blasting · 스무스블라스팅): 좁은 공간·소량 화약(약장약)으로 굴착 주변 여굴을 최소화하는 공법</li><li>도폭선 분기 안전 원리: 폭파 진행방향의 반대 방향으로 분기 시 간선 폭파에 의해 절단(Cut-off) 위험이 커지므로 진행방향 일치(불명확 시 직각 90°) 원칙 준수</li>
-        </ul>
-      </div>
+    <div class="box blue">
+      <strong>전기뇌관 직렬·병렬 저항 계산 &amp; 각선 길이별 저항</strong>
+      <ul>
+        <li><span class="formula">직렬 뇌관 합성저항: R = n × r  (예: 1Ω 뇌관 3개 → 3Ω)</span></li>
+        <li><span class="formula">병렬 뇌관 합성저항: 1/R = n / r → R = r / n  (예: 1Ω 3개 → 1/3 Ω, 2Ω 6개 → 2/6 = 1/3 Ω)</span></li>
+        <li>저항의 직렬: 각 저항에 흐르는 전류의 세기가 같다 / 병렬: 각 저항에 걸리는 전압의 크기가 같다</li><li>배터리의 직렬: 전압이 세진다 (수명이 짧다) / 병렬: 오래 쓸 수 있다 (전류 용량 증가)</li><li>Cut-off (컷오프): 발파 시 인접 화약류가 불폭되어 잔류하는 현상</li>
+        <li><strong>각선 길이별 저항:</strong> 각선 길이 2.0m → 약 0.83 ~ 1.23 Ω / 각선 길이 2.5m → 약 0.93 ~ 1.33 Ω / 각선 길이 3.5m → 약 1.12 ~ 1.52 Ω</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>도폭선 5대 용도 · PS/SB 공법 · 분기 안전 원리</strong>
+      <ul>
+        <li>도폭선 5대 용도:<br/>① 동시발파<br/>② PS(프리스플리팅) · SB(스무스블라스팅)<br/>③ 동시 해체발파<br/>④ 누설전류 우려 지역(전기발파 위험 대체)<br/>⑤ 절단</li><li>PS (Pre-Splitting · 프리스플리팅): 본 발파 전 선균열을 형성하여 인위적 파단면을 만드는 공법</li><li>SB (Smooth Blasting · 스무스블라스팅): 좁은 공간·소량 화약(약장약)으로 굴착 주변 여굴을 최소화하는 공법</li><li>도폭선 분기 안전 원리: 폭파 진행방향의 반대 방향으로 분기 시 간선 폭파에 의해 절단(Cut-off) 위험이 커지므로 진행방향 일치(불명확 시 직각 90°) 원칙 준수</li>
+      </ul>
     </div>
 
-    <div class="grid-2">
-      <div class="box">
-        <strong>전기발파 안전 · 미주전류 · 소요전압 공식</strong>
-        <ul>
-          <li><strong>미주전류 기준:</strong> 전기뇌관 최소 점화전류는 약 300mA(0.3A)이며, 안전을 감안해 약 100mA(0.1A) 이상의 미주전류가 발견되면 위험으로 보고 작업을 중지해야 함</li>
-          <li><strong>위험 환경:</strong> 천둥·번개가 일어나고 있을 때 / 방송국 부근에서의 발파 / 고압선 부근에서의 발파 / 저기압 지대에서의 발파</li>
-          <li>발파 후 모선을 발파기 단자에서 분리시켜 그 끝을 단락시킨다</li><li>점화 후 모선을 분리시키고 5분 이상 경과한 후가 아니면 발파 현장에 사람 접근 금지</li><li>불발의 유무를 확인하고 불발된 화약류를 회수한다</li>
-          <li><strong>직렬 결선:</strong> <span class="formula">V = I × (R₁ + a·R₂ + R₃)</span></li><li><strong>병렬 결선:</strong> <span class="formula">V = b × I × (R₁ + R₂/b + R₃)</span></li><li><strong>직병렬 결선:</strong> <span class="formula">V = b × I × (R₁ + (a/b)·R₂ + R₃)</span></li>
-          <li class="muted">V: 전압, I: 전류(A), a: 직렬 수, b: 병렬 수, R₁: 모선 저항, R₂: 뇌관 저항, R₃: 발파기 저항</li>
-        </ul>
-      </div>
-      <div class="box blue">
-        <strong>비전기식 뇌관 · 발파모선 · 전자뇌관</strong>
-        <ul>
-          <li>지발전기뇌관과 도폭선 시스템의 장점을 조합(직렬·병렬·직병렬 모두 가능), 결선 작업 간단·능률 우수</li><li>튜브 연결은 항상 점화순서의 주 방향과 같은 방향으로 연결 (※ 반대 X), 튜브는 화염에 둔감</li><li>밀폐된 튜브의 끝은 방습·내수를 위해 절단하지 않고 사용</li><li>1개의 번치커넥터(Bunch Connector)당 최대 20개 튜브 연결 가능</li><li>연결뇌관의 튜브 길이는 가급적 짧게 하되 60cm 이상이어야 함</li><li>튜브의 전파속도는 약 2,000 m/sec</li><li>전기발파와 달리 결선상태를 도통시험기나 저항시험기로 확인할 수 없음, Cut-off 주의</li><li>터널발파처럼 천공 간격이 좁고 천공 수가 많은 경우 도폭선과 병용 가능</li>
-          <li><strong>모선 배선:</strong> 단락·누전·지전류 방지를 위해 물기 있는 장소, 철관, 레일, 동력선, 신호선 회피 / 뇌관 각선 근처 등 배선이 상할 염려가 있는 곳은 발파모선보다 보조모선 사용 / 낙반이나 붕괴가 없는 안전한 위치에 배선, 결선부가 다른 선과 접촉되지 않도록 점검 / 모선은 30m 이상 길이로 하고 점화 장소는 발파 지점에서 충분히 안전한 거리 유지</li>
-          <li><strong>전자뇌관:</strong> 터널 외곽공 발파 시 여굴제어에 효과적 / 지반진동이 문제가 되는 곳에 적용하여 진동제어 가능 / 파쇄도 조절이 필요한 장소에 적용해 파쇄도 조절 가능 / 단점: 상대적으로 고가</li>
-        </ul>
-      </div>
+    <div class="box">
+      <strong>전기발파 안전 · 미주전류 · 소요전압 공식</strong>
+      <ul>
+        <li><strong>미주전류 기준:</strong> 전기뇌관 최소 점화전류는 약 300mA(0.3A)이며, 안전을 감안해 약 100mA(0.1A) 이상의 미주전류가 발견되면 위험으로 보고 작업을 중지해야 함</li>
+        <li><strong>위험 환경:</strong> 천둥·번개가 일어나고 있을 때 / 방송국 부근에서의 발파 / 고압선 부근에서의 발파 / 저기압 지대에서의 발파</li>
+        <li>발파 후 모선을 발파기 단자에서 분리시켜 그 끝을 단락시킨다</li><li>점화 후 모선을 분리시키고 5분 이상 경과한 후가 아니면 발파 현장에 사람 접근 금지</li><li>불발의 유무를 확인하고 불발된 화약류를 회수한다</li>
+        <li><strong>직렬 결선:</strong> <span class="formula">V = I × (R₁ + a·R₂ + R₃)</span></li><li><strong>병렬 결선:</strong> <span class="formula">V = b × I × (R₁ + R₂/b + R₃)</span></li><li><strong>직병렬 결선:</strong> <span class="formula">V = b × I × (R₁ + (a/b)·R₂ + R₃)</span></li>
+        <li class="muted">V: 전압, I: 전류(A), a: 직렬 수, b: 병렬 수, R₁: 모선 저항, R₂: 뇌관 저항, R₃: 발파기 저항</li>
+      </ul>
+    </div>
+    <div class="box blue">
+      <strong>비전기식 뇌관 · 발파모선 · 전자뇌관</strong>
+      <ul>
+        <li>지발전기뇌관과 도폭선 시스템의 장점을 조합(직렬·병렬·직병렬 모두 가능), 결선 작업 간단·능률 우수</li><li>튜브 연결은 항상 점화순서의 주 방향과 같은 방향으로 연결 (※ 반대 X), 튜브는 화염에 둔감</li><li>밀폐된 튜브의 끝은 방습·내수를 위해 절단하지 않고 사용</li><li>1개의 번치커넥터(Bunch Connector)당 최대 20개 튜브 연결 가능</li><li>연결뇌관의 튜브 길이는 가급적 짧게 하되 60cm 이상이어야 함</li><li>튜브의 전파속도는 약 2,000 m/sec</li><li>전기발파와 달리 결선상태를 도통시험기나 저항시험기로 확인할 수 없음, Cut-off 주의</li><li>터널발파처럼 천공 간격이 좁고 천공 수가 많은 경우 도폭선과 병용 가능</li>
+        <li><strong>모선 배선:</strong> 단락·누전·지전류 방지를 위해 물기 있는 장소, 철관, 레일, 동력선, 신호선 회피 / 뇌관 각선 근처 등 배선이 상할 염려가 있는 곳은 발파모선보다 보조모선 사용 / 낙반이나 붕괴가 없는 안전한 위치에 배선, 결선부가 다른 선과 접촉되지 않도록 점검 / 모선은 30m 이상 길이로 하고 점화 장소는 발파 지점에서 충분히 안전한 거리 유지</li>
+        <li><strong>전자뇌관:</strong> 터널 외곽공 발파 시 여굴제어에 효과적 / 지반진동이 문제가 되는 곳에 적용하여 진동제어 가능 / 파쇄도 조절이 필요한 장소에 적용해 파쇄도 조절 가능 / 단점: 상대적으로 고가</li>
+      </ul>
     </div>
 
-    <div class="grid-2">
-      <div class="box">
-        <strong>발파 확인 — 불발·잔류약·불폭 원인</strong>
-        <ul>
-          <li><strong>불발 원인:</strong> 결선법의 부적합 및 발파기의 용량 부족 / 습윤, 백금선 절단, 전기저항 이상과 같은 뇌관 자체의 이상 / 폭약의 변질, 습윤, 동결 등의 폭약 자체 결함</li>
-          <li>폭약에 의한 원인: 분말계 폭약의 비중 과대와 약경 과소, 장기저장에 의한 변질과 흡습에 의한 고체화 및 동결 등</li><li>장전에 의한 원인: 뇌관 위치의 부적절, 채널 효과, 장약장이 너무 길어 폭굉 중단, 약포 간 공간이나 이물질 개재</li><li>발파에 의한 원인 (순폭 불량, Cut-off 등)</li>
-          <li><strong>여기저기 불폭 원인:</strong> 발파기의 출력이 부족한 경우 / 결선부가 녹슬어 있는 경우 / 타사 제품의 뇌관을 혼용하였을 경우</li>
-          <li><strong>직렬 결선 불발 원인:</strong> 발파기의 결선부와 모선의 접촉이 불량할 때 / 뇌관의 각선이 단락되었을 때 / 손상되고 절연저항이 나쁜 발파모선을 사용할 때</li>
-        </ul>
-      </div>
-      <div class="box blue">
-        <strong>불발 시 처리 방법 4가지 (총포화약법·교재)</strong>
-        <ul>
-          <li>① 불발된 천공 구멍으로부터 60cm 이상(손으로 뚫은 구멍은 30cm 이상) 간격을 두고 평행 천공해 재발파·회수</li><li>② 불발된 천공 구멍에 고무호스로 물을 주입해 그 힘으로 메지(전색물)와 화약류를 흘려보내 회수</li><li>③ 불발된 발파공에 압축공기를 넣어 메지(전색물)를 뽑아내거나 뇌관에 영향을 미치지 않게 소량 재장전·재점화</li><li>④ 위 방법으로 회수 불가 시 적당한 표시를 한 후 화약류관리보안책임자의 지시를 받음 (※ 현장소장 X)</li>
-        </ul>
-      </div>
+    <div class="box">
+      <strong>발파 확인 — 불발·잔류약·불폭 원인</strong>
+      <ul>
+        <li><strong>불발 원인:</strong> 결선법의 부적합 및 발파기의 용량 부족 / 습윤, 백금선 절단, 전기저항 이상과 같은 뇌관 자체의 이상 / 폭약의 변질, 습윤, 동결 등의 폭약 자체 결함</li>
+        <li>폭약에 의한 원인: 분말계 폭약의 비중 과대와 약경 과소, 장기저장에 의한 변질과 흡습에 의한 고체화 및 동결 등</li><li>장전에 의한 원인: 뇌관 위치의 부적절, 채널 효과, 장약장이 너무 길어 폭굉 중단, 약포 간 공간이나 이물질 개재</li><li>발파에 의한 원인 (순폭 불량, Cut-off 등)</li>
+        <li><strong>여기저기 불폭 원인:</strong> 발파기의 출력이 부족한 경우 / 결선부가 녹슬어 있는 경우 / 타사 제품의 뇌관을 혼용하였을 경우</li>
+        <li><strong>직렬 결선 불발 원인:</strong> 발파기의 결선부와 모선의 접촉이 불량할 때 / 뇌관의 각선이 단락되었을 때 / 손상되고 절연저항이 나쁜 발파모선을 사용할 때</li>
+      </ul>
+    </div>
+    <div class="box blue">
+      <strong>불발 시 처리 방법 4가지 (총포화약법·교재)</strong>
+      <ul>
+        <li>① 불발된 천공 구멍으로부터 60cm 이상(손으로 뚫은 구멍은 30cm 이상) 간격을 두고 평행 천공해 재발파·회수</li><li>② 불발된 천공 구멍에 고무호스로 물을 주입해 그 힘으로 메지(전색물)와 화약류를 흘려보내 회수</li><li>③ 불발된 발파공에 압축공기를 넣어 메지(전색물)를 뽑아내거나 뇌관에 영향을 미치지 않게 소량 재장전·재점화</li><li>④ 위 방법으로 회수 불가 시 적당한 표시를 한 후 화약류관리보안책임자의 지시를 받음 (※ 현장소장 X)</li>
+      </ul>
     </div>
     
   </section>
@@ -1225,102 +1186,92 @@
         <tr><td class="tb-head"><strong>전류 (Current)</strong></td><td class="center"><span class="formula">I / 암페어(A)</span></td><td>도선을 따라 단위 시간당 흐르는 전하(전자)의 흐름입니다.</td><td>전기뇌관 기폭의 직접 원인이며, 현장 도통시험은 0.01A(10mA) 이하로 제한합니다. (비유: 물의 흐름)</td></tr><tr><td class="tb-head"><strong>전압 (Voltage)</strong></td><td class="center"><span class="formula">V / 볼트(V)</span></td><td>전류를 흐르게 밀어주는 전기적 압력(전위차)입니다.</td><td>건전지나 배터리 등 전원이 공급하는 힘입니다. (비유: 수압)</td></tr><tr><td class="tb-head"><strong>저항 (Resistance)</strong></td><td class="center"><span class="formula">R / 옴(Ω)</span></td><td>전류의 흐름을 방해하는 성질입니다.</td><td>뇌관과 모선의 저항을 측정해 단선·단락을 진단하고 소요전압을 산출합니다. (비유: 배관 마찰)</td></tr>
       </tbody>
     </table>
-    <div class="grid-2">
-      <div class="box" style="font-size:7.9pt;">
-        <strong>전력 · 직류(DC)/교류(AC) · 꼬리질문 대비</strong>
-        <ul>
-          <li>전류 방향과 전자 이동 방향: 약속된 전류 방향은 (+극 → −극)이고, 실제 전자의 이동 방향은 (−극 → +극)으로 서로 반대입니다.</li><li>전선 저항 결정 3요소 (R = ρ × L / A): 전선 저항은 길이(L)와 고유저항(ρ)에 비례하고 굵기·단면적(A)에 반비례합니다. 따라서 발파모선이 너무 길거나 가늘면 저항이 커져 불발 원인이 됩니다.</li>
-          <li>전력(P, 단위 W): 1초 동안 소비하거나 공급하는 전기에너지로, 공식은 P = V × I = I²R = V² / R 입니다.</li><li>전력량(W, 단위 J·Wh): 전력이 일정 시간(t) 동안 한 총 일의 양으로, W = P × t = V × I × t 이며 줄의 법칙 발열량으로 직결됩니다.</li><li>직류(DC): 시간에 따라 전류의 방향과 크기가 일정하게 흐르는 전기로, 건전지·배터리와 대부분 전자회로에 쓰입니다.</li><li>교류(AC): 시간에 따라 전류의 방향과 크기가 주기적으로 바뀌는 전기로, 가정용 220V·60Hz(1초에 60회 진동)가 대표적입니다.</li><li>정류(Rectification): 교류(AC)를 직류(DC)로 바꾸는 과정이며, 다이오드(정류소자)가 이 역할을 수행합니다.</li>
-        </ul>
-      </div>
-      <div class="box blue" style="font-size:7.9pt;">
-        <strong>도체·부도체·반도체 &amp; 단선·단락·접지 (EOD 3대 용어)</strong>
-        <ul>
-          <li>도체·부도체·반도체:<br/>① 도체(구리·알루미늄·철·물 등)는 전류가 잘 흐르는 물질,<br/>② 부도체·절연체(고무·플라스틱·유리·건조 목재)는 전류를 막아 화약 용기·장약봉에 쓰이는 물질,<br/>③ 반도체(규소 Si 등)는 조건에 따라 도체·부도체 성질을 전환해 다이오드·트랜지스터에 쓰이는 물질입니다.</li><li>단선 (Open · 개방): 회로가 끊어져 전류가 흐르지 않는 상태로, 저항값은 무한대(∞ Ω)가 됩니다.</li><li>단락 (Short · 합선): 부하(저항) 없이 전선끼리 직접 맞닿은 상태로, 저항값은 약 0 Ω입니다. 전원이 연결되면 과전류·화재 위험이 크지만, 전원 없는 전기뇌관 각선은 정전기 오폭 방지를 위해 의도적으로 안전 단락합니다.</li><li>접지 (Ground / Earth): 인체나 장비에 쌓인 정전기와 누설전류를 대지(땅)로 안전하게 흘려보내 감전과 정전기 오폭을 방지하는 조치입니다.</li>
-        </ul>
-        <table class="tb-table" style="font-size:7.2pt; margin-top:4px; margin-bottom:0;">
-          <thead><tr><th style="width:18%;">구분</th><th style="width:41%;">직렬 연결</th><th style="width:41%;">병렬 연결</th></tr></thead>
-          <tbody>
-            <tr><td class="center tb-head"><strong>저항 연결</strong></td><td>모든 저항에 전류(I)가 같고 전압(V)이 나누어 걸리며, 합성저항이 커집니다. (R = R₁ + R₂)</td><td>각 가지 전압(V)이 같고 전류(I)가 나누어 흐르며, 합성저항이 가장 작은 저항보다 더 작아집니다. (1/R = 1/R₁ + 1/R₂)</td></tr><tr><td class="center tb-head"><strong>단선 시 특징</strong></td><td>한 곳만 끊어져도 전체 회로가 멈추므로 단선 여부를 쉽게 확인할 수 있습니다.</td><td>한 가지가 끊어져도 나머지는 계속 작동해 단순 도통시험만으로는 단선 확인이 어렵습니다.</td></tr><tr><td class="center tb-head"><strong>건전지 연결</strong></td><td>전압이 더해져 세지지만(1.5V × 2 = 3V), 사용 시간(용량)은 그대로입니다.</td><td>전압은 그대로(1.5V) 유지되고, 전류 공급 능력과 사용 시간(용량)이 늘어납니다.</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <div class="box" style="font-size:8.1pt;">
+      <strong>전력 · 직류(DC)/교류(AC) · 꼬리질문 대비</strong>
+      <ul>
+        <li>전류 방향과 전자 이동 방향: 약속된 전류 방향은 (+극 → −극)이고, 실제 전자의 이동 방향은 (−극 → +극)으로 서로 반대입니다.</li><li>전선 저항 결정 3요소 (R = ρ × L / A): 전선 저항은 길이(L)와 고유저항(ρ)에 비례하고 굵기·단면적(A)에 반비례합니다. 따라서 발파모선이 너무 길거나 가늘면 저항이 커져 불발 원인이 됩니다.</li>
+        <li>전력(P, 단위 W): 1초 동안 소비하거나 공급하는 전기에너지로, 공식은 P = V × I = I²R = V² / R 입니다.</li><li>전력량(W, 단위 J·Wh): 전력이 일정 시간(t) 동안 한 총 일의 양으로, W = P × t = V × I × t 이며 줄의 법칙 발열량으로 직결됩니다.</li><li>직류(DC): 시간에 따라 전류의 방향과 크기가 일정하게 흐르는 전기로, 건전지·배터리와 대부분 전자회로에 쓰입니다.</li><li>교류(AC): 시간에 따라 전류의 방향과 크기가 주기적으로 바뀌는 전기로, 가정용 220V·60Hz(1초에 60회 진동)가 대표적입니다.</li><li>정류(Rectification): 교류(AC)를 직류(DC)로 바꾸는 과정이며, 다이오드(정류소자)가 이 역할을 수행합니다.</li>
+      </ul>
     </div>
-    <div class="box" style="font-size:7.9pt;"><strong>💡 심화 ① 왜 전기뇌관 각선 양단을 꼬아 '단락(Short)'하면 안전할까?</strong><ul><li>전류가 흐르려면 반드시 양단 사이에 전압 차이(전위차)가 있어야 합니다. (I = (V₁ − V₂) / R)</li><li>각선 양단이 벌어져 있으면 한쪽에 정전기나 무선전파 전압이 유도될 때 전위차가 생겨 다리선으로 전류가 흘러 오폭할 수 있습니다.</li><li>양단을 꼬아 단락하면 두 선의 전위가 같아져 전위차가 0V가 되고, 외부 전류가 들어와도 다리선(1–2Ω) 대신 저항이 거의 0Ω인 구리선으로 우회되어 안전합니다.</li></ul></div><div class="box" style="font-size:7.9pt;"><strong>💡 심화 ② 도통시험 전류를 왜 하필 0.01A (10mA) 이하로 제한할까? (P = I²R 원리)</strong><ul><li>저항 발열(전력)은 전류의 제곱(I²)에 비례합니다. (P = I²R)</li><li>전기뇌관 점화전류 1.0A 대비 도통시험 전류를 1/100인 0.01A로 낮추면, 발열량은 제곱인 1/10,000(만 분의 일)로 급감합니다.</li><li>따라서 내부 측정전류가 큰 일반 멀티미터 사용을 금지하고, 반드시 0.01A 이하 전용 안전 도통시험기만 사용해야 합니다.</li></ul></div><div class="box" style="font-size:7.9pt;"><strong>💡 심화 ③ 병렬 합성저항 3초 암산법 &amp; 발파모선 저항(R = ρL/A)</strong><ul><li>병렬 회로에서는 전류가 저항이 작은 길로 더 많이 흐릅니다. (100Ω과 10Ω 병렬 시 10Ω 쪽으로 10배 흐름)</li><li>같은 저항 n개 병렬은 R합 = R / n 으로 암산합니다. (예: 2Ω 뇌관 4개 병렬 = 0.5Ω)</li><li>다른 저항 2개 병렬은 '합분의 곱' (R₁×R₂)/(R₁+R₂)으로 암산하며, 항상 가장 작은 저항보다 작아집니다. (예: 3Ω·6Ω 병렬 = 2Ω)</li><li>발파모선이 너무 길거나 가늘고 여러 선을 이으면 저항이 커져 뇌관 도달 전류(I = V/R)가 부족해지므로 불발 원인이 됩니다.</li></ul></div>
+    <div class="box blue" style="font-size:8.1pt;">
+      <strong>도체·부도체·반도체 &amp; 단선·단락·접지 (EOD 3대 용어)</strong>
+      <ul>
+        <li>도체·부도체·반도체:<br/>① 도체(구리·알루미늄·철·물 등)는 전류가 잘 흐르는 물질,<br/>② 부도체·절연체(고무·플라스틱·유리·건조 목재)는 전류를 막아 화약 용기·장약봉에 쓰이는 물질,<br/>③ 반도체(규소 Si 등)는 조건에 따라 도체·부도체 성질을 전환해 다이오드·트랜지스터에 쓰이는 물질입니다.</li><li>단선 (Open · 개방): 회로가 끊어져 전류가 흐르지 않는 상태로, 저항값은 무한대(∞ Ω)가 됩니다.</li><li>단락 (Short · 합선): 부하(저항) 없이 전선끼리 직접 맞닿은 상태로, 저항값은 약 0 Ω입니다. 전원이 연결되면 과전류·화재 위험이 크지만, 전원 없는 전기뇌관 각선은 정전기 오폭 방지를 위해 의도적으로 안전 단락합니다.</li><li>접지 (Ground / Earth): 인체나 장비에 쌓인 정전기와 누설전류를 대지(땅)로 안전하게 흘려보내 감전과 정전기 오폭을 방지하는 조치입니다.</li>
+      </ul>
+      <table class="tb-table" style="font-size:7.6pt; margin-top:4px; margin-bottom:0;">
+        <thead><tr><th style="width:16%;">구분</th><th style="width:42%;">직렬 연결</th><th style="width:42%;">병렬 연결</th></tr></thead>
+        <tbody>
+          <tr><td class="center tb-head"><strong>저항 연결</strong></td><td>모든 저항에 전류(I)가 같고 전압(V)이 나누어 걸리며, 합성저항이 커집니다. (R = R₁ + R₂)</td><td>각 가지 전압(V)이 같고 전류(I)가 나누어 흐르며, 합성저항이 가장 작은 저항보다 더 작아집니다. (1/R = 1/R₁ + 1/R₂)</td></tr><tr><td class="center tb-head"><strong>단선 시 특징</strong></td><td>한 곳만 끊어져도 전체 회로가 멈추므로 단선 여부를 쉽게 확인할 수 있습니다.</td><td>한 가지가 끊어져도 나머지는 계속 작동해 단순 도통시험만으로는 단선 확인이 어렵습니다.</td></tr><tr><td class="center tb-head"><strong>건전지 연결</strong></td><td>전압이 더해져 세지지만(1.5V × 2 = 3V), 사용 시간(용량)은 그대로입니다.</td><td>전압은 그대로(1.5V) 유지되고, 전류 공급 능력과 사용 시간(용량)이 늘어납니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box" style="font-size:8pt;"><strong>💡 심화 ① 왜 전기뇌관 각선 양단을 꼬아 '단락(Short)'하면 안전할까?</strong><ul><li>전류가 흐르려면 반드시 양단 사이에 전압 차이(전위차)가 있어야 합니다. (I = (V₁ − V₂) / R)</li><li>각선 양단이 벌어져 있으면 한쪽에 정전기나 무선전파 전압이 유도될 때 전위차가 생겨 다리선으로 전류가 흘러 오폭할 수 있습니다.</li><li>양단을 꼬아 단락하면 두 선의 전위가 같아져 전위차가 0V가 되고, 외부 전류가 들어와도 다리선(1–2Ω) 대신 저항이 거의 0Ω인 구리선으로 우회되어 안전합니다.</li></ul></div><div class="box" style="font-size:8pt;"><strong>💡 심화 ② 도통시험 전류를 왜 하필 0.01A (10mA) 이하로 제한할까? (P = I²R 원리)</strong><ul><li>저항 발열(전력)은 전류의 제곱(I²)에 비례합니다. (P = I²R)</li><li>전기뇌관 점화전류 1.0A 대비 도통시험 전류를 1/100인 0.01A로 낮추면, 발열량은 제곱인 1/10,000(만 분의 일)로 급감합니다.</li><li>따라서 내부 측정전류가 큰 일반 멀티미터 사용을 금지하고, 반드시 0.01A 이하 전용 안전 도통시험기만 사용해야 합니다.</li></ul></div><div class="box" style="font-size:8pt;"><strong>💡 심화 ③ 병렬 합성저항 3초 암산법 &amp; 발파모선 저항(R = ρL/A)</strong><ul><li>병렬 회로에서는 전류가 저항이 작은 길로 더 많이 흐릅니다. (100Ω과 10Ω 병렬 시 10Ω 쪽으로 10배 흐름)</li><li>같은 저항 n개 병렬은 R합 = R / n 으로 암산합니다. (예: 2Ω 뇌관 4개 병렬 = 0.5Ω)</li><li>다른 저항 2개 병렬은 '합분의 곱' (R₁×R₂)/(R₁+R₂)으로 암산하며, 항상 가장 작은 저항보다 작아집니다. (예: 3Ω·6Ω 병렬 = 2Ω)</li><li>발파모선이 너무 길거나 가늘고 여러 선을 이으면 저항이 커져 뇌관 도달 전류(I = V/R)가 부족해지므로 불발 원인이 됩니다.</li></ul></div>
     
-    <h3>3-2. 전기전자 기본 법칙</h3>
-    <table>
-      <thead>
-        <tr><th style="width:18%;">법칙</th><th style="width:22%;">공식</th><th>핵심 구술 설명</th></tr>
-      </thead>
-      <tbody>
-        
-          <tr>
-            <td class="center"><strong>옴의 법칙 (Ohm's Law)</strong></td>
-            <td class="center"><span class="formula">I = V / R (V = I × R, R = V / I)</span></td>
-            <td>회로에 흐르는 전류(I)는 전압(V)에 비례하고 저항(R)에 반비례한다는 법칙입니다. [EOD] 발파모선과 뇌관 저항을 측정해 소요전압을 산출하고, 단선(R=∞·I=0)과 단락(R≈0·과전류)을 진단하는 기본 원리입니다.</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>키르히호프 법칙 (KCL · KVL)</strong></td>
-            <td class="center"><span class="formula">∑I_in = ∑I_out / ∑V = ∑IR</span></td>
-            <td>① 제1법칙(전류법칙·KCL): 회로 분기점으로 들어오는 전류의 합은 나가는 전류의 합과 같다는 법칙입니다.<br/>② 제2법칙(전압법칙·KVL): 닫힌 회로에 공급된 전체 전압은 각 저항에 걸리는 전압강하의 합과 같다는 법칙입니다.</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>줄의 법칙 (Joule's Law · 발열)</strong></td>
-            <td class="center"><span class="formula">Q = I²Rt (J) / H = 0.24 I²Rt (cal)</span></td>
-            <td>저항에 전류가 흐를 때 발생하는 열량은 전류의 제곱(I²), 저항(R), 통전시간(t)에 비례한다는 법칙입니다. [EOD 핵심] 전기뇌관 다리선이 전류로 순간 가열되어 점화옥을 발화시키는 직접 원리이며, 도통시험을 0.01A 이하로 제한하면 발열량이 만 분의 일로 줄어 안전합니다.</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>플레밍의 왼손 법칙 (왼·전: 전동기)</strong></td>
-            <td class="center"><span class="formula">엄지(F 힘) · 검지(B 자기장) · 중지(I 전류)</span></td>
-            <td>자기장 속 도선에 전류를 흘렸을 때 도선이 받는 힘(운동)의 방향을 찾는 법칙으로, 전기를 움직임으로 바꾸는 전동기(모터)의 원리입니다. ※ 왼손 엄지는 힘(F), 검지는 자기장(B·N→S), 중지는 전류(I)를 가리킵니다.</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>플레밍의 오른손 법칙 (오·발: 발전기)</strong></td>
-            <td class="center"><span class="formula">엄지(F 운동) · 검지(B 자기장) · 중지(I 유도전류)</span></td>
-            <td>자기장 속에서 도선을 움직였을 때 생기는 유도전류의 방향을 찾는 법칙으로, 움직임을 전기로 바꾸는 발전기의 원리입니다. ※ 손가락 뜻은 왼손과 같으며('F-B-I'), '왼·전(전동기) / 오·발(발전기)'로 구분해 답변합니다.</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>앙페르 오른나사 법칙 (전류의 자기작용)</strong></td>
-            <td class="center"><span class="formula">엄지(전류 I) → 감아쥔 네 손가락(원형 자기장 B)</span></td>
-            <td>도선에 전류가 흐를 때 주위에 원형 자기장이 생기는 방향을 나타내는 법칙으로, 오른손 엄지를 전류 방향으로 두면 감아쥔 네 손가락이 자기장 방향이 됩니다. [EOD] 전자석으로 접점을 여닫는 릴레이와 비접촉 클램프 전류계의 작동 원리입니다.</td>
-          </tr>
-        
-          <tr>
-            <td class="center"><strong>패러데이 전자유도 &amp; 렌츠의 법칙</strong></td>
-            <td class="center"><span class="formula">e = -N (ΔΦ / Δt)</span></td>
-            <td>코일이나 도선을 통과하는 자기장이 변하면 유도전압(유도전류)이 발생하며, 렌츠의 법칙에 따라 그 유도전류는 자기장 변화를 방해하는 방향으로 흐른다는 법칙입니다. [EOD 핵심] 무전기·휴대전화 전파(RF)·고압선·낙뢰 주변에서 뇌관 각선에 유도전류가 흘러 오폭할 수 있으므로, RF 차단·재머 운용 및 각선 단락의 물리적 근거가 됩니다.</td>
-          </tr>
-        
-      </tbody>
-    </table>
+    <div class="keep-head">
+      <h3>3-2. 전기전자 기본 법칙 (핵심 7대 법칙)</h3>
+      <table class="tb-table" style="font-size:8pt;">
+        <thead>
+          <tr><th style="width:31%;">법칙 및 공식</th><th style="width:69%;">구술 핵심 설명 및 EOD 현장 연결</th></tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td class="tb-head"><strong>옴의 법칙 (Ohm's Law)</strong><br/><span class="formula" style="font-size:7.3pt; margin-top:2px;">I = V / R (V = I × R, R = V / I)</span></td>
+              <td style="line-height:1.5;">회로에 흐르는 전류(I)는 전압(V)에 비례하고 저항(R)에 반비례한다는 법칙입니다. <br/><strong style="color:#0369a1;">💡 [EOD]</strong> 발파모선과 뇌관 저항을 측정해 소요전압을 산출하고, 단선(R=∞·I=0)과 단락(R≈0·과전류)을 진단하는 기본 원리입니다.</td>
+            </tr>
+            <tr>
+              <td class="tb-head"><strong>키르히호프 법칙 (KCL · KVL)</strong><br/><span class="formula" style="font-size:7.3pt; margin-top:2px;">∑I_in = ∑I_out / ∑V = ∑IR</span></td>
+              <td style="line-height:1.5;">① 제1법칙(전류법칙·KCL): 회로 분기점으로 들어오는 전류의 합은 나가는 전류의 합과 같다는 법칙입니다.<br/>② 제2법칙(전압법칙·KVL): 닫힌 회로에 공급된 전체 전압은 각 저항에 걸리는 전압강하의 합과 같다는 법칙입니다.</td>
+            </tr>
+            <tr>
+              <td class="tb-head"><strong>줄의 법칙 (Joule's Law · 발열)</strong><br/><span class="formula" style="font-size:7.3pt; margin-top:2px;">Q = I²Rt (J) / H = 0.24 I²Rt (cal)</span></td>
+              <td style="line-height:1.5;">저항에 전류가 흐를 때 발생하는 열량은 전류의 제곱(I²), 저항(R), 통전시간(t)에 비례한다는 법칙입니다. <br/><strong style="color:#0369a1;">💡 [EOD 핵심]</strong> 전기뇌관 다리선이 전류로 순간 가열되어 점화옥을 발화시키는 직접 원리이며, 도통시험을 0.01A 이하로 제한하면 발열량이 만 분의 일로 줄어 안전합니다.</td>
+            </tr>
+            <tr>
+              <td class="tb-head"><strong>플레밍의 왼손 법칙 (왼·전: 전동기)</strong><br/><span class="formula" style="font-size:7.3pt; margin-top:2px;">엄지(F 힘) · 검지(B 자기장) · 중지(I 전류)</span></td>
+              <td style="line-height:1.5;">자기장 속 도선에 전류를 흘렸을 때 도선이 받는 힘(운동)의 방향을 찾는 법칙으로, 전기를 움직임으로 바꾸는 전동기(모터)의 원리입니다. <br/><strong style="color:#b45309;">※</strong> 왼손 엄지는 힘(F), 검지는 자기장(B·N→S), 중지는 전류(I)를 가리킵니다.</td>
+            </tr>
+            <tr>
+              <td class="tb-head"><strong>플레밍의 오른손 법칙 (오·발: 발전기)</strong><br/><span class="formula" style="font-size:7.3pt; margin-top:2px;">엄지(F 운동) · 검지(B 자기장) · 중지(I 유도전류)</span></td>
+              <td style="line-height:1.5;">자기장 속에서 도선을 움직였을 때 생기는 유도전류의 방향을 찾는 법칙으로, 움직임을 전기로 바꾸는 발전기의 원리입니다. <br/><strong style="color:#b45309;">※</strong> 손가락 뜻은 왼손과 같으며('F-B-I'), '왼·전(전동기) / 오·발(발전기)'로 구분해 답변합니다.</td>
+            </tr>
+            <tr>
+              <td class="tb-head"><strong>앙페르 오른나사 법칙 (전류의 자기작용)</strong><br/><span class="formula" style="font-size:7.3pt; margin-top:2px;">엄지(전류 I) → 감아쥔 네 손가락(원형 자기장 B)</span></td>
+              <td style="line-height:1.5;">도선에 전류가 흐를 때 주위에 원형 자기장이 생기는 방향을 나타내는 법칙으로, 오른손 엄지를 전류 방향으로 두면 감아쥔 네 손가락이 자기장 방향이 됩니다. <br/><strong style="color:#0369a1;">💡 [EOD]</strong> 전자석으로 접점을 여닫는 릴레이와 비접촉 클램프 전류계의 작동 원리입니다.</td>
+            </tr>
+            <tr>
+              <td class="tb-head"><strong>패러데이 전자유도 &amp; 렌츠의 법칙</strong><br/><span class="formula" style="font-size:7.3pt; margin-top:2px;">e = -N (ΔΦ / Δt)</span></td>
+              <td style="line-height:1.5;">코일이나 도선을 통과하는 자기장이 변하면 유도전압(유도전류)이 발생하며, 렌츠의 법칙에 따라 그 유도전류는 자기장 변화를 방해하는 방향으로 흐른다는 법칙입니다. <br/><strong style="color:#0369a1;">💡 [EOD 핵심]</strong> 무전기·휴대전화 전파(RF)·고압선·낙뢰 주변에서 뇌관 각선에 유도전류가 흘러 오폭할 수 있으므로, RF 차단·재머 운용 및 각선 단락의 물리적 근거가 됩니다.</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
 
-    <h3>3-3. 일반 전자 회로 구성요소 (스위치 · 정류소자 · 트랜지스터 등)</h3>
+    <div class="page-break"></div>
+    <h3>3-3. 일반 전자 회로 구성요소 (스위치 · 정류소자 · 트랜지스터 · 모스펫 · 릴레이)</h3>
     
-    <div class="box blue" style="font-size:8pt;"><strong>🗣️ 구성요소 전체 요약:</strong> 전자 회로는 전류·전압을 다듬는 수동소자(저항·콘덴서·코일), 일방통행·증폭·스위칭을 담당하는 반도체 소자(다이오드·트랜지스터·MOSFET·SCR), 그리고 물리적·전기적 개폐를 담당하는 릴레이·스위치·센서로 구성됩니다.</div>
-    <h4 style="margin:6px 0 3px; font-size:9pt;">1) 수동소자 3대장 (저항 · 콘덴서 · 코일) 및 4색띠 판독</h4>
-    <table class="tb-table" style="font-size:7.5pt;">
-      <thead><tr><th style="width:16%;">소자</th><th style="width:12%;">기호 / 단위</th><th style="width:27%;">구술 1문장 정의</th><th style="width:15%;">DC / AC 특성</th><th>극성 · 실물 구분 &amp; EOD 포인트</th></tr></thead>
-      <tbody>
-        <tr><td class="tb-head"><strong>저항 (Resistor)</strong></td><td class="center"><span class="formula">R / Ω (옴)</span></td><td>전류의 흐름을 방해해 전류 크기를 제한하고, 직렬 연결로 전압을 분배하는 가장 기본적인 수동소자입니다.<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> 극성이 없으며 전류 제한은 부하와 직렬로, 전압 분배는 저항 2개 이상을 직렬 연결해 중간점에서 전압을 뽑아 씁니다.</div></td><td>DC·AC 모두 동일하게 방해</td><td>극성이 없으며 4색띠로 저항값을 읽습니다. 가변저항은 회전이나 슬라이드로 저항값을 조절합니다. [EOD] LED 보호저항, 전압 분배, RC 시정수 회로에 필수적으로 쓰입니다.</td></tr><tr><td class="tb-head"><strong>콘덴서 / 커패시터 (Capacitor)</strong></td><td class="center"><span class="formula">C / F (패럿, μF·pF)</span></td><td>두 극판 사이에 전하(전기에너지)를 일시 저장했다가 방전하는 축전 소자입니다.<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> 전해 콘덴서는 긴 다리를 (+), 흰띠를 (−)에 맞춰 연결합니다. 전원 평활·필터는 병렬로, AC 신호 전달은 직렬로 연결합니다.</div></td><td>DC 차단 · AC 통과</td><td>전해 콘덴서는 긴 다리가 (+), 흰·회색 띠 쪽이 (−)로 극성이 있고, 세라믹 콘덴서는 극성이 없습니다. RC 시정수(τ = RC)로 지연·평활 기능을 합니다. [EOD] 전원을 제거해도 잔류 전하가 남아 순간 방전될 수 있으므로 주의해야 합니다.</td></tr><tr><td class="tb-head"><strong>코일 / 인덕터 (Inductor)</strong></td><td class="center"><span class="formula">L / H (헨리, mH)</span></td><td>도선을 감아 전류가 흐를 때 자기장을 만들고, 전류의 급격한 변화를 방해하는 소자입니다.<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> 극성이 없으며 노이즈 차단은 부하와 직렬 연결하고, 릴레이 코일 양단에는 역기전력 보호 다이오드를 역방향 병렬로 연결합니다.</div></td><td>DC 통과 · AC 방해</td><td>극성이 없으며 전자석, 릴레이 구동 코일, 변압기, 고주파 필터의 핵심 부품입니다. [EOD] 전원 차단 시 높은 역기전력이 발생하므로 보호용 다이오드를 병렬로 연결합니다.</td></tr>
-      </tbody>
-    </table>
-    <div class="box" style="font-size:7.6pt; margin-bottom:6px;">
-      <strong>🎨 4색띠 저항 판독:</strong> 암기 구호: 검(0) · 갈(1) · 빨(2) · 주(3) · 노(4) · 초(5) · 파(6) · 보(7) · 회(8) · 흰(9)  /  오차띠: 금(±5%) · 은(±10%)  ※ 4색띠 공식 = (1번 숫자)(2번 숫자) × 10^(3번 숫자) Ω
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:3px; margin-top:5px;">
+    <div class="box blue compact-box" style="font-size:7.9pt;"><strong>🗣️ 구성요소 전체 요약:</strong> 전자 회로는 전류·전압을 다듬는 수동소자(저항·콘덴서·코일), 일방통행·증폭·스위칭을 담당하는 반도체 소자(다이오드·트랜지스터·MOSFET·SCR), 그리고 물리적·전기적 개폐를 담당하는 릴레이·스위치·센서로 구성됩니다.</div>
+    <div class="keep-block">
+      <div class="sub-head" style="margin-top:4px;">1) 수동소자 3대장 (저항 · 콘덴서 · 코일) 및 4색띠 판독</div>
+      <table class="tb-table compact-tbl" style="font-size:7.6pt;">
+        <thead><tr><th style="width:21%;">소자 (기호 · 단위)</th><th style="width:44%;">구술 1문장 정의 · 연결법</th><th style="width:35%;">극성 · 실물 구분 &amp; EOD 포인트</th></tr></thead>
+        <tbody>
+          <tr><td class="tb-head"><strong>저항 (Resistor)</strong><br/><span class="formula" style="font-size:7pt; margin-top:2px;">R / Ω (옴)</span></td><td>전류의 흐름을 방해해 전류 크기를 제한하고, 직렬 연결로 전압을 분배하는 가장 기본적인 수동소자입니다.<div style="margin-top:2px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> 극성이 없으며 전류 제한은 부하와 직렬로, 전압 분배는 저항 2개 이상을 직렬 연결해 중간점에서 전압을 뽑아 씁니다.</div></td><td>극성이 없으며 4색띠로 저항값을 읽습니다. 가변저항은 회전이나 슬라이드로 저항값을 조절합니다. [EOD] LED 보호저항, 전압 분배, RC 시정수 회로에 필수적으로 쓰입니다.</td></tr><tr><td class="tb-head"><strong>콘덴서 / 커패시터 (Capacitor)</strong><br/><span class="formula" style="font-size:7pt; margin-top:2px;">C / F (패럿, μF·pF)</span></td><td>두 극판 사이에 전하(전기에너지)를 일시 저장했다가 방전하는 축전 소자입니다.<div style="margin-top:2px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> 전해 콘덴서는 긴 다리를 (+), 흰띠를 (−)에 맞춰 연결합니다. 전원 평활·필터는 병렬로, AC 신호 전달은 직렬로 연결합니다.</div></td><td>전해 콘덴서는 긴 다리가 (+), 흰·회색 띠 쪽이 (−)로 극성이 있고, 세라믹 콘덴서는 극성이 없습니다. RC 시정수(τ = RC)로 지연·평활 기능을 합니다. [EOD] 전원을 제거해도 잔류 전하가 남아 순간 방전될 수 있으므로 주의해야 합니다.</td></tr><tr><td class="tb-head"><strong>코일 / 인덕터 (Inductor)</strong><br/><span class="formula" style="font-size:7pt; margin-top:2px;">L / H (헨리, mH)</span></td><td>도선을 감아 전류가 흐를 때 자기장을 만들고, 전류의 급격한 변화를 방해하는 소자입니다.<div style="margin-top:2px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> 극성이 없으며 노이즈 차단은 부하와 직렬 연결하고, 릴레이 코일 양단에는 역기전력 보호 다이오드를 역방향 병렬로 연결합니다.</div></td><td>극성이 없으며 전자석, 릴레이 구동 코일, 변압기, 고주파 필터의 핵심 부품입니다. [EOD] 전원 차단 시 높은 역기전력이 발생하므로 보호용 다이오드를 병렬로 연결합니다.</td></tr>
+        </tbody>
+      </table>
+      <div class="box compact-box" style="font-size:7.5pt; margin-bottom:5px;">
+        <strong>🎨 4색띠 저항 판독:</strong> 암기 구호: 검(0) · 갈(1) · 빨(2) · 주(3) · 노(4) · 초(5) · 파(6) · 보(7) · 회(8) · 흰(9)  /  오차띠: 금(±5%) · 은(±10%)  ※ 4색띠 공식 = (1번 숫자)(2번 숫자) × 10^(3번 숫자) Ω
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:3px; margin-top:5px;">
     <span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#111827; color:#ffffff; border:1px solid #475569;">0 검</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#78350f; color:#ffffff; border:1px solid #92400e;">1 갈</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#dc2626; color:#ffffff; border:1px solid #ef4444;">2 빨</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#f97316; color:#ffffff; border:1px solid #fb923c;">3 주</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#facc15; color:#111827; border:1px solid #ca8a04;">4 노</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#16a34a; color:#ffffff; border:1px solid #22c55e;">5 초</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#2563eb; color:#ffffff; border:1px solid #3b82f6;">6 파</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#7c3aed; color:#ffffff; border:1px solid #8b5cf6;">7 보</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#64748b; color:#ffffff; border:1px solid #94a3b8;">8 회</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#f8fafc; color:#111827; border:1px solid #94a3b8;">9 흰</span>
     <span style="font-size:7.4pt; opacity:0.6; margin:0 2px;">|</span>
     <span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#d97706; color:#ffffff; border:1px solid #f59e0b;">금 ±5%</span><span style="display:inline-block; padding:1.5px 5px; border-radius:5px; font-size:7.4pt; font-weight:800; background:#cbd5e1; color:#111827; border:1px solid #94a3b8;">은 ±10%</span>
   </div>
+      </div>
     </div>
 
-    <h4 style="margin:6px 0 3px; font-size:9pt;">2) 반도체 · 정류소자 · 트랜지스터(BJT) · 모스펫(MOSFET) · SCR</h4>
-    <div class="box blue" style="border-left-color:#0369a1; margin-bottom:7px;">
+    <div class="keep-head">
+      <div class="sub-head" style="margin-top:4px;">2) 반도체 · 정류소자 · 트랜지스터(BJT) · 모스펫(MOSFET) · SCR</div>
+      <div class="box blue" style="border-left-color:#0369a1; margin-bottom:7px;">
     <strong>📐 핵심 반도체 · 정류소자 6종 회로 기호 한눈에 보기 (BJT vs MOSFET 비교 포함)</strong>
     <div style="overflow-x:auto; margin-top:6px;">
       <svg viewBox="0 0 856 134" width="100%" style="max-width:856px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
@@ -1420,15 +1371,17 @@
       </svg>
     </div>
   </div>
-    <table class="tb-table" style="font-size:7.4pt;">
-      <thead><tr><th style="width:16%;">소자</th><th style="width:15%;">단자 / 극성</th><th style="width:27%;">구술 1문장 정의</th><th style="width:20%;">주요 역할</th><th>실물 구분 · 구술 포인트</th></tr></thead>
+    </div>
+    <table class="tb-table compact-tbl" style="font-size:7.4pt;">
+      <thead><tr><th style="width:23%;">소자 · 단자/극성</th><th style="width:41%;">구술 1문장 정의 · 연결법</th><th style="width:36%;">주요 역할 · 실물 구분 포인트</th></tr></thead>
       <tbody>
-        <tr><td class="tb-head"><strong>다이오드 (Diode · 정류소자)</strong></td><td>2단자 · 애노드(A, +) / 캐소드(K, −)</td><td>순방향(애노드+ → 캐소드−)으로만 전류를 흐르게 하고 역방향은 차단하는 전기적 일방통행 소자입니다.<div style="margin-top:3px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> 정류·역전류 방지는 순방향 직렬(전원+ → A → K띠 → 부하)로, 코일 역기전력 보호는 코일 양단에 역방향 병렬로 연결합니다.</div></td><td>① 교류를 직류로 바꾸는 정류 작용(브리지 다이오드 4개 전파정류)<br/>② 역전류·역기전력 보호<br/>③ 신호 검파 역할을 합니다.</td><td>몸체 끝 은색·흰색 띠 쪽이 캐소드(−)이며, 멀티미터 다이오드 모드에서 순방향 0.6–0.7V 도통, 역방향 OL(차단)이면 정상입니다.</td></tr><tr><td class="tb-head"><strong>LED (발광 다이오드)</strong></td><td>2단자 · 긴 다리(+) / 짧은 다리·평면(−)</td><td>순방향 전류가 흐를 때 빛을 내는 다이오드로, 동작 상태 표시등에 쓰입니다.<div style="margin-top:3px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> 전원(+) → 보호저항(직렬) → LED 긴 다리(+) → 짧은 다리(−) → 전원(−) 순서로 순방향 직렬 연결합니다.</div></td><td>전원이나 신호가 정상 인가되었는지 육안으로 표시하며, 역방향으로 연결하면 켜지지 않습니다.</td><td>긴 다리가 (+), 짧은 다리와 테두리의 평평하게 깎인 면 쪽이 (−)입니다. ※ 과전류 소손을 막기 위해 보호저항을 반드시 직렬로 연결해야 합니다.</td></tr><tr><td class="tb-head"><strong>제너 다이오드 (Zener Diode)</strong></td><td>2단자 · 역방향 동작 특화</td><td>일반 다이오드와 달리 역방향으로 연결해, 일정 항복전압 이상에서 전압을 일정하게 유지하는 정전압 소자입니다.<div style="margin-top:3px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> 보호할 부하 양단에 역방향 병렬(띠 쪽 K를 전원+, A를 GND−)로 연결하고, 앞단에 전류제한 저항을 직렬로 둡니다.</div></td><td>전원 회로의 전압을 일정하게 유지하고, 과전압(서지)으로부터 민감한 반도체를 보호합니다.</td><td>회로 기호의 캐소드 막대가 'Z' 모양으로 꺾여 있으며, 역방향으로 연결해 사용하는 것이 정상입니다.</td></tr><tr><td class="tb-head"><strong>트랜지스터 (BJT · NPN / PNP)</strong></td><td>3단자 · 베이스(B) / 컬렉터(C) / 이미터(E)</td><td>베이스(B)의 작은 전류로 컬렉터(C)–이미터(E) 사이의 큰 전류를 제어해 '증폭'과 '전자 스위칭'을 수행하는 반도체입니다.<div style="margin-top:3px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> [NPN 기준] B는 보호저항을 거쳐 제어신호에, C는 부하를 거쳐 전원(+)에, E는 GND(−)에 연결합니다. (증폭 시 B에 분압 바이어스·콘덴서 추가)</div></td><td>① 미세 신호를 키우는 증폭 작용(활성 영역)<br/>② 기계 접점 없이 고속으로 켜고 끄는 스위칭 작용(차단 OFF / 포화 ON)을 합니다.</td><td>전류 제어형 소자이며, 기호 화살표(이미터 E)가 밖으로 나가면 NPN, 안으로 들어오면 PNP입니다. ※ 기호에서 B선이 채널에 직접 붙어 있습니다.</td></tr><tr><td class="tb-head"><strong>모스펫 (MOSFET · 전계효과 TR)</strong></td><td>3단자 · 게이트(G) / 드레인(D) / 소스(S) · N/P채널</td><td>게이트(G)에 전류를 흘리지 않고 '전압(전기장)'만 걸어 드레인(D)–소스(S) 사이의 전류를 고속·고효율로 개폐하는 전계효과 트랜지스터입니다.<div style="margin-top:3px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> [N채널 기준] G는 제어신호 입력(G–S 사이 풀다운 저항 권장), D는 부하를 거쳐 전원(+), S는 GND(−)에 연결합니다.</div></td><td>게이트 소비전력이 거의 없고 발열이 적어 전원회로·배터리 보호회로·모터 제어 등 초고속·대전류 스위칭에 쓰입니다.</td><td>기호에서 G선이 절연 산화막 때문에 채널과 떨어져 있습니다. [EOD 핵심]<br/>① 절연막이 정전기(ESD)에 매우 취약하며<br/>② 게이트가 전하를 머금어 신호 해제 후에도 잠시 ON이 유지될 수 있습니다.</td></tr><tr><td class="tb-head"><strong>SCR (사이리스터 · 실리콘 제어 정류기)</strong></td><td>3단자 · 애노드(A) / 캐소드(K) / 게이트(G)</td><td>게이트(G)에 순간 트리거 신호만 들어가면 도통(ON)되고, 신호를 떼어도 전원이 끊길 때까지 ON 상태를 스스로 유지(자기유지)하는 반도체 스위치입니다.<div style="margin-top:3px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> A(애노드)를 부하·전원(+) 쪽, K(캐소드)를 전원(−) 쪽에 직렬 연결하고, G(게이트)에 트리거 제어신호를 입력합니다.</div></td><td>단발성 트리거 신호에 의한 지속 도통(래칭 스위치)과 대전류 전력 제어에 사용됩니다.</td><td>[EOD 핵심] 일반 트랜지스터와 달리 한 번 도통되면 게이트 신호를 제거해도 꺼지지 않으며, 주 전류(A–K)를 차단해야만 복귀(OFF)됩니다.</td></tr>
+        <tr><td class="tb-head"><strong>다이오드 (Diode · 정류소자)</strong><br/><span class="tb-note" style="font-size:7pt;">2단자 · 애노드(A, +) / 캐소드(K, −)</span></td><td>순방향(애노드+ → 캐소드−)으로만 전류를 흐르게 하고 역방향은 차단하는 전기적 일방통행 소자입니다.<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> 정류·역전류 방지는 순방향 직렬(전원+ → A → K띠 → 부하)로, 코일 역기전력 보호는 코일 양단에 역방향 병렬로 연결합니다.</div></td><td>① 교류를 직류로 바꾸는 정류 작용(브리지 다이오드 4개 전파정류)<br/>② 역전류·역기전력 보호<br/>③ 신호 검파 역할을 합니다.<div style="margin-top:2px; color:#334155;"><strong>※ 구분/핵심:</strong> 몸체 끝 은색·흰색 띠 쪽이 캐소드(−)이며, 멀티미터 다이오드 모드에서 순방향 0.6–0.7V 도통, 역방향 OL(차단)이면 정상입니다.</div></td></tr><tr><td class="tb-head"><strong>LED (발광 다이오드)</strong><br/><span class="tb-note" style="font-size:7pt;">2단자 · 긴 다리(+) / 짧은 다리·평면(−)</span></td><td>순방향 전류가 흐를 때 빛을 내는 다이오드로, 동작 상태 표시등에 쓰입니다.<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> 전원(+) → 보호저항(직렬) → LED 긴 다리(+) → 짧은 다리(−) → 전원(−) 순서로 순방향 직렬 연결합니다.</div></td><td>전원이나 신호가 정상 인가되었는지 육안으로 표시하며, 역방향으로 연결하면 켜지지 않습니다.<div style="margin-top:2px; color:#334155;"><strong>※ 구분/핵심:</strong> 긴 다리가 (+), 짧은 다리와 테두리의 평평하게 깎인 면 쪽이 (−)입니다. ※ 과전류 소손을 막기 위해 보호저항을 반드시 직렬로 연결해야 합니다.</div></td></tr><tr><td class="tb-head"><strong>제너 다이오드 (Zener Diode)</strong><br/><span class="tb-note" style="font-size:7pt;">2단자 · 역방향 동작 특화</span></td><td>일반 다이오드와 달리 역방향으로 연결해, 일정 항복전압 이상에서 전압을 일정하게 유지하는 정전압 소자입니다.<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> 보호할 부하 양단에 역방향 병렬(띠 쪽 K를 전원+, A를 GND−)로 연결하고, 앞단에 전류제한 저항을 직렬로 둡니다.</div></td><td>전원 회로의 전압을 일정하게 유지하고, 과전압(서지)으로부터 민감한 반도체를 보호합니다.<div style="margin-top:2px; color:#334155;"><strong>※ 구분/핵심:</strong> 회로 기호의 캐소드 막대가 'Z' 모양으로 꺾여 있으며, 역방향으로 연결해 사용하는 것이 정상입니다.</div></td></tr><tr><td class="tb-head"><strong>트랜지스터 (BJT · NPN / PNP)</strong><br/><span class="tb-note" style="font-size:7pt;">3단자 · 베이스(B) / 컬렉터(C) / 이미터(E)</span></td><td>베이스(B)의 작은 전류로 컬렉터(C)–이미터(E) 사이의 큰 전류를 제어해 '증폭'과 '전자 스위칭'을 수행하는 반도체입니다.<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> [NPN 기준] B는 보호저항을 거쳐 제어신호에, C는 부하를 거쳐 전원(+)에, E는 GND(−)에 연결합니다. (증폭 시 B에 분압 바이어스·콘덴서 추가)</div></td><td>① 미세 신호를 키우는 증폭 작용(활성 영역)<br/>② 기계 접점 없이 고속으로 켜고 끄는 스위칭 작용(차단 OFF / 포화 ON)을 합니다.<div style="margin-top:2px; color:#334155;"><strong>※ 구분/핵심:</strong> 전류 제어형 소자이며, 기호 화살표(이미터 E)가 밖으로 나가면 NPN, 안으로 들어오면 PNP입니다. ※ 기호에서 B선이 채널에 직접 붙어 있습니다.</div></td></tr><tr><td class="tb-head"><strong>모스펫 (MOSFET · 전계효과 TR)</strong><br/><span class="tb-note" style="font-size:7pt;">3단자 · 게이트(G) / 드레인(D) / 소스(S) · N/P채널</span></td><td>게이트(G)에 전류를 흘리지 않고 '전압(전기장)'만 걸어 드레인(D)–소스(S) 사이의 전류를 고속·고효율로 개폐하는 전계효과 트랜지스터입니다.<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> [N채널 기준] G는 제어신호 입력(G–S 사이 풀다운 저항 권장), D는 부하를 거쳐 전원(+), S는 GND(−)에 연결합니다.</div></td><td>게이트 소비전력이 거의 없고 발열이 적어 전원회로·배터리 보호회로·모터 제어 등 초고속·대전류 스위칭에 쓰입니다.<div style="margin-top:2px; color:#334155;"><strong>※ 구분/핵심:</strong> 기호에서 G선이 절연 산화막 때문에 채널과 떨어져 있습니다. [EOD 핵심]<br/>① 절연막이 정전기(ESD)에 매우 취약하며<br/>② 게이트가 전하를 머금어 신호 해제 후에도 잠시 ON이 유지될 수 있습니다.</div></td></tr><tr><td class="tb-head"><strong>SCR (사이리스터 · 실리콘 제어 정류기)</strong><br/><span class="tb-note" style="font-size:7pt;">3단자 · 애노드(A) / 캐소드(K) / 게이트(G)</span></td><td>게이트(G)에 순간 트리거 신호만 들어가면 도통(ON)되고, 신호를 떼어도 전원이 끊길 때까지 ON 상태를 스스로 유지(자기유지)하는 반도체 스위치입니다.<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> A(애노드)를 부하·전원(+) 쪽, K(캐소드)를 전원(−) 쪽에 직렬 연결하고, G(게이트)에 트리거 제어신호를 입력합니다.</div></td><td>단발성 트리거 신호에 의한 지속 도통(래칭 스위치)과 대전류 전력 제어에 사용됩니다.<div style="margin-top:2px; color:#334155;"><strong>※ 구분/핵심:</strong> [EOD 핵심] 일반 트랜지스터와 달리 한 번 도통되면 게이트 신호를 제거해도 꺼지지 않으며, 주 전류(A–K)를 차단해야만 복귀(OFF)됩니다.</div></td></tr>
       </tbody>
     </table>
 
-    <h4 style="margin:6px 0 3px; font-size:9pt;">3) 릴레이(COM / NO / NC) · 각종 스위치 · 전자 센서 · 타이머 IC</h4>
-    <div class="box" style="border-left-color:#b45309; margin-bottom:7px;">
+    <div class="keep-head">
+      <div class="sub-head" style="margin-top:4px;">3) 릴레이(COM / NO / NC) · 각종 스위치 · 전자 센서 · 타이머 IC</div>
+      <div class="box" style="border-left-color:#b45309; margin-bottom:7px;">
     <strong>📐 릴레이 (Relay · 전자계전기) 절연 제어 및 COM / NO / NC 접점 구조</strong>
     <div style="overflow-x:auto; margin-top:6px;">
       <svg viewBox="0 0 740 154" width="100%" style="max-width:740px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
@@ -1485,45 +1438,49 @@
     </div>
     <div style="margin-top:5px; font-size:8pt; line-height:1.5;"><strong>🗣️ 구술 1문장:</strong> 릴레이는 코일에 작은 제어 전류를 흘려 전자석을 만들고, 그 자기력으로 절연된 기계식 접점(<strong>COM–NO/NC</strong>)을 전환하여 소전류로 대전류 부하 회로를 안전하게 제어하는 전자기 스위치입니다.<div style="margin-top:3px; color:#15803d; font-size:7.4pt;"><strong>🔌 연결법:</strong> 왼쪽 코일 단자에 제어 전원(소전류·보호 다이오드 역병렬 권장)을 연결하고, 오른쪽은 부하 전원을 <strong>COM</strong>에 연결한 뒤 목적에 따라 <strong>NO</strong>(동작 시 ON) 또는 <strong>NC</strong>(평상시 ON) 단자를 부하와 직렬 연결합니다.</div></div>
   </div>
-    <div class="box blue" style="font-size:7.6pt; margin-bottom:6px;">
-      <strong>⚡ 접점 기본 용어 (COM / NO / NC):</strong>
-      <ul><li><strong>COM (Common · 공통단자):</strong> 릴레이나 전환 스위치(c접점)에서 NO와 NC 사이를 오가는 움직이는 기준 단자입니다.</li><li><strong>NO (Normally Open · 상시개방 · a접점):</strong> 평상시에는 열려(OFF·차단) 있다가, 스위치가 눌리거나 릴레이 코일이 여자(동작)되면 닫혀서(ON·도통) 전류가 흐릅니다.</li><li><strong>NC (Normally Closed · 상시폐쇄 · b접점):</strong> 평상시에는 닫혀(ON·도통) 있다가, 스위치가 눌리거나 릴레이 코일이 여자(동작)되면 열려서(OFF·차단) 전류가 끊어집니다.</li></ul>
     </div>
-    <table class="tb-table" style="font-size:7.5pt;">
-      <thead><tr><th style="width:19%;">구분</th><th style="width:25%;">주요 소자 종류</th><th>작동 원리 및 핵심 특성</th></tr></thead>
+    <div class="box blue compact-box" style="font-size:7.45pt; margin-bottom:5px;">
+      <strong>⚡ 접점 기본 용어 (COM / NO / NC):</strong>
+      <ul style="margin:2px 0;"><li style="margin-bottom:1px;"><strong>COM (Common · 공통단자):</strong> 릴레이나 전환 스위치(c접점)에서 NO와 NC 사이를 오가는 움직이는 기준 단자입니다.</li><li style="margin-bottom:1px;"><strong>NO (Normally Open · 상시개방 · a접점):</strong> 평상시에는 열려(OFF·차단) 있다가, 스위치가 눌리거나 릴레이 코일이 여자(동작)되면 닫혀서(ON·도통) 전류가 흐릅니다.</li><li style="margin-bottom:1px;"><strong>NC (Normally Closed · 상시폐쇄 · b접점):</strong> 평상시에는 닫혀(ON·도통) 있다가, 스위치가 눌리거나 릴레이 코일이 여자(동작)되면 열려서(OFF·차단) 전류가 끊어집니다.</li></ul>
+    </div>
+    <table class="tb-table compact-tbl" style="font-size:7.4pt; margin-bottom:5px;">
+      <thead><tr><th style="width:27%;">구분 · 주요 소자 종류</th><th style="width:73%;">작동 원리 · 연결법</th></tr></thead>
       <tbody>
-        <tr><td class="tb-head"><strong>기계식 수동 스위치</strong></td><td><strong>토글(Toggle) · 슬라이드(Slide) · 푸시버튼(Push) · 로터리</strong></td><td>사람이 직접 조작해 내부 금속 접점을 붙이거나 떼어 회로를 개폐하는 스위치입니다. 토글·슬라이드는 상태를 유지하고, 푸시버튼은 누르는 동안만 전환됩니다.<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> 제어할 부하와 직렬로 연결하며, 가능하면 전원(+) 측에 달아 OFF 시 부하에 전압이 남지 않게 구성합니다.</div></td></tr><tr><td class="tb-head"><strong>정밀·환경 반응 기계식 스위치</strong></td><td><strong>마이크로 스위치 · 리드(Reed) 스위치 · 기울기(틸트) · 진동 스위치</strong></td><td>① 마이크로 스위치는 미세한 압력이나 레버 해제로 NO/NC 접점을 정밀 전환합니다.<br/>② 리드 스위치는 유리관 속 자성 접점이 자석 접근 시 붙습니다.<br/>③ 기울기·진동 스위치는 기울어지거나 흔들릴 때 내부 접점이 붙습니다.<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> 극성이 없는 단순 접점이므로 부하나 입력 단자에 직렬 연결하며, 마이크로 스위치는 COM을 기준으로 NO 또는 NC를 선택해 연결합니다.</div></td></tr><tr><td class="tb-head"><strong>광·온도 수동 센서</strong></td><td><strong>CdS 광센서(조도센서) · 서미스터(온도센서)</strong></td><td>① CdS 광센서는 빛이 밝아질수록 저항이 급격히 작아지고 어두울수록 저항이 커지는 소자입니다.<br/>② 서미스터는 온도에 따라 저항이 변하는 소자입니다(NTC: 온도↑ 저항↓, PTC: 온도↑ 저항↑).<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> 극성이 없으며 고정 저항과 직렬 연결해 분압 회로를 구성하고, 빛·온도 변화에 따른 중간점 전압 변화를 출력합니다.</div></td></tr><tr><td class="tb-head"><strong>능동 센서 · 타이머 IC</strong></td><td><strong>적외선(IR) · 초음파 · 포토트랜지스터 · 타이머 IC (NE555)</strong></td><td>① 적외선·초음파·포토트랜지스터는 비접촉으로 거리·움직임·광신호를 감지해 전기 신호로 바꿉니다.<br/>② 타이머 IC(NE555)는 외부 저항(R)과 콘덴서(C)의 시정수(τ = RC)를 이용해 일정 시간 지연이나 주기적 펄스를 만듭니다.<div style="margin-top:3px; color:#15803d; font-size:7.2pt;"><strong>🔌 연결법:</strong> 전원 단자(VCC+, GND−) 극성에 맞춰 전원을 공급하고, 출력(OUT) 핀을 다음 회로 입력에 연결합니다.</div></td></tr>
+        <tr><td class="tb-head"><strong>기계식 수동 스위치</strong><br/><span class="tb-note" style="font-size:6.9pt;">토글(Toggle) · 슬라이드(Slide) · 푸시버튼(Push) · 로터리</span></td><td>사람이 직접 조작해 내부 금속 접점을 붙이거나 떼어 회로를 개폐하는 스위치입니다. 토글·슬라이드는 상태를 유지하고, 푸시버튼은 누르는 동안만 전환됩니다.<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> 제어할 부하와 직렬로 연결하며, 가능하면 전원(+) 측에 달아 OFF 시 부하에 전압이 남지 않게 구성합니다.</div></td></tr><tr><td class="tb-head"><strong>정밀·환경 반응 기계식 스위치</strong><br/><span class="tb-note" style="font-size:6.9pt;">마이크로 스위치 · 리드(Reed) 스위치 · 기울기(틸트) · 진동 스위치</span></td><td>① 마이크로 스위치는 미세한 압력이나 레버 해제로 NO/NC 접점을 정밀 전환합니다.<br/>② 리드 스위치는 유리관 속 자성 접점이 자석 접근 시 붙습니다.<br/>③ 기울기·진동 스위치는 기울어지거나 흔들릴 때 내부 접점이 붙습니다.<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> 극성이 없는 단순 접점이므로 부하나 입력 단자에 직렬 연결하며, 마이크로 스위치는 COM을 기준으로 NO 또는 NC를 선택해 연결합니다.</div></td></tr><tr><td class="tb-head"><strong>광·온도 수동 센서</strong><br/><span class="tb-note" style="font-size:6.9pt;">CdS 광센서(조도센서) · 서미스터(온도센서)</span></td><td>① CdS 광센서는 빛이 밝아질수록 저항이 급격히 작아지고 어두울수록 저항이 커지는 소자입니다.<br/>② 서미스터는 온도에 따라 저항이 변하는 소자입니다(NTC: 온도↑ 저항↓, PTC: 온도↑ 저항↑).<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> 극성이 없으며 고정 저항과 직렬 연결해 분압 회로를 구성하고, 빛·온도 변화에 따른 중간점 전압 변화를 출력합니다.</div></td></tr><tr><td class="tb-head"><strong>능동 센서 · 타이머 IC</strong><br/><span class="tb-note" style="font-size:6.9pt;">적외선(IR) · 초음파 · 포토트랜지스터 · 타이머 IC (NE555)</span></td><td>① 적외선·초음파·포토트랜지스터는 비접촉으로 거리·움직임·광신호를 감지해 전기 신호로 바꿉니다.<br/>② 타이머 IC(NE555)는 외부 저항(R)과 콘덴서(C)의 시정수(τ = RC)를 이용해 일정 시간 지연이나 주기적 펄스를 만듭니다.<div style="margin-top:2px; color:#15803d; font-size:7.1pt;"><strong>🔌 연결법:</strong> 전원 단자(VCC+, GND−) 극성에 맞춰 전원을 공급하고, 출력(OUT) 핀을 다음 회로 입력에 연결합니다.</div></td></tr>
       </tbody>
     </table>
-    <div class="box" style="font-size:7.6pt;">
+    <div class="box compact-box" style="font-size:7.4pt; margin-bottom:0;">
       <strong>💡 EOD 현장 실물 · X-ray 식별 포인트</strong>
-      <ul><li>실물·X-ray 식별 포인트: 콘덴서(원통형 캔·잔류 전하 주의), 릴레이(사각 박스 내부 코일+접점), 리드 스위치(얇은 유리관·자석 반응), CdS(표면 지그재그 수광면·빛 반응) 등 소자 외형과 반응 물리량을 구분할 수 있어야 합니다.</li><li>접점 상태 오판 주의: NC(상시폐쇄) 회로는 평상시 도통 상태가 정상이며, 외부 자극 해제·차단 시 상태가 반전될 수 있으므로 육안·계측 전 임의 접촉이나 물리적 변형을 절대 금지합니다.</li><li>반도체 극성·특성 숙지: 다이오드는 띠 방향(캐소드 −), 전해 콘덴서는 흰띠(−), BJT는 전류제어·화살표 방향(NPN 나감 / PNP 들어옴), MOSFET은 전압제어·정전기(ESD) 취약, SCR은 래칭(자기유지) 특성을 1문장으로 즉시 구술할 수 있어야 합니다.</li></ul>
+      <ul style="margin:2px 0;"><li style="margin-bottom:1px;">실물·X-ray 식별 포인트: 콘덴서(원통형 캔·잔류 전하 주의), 릴레이(사각 박스 내부 코일+접점), 리드 스위치(얇은 유리관·자석 반응), CdS(표면 지그재그 수광면·빛 반응) 등 소자 외형과 반응 물리량을 구분할 수 있어야 합니다.</li><li style="margin-bottom:1px;">접점 상태 오판 주의: NC(상시폐쇄) 회로는 평상시 도통 상태가 정상이며, 외부 자극 해제·차단 시 상태가 반전될 수 있으므로 육안·계측 전 임의 접촉이나 물리적 변형을 절대 금지합니다.</li><li style="margin-bottom:1px;">반도체 극성·특성 숙지: 다이오드는 띠 방향(캐소드 −), 전해 콘덴서는 흰띠(−), BJT는 전류제어·화살표 방향(NPN 나감 / PNP 들어옴), MOSFET은 전압제어·정전기(ESD) 취약, SCR은 래칭(자기유지) 특성을 1문장으로 즉시 구술할 수 있어야 합니다.</li></ul>
     </div>
   </section>
 
+  <div class="page-break"></div>
+
   <section>
-    <h2>4. 제2과정 실습·구술 (발파 절차 · 급조폭발물 처리 방법)</h2>
-    <div class="grid-2">
-      <div class="box">
-        <strong>4-1. 발파 절차 (구술 요약)</strong>
-        <p style="margin:3px 0 5px; font-size:7.6pt; color:#0369a1;"><strong>전체 순서:</strong> 발파 작업 순서는 천공 → 발파기·도통시험기 수령 및 작동 확인 → 폭약·전색제·전기뇌관 수령 및 운반 → 공청소 → 준비 및 장전 → 전색 → 결선·모선 연결·도통/저항 측정 → 경계원 배치 및 대피 → 안전 위치 선정 및 점화 → 발파 확인 순입니다.</p>
-               <ul style="font-size:7.5pt;"><li><strong>① 천공:</strong> 천공할 위치를 선정하여 규정 규격에 맞게 천공합니다.</li><li><strong>② 발파기 · 도통시험기 수령 및 작동 확인:</strong> 발파기와 0.01A 이하 전용 도통시험기를 수령해 정상 작동 여부를 확인하며, 검사를 마친 전기뇌관의 양단은 반드시 단락해 둡니다.</li><li><strong>③ 폭약 · 뇌관 수령 및 운반:</strong> 정해진 포장·상자를 사용하고 폭약과 뇌관은 1인이 동시 운반하지 않으며(부득이 1인 운반 시 별개 용기 사용), 사용 전 폭약의 유연성과 액체 유출 등 이상 유무를 확인합니다.</li><li><strong>④ 공청소:</strong> 장전 전 발파공 내부에 남아 있는 암석가루 등 이물질을 깨끗이 청소합니다.</li><li><strong>⑤ 준비 및 장전 (세부 절차 교재·개인노트 참고):</strong> 규정 안전 수칙에 따라 준비·장전 작업을 실시하되, 지나친 과밀 장전으로 인해 사압현상이 발생하지 않도록 주의합니다.</li><li><strong>⑥ 전색:</strong> 발파 위력을 높이고 폭풍압·갱내 가스 인화 위험·발생 가스를 줄이기 위해 전색합니다. 전색물은<br/>① 공벽 마찰력이 크고<br/>② 구입·운반이 쉬우며<br/>③ 틈새를 빨리 메울 수 있고<br/>④ 불발 회수에 안전하며<br/>⑤ 비연소성인 재료를 사용합니다.</li><li><strong>⑦ 결선 · 모선 연결 · 도통/저항 측정 (세부 결선 교재·개인노트 참고):</strong> 결선 부위는 누설전류와 단선 방지를 위해 절연 처리하고 지면으로부터 이격합니다. 발파모선은 절연성과 기계적 안전성을 갖춘 30m 이상을 사용해 물기·철관·레일·동력선·신호선을 피해 배선하며, 도통시험과 저항 측정은 장약 장소로부터 30m 이상 떨어진 곳에서 실시합니다.</li><li><strong>⑧ 경계원 배치 및 대피:</strong> 점화에 필요한 작업자 외 전원을 안전지대로 대피시키고, 필요한 위치에 경계원을 배치합니다.</li><li><strong>⑨ 안전 위치 선정 및 점화:</strong> 비석·낙석·물기·철관·궤도가 없고 발파 현장이 잘 보이는 안전한 장소에서 최종 도통 점검을 마친 뒤 절차에 따라 점화합니다.</li><li><strong>⑩ 발파 확인 (사후 안전):</strong> 발파 완료 즉시 발파키를 제거하고 재폭발 방지를 위해 모선을 분리·단락시킨 뒤, 안전지역에서 5분 이상 대기 후 파쇄 상태를 육안 확인합니다. 불발·추가 낙석 우려가 있거나 확인이 곤란할 때는 15분 이상 접근을 금지합니다.</li></ul>
-      </div>
-      <div class="box blue">
-        <strong>4-2. 전폭약포 제작 · 도폭선 · 전기뇌관 저항 및 안전수칙</strong>
-        <div style="margin-top:4px; font-size:7.4pt;"><strong>1) 전폭약포 제작 (제목 목차 · 세부 실습은 교재·내 노트 참고)</strong><ul><li>① 화약·뇌관 외관 및 이상 유무 사전 점검</li><li>② 전폭약포 준비 및 제작 단계 (교재·개인노트 참고)</li><li>③ 장전 및 과밀 장전(사압현상) 예방 주의</li></ul></div><div style="margin-top:4px; font-size:7.4pt;"><strong>2) 도폭선 분기·접속 (분류 목차 · 세부 방법은 교재·내 노트 참고)</strong><ul><li>① 접속(연결) 분류<br/>② 분기 분류(폭파 진행방향 명확 시 / 불명확 시 구분)<br/>③ 도폭선–뇌관 결합 분류</li><li>주요 활용 용도: 동시발파, PS(프리 스플리팅)·SB(스무스 블라스팅) 공법, 누설전류 우려지역, 목재·강재 절단, 제1종 폭속측정용</li></ul></div><div style="margin-top:4px; font-size:7.4pt;"><strong>3) 전기뇌관 도통시험 · 저항 점검 원리 (각선 길이와 저항)</strong><ul><li>안전 도통시험 전류: 반드시 0.01A(10mA) 이하 전용 안전 도통시험기만 사용합니다. 일반 멀티미터는 내부 전류가 커서 절대 사용하지 않으며, 줄의 법칙(P = I²R)상 0.01A는 1.0A 대비 발열량이 만 분의 일로 줄어 안전합니다.</li><li>각선 길이에 따른 저항 변화 (R = ρ × L / A): 전기뇌관 저항은 다리선 저항과 각선 저항의 합이므로 각선 길이(L)가 길어질수록 뇌관 저항값(Ω)이 커집니다. 발파모선·보조모선 저항까지 합산해 총 합성저항과 소요전압(V = I × R)을 확인합니다.</li><li>저항 측정 판정 및 안전거리: 계산된 이론 저항값과 실측값을 대조해 일치하면 정상, 무한대(∞Ω)면 단선, 기준보다 현저히 낮거나 0Ω이면 단락으로 판정하며, 측정은 장약 장소로부터 30m 이상 떨어진 안전 장소에서 실시합니다.</li></ul></div><div style="margin-top:4px; font-size:7.4pt;"><strong>4) 안전수칙 (접지 · 미주전류 · 정전기 · RF · 낙뢰 예방)</strong><ul><li>접지 및 정전기 예방: 작업 전 접지·제전 조치로 인체 정전기를 대지로 소산시키고 정전기 발생 물품을 제거합니다. 장비 접지 시 철관·궤도·상설 전기접지계통은 절대 접지용으로 사용하지 않습니다.</li><li>미주전류(누설전류) 예방: 전등선·동력선·레일·철관·신호선·물기 있는 장소로부터 충분히 이격하며, 현장에서 미주전류 100mA(0.1A) 이상이 감지되면 즉시 전기발파 작업을 중지합니다.</li><li>각선 단락 및 RF·낙뢰 차단: 점검을 마친 전기뇌관은 연결 직전까지 각선 양단을 단락해 전위차(0V)를 유지하고 유도전류를 우회시키며, 무전기·휴대전화 등 무선기기 차단 및 낙뢰 위험 시 즉시 작업을 중지합니다.</li></ul></div>
-      </div>
+    <h2>4. 제2과정 실습·구술 (발파 절차 · 전폭약포/안전수칙 · 급조폭발물 처리 방법)</h2>
+    <div class="box">
+      <strong>4-1. 발파 절차 (구술 요약)</strong>
+      <p style="margin:3px 0 5px; font-size:8pt; color:#0369a1;"><strong>전체 순서:</strong> 발파 작업 순서는 천공 → 발파기·도통시험기 수령 및 작동 확인 → 폭약·전색제·전기뇌관 수령 및 운반 → 공청소 → 준비 및 장전 → 전색 → 결선·모선 연결·도통/저항 측정 → 경계원 배치 및 대피 → 안전 위치 선정 및 점화 → 발파 확인 순입니다.</p>
+             <ul style="font-size:7.9pt;"><li><strong>① 천공:</strong> 천공할 위치를 선정하여 규정 규격에 맞게 천공합니다.</li><li><strong>② 발파기 · 도통시험기 수령 및 작동 확인:</strong> 발파기와 0.01A 이하 전용 도통시험기를 수령해 정상 작동 여부를 확인하며, 검사를 마친 전기뇌관의 양단은 반드시 단락해 둡니다.</li><li><strong>③ 폭약 · 뇌관 수령 및 운반:</strong> 정해진 포장·상자를 사용하고 폭약과 뇌관은 1인이 동시 운반하지 않으며(부득이 1인 운반 시 별개 용기 사용), 사용 전 폭약의 유연성과 액체 유출 등 이상 유무를 확인합니다.</li><li><strong>④ 공청소:</strong> 장전 전 발파공 내부에 남아 있는 암석가루 등 이물질을 깨끗이 청소합니다.</li><li><strong>⑤ 준비 및 장전 (세부 절차 교재·개인노트 참고):</strong> 규정 안전 수칙에 따라 준비·장전 작업을 실시하되, 지나친 과밀 장전으로 인해 사압현상이 발생하지 않도록 주의합니다.</li><li><strong>⑥ 전색:</strong> 발파 위력을 높이고 폭풍압·갱내 가스 인화 위험·발생 가스를 줄이기 위해 전색합니다. 전색물은<br/>① 공벽 마찰력이 크고<br/>② 구입·운반이 쉬우며<br/>③ 틈새를 빨리 메울 수 있고<br/>④ 불발 회수에 안전하며<br/>⑤ 비연소성인 재료를 사용합니다.</li><li><strong>⑦ 결선 · 모선 연결 · 도통/저항 측정 (세부 결선 교재·개인노트 참고):</strong> 결선 부위는 누설전류와 단선 방지를 위해 절연 처리하고 지면으로부터 이격합니다. 발파모선은 절연성과 기계적 안전성을 갖춘 30m 이상을 사용해 물기·철관·레일·동력선·신호선을 피해 배선하며, 도통시험과 저항 측정은 장약 장소로부터 30m 이상 떨어진 곳에서 실시합니다.</li><li><strong>⑧ 경계원 배치 및 대피:</strong> 점화에 필요한 작업자 외 전원을 안전지대로 대피시키고, 필요한 위치에 경계원을 배치합니다.</li><li><strong>⑨ 안전 위치 선정 및 점화:</strong> 비석·낙석·물기·철관·궤도가 없고 발파 현장이 잘 보이는 안전한 장소에서 최종 도통 점검을 마친 뒤 절차에 따라 점화합니다.</li><li><strong>⑩ 발파 확인 (사후 안전):</strong> 발파 완료 즉시 발파키를 제거하고 재폭발 방지를 위해 모선을 분리·단락시킨 뒤, 안전지역에서 5분 이상 대기 후 파쇄 상태를 육안 확인합니다. 불발·추가 낙석 우려가 있거나 확인이 곤란할 때는 15분 이상 접근을 금지합니다.</li></ul>
     </div>
-    <h3>4-3. 급조폭발물(IED) 처리 방법 및 고려사항</h3>
-    <div class="box blue" style="font-size:7.6pt;">
-            <p style="margin:0 0 4px;">급조폭발물(IED) 처리는 현장 여건·작동 방식·주변 피해 규모·장비 운용 가능 여부에 따라 가장 안전하고 적합한 방식을 선택하여 적용합니다.</p>
-            <ul><li><strong>① 물사출분쇄기 처리 (워터 디스럽터 · 포인트 해체)</strong> — <em>요건:</em> 시간적 여유가 있고 X-ray로 내부 핵심 부위를 정밀 식별할 수 있으며, 부수 피해를 최소화해야 하거나 차량 내부 등 좁은 공간에 있을 때 우선 적용합니다. / 물사출분쇄기의 고속 집중 물줄기로 전원·스위치·기폭장치 연결부 등 핵심 부위만 정밀 타격하여 폭발 연쇄를 차단하는 방식입니다.</li><li><strong>② 급조처리도구 이용 처리 (다방향성 Omni 해체 · Mach-Stem)</strong> — <em>요건:</em> 시한식·무선원격(R/C) 위협으로 시간이 촉박하거나 X-ray 사용이 불가능하고, 주변 지역이 일정 수준의 충격을 견딜 수 있을 때 신속하게 적용합니다. / 단일 다방향성(Omni · 360° 워터제트)으로 지퍼·입구·경첩 등 취약 부위를 겨냥해 해체하거나, 두꺼운·금속 컨테이너에는 2개를 동시 운용해 충격파를 융합하는 마하 스템(Mach-Stem) 효과를 활용합니다.</li><li><strong>③ 수처리 (대원 직접 수동 처리 — 최후의 수단)</strong> — <em>요건:</em> 물사출분쇄기나 급조처리도구를 사용할 수 없는 극한 상황에서만 선택하는 최후의 수단입니다. / ① 인질이나 민간인 신체에 밀착·결속되어 있어 물사출분쇄기·급조처리도구 사용 시 인명 피해가 불가피한 경우<br/>② 인화성·유독성 위험물·국가중요시설 핵심 설비 인접 등 충격·수압 처리 시 오히려 2차 폭발·화재 위험이 더 커지는 장소<br/>③ 장비 진입이나 설치가 물리적으로 불가능한 상황에서 제한적으로 실시합니다.</li><li><strong>④ 원격제어 로봇 이용 처리 (고숙련 원격 운용 · 장비 결합 및 이동)</strong> — <em>요건:</em> 대원의 직접 접근 노출을 원천 차단해야 하거나, 현장 여건상 물사출분쇄기·X-ray를 원격으로 운용하거나 폭발물을 안전하게 이동시켜야 할 때 활용합니다. / 로봇을 섬세하게 조작할 수 있는 높은 숙련도가 요구되며, 로봇 팔에 물사출분쇄기·X-ray 등 처리 장비를 결합해 원격 해체하거나, 폭발물을 안전하게 파지해 방폭통(처리차량)으로 이송하는 핵심 수단으로 운용됩니다.</li></ul>
-            <p style="margin:4px 0 2px;"><strong>[현장 처리 vs 이동 처리 · 핵심 고려사항]</strong></p>
-            <ul><li>현장 처리 vs 이동 처리 판단: 장치가 불안정하거나 기울기·진동·개봉 감지 등 이동 시 작동 위험이 크면 현장 처리가 원칙이며, 다중이용시설·국가중요시설 내부 등 현장 피해가 막대하고 이동 안전성이 확보될 때에만 원격 장비와 방폭 수송 용기를 이용해 안전지대로 이동 후 처리합니다.</li><li>핵심 고려 4요소:<br/>① 작동 방식(시한·원격·피해자작동)과 시간 여유<br/>② 인질·대피 가능 여부 및 주변 시설 2차 위험<br/>③ 컨테이너 재질·강도와 X-ray 식별 가능 여부<br/>④ 로봇·장비 진입성 및 요원 숙련도</li></ul>
-          </div>
+    <div class="box blue">
+      <strong>4-2. 전폭약포 제작 · 도폭선 · 전기뇌관 저항 및 안전수칙</strong>
+      <div style="margin-top:4px; font-size:7.8pt;"><strong>1) 전폭약포 제작 (제목 목차 · 세부 실습은 교재·내 노트 참고)</strong><ul><li>① 화약·뇌관 외관 및 이상 유무 사전 점검</li><li>② 전폭약포 준비 및 제작 단계 (교재·개인노트 참고)</li><li>③ 장전 및 과밀 장전(사압현상) 예방 주의</li></ul></div><div style="margin-top:4px; font-size:7.8pt;"><strong>2) 도폭선 분기·접속 (분류 목차 · 세부 방법은 교재·내 노트 참고)</strong><ul><li>① 접속(연결) 분류<br/>② 분기 분류(폭파 진행방향 명확 시 / 불명확 시 구분)<br/>③ 도폭선–뇌관 결합 분류</li><li>주요 활용 용도: 동시발파, PS(프리 스플리팅)·SB(스무스 블라스팅) 공법, 누설전류 우려지역, 목재·강재 절단, 제1종 폭속측정용</li></ul></div><div style="margin-top:4px; font-size:7.8pt;"><strong>3) 전기뇌관 도통시험 · 저항 점검 원리 (각선 길이와 저항)</strong><ul><li>안전 도통시험 전류: 반드시 0.01A(10mA) 이하 전용 안전 도통시험기만 사용합니다. 일반 멀티미터는 내부 전류가 커서 절대 사용하지 않으며, 줄의 법칙(P = I²R)상 0.01A는 1.0A 대비 발열량이 만 분의 일로 줄어 안전합니다.</li><li>각선 길이에 따른 저항 변화 (R = ρ × L / A): 전기뇌관 저항은 다리선 저항과 각선 저항의 합이므로 각선 길이(L)가 길어질수록 뇌관 저항값(Ω)이 커집니다. 발파모선·보조모선 저항까지 합산해 총 합성저항과 소요전압(V = I × R)을 확인합니다.</li><li>저항 측정 판정 및 안전거리: 계산된 이론 저항값과 실측값을 대조해 일치하면 정상, 무한대(∞Ω)면 단선, 기준보다 현저히 낮거나 0Ω이면 단락으로 판정하며, 측정은 장약 장소로부터 30m 이상 떨어진 안전 장소에서 실시합니다.</li></ul></div><div style="margin-top:4px; font-size:7.8pt;"><strong>4) 안전수칙 (접지 · 미주전류 · 정전기 · RF · 낙뢰 예방)</strong><ul><li>접지 및 정전기 예방: 작업 전 접지·제전 조치로 인체 정전기를 대지로 소산시키고 정전기 발생 물품을 제거합니다. 장비 접지 시 철관·궤도·상설 전기접지계통은 절대 접지용으로 사용하지 않습니다.</li><li>미주전류(누설전류) 예방: 전등선·동력선·레일·철관·신호선·물기 있는 장소로부터 충분히 이격하며, 현장에서 미주전류 100mA(0.1A) 이상이 감지되면 즉시 전기발파 작업을 중지합니다.</li><li>각선 단락 및 RF·낙뢰 차단: 점검을 마친 전기뇌관은 연결 직전까지 각선 양단을 단락해 전위차(0V)를 유지하고 유도전류를 우회시키며, 무전기·휴대전화 등 무선기기 차단 및 낙뢰 위험 시 즉시 작업을 중지합니다.</li></ul></div>
+    </div>
+    <div class="keep-head">
+      <h3 style="margin:6px 0 4px;">4-3. 급조폭발물(IED) 처리 방법 및 고려사항</h3>
+      <div class="box blue compact-box" style="font-size:7.45pt;">
+              <p style="margin:0 0 3px;">급조폭발물(IED) 처리는 현장 여건·작동 방식·주변 피해 규모·장비 운용 가능 여부에 따라 가장 안전하고 적합한 방식을 선택하여 적용합니다.</p>
+              <ul style="margin:2px 0;"><li style="margin-bottom:2px;"><strong>① 물사출분쇄기 처리 (워터 디스럽터 · 포인트 해체)</strong> — <em>요건:</em> 시간적 여유가 있고 X-ray로 내부 핵심 부위를 정밀 식별할 수 있으며, 부수 피해를 최소화해야 하거나 차량 내부 등 좁은 공간에 있을 때 우선 적용합니다. 물사출분쇄기의 고속 집중 물줄기로 전원·스위치·기폭장치 연결부 등 핵심 부위만 정밀 타격하여 폭발 연쇄를 차단하는 방식입니다.</li><li style="margin-bottom:2px;"><strong>② 급조처리도구 이용 처리 (다방향성 Omni 해체 · Mach-Stem)</strong> — <em>요건:</em> 시한식·무선원격(R/C) 위협으로 시간이 촉박하거나 X-ray 사용이 불가능하고, 주변 지역이 일정 수준의 충격을 견딜 수 있을 때 신속하게 적용합니다. 단일 다방향성(Omni · 360° 워터제트)으로 지퍼·입구·경첩 등 취약 부위를 겨냥해 해체하거나, 두꺼운·금속 컨테이너에는 2개를 동시 운용해 충격파를 융합하는 마하 스템(Mach-Stem) 효과를 활용합니다.</li><li style="margin-bottom:2px;"><strong>③ 수처리 (대원 직접 수동 처리 — 최후의 수단)</strong> — <em>요건:</em> 물사출분쇄기나 급조처리도구를 사용할 수 없는 극한 상황에서만 선택하는 최후의 수단입니다. ① 인질이나 민간인 신체에 밀착·결속되어 있어 물사출분쇄기·급조처리도구 사용 시 인명 피해가 불가피한 경우<br/>② 인화성·유독성 위험물·국가중요시설 핵심 설비 인접 등 충격·수압 처리 시 오히려 2차 폭발·화재 위험이 더 커지는 장소<br/>③ 장비 진입이나 설치가 물리적으로 불가능한 상황에서 제한적으로 실시합니다.</li><li style="margin-bottom:2px;"><strong>④ 원격제어 로봇 이용 처리 (고숙련 원격 운용 · 장비 결합 및 이동)</strong> — <em>요건:</em> 대원의 직접 접근 노출을 원천 차단해야 하거나, 현장 여건상 물사출분쇄기·X-ray를 원격으로 운용하거나 폭발물을 안전하게 이동시켜야 할 때 활용합니다. 로봇을 섬세하게 조작할 수 있는 높은 숙련도가 요구되며, 로봇 팔에 물사출분쇄기·X-ray 등 처리 장비를 결합해 원격 해체하거나, 폭발물을 안전하게 파지해 방폭통(처리차량)으로 이송하는 핵심 수단으로 운용됩니다.</li></ul>
+              <p style="margin:3px 0 1px;"><strong>[현장 처리 vs 이동 처리 · 핵심 고려사항]</strong></p>
+              <ul style="margin:1px 0;"><li style="margin-bottom:1px;">현장 처리 vs 이동 처리 판단: 장치가 불안정하거나 기울기·진동·개봉 감지 등 이동 시 작동 위험이 크면 현장 처리가 원칙이며, 다중이용시설·국가중요시설 내부 등 현장 피해가 막대하고 이동 안전성이 확보될 때에만 원격 장비와 방폭 수송 용기를 이용해 안전지대로 이동 후 처리합니다.</li><li style="margin-bottom:1px;">핵심 고려 4요소:<br/>① 작동 방식(시한·원격·피해자작동)과 시간 여유<br/>② 인질·대피 가능 여부 및 주변 시설 2차 위험<br/>③ 컨테이너 재질·강도와 X-ray 식별 가능 여부<br/>④ 로봇·장비 진입성 및 요원 숙련도</li></ul>
+            </div>
+    </div>
     
-    <h3>4-4. IED 급조처리 · 물사출분쇄기 해체 분류 및 배치 원리 (교재 p.192–196)</h3>
-    <div class="box blue" style="border-left-color:#0369a1; margin-bottom:7px;">
+    <div class="keep-head">
+      <h3 style="margin:6px 0 4px;">4-4. IED 급조처리 · 물사출분쇄기 해체 분류 및 배치 원리 (교재 p.192–196)</h3>
+      <div class="box blue" style="border-left-color:#0369a1; margin-bottom:7px;">
     <strong>📐 IED 무력화(수압 해체 · 물사출분쇄기) 배치 및 충격파 원리 개념도 (교재 p.192–196 요약)</strong>
     <div style="overflow-x:auto; margin-top:6px;">
       <svg viewBox="0 0 760 156" width="100%" style="max-width:760px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
@@ -1589,14 +1546,15 @@
       </svg>
     </div>
   </div>
-    <div class="grid-2">
-      <div class="box blue" style="font-size:7.6pt;"><strong>다방향성(Omni) 해체 (General Disruption)</strong><ul><li>X-ray로 시한식 폭발물이 확인될 때 (시간이 촉박한 경우)</li><li>R/C(무선 원격조종) 위협 가능성이 있거나 확인된 때</li><li>X-ray를 사용할 수 없어 내부 구조를 정확히 알기 어려울 때</li><li>해당 지역이 잠재적인 강력한 폭발(부수 피해)을 견딜 수 있을 때</li></ul></div><div class="box blue" style="font-size:7.6pt;"><strong>포인트 해체 (Point Disruption)</strong><ul><li>IED 작동 시간이 정해져 있지 않아 충분한 시간적 여유가 있을 때</li><li>X-ray 사용이 가능해 내부 핵심 부위 위치를 식별할 수 있을 때</li><li>부수적 피해가 우려되어 피해를 최소화해야 할 때</li><li>IED가 자동차 내부 등 좁고 제한된 공간에 있을 때</li></ul></div>
     </div>
-    <div class="box" style="font-size:7.6pt;">
+    <div class="grid-2" style="gap:6px;">
+      <div class="box blue compact-box" style="font-size:7.35pt;"><strong>다방향성(Omni) 해체 (General Disruption)</strong><ul style="margin:2px 0;"><li style="margin-bottom:1px;">X-ray로 시한식 폭발물이 확인될 때 (시간이 촉박한 경우)</li><li style="margin-bottom:1px;">R/C(무선 원격조종) 위협 가능성이 있거나 확인된 때</li><li style="margin-bottom:1px;">X-ray를 사용할 수 없어 내부 구조를 정확히 알기 어려울 때</li><li style="margin-bottom:1px;">해당 지역이 잠재적인 강력한 폭발(부수 피해)을 견딜 수 있을 때</li></ul></div><div class="box blue compact-box" style="font-size:7.35pt;"><strong>포인트 해체 (Point Disruption)</strong><ul style="margin:2px 0;"><li style="margin-bottom:1px;">IED 작동 시간이 정해져 있지 않아 충분한 시간적 여유가 있을 때</li><li style="margin-bottom:1px;">X-ray 사용이 가능해 내부 핵심 부위 위치를 식별할 수 있을 때</li><li style="margin-bottom:1px;">부수적 피해가 우려되어 피해를 최소화해야 할 때</li><li style="margin-bottom:1px;">IED가 자동차 내부 등 좁고 제한된 공간에 있을 때</li></ul></div>
+    </div>
+    <div class="box compact-box" style="font-size:7.35pt; margin-bottom:0;">
       <strong>다방향성(Omni) · 마하 스템(Mach-Stem) 원리 및 3대 고려사항</strong>
-      <ul>
-        <li>다방향성(Omni) 원리: 중심에서 360° 전방위로 워터제트를 방출하는 해체 방식이며, 사방으로 퍼지므로 전체 에너지의 절반만 표적에 전달됩니다.</li><li>마하 스템(Mach-Stem) 효과: 동일한 다방향성 해체체 2개 이상을 일정 간격으로 배치해 동시 작동시키면, 두 충격파가 사이 공간에서 융합되며 단일 충격파보다 더 빠르고 고압의 제트가 형성되어 두꺼운 재질이나 금속 컨테이너까지 관통·해체할 수 있습니다.</li><li>표적별 배치 개념 (상세 도구는 교재·개인노트 참고): 일반 가방·케이스는 취약 부위 정면/측면 단일 배치(Water Bottle 개념), 두꺼운 백팩·서류가방은 2개 병렬 배치(Mach-Stem 개념), 강도가 높은 철재 케이스는 표면 밀착 지향 배치(Chew 캔 개념) 또는 물사출분쇄기 정밀 조준을 적용합니다.</li>
-        <li>① 컨테이너 재질·강도: 재질이 강할수록 더 빠른 수류 속도가 필요하며, 두꺼운·금속 컨테이너는 Mach-Stem 효과를 활용합니다.</li><li>② 장비 설치 위치: 단순히 표적 앞에 놓는 것만으로는 불충분하며, 지퍼·입구·경첩·연결부 등 약한 부위를 겨냥해 나머지 부분이 충격을 받기 전 스위치가 오작동하지 않도록 세심하게 배치합니다.</li><li>③ 추진 에너지원과 물의 양: 에너지원의 반응 속도에 따라 물 분사 속도가 달라지므로 충전된 물의 양에 알맞게 설정합니다.</li>
+      <ul style="margin:2px 0;">
+        <li style="margin-bottom:1px;">다방향성(Omni) 원리: 중심에서 360° 전방위로 워터제트를 방출하는 해체 방식이며, 사방으로 퍼지므로 전체 에너지의 절반만 표적에 전달됩니다.</li><li style="margin-bottom:1px;">마하 스템(Mach-Stem) 효과: 동일한 다방향성 해체체 2개 이상을 일정 간격으로 배치해 동시 작동시키면, 두 충격파가 사이 공간에서 융합되며 단일 충격파보다 더 빠르고 고압의 제트가 형성되어 두꺼운 재질이나 금속 컨테이너까지 관통·해체할 수 있습니다.</li><li style="margin-bottom:1px;">표적별 배치 개념 (상세 도구는 교재·개인노트 참고): 일반 가방·케이스는 취약 부위 정면/측면 단일 배치(Water Bottle 개념), 두꺼운 백팩·서류가방은 2개 병렬 배치(Mach-Stem 개념), 강도가 높은 철재 케이스는 표면 밀착 지향 배치(Chew 캔 개념) 또는 물사출분쇄기 정밀 조준을 적용합니다.</li>
+        <li style="margin-bottom:1px;">① 컨테이너 재질·강도: 재질이 강할수록 더 빠른 수류 속도가 필요하며, 두꺼운·금속 컨테이너는 Mach-Stem 효과를 활용합니다.</li><li style="margin-bottom:1px;">② 장비 설치 위치: 단순히 표적 앞에 놓는 것만으로는 불충분하며, 지퍼·입구·경첩·연결부 등 약한 부위를 겨냥해 나머지 부분이 충격을 받기 전 스위치가 오작동하지 않도록 세심하게 배치합니다.</li><li style="margin-bottom:1px;">③ 추진 에너지원과 물의 양: 에너지원의 반응 속도에 따라 물 분사 속도가 달라지므로 충전된 물의 양에 알맞게 설정합니다.</li>
       </ul>
     </div>
   </section>
