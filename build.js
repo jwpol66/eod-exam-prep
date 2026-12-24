@@ -1025,28 +1025,34 @@ function buildMarkdown(d) {
   }
   lines.push("---");
   lines.push("");
-  lines.push("## 4. 제2과정 실습·구술 평가 목차 및 구술 전략 (50점 / 10분)");
+  lines.push("## 4. 제2과정 실습·구술 (발파 절차 · 급조폭발물 처리 방법)");
   lines.push("");
-  lines.push("### 4-1. 10분 타임라인 구성");
-  d.part2Practical.timeline.forEach(t => {
-    lines.push(`- **${t.slot} [${t.badge}]:** ${t.desc}`);
-  });
-  lines.push("");
-  lines.push("### 4-2. 제2과정 단계별 평가 목차 (제목 정리)");
-  (d.part2Practical.stageOutline || []).forEach(sec => {
-    lines.push(`#### ${sec.title}`);
-    (sec.items || []).forEach(it => lines.push(`- ${it}`));
+  if (d.part2Practical.blastingProcedure) {
+    const bp = d.part2Practical.blastingProcedure;
+    lines.push("### 4-1. 발파 절차 (구술 요약)");
+    lines.push(`> **전체 순서:** ${bp.summaryOrder}`);
     lines.push("");
-  });
-  lines.push("### 4-3. 처리 절차 구술 모범 답변 (1분 / 5점)");
-  lines.push(`1. **기본 원칙·사전 조치:** ${d.part2Practical.disposalSpeech.step1}`);
-  lines.push("2. **처리(무력화) 방법 제시 (최소 2가지 이상):**");
-  d.part2Practical.disposalSpeech.methods.forEach(m => lines.push(`   - ${m}`));
-  lines.push(`3. **사후 조치·보고:** ${d.part2Practical.disposalSpeech.step3}`);
-  lines.push("");
+    (bp.steps || []).forEach(s => lines.push(`- **${s.step}:** ${s.text}`));
+    lines.push("");
+  }
+  if (d.part2Practical.disposalMethods) {
+    const dm = d.part2Practical.disposalMethods;
+    lines.push("### 4-2. 급조폭발물(IED) 처리 방법 및 고려사항");
+    lines.push(`> ${dm.intro}`);
+    lines.push("");
+    (dm.methods || []).forEach(m => {
+      lines.push(`- **${m.name}**`);
+      lines.push(`  - 적용 요건: ${m.when}`);
+      lines.push(`  - 설명: ${m.desc}`);
+    });
+    lines.push("");
+    lines.push("#### 처리 시 핵심 고려사항 (현장 처리 vs 이동 처리)");
+    (dm.considerations || []).forEach(c => lines.push(`- ${c}`));
+    lines.push("");
+  }
   if (d.part2Practical.disruptionGuide) {
     const dg = d.part2Practical.disruptionGuide;
-    lines.push("### 4-4. IED 급조처리 · 물포총 해체 원리 (교재 p.192–196)");
+    lines.push("### 4-3. IED 급조처리 · 물포총 해체 분류 및 원리 (교재 p.192–196)");
     (dg.classification || []).forEach(cl => {
       lines.push(`#### ${cl.type}`);
       (cl.when || []).forEach(w => lines.push(`- ${w}`));
@@ -1856,29 +1862,28 @@ function buildPrintHtml(d) {
   </section>
 
   <section>
-    <h2>4. 제2과정 실습·구술 평가 목차 및 구술 전략 (50점 / 10분)</h2>
+    <h2>4. 제2과정 실습·구술 (발파 절차 · 급조폭발물 처리 방법)</h2>
     <div class="grid-2">
       <div class="box">
-        <strong>10분 타임라인 구성</strong>
-        <ul>
-          ${d.part2Practical.timeline
-            .map(t => `<li><strong>${esc(t.slot)} [${esc(t.badge)}]:</strong> ${esc(t.desc)}</li>`)
-            .join("")}
-        </ul>
+        <strong>4-1. 발파 절차 (구술 요약)</strong>
+        ${
+          d.part2Practical.blastingProcedure
+            ? `<p style="margin:3px 0 5px; font-size:7.6pt; color:#0369a1;"><strong>전체 순서:</strong> ${esc(d.part2Practical.blastingProcedure.summaryOrder)}</p>
+               <ul style="font-size:7.5pt;">${(d.part2Practical.blastingProcedure.steps || []).map(s => `<li><strong>${esc(s.step)}:</strong> ${esc(s.text)}</li>`).join("")}</ul>`
+            : ""
+        }
       </div>
       <div class="box blue">
-        <strong>제2과정 단계별 평가 목차 (제목 정리)</strong>
-        ${(d.part2Practical.stageOutline || [])
-          .map(sec => `<div style="margin-top:4px;"><strong>${esc(sec.title)}</strong><ul>${(sec.items || []).map(it => `<li>${esc(it)}</li>`).join("")}</ul></div>`)
-          .join("")}
+        <strong>4-2. 급조폭발물(IED) 처리 방법 및 고려사항</strong>
+        ${
+          d.part2Practical.disposalMethods
+            ? `<p style="margin:3px 0 5px; font-size:7.6pt;">${esc(d.part2Practical.disposalMethods.intro)}</p>
+               <ul style="font-size:7.5pt;">${(d.part2Practical.disposalMethods.methods || []).map(m => `<li><strong>${esc(m.name)}</strong><br/>• 요건: ${esc(m.when)}<br/>• 내용: ${esc(m.desc)}</li>`).join("")}</ul>
+               <p style="margin:5px 0 2px; font-size:7.5pt;"><strong>[현장 처리 vs 이동 처리 · 고려사항]</strong></p>
+               <ul style="font-size:7.4pt;">${(d.part2Practical.disposalMethods.considerations || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>`
+            : ""
+        }
       </div>
-    </div>
-    <h3>4-2. 제2과정 ④ 처리 절차 구술 모범 스크립트 (1분 / 5점)</h3>
-    <div class="box">
-      <p style="margin:0 0 6px;"><strong>[1단계 · 원칙 및 사전조치]</strong> ${esc(d.part2Practical.disposalSpeech.step1)}</p>
-      <p style="margin:0 0 4px;"><strong>[2단계 · 처리(무력화) 방법 제시 — 최소 2가지 이상]</strong></p>
-      <ul>${d.part2Practical.disposalSpeech.methods.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
-      <p style="margin:4px 0 0;"><strong>[3단계 · 사후 조치 및 보고]</strong> ${esc(d.part2Practical.disposalSpeech.step3)}</p>
     </div>
     ${
       d.part2Practical.disruptionGuide
@@ -2835,12 +2840,12 @@ function buildWebHtml(d) {
       </div>
       <div class="grid-2">
         <div class="card searchable">
-          <h2><span>📋 제2과정 단계별 평가 목차</span><span class="badge blue">제목 · 흐름 정리</span></h2>
-          <div id="part2OutlineBox"></div>
+          <h2><span>📋 발파 절차 (구술 요약)</span><span class="badge blue">단계별 구술</span></h2>
+          <div id="part2BlastingBox"></div>
         </div>
         <div class="card searchable">
-          <h2><span>🗣️ 제2과정 ④ 처리 절차 구술 (1분 / 5점)</span><span class="badge">최소 2가지 이상</span></h2>
-          <div id="disposalSpeechBox"></div>
+          <h2><span>🛡️ 급조폭발물(IED) 처리 방법</span><span class="badge">물포 · 급조도구 · 수처리 · 로봇</span></h2>
+          <div id="part2DisposalBox"></div>
         </div>
       </div>
       <div class="card searchable">
@@ -2854,10 +2859,6 @@ function buildWebHtml(d) {
           <button type="button" class="btn btn-primary btn-sm" onclick="openPart2NoteEditor()">➕ 2과정 노트 작성하기</button>
         </h2>
         <div id="part2MyNotesBox"></div>
-      </div>
-      <div class="card">
-        <h2><span>📌 제2과정 10분 구성 참고</span><span class="badge blue">준비1 · 회로4 · 약포4 · 구술1</span></h2>
-        <div class="grid-4" id="timelineGrid"></div>
       </div>
     </section>
 
@@ -3923,17 +3924,10 @@ function buildWebHtml(d) {
       }
 
       // Tab 4: Part 2 Practical
-      renderPart2Outline();
+      renderPart2Blasting();
+      renderPart2Disposal();
       renderPart2Disruption();
       renderPart2MyNotes();
-      const ds = appData.part2Practical.disposalSpeech;
-      document.getElementById("disposalSpeechBox").innerHTML =
-        '<div class="law-box" style="border-left-color:var(--green);"><strong>1단계 · 기본 원칙 및 사전 조치</strong><br/><span style="font-size:13px;">' + esc(ds.step1) + '</span></div>' +
-        '<div class="law-box"><strong>2단계 · 처리(무력화) 방법 제시</strong><ul class="clean" style="font-size:13px;">' + ds.methods.map(m => '<li>' + esc(m) + '</li>').join("") + '</ul></div>' +
-        '<div class="law-box" style="border-left-color:var(--blue);"><strong>3단계 · 사후 조치 및 보고</strong><br/><span style="font-size:13px;">' + esc(ds.step3) + '</span></div>';
-      document.getElementById("timelineGrid").innerHTML = appData.part2Practical.timeline.map(t =>
-        '<div class="law-box"><strong>' + esc(t.slot) + '</strong><br/><span class="badge">' + esc(t.badge) + '</span><p style="font-size:12.5px; margin:6px 0 0;">' + esc(t.desc) + '</p></div>'
-      ).join("");
 
       // Tab 5: My Notes & Tab 6: Q&A
       fcOrder = [...getAllFlashcards()];
@@ -4218,17 +4212,46 @@ function buildWebHtml(d) {
       }
     }
 
-    /* ==================== PART 2 OUTLINE & MY PART 2 NOTES ==================== */
-    function renderPart2Outline() {
-      const box = document.getElementById("part2OutlineBox");
+    /* ==================== PART 2 BLASTING PROCEDURE & EOD DISPOSAL METHODS ==================== */
+    function renderPart2Blasting() {
+      const box = document.getElementById("part2BlastingBox");
       if (!box) return;
-      const list = (appData.part2Practical && appData.part2Practical.stageOutline) || [];
-      box.innerHTML = list.map((sec, idx) =>
-        '<div class="law-box" style="border-left-color:' + (idx === 2 ? "var(--accent)" : idx === 1 ? "var(--blue)" : "var(--green)") + ';">' +
-          '<strong>' + esc(sec.title) + '</strong>' +
-          '<ul class="clean" style="font-size:13px; margin-top:4px;">' + (sec.items || []).map(it => '<li>' + esc(it) + '</li>').join("") + '</ul>' +
-        '</div>'
-      ).join("");
+      const bp = appData.part2Practical && appData.part2Practical.blastingProcedure;
+      if (!bp) return;
+      box.innerHTML =
+        '<div class="law-box" style="border-left-color:var(--blue); margin-bottom:10px;">' +
+          '<strong>🗣️ 전체 순서 한 줄 구술</strong>' +
+          '<div style="font-size:13px; margin-top:4px; line-height:1.58; font-weight:700;">' + esc(bp.summaryOrder) + '</div>' +
+        '</div>' +
+        (bp.steps || []).map((s, idx) =>
+          '<div class="law-box" style="padding:8px 11px; margin-bottom:7px; border-left-color:' + (idx === 9 ? "var(--red)" : idx === 6 || idx === 5 ? "var(--accent)" : "var(--green)") + ';">' +
+            '<strong style="font-size:13px;">' + esc(s.step) + '</strong>' +
+            '<div style="font-size:12.8px; margin-top:3px; line-height:1.55;">' + esc(s.text) + '</div>' +
+          '</div>'
+        ).join("");
+    }
+
+    function renderPart2Disposal() {
+      const box = document.getElementById("part2DisposalBox");
+      if (!box) return;
+      const dm = appData.part2Practical && appData.part2Practical.disposalMethods;
+      if (!dm) return;
+      const colors = ["var(--blue)", "var(--accent)", "var(--red)", "var(--green)"];
+      box.innerHTML =
+        '<div class="law-box" style="border-left-color:var(--border); margin-bottom:10px; font-size:13px; line-height:1.55;">' +
+          esc(dm.intro) +
+        '</div>' +
+        (dm.methods || []).map((m, idx) =>
+          '<div class="law-box" style="border-left-color:' + (colors[idx] || "var(--blue)") + '; margin-bottom:8px;">' +
+            '<strong style="font-size:13.5px;">' + esc(m.name) + '</strong>' +
+            '<div style="font-size:12.5px; margin-top:4px; color:var(--blue); font-weight:700; line-height:1.5;">📌 적용 요건: ' + esc(m.when) + '</div>' +
+            '<div style="font-size:12.8px; margin-top:4px; line-height:1.55;">' + esc(m.desc) + '</div>' +
+          '</div>'
+        ).join("") +
+        '<div class="law-box" style="border-left-color:var(--accent); margin-bottom:0;">' +
+          '<strong>⚠️ 처리 시 핵심 고려사항 (현장 처리 vs 이동 처리)</strong>' +
+          '<ul class="clean" style="font-size:12.8px; margin-top:5px;">' + (dm.considerations || []).map(c => '<li>' + esc(c) + '</li>').join("") + '</ul>' +
+        '</div>';
     }
 
     function renderPart2Disruption() {
